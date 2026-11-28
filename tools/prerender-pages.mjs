@@ -95,6 +95,8 @@ function renderHero(record) {
   const description = firstBlock(record, 'p') || pageDescription(record);
   const lang = record.lang || 'en';
   const text = labels[lang] || labels.en;
+  const pagePath = normalize(record.path);
+  const isHome = pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath);
   const sportSlides = normalize(record.path).endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
   const showcase = sportSlides.length
     ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
@@ -110,7 +112,7 @@ function renderHero(record) {
   const ctaMarkup = backLink
     ? '<div class="hero-cta-stack">' + actions + backLink + '</div>'
     : actions;
-  return '<section class="hero" id="home"><div class="container hero-inner hero-grid"><div class="hero-copy">' +
+  return '<section class="hero"' + (isHome ? ' id="home"' : '') + '><div class="container hero-inner hero-grid"><div class="hero-copy">' +
     '<div class="eyebrow">' + escapeHtml(text.tagline) + '</div><h1>' + escapeHtml(heading) + '</h1>' +
     '<p class="hero-description">' + escapeHtml(description) + '</p>' + ctaMarkup + '</div>' + showcase + '</div></section>';
 }
@@ -128,7 +130,7 @@ function renderAboutHero(record) {
       slides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
     : '';
-  return '<section class="about-hero" id="home"><div class="container about-hero-inner"><div class="about-hero-copy">' +
+  return '<section class="about-hero"><div class="container about-hero-inner"><div class="about-hero-copy">' +
     '<div class="eyebrow">' + escapeHtml(eyebrow) + '</div><h1>' + escapeHtml(heading) + '</h1>' +
     '<p>' + escapeHtml(description) + '</p></div>' + showcase + '</div></section>';
 }
@@ -533,10 +535,27 @@ function build() {
   const sitemapOutput = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const sitemapUrlCount = (sitemapOutput.match(/<url><loc>/g) || []).length;
   if (sitemapUrlCount !== indexable.length) throw new Error('SEO validation failed: sitemap URL count does not match indexable pages.');
+  const homeRecords = indexable.filter(record => {
+    const pagePath = normalize(record.path);
+    return pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath);
+  });
+  const homePaths = new Set(homeRecords.map(record => normalize(record.path)));
   for (const record of indexable) {
     const html = fs.readFileSync(outputPath(record.path), 'utf8');
     if (!html.includes('application/ld+json')) throw new Error('Missing Organization/WebSite structured data: ' + record.path);
-    if (html.includes('#home') && !html.includes('id="home"')) throw new Error('Missing #home anchor destination: ' + record.path);
+    const homeAnchorCount = (html.match(/\bid="home"/g) || []).length;
+    const isHome = homePaths.has(normalize(record.path));
+    if (isHome && homeAnchorCount !== 1) throw new Error('Homepage must contain exactly one #home destination: ' + record.path);
+    if (!isHome && homeAnchorCount !== 0) throw new Error('Non-homepage must not contain a #home destination: ' + record.path);
+    for (const link of record.links || []) {
+      const href = String(link.href || '');
+      if (!href.includes('#home')) continue;
+      const rawPath = href.split(/[?#]/)[0];
+      const targetPath = resolvePageLink(record, rawPath);
+      if (!homePaths.has(normalize(targetPath))) throw new Error('Broken #home link target from ' + record.path + ': ' + href);
+      const targetHtml = fs.readFileSync(outputPath(targetPath), 'utf8');
+      if (!/\bid="home"/.test(targetHtml)) throw new Error('Missing #home destination for link from ' + record.path + ': ' + href);
+    }
   }
   console.log('Pre-rendered and validated ' + indexable.length + ' indexable pages plus ' + (records.length - indexable.length) + ' redirect aliases.');
 }
