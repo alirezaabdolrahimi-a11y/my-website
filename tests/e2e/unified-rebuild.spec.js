@@ -378,6 +378,9 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await page.goto('/rebuild/?page=%2Ffa%2F');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('.services-grid .service-card')).toHaveCount(18);
+    await expect(page.locator('.main-nav a')).toHaveCount(7);
+    await expect(page.locator('.main-nav a').filter({ hasText: 'تماس با ما' })).toHaveCount(1);
+    await expect(page.locator('.main-nav a').filter({ hasText: 'تماس با ما' })).toHaveAttribute('href', /contact\.html/);
     await expect(page.locator('.vip-service-list .vip-service-link')).toHaveCount(3);
     await expect(page.locator('#partners .partner')).toHaveCount(11);
     await page.goto('/rebuild/?page=%2Ffa%2Fcontact.html');

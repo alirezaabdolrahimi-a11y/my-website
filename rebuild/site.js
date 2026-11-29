@@ -288,7 +288,7 @@
       [t.projects, '/projects.html'],
       [t.news, '#news'],
       [t.contact, '/contact.html'],
-      [t.getInTouch, '/contact.html']
+      ...(lang === 'fa' ? [] : [[t.getInTouch, '/contact.html']])
     ];
     items.forEach(([label, path]) => {
       const a = el('a', label === t.getInTouch ? 'nav-cta' : '', label);
