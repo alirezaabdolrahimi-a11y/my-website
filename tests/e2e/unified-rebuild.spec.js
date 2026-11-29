@@ -621,7 +621,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   test('Sports Nutrition content is localized and brand cards remain empty until approval', async ({ page }) => {
     const cases = [
       ['/sports-nutrition.html', ['Access to Leading European & US Sports Nutrition Brands', 'Bulk Whey Protein Supply at Competitive Prices', 'Authentic German Creapure® Creatine for the Iranian Market', 'International Athlete Endorsements & Sports Marketing']],
-      ['/tr/sports-nutrition.html', ['Avrupa ve ABD'nin Önde Gelen Sporcu Beslenmesi Markalarına Erişim', 'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki', 'İran Pazarı İçin Orijinal Alman Creapure® Kreatin', "Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması"]],
+      ['/tr/sports-nutrition.html', ["Avrupa ve ABD'nin Önde Gelen Sporcu Beslenmesi Markalarına Erişim", 'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki', 'İran Pazarı İçin Orijinal Alman Creapure® Kreatin', "Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması"]],
       ['/fa/sports-nutrition.html', ['دسترسی به برندهای معتبر تغذیه ورزشی اروپا و آمریکا', 'تأمین عمده پروتئین وی با قیمت رقابتی', 'تأمین کراتین اصل Creapure® آلمان برای بازار ایران', 'قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی']]
     ];
     for (const [route, headings] of cases) {
