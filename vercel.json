@@ -4,17 +4,17 @@
     {
       "source": "/fa/fcm-cmo-fa-1.html",
       "destination": "/fa/contract-manufacturing.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/fa/fcm-cmo-fa-2.html",
       "destination": "/fa/contract-manufacturing.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/fa/fcm-cmo-fa-3.html",
       "destination": "/fa/contract-manufacturing.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/",
