@@ -145,11 +145,15 @@ function renderServices(lang) {
     const href = prefix + service.slug + '.html';
     const target = byPath.has(normalize(href)) ? href : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
     return '<a class="service-card' + (service.slug === 'import-export' ? ' import-export-card' : '') + '" href="' + attr(target) + '">' +
-      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy"></span><h3>' + escapeHtml(title) + '</h3></a>';
+      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="' + attr(title + ' icon') + '" aria-hidden="true" loading="lazy"></span><h3>' + escapeHtml(title) + '</h3></a>';
   }).join('');
-  const vipCards = vip.map(service => { const target = byPath.has(normalize(prefix + service.slug + '.html')) ? prefix + service.slug + '.html' : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang); return '<a class="vip-service-link" href="' + attr(target) + '">' +
-    '<img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy"><span class="vip-label">' +
-    escapeHtml(service[lang] || service.en || service.slug) + '</span></a>'; }).join('');
+  const vipCards = vip.map(service => {
+    const target = byPath.has(normalize(prefix + service.slug + '.html')) ? prefix + service.slug + '.html' : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
+    const title = service[lang] || service.en || service.slug;
+    return '<a class="vip-service-link" href="' + attr(target) + '">' +
+      '<img src="/images/service-icons/' + attr(service.icon) + '" alt="' + attr(title + ' icon') + '" aria-hidden="true" loading="lazy"><span class="vip-label">' +
+      escapeHtml(title) + '</span></a>';
+  }).join('');
   return '<section class="container service-section" id="services" aria-label="' + attr(text.services) + '">' +
     '<div class="services-layout"><div class="services-grid">' + cards + '</div>' +
     (vipCards ? '<aside class="vip-services" id="vip-services"><h2>' + escapeHtml(text.vip) + '</h2><div class="vip-service-list">' + vipCards + '</div></aside>' : '') +
@@ -342,7 +346,10 @@ function renderBlocks(record) {
   if (record.partners?.length) body += '<h2>' + escapeHtml((labels[lang] || labels.en).partners || 'Global Partners') + '</h2><div class="partner-strip">' +
     record.partners.map(partner => '<div class="partner">' + (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') + escapeHtml(partner.name) + '</div>').join('') + '</div>';
   if (record.network?.locations?.length) body += '<h3>' + escapeHtml(record.network.locations.map(point => point.name).join(' · ')) + '</h3>' + (record.network.caption ? '<p>' + escapeHtml(record.network.caption) + '</p>' : '');
-  if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => '<img src="' + attr(src) + '" alt="" loading="lazy">').join('') + '</div>';
+  if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => {
+    const imageLabel = path.basename(src).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+    return '<img src="' + attr(src) + '" alt="' + attr(imageLabel + ' icon') + '" aria-hidden="true" loading="lazy">';
+  }).join('') + '</div>';
   const pricing = isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0 ? renderSportsPricing(record, lang, pricingTitleIndex, tableIndex) : '';
   const brand = isSportsPage ? renderSportsBrandSection(lang) : '';
   return '<section class="section white"><div class="container">' + pricing + '<div class="content-panel">' + body + '</div>' + brand + '</div></section>';
