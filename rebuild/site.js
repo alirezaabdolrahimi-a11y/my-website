@@ -553,10 +553,11 @@
     section.appendChild(container);
     return section;
   }
-  function createServiceImage(service) {
+  function createServiceImage(service, lang) {
     const image = document.createElement('img');
     image.src = '/images/service-icons/' + service.icon;
-    image.alt = '';
+    image.alt = textFor(service, lang) + ' icon';
+    image.setAttribute('aria-hidden', 'true');
     image.loading = 'lazy';
     image.decoding = 'async';
     return image;
@@ -575,7 +576,7 @@
       const card = el('a', 'service-card' + (isLead ? ' import-export-card' : ''));
       card.href = linkTo(routeForService(service.slug, lang));
       const icon = el('span', 'service-icon');
-      icon.appendChild(createServiceImage(service));
+      icon.appendChild(createServiceImage(service, lang));
       card.append(icon, el('h3', '', isLead ? t.importExportLabel : textFor(service, lang)));
       grid.appendChild(card);
     });
@@ -590,7 +591,7 @@
       vip.forEach(service => {
         const link = el('a', 'vip-service-link');
         link.href = linkTo(routeForService(service.slug, lang));
-        link.append(createServiceImage(service), el('span', 'vip-label', textFor(service, lang)));
+        link.append(createServiceImage(service, lang), el('span', 'vip-label', textFor(service, lang)));
         list.appendChild(link);
       });
       panel.appendChild(list);
@@ -933,7 +934,8 @@
             if (imagePath) {
               const image = document.createElement('img');
               image.src = imagePath;
-              image.alt = '';
+              image.alt = entry.title + ' icon';
+              image.setAttribute('aria-hidden', 'true');
               image.loading = 'lazy';
               image.decoding = 'async';
               symbol.appendChild(image);
