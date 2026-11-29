@@ -711,3 +711,23 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   });
 
 });
+
+test('legacy Persian FCM/CMO URLs use exact HTTP 301 redirects', async () => {
+  const root = path.resolve(__dirname, '../..');
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  const sources = [
+    '/fa/fcm-cmo-fa-1.html',
+    '/fa/fcm-cmo-fa-2.html',
+    '/fa/fcm-cmo-fa-3.html'
+  ];
+  const redirects = config.redirects.filter(rule => sources.includes(rule.source));
+  expect(redirects).toHaveLength(3);
+  expect(config.redirects).toHaveLength(9);
+  for (const source of sources) {
+    expect(redirects.find(rule => rule.source === source)).toEqual({
+      source,
+      destination: '/fa/contract-manufacturing.html',
+      statusCode: 301
+    });
+  }
+});
