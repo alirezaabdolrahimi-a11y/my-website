@@ -465,10 +465,13 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     isAboutPage ? renderAboutPage(record) :
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
-  const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' },
-    { '@type': 'WebSite', '@id': SITE + '#website', name: 'NIAZ NET', url: SITE + '/', publisher: { '@id': SITE + '#organization' } }
-  ] });
+  const structuredNodes = [
+    { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' }
+  ];
+  if (home) structuredNodes.push({
+    '@type': 'WebSite', '@id': SITE + '#website', name: 'NIAZ NET', url: SITE + '/', publisher: { '@id': SITE + '#organization' }
+  });
+  const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredNodes });
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' +
