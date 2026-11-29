@@ -1970,7 +1970,7 @@ Object.assign(common, {
   "Solutions, syrups and drops, raw materials, storage, container and packaging specifications.": "محلول‌ها، شربت‌ها و قطره‌ها، مواد اولیه، شرایط نگهداری و مشخصات ظروف و بسته‌بندی.",
   "Sterile liquids (injectables)": "فرآورده‌های مایع استریل (تزریقی)",
   "Aseptic or terminal sterilization, ampoules and vials, storage, packaging and testing.": "استریلیزاسیون آسپتیک یا نهایی، آمپول و ویال، شرایط نگهداری، بسته‌بندی و آزمون‌ها.",
-  "European and US sports nutrition brands, bulk whey protein below Middle East market prices, German Creapure® for Iran and athlete partnership opportunities.": "دسترسی به برندهای معتبر اروپایی و آمریکایی، تأمین عمده پروتئین وی با قیمتی پایین‌تر از سطح بازار خاورمیانه، کراتین اصل Creapure® آلمان برای ایران و فرصت همکاری با ورزشکاران بین‌المللی.",
+  "European and US sports nutrition brands, bulk whey protein below Middle East market prices, German Creapure® for Iran and athlete partnership opportunities.": "دسترسی به برندهای اروپا و آمریکا، تأمین عمده وی با قیمت پایین‌تر از بازار خاورمیانه، کراتین اصل Creapure® آلمان و همکاری با ورزشکاران بین‌المللی.",
    "Bulk Whey Protein – Product List & Pricing": "فهرست و قیمت محصولات پروتئین وی عمده",
   "All products are supplied in bulk form and can be offered in 20 kg bags. Listed prices are per kilogram (kg).": "تمام محصولات به‌صورت عمده عرضه می‌شوند و امکان ارائه در کیسه‌های ۲۰ کیلوگرمی وجود دارد. قیمت‌های درج‌شده به‌ازای هر کیلوگرم (kg) هستند.",
   "Product Name": "نام محصول",
