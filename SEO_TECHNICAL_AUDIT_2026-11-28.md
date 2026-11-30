@@ -3,7 +3,7 @@
 **Audit baseline:** 2026-11-28  
 **Remediation branch:** `work/niaznet-completion-2026-11-30`  
 **Repository:** `alirezaabdolrahimi-a11y/my-website`  
-**Status:** Branch remediation and automated verification passed. Latest Playwright run `46390184014` completed with 72/72 tests passed. This is branch-only evidence and does not imply Production deployment.
+**Status:** Branch remediation and automated verification passed. Latest Playwright run `46395098653` completed with 73/73 tests passed. This is branch-only evidence and does not imply Production deployment.
 
 ## Current inventory on the remediation branch
 
@@ -22,7 +22,7 @@
 
 **Branch remediation:** The sitemap has been regenerated from the expanded inventory and now contains 103 URL entries. Redirect aliases are excluded. The sitemap includes language alternates and an `x-default` entry wherever an English counterpart exists.
 
-**Verification:** Passed in Playwright run `46390184014`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
+**Verification:** Passed in Playwright run `46395098653`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
 
 ### 2. x-default and reciprocal language alternates
 
@@ -30,7 +30,7 @@
 
 **Branch remediation:** The generator now emits `x-default` for page groups with an English version. The new Spanish and French contact/partner pages participate in their respective alternate groups.
 
-**Verification:** Passed in Playwright run `46390184014`: generated page and sitemap language alternates, including x-default and the five-language Contact/Partner groups, are checked.
+**Verification:** Passed in Playwright run `46395098653`: generated page and sitemap language alternates, including x-default and the five-language Contact/Partner groups, are checked.
 
 ### 3. Structured data
 

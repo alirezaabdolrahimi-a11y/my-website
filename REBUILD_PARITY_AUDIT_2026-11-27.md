@@ -53,7 +53,7 @@ No Vercel settings or secrets have been changed. Until that configuration is sep
 
 ## Browser and visual verification status
 
-Latest GitHub Actions Playwright run `46390184014` completed its browser test step successfully with **72/72 tests passed**. It verifies:
+Latest GitHub Actions Playwright run `46395098653` completed successfully with **73/73 tests passed**. It verifies:
 - All 103 indexable routes and the five-language Contact/Partner forms.
 - Contact/partner CTAs route to localized forms without opening Outlook; the separate Outlook fallback uses the same entered fields.
 - Persian-only duplicate navigation removal while EN/TR remain unchanged.
@@ -62,11 +62,12 @@ Latest GitHub Actions Playwright run `46390184014` completed its browser test st
 - SEO title/description uniqueness and length, sitemap/canonical/hreflang/x-default coverage, structured data and heading hierarchy.
 - Static and hydrated image alternative text across all 103 routes.
 - The three Persian FCM/CMO 301 redirects.
+- Static hero-showcase image references across all 103 indexable pages resolve to existing local image assets; the stale EN/TR Cosmoderma MASPORT hero paths were corrected to the canonical `/images/COSMO/` files.
 - API catalogue search, seven category filters, sorting, counts and empty state.
 - All ten slideshow families, slide order/dots, keyboard/touch operation, reduced-motion and missing-image fallback.
 - FCM/CMO form selection, localized fields, editable HTML downloads, print and required-field validation.
 
-The same run captures 14 representative routes at desktop (1440px), tablet (820px) and mobile (390px), and checks for horizontal overflow on the rebuild at every tested viewport. The 54 original slideshow PNGs remain unchanged and validate at 1944×809.
+The same run captures 14 representative routes at desktop (1440px), tablet (820px) and mobile (390px), and checks for horizontal overflow on the rebuild at every tested viewport. The 54 original slideshow PNGs remain unchanged and validate at 1944×809. The new static hero-image reference regression also passed in the latest run.
 
 **Visual parity is now split by scope:**
 - Homepage: complete. Live and rebuild full-page screenshots are pixel-identical at desktop, tablet and mobile.

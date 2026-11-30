@@ -1,9 +1,9 @@
 # NIAZ NET — Master Technical Audit & Repair Checklist
-Last updated: 2026-11-30 (QA evidence refreshed after commit e5121e3)
+Last updated: 2026-11-30 (latest Chromium QA: 73/73 passed; static hero-image regression verified)
 Repository: alirezaabdolrahimi-a11y/my-website
 Working branch: work/niaznet-completion-2026-11-30
 Backup baseline commit: 3ac6b2823158e8fd4ad605f28f867cd1e3796bd3
-Latest repair commit: 7ab273afd3033a218ef99958a56cb1bcd8455173
+Latest repair commit: 1acc78ba84dc756095a76dec1ccb296388734f04
 Production/main: untouched; no merge or production deployment without separate approval.
 
 ## Operating rule
@@ -126,7 +126,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 
 80. [x] Reconciled the historical Vitacosmetic-slide claim: the earlier assertion that a final 1944×809 image and SHA-256 existed is unsupported by the accepted source package and has been withdrawn. Item #81 below is the authoritative status; no replacement image has been fabricated or committed.
-81. [~] The previously recorded claim that a completed Vitacosmetic slide PNG exists in an offline normalized package is not substantiated and has been removed. The accepted offline baseline contains 40 original PNGs; the current main slideshow manifest contains 54 approved images across ten groups, with 11 existing COSMO slides. No separate approved Vitacosmetic image, exact filename, SHA-256 or verified package path has been found. The earlier mockup was explicitly not final; the user required original MASPORT/ZABOTRIX product designs to remain unchanged and separate topic slides. Do not invent, reconstruct, or commit a replacement image without the approved source/artwork. Existing EN/TR Cosmoderma references remain on current original assets; no image binaries were changed.
+81. [~] No separate approved Vitacosmetic slide image, exact filename, SHA-256 or verified package path has been found. Rechecked the accepted `NIAZNET_WHATSAPP_COMPACT_RIGHT_2.zip` baseline (no Vitacosmetic-named slide asset) and searched the Library image collection for Vitacosmetic/Vita Cosmo artwork (no matching image result); the current 54-image manifest also contains no separately identified Vitacosmetic asset. The earlier mockup was explicitly not final; the user required original MASPORT/ZABOTRIX product designs to remain unchanged and separate topic slides. Do not invent, reconstruct, or commit a replacement image without the approved source/artwork. Existing EN/TR Cosmoderma references remain on current original assets; no image binaries were changed.
 
 82. [x] Rebuilt the normalized offline-ready package after the Vitacosmetic slide correction: 222 files, 27 canonical 1944×809 slide assets, 84 HTML pages, 18 homepage slides in four locales, and 8 Cosmoderma slides per EN/TR page. ZIP integrity and full site-integrity checks passed. This offline package is not yet identical to the GitHub branch because #81 remains pending.
 
@@ -288,4 +288,4 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 156. [~] Consolidated the nine redundant open PRs (#58–#66) after verifying each source branch had zero commits ahead of `main`; all nine PRs are now closed and PR #67 is the only open PR. Several non-archived feature branches still contain unique commits not yet in `main` and are intentionally retained. The connected GitHub integration exposes no branch-delete/ref-delete action, so stale branch refs have not been deleted. Final branch-ref cleanup remains pending a supported delete-ref action or direct user cleanup.
 
-157. [~] Found two missing static MASPORT hero image paths in EN/TR Cosmoderma pages. Corrected both to the existing canonical `/images/COSMO/` assets without changing artwork. Added static hero-image path validation to the integrity checker and a 103-page Playwright regression test; final CI confirmation is pending.
+157. [x] Found two missing static MASPORT hero image paths in EN/TR Cosmoderma pages. Corrected both to the existing canonical `/images/COSMO/` assets without changing artwork. Added static hero-showcase image validation and a 103-page Playwright regression test; the new test passed, and the complete Chromium suite passed 73/73 in run `46395098653`. The normalized slideshow workflow also confirmed all 54 source PNGs remain 1944×809 and unchanged.
