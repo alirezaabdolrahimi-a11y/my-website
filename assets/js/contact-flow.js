@@ -121,9 +121,14 @@
       honeypot.autocomplete = 'off';
       honeypot.setAttribute('aria-hidden', 'true');
       honeypot.style.position = 'absolute';
-      honeypot.style.left = '-10000px';
       honeypot.style.width = '1px';
       honeypot.style.height = '1px';
+      honeypot.style.padding = '0';
+      honeypot.style.margin = '-1px';
+      honeypot.style.overflow = 'hidden';
+      honeypot.style.clip = 'rect(0, 0, 0, 0)';
+      honeypot.style.whiteSpace = 'nowrap';
+      honeypot.style.border = '0';
       form.appendChild(honeypot);
     }
 
