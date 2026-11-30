@@ -37,9 +37,6 @@
   var localeMatch = requestedPath.match(/^\/(tr|es|fr|fa)(?:\/|$)/i);
   var localeValue = localeMatch ? localeMatch[1] : (params.get('lang') || document.documentElement.lang || 'en');
   var locale = String(localeValue).slice(0, 2).toLowerCase();
-  var homePath = locale === 'fa' ? '/fa/' : locale === 'tr' ? '/tr/' : locale === 'es' ? '/es/' : locale === 'fr' ? '/fr/' : '/';
-  var isPreviewRenderer = /^\/rebuild(?:\/|$)/i.test(window.location.pathname);
-  var contactTarget = isPreviewRenderer ? '?page=' + encodeURIComponent(homePath) + '#niaz-contact-hub' : homePath + '#niaz-contact-hub';
   // Contact visibility rules are defined by the homepage stylesheets.
 
   // Remove only the obsolete newsletter form. The shared contact module owns the homepage form;
@@ -54,7 +51,7 @@
       fr: ['Contacter NIAZ NET','Pour toute demande commerciale ou opportunité de partenariat, contactez notre équipe.','CONTACTER NOTRE ÉQUIPE →']
     };
     var ft = footerCopy[locale] || footerCopy.en;
-    column.innerHTML = '<h3>' + ft[0] + '</h3><p>' + ft[1] + '</p><a class="footer-contact-link" href="' + contactTarget + '">' + ft[2] + '</a>';
+    column.innerHTML = '<h3>' + ft[0] + '</h3><p>' + ft[1] + '</p><a class="footer-contact-link" href="#niaz-contact-hub">' + ft[2] + '</a>';
   });
 
   // Shared contact-hub styling and behavior are loaded once for legacy pages.
