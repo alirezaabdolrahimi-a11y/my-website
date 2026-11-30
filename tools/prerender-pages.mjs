@@ -191,7 +191,9 @@ function renderDownloadsStatic(record) {
     types.map((type,index) => '<article class="download-card"><h3>' + escapeHtml(names[index]) + '</h3><div class="download-actions">' +
       '<a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.html">HTML form</a>' +
       '<a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.rtf">RTF form</a>' +
-      '</div></article>').join('') + '</div></div></div></section>';
+      '</div></article>').join('') + '</div>' +
+    (['en','fa','tr'].includes(lang) ? '<div class="service-content" data-fcm-form-mount></div>' : '') +
+    '</div></div></section>';
 }
 function twentyKgBagPrice(price) {
   const amount = Number(String(price || '').replace(/[^0-9.]/g, ''));
@@ -469,6 +471,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const alternateTags = uniqueAlternates.map(other => '<link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '">').join('') +
     (uniqueAlternates.some(other => other.lang === 'en') ? '<link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(uniqueAlternates.find(other => other.lang === 'en'), canonicalCounts)) + '">' : '');
   const isAboutPage = pathName.endsWith('/about.html');
+  const isFcmPage = pathName.endsWith('/contract-manufacturing.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
@@ -492,6 +495,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
+    (isFcmPage ? '<link rel="stylesheet" href="/assets/css/fcm-cmo-downloads.css">' : '') +
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : renderHero(record)) + mainContent + renderFooter(record) +
     '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="WhatsApp">WhatsApp</a></div>' +
     '<noscript><nav aria-label="Essential pages"><a href="/">Home</a> · <a href="/about.html">About Us</a> · <a href="/projects.html">Projects</a> · <a href="/contact.html">Contact</a> · <a href="/become-our-partner.html">Become Our Partner</a></nav></noscript>' +

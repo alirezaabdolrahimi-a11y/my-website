@@ -223,7 +223,61 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('.main-nav')).toContainText('Accueil');
   });
 
-  test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ page }) => {
+  test('unified FCM/CMO page preserves the interactive questionnaire in EN/FA/TR', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const downloadRoot = path.join(root, 'downloads/fcm-cmo');
+  const languages = ['en','fa','tr','es','fr'];
+  const types = ['solid','nonsterile','sterile'];
+  for (const language of languages) {
+    for (const type of types) {
+      for (const extension of ['html','rtf']) {
+        expect(fs.existsSync(path.join(downloadRoot, type + '-' + language + '.' + extension))).toBe(true);
+      }
+    }
+  }
+  const formScript = fs.readFileSync(path.join(root, 'assets/js/fcm-cmo-forms.js'), 'utf8');
+  expect(formScript).toContain('mailto:info@niaznet.net?subject=');
+
+  for (const [route, language] of [
+    ['/rebuild/?page=%2Fcontract-manufacturing.html','en'],
+    ['/rebuild/?page=%2Ftr%2Fcontract-manufacturing.html','tr'],
+    ['/rebuild/?page=%2Ffa%2Fcontract-manufacturing.html','fa']
+  ]) {
+    await page.goto(route);
+    await expect(page.locator('#fcm-cmo-forms')).toBeVisible();
+    await expect(page.locator('#fcmLang')).toHaveValue(language);
+    await expect(page.locator('#fcmType option')).toHaveCount(3);
+    await page.locator('#fcmType').selectOption('liquid');
+    await expect(page.locator('#fcmFields fieldset')).toHaveCount(8);
+    await page.locator('#fcmType').selectOption('sterile');
+    await expect(page.locator('#fcmFields fieldset')).toHaveCount(8);
+  }
+
+  await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
+  await page.locator('#fcmType').selectOption('solid');
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#fcmDownload').click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('FCM-CMO-Solid-en.html');
+  await page.evaluate(() => {
+    window.__fcmPrintCalled = false;
+    window.print = () => { window.__fcmPrintCalled = true; };
+  });
+  await page.locator('#fcmPrint').click();
+  expect(await page.evaluate(() => window.__fcmPrintCalled)).toBe(true);
+  await page.locator('#fcmForm button[type="submit"]').click();
+  await expect(page.locator('#fcmStatus')).toContainText('Please complete the required fields.');
+
+  await page.locator('#fcmLang').selectOption('fa');
+  await expect(page).toHaveURL(/page=%2Ffa%2Fcontract-manufacturing\.html/);
+  await expect(page.locator('#fcmLang')).toHaveValue('fa');
+
+  const prerendered = fs.readFileSync(path.join(root, 'contract-manufacturing.html'), 'utf8');
+  expect(prerendered).toContain('data-fcm-form-mount');
+  expect(prerendered).toContain('/assets/css/fcm-cmo-downloads.css');
+});
+
+test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
     await expect(page.locator('#fcm-downloads')).toBeVisible();
     await expect(page.locator('a[href="/downloads/fcm-cmo/solid-en.rtf"]')).toHaveCount(1);

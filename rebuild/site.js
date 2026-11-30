@@ -1180,6 +1180,11 @@
     select.addEventListener('change', updateDownloads);
     updateDownloads();
     panel.appendChild(grid);
+    if (['en','fa','tr'].includes(lang)) {
+      const formMount = el('div', 'service-content');
+      formMount.setAttribute('data-fcm-form-mount', 'true');
+      panel.appendChild(formMount);
+    }
     container.appendChild(panel);
     section.appendChild(container);
     return section;
@@ -1446,6 +1451,12 @@
       pageStyle.href = '/assets/css/sports-nutrition-page.css';
       document.head.appendChild(pageStyle);
     }
+    if (path.endsWith('/contract-manufacturing.html') && !document.head.querySelector('link[href="/assets/css/fcm-cmo-downloads.css"]')) {
+      const pageStyle = document.createElement('link');
+      pageStyle.rel = 'stylesheet';
+      pageStyle.href = '/assets/css/fcm-cmo-downloads.css';
+      document.head.appendChild(pageStyle);
+    }
     const home = path === '/' || path === '/tr/' || path === '/es/' || path === '/fr/' || path === '/fa/';
     const isAboutPage = path.endsWith('/about.html');
     if (isAboutPage && !document.head.querySelector('link[href="/assets/css/about-page.css"]')) {
@@ -1503,6 +1514,13 @@
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
     app.appendChild(wa);
+    if (path.endsWith('/contract-manufacturing.html') && ['en','fa','tr'].includes(lang) &&
+        !document.querySelector('script[data-fcm-cmo-forms]')) {
+      const formScript = document.createElement('script');
+      formScript.src = '/assets/js/fcm-cmo-forms.js';
+      formScript.dataset.fcmCmoForms = 'true';
+      document.body.appendChild(formScript);
+    }
     app.dataset.rebuildRendered = 'true';
   }
 
