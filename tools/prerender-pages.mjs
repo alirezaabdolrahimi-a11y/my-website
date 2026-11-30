@@ -105,7 +105,8 @@ function renderHero(record) {
   const pagePath = normalize(record.path);
   const isHome = pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath);
   const sportSlides = pagePath.endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
-  const heroSlides = sportSlides.length ? sportSlides : isHome ? (slideManifest.home || []) : [];
+  const rawHeroSlides = sportSlides.length ? sportSlides : isHome ? (slideManifest.home || []) : [];
+  const heroSlides = lang === 'fa' ? rawHeroSlides : rawHeroSlides.filter(src => !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
   const showcase = heroSlides.length
     ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
       heroSlides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
