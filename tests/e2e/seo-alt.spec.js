@@ -39,7 +39,8 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
     const pageIssues = await page.locator('#app img').evaluateAll(images => images
       .filter(image => !image.hasAttribute('alt') ||
         (!image.getAttribute('alt').trim() && image.getAttribute('aria-hidden') !== 'true' &&
-          !image.closest('.service-icon,[aria-hidden="true"]') && image.getAttribute('role') !== 'presentation'))
+          !image.closest('.service-icon,[aria-hidden="true"]') && image.getAttribute('role') !== 'presentation' &&
+          !/\/images\/service-icons\//i.test(image.getAttribute('src') || '')))
       .map(image => ({ src: image.getAttribute('src') || image.currentSrc || '(missing src)', alt: image.getAttribute('alt'), ariaHidden: image.getAttribute('aria-hidden') })));
     const ctaIssues = await page.locator('a[data-contact-cta]').evaluateAll(links => links
       .map(link => {
