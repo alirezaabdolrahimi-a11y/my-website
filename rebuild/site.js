@@ -23,7 +23,8 @@
       services:'Our Services',vipTitle:'VIP SERVICES',contactCta:'Contact Our Team',partnerCta:'Become Our Partner',quickLinks:'Quick Links',tagline:'Connecting markets worldwide',newsHeadline:'Meet NIAZ NET at upcoming industry events',importExportLabel:'IMPORT / EXPORT',
       apiTitle:'API & Pharmaceutical Raw Materials Catalogue',search:'Search by product or category',allCategories:'All categories',
       results:'records',empty:'No matching materials found.',apiNote:'This is an indicative sourcing reference, not a statement of current stock, supplier approval or regulatory eligibility. Details must be confirmed for each enquiry.',
-      downloads:'Download FCM/CMO enquiry forms',downloadFile:'Download file',
+      downloads:'Download FCM/CMO enquiry forms',downloadLanguage:'Document language',html:'HTML form',rtf:'RTF form',
+      send:'Prepare email enquiry',mailNote:'This form opens a pre-addressed email draft in your email application. It does not submit directly to a server.',
       whatsapp:'WhatsApp',useful:'Useful links',marketPages:'Market Profiles',limited:'Localized homepage content is available here; service detail pages may open in English where a translated route is not yet published.',
       faLimited:'صفحه اصلی، صفحات اصلی کسب‌وکار و مجموعه‌ای از خدمات منتخب به فارسی در دسترس‌اند؛ سایر خدمات تا زمان تکمیل ترجمه به انگلیسی نمایش داده می‌شوند.',
       notFound:'This page is not included in the current live-site inventory.',
@@ -35,7 +36,8 @@
       services:'Hizmetlerimiz',vipTitle:'VIP HİZMETLER',contactCta:'Ekibimizle İletişime Geçin',partnerCta:'İş Ortağımız Olun',quickLinks:'Hızlı Bağlantılar',tagline:'Dünya pazarlarını birbirine bağlıyoruz',newsHeadline:'Yaklaşan sektör etkinliklerinde NIAZ NET ile buluşun',importExportLabel:'İTHALAT / İHRACAT',
       apiTitle:'API ve Farmasötik Hammaddeler Kataloğu',search:'Ürün veya kategori ara',allCategories:'Tüm kategoriler',
       results:'kayıt',empty:'Eşleşen ürün bulunamadı.',apiNote:'Bu liste gösterge niteliğinde bir tedarik referansıdır; güncel stok, tedarikçi onayı veya mevzuata uygunluk beyanı değildir. Her talep için ayrıntılar ayrıca doğrulanmalıdır.',
-      downloads:'FCM/CMO talep formlarını indir',downloadFile:'Dosyayı indir',
+      downloads:'FCM/CMO talep formlarını indir',downloadLanguage:'Belge dili',html:'HTML formu',rtf:'RTF formu',
+      send:'E-posta talebi hazırla',mailNote:'Bu form, e-posta uygulamanızda info@niaznet.net adresine hazırlanmış bir taslak açar. Sunucuya doğrudan gönderim yapmaz.',
       whatsapp:'WhatsApp',useful:'Faydalı bağlantılar',marketPages:'Pazar Profilleri',limited:'Yerelleştirilmiş ana sayfa mevcuttur; çevrilmiş bir hizmet sayfası bulunmadığında hizmet ayrıntıları İngilizce açılabilir.',
       faLimited:'Farsça içerik şu anda yalnızca Hakkımızda sayfasında mevcuttur. Diğer hizmet ayrıntıları çevirileri tamamlanana kadar İngilizce açılır.',
       notFound:'Bu sayfa mevcut canlı site envanterinde bulunmuyor.',
@@ -47,7 +49,8 @@
       services:'خدمات ما',vipTitle:'خدمات VIP',contactCta:'تماس با تیم ما',partnerCta:'همکاری با ما',quickLinks:'دسترسی سریع',tagline:'پیونددهنده بازارهای جهانی',newsHeadline:'در رویدادهای پیش‌روی صنعت با نیاز نت دیدار کنید',importExportLabel:'واردات / صادرات',
       apiTitle:'فهرست مواد مؤثره دارویی و مواد اولیه',search:'جست‌وجو بر اساس نام محصول یا دسته',allCategories:'همه دسته‌ها',
       results:'رکورد',empty:'موردی مطابق جست‌وجو پیدا نشد.',apiNote:'این فهرست صرفاً مرجع اولیه تأمین است و به معنی موجودی فعلی، تأیید تأمین‌کننده یا مجاز بودن عرضه در بازار مقصد نیست. جزئیات هر درخواست باید جداگانه بررسی شود.',
-      downloads:'دریافت فرم‌های درخواست FCM/CMO',downloadFile:'دانلود فایل',
+      downloads:'دریافت فرم‌های درخواست FCM/CMO',downloadLanguage:'زبان مدرک',html:'فرم HTML',rtf:'فرم RTF',
+      send:'آماده‌سازی ایمیل درخواست',mailNote:'این فرم یک پیش‌نویس ایمیل به نشانی info@niaznet.net باز می‌کند و اطلاعات را مستقیماً به سرور ارسال نمی‌کند.',
       whatsapp:'واتساپ',useful:'پیوندهای مفید',marketPages:'صفحات بازار',limited:'صفحه اصلی بومی‌سازی‌شده در دسترس است؛ در صورت نبود صفحه خدمات ترجمه‌شده، جزئیات خدمات ممکن است به زبان انگلیسی باز شود.',
       faLimited:'صفحه اصلی، صفحات درباره ما، پروژه‌ها، تماس و همکاری و ۲۶ صفحه خدمات به زبان فارسی در دسترس هستند.',
       notFound:'این صفحه در فهرست فعلی صفحات آنلاین وجود ندارد.',
@@ -59,7 +62,8 @@
       services:'Nuestros servicios',vipTitle:'SERVICIOS VIP',contactCta:'Contacte con nuestro equipo',partnerCta:'Conviértase en socio',quickLinks:'Enlaces rápidos',tagline:'Conectando mercados en todo el mundo',newsHeadline:'Conozca a NIAZ NET en los próximos eventos del sector',importExportLabel:'IMPORTACIÓN / EXPORTACIÓN',
       apiTitle:'Catálogo de API y materias primas farmacéuticas',search:'Buscar por producto o categoría',allCategories:'Todas las categorías',
       results:'registros',empty:'No se encontraron materiales.',apiNote:'Esta lista es una referencia orientativa de abastecimiento; no confirma existencias, aprobación del proveedor ni elegibilidad regulatoria. Cada solicitud debe verificarse individualmente.',
-      downloads:'Descargar formularios de consulta FCM/CMO',downloadFile:'Descargar archivo',
+      downloads:'Descargar formularios de consulta FCM/CMO',downloadLanguage:'Idioma del documento',html:'Formulario HTML',rtf:'Formulario RTF',
+      send:'Preparar consulta por correo',mailNote:'Este formulario abre un borrador de correo dirigido a info@niaznet.net. No envía los datos directamente a un servidor.',
       whatsapp:'WhatsApp',useful:'Enlaces útiles',marketPages:'Perfiles de mercado',limited:'La página de inicio está traducida; las páginas de detalle de servicios pueden abrirse en inglés cuando no existe una ruta traducida.',
       faLimited:'El contenido en persa está disponible actualmente solo para la página Acerca de nosotros.',
       notFound:'Esta página no figura en el inventario actual del sitio.',
@@ -71,7 +75,8 @@
       services:'Nos services',vipTitle:'SERVICES VIP',contactCta:'Contacter notre équipe',partnerCta:'Devenir partenaire',quickLinks:'Liens rapides',tagline:'Connecter les marchés du monde',newsHeadline:'Rencontrez NIAZ NET lors des prochains événements du secteur',importExportLabel:'IMPORT / EXPORT',
       apiTitle:'Catalogue des API et matières premières pharmaceutiques',search:'Rechercher par produit ou catégorie',allCategories:'Toutes les catégories',
       results:'entrées',empty:'Aucun produit correspondant.',apiNote:'Cette liste constitue une référence indicative d’approvisionnement ; elle ne confirme ni stock actuel, ni qualification du fournisseur, ni admissibilité réglementaire. Chaque demande doit être vérifiée.',
-      downloads:'Télécharger les formulaires FCM/CMO',downloadFile:'Télécharger le fichier',
+      downloads:'Télécharger les formulaires FCM/CMO',downloadLanguage:'Langue du document',html:'Formulaire HTML',rtf:'Formulaire RTF',
+      send:'Préparer une demande par e-mail',mailNote:'Ce formulaire ouvre un brouillon adressé à info@niaznet.net dans votre application e-mail. Il ne transmet pas directement les données à un serveur.',
       whatsapp:'WhatsApp',useful:'Liens utiles',marketPages:'Profils de marché',limited:'La page d’accueil est traduite ; les pages détaillées des services peuvent s’ouvrir en anglais lorsqu’une traduction n’est pas publiée.',
       faLimited:'Le contenu en persan est actuellement disponible uniquement pour la page À propos.',
       notFound:'Cette page ne figure pas dans l’inventaire actuel du site.',
@@ -116,6 +121,12 @@
   }
   function navigationHref(path, lang) {
     if (path === '/contact.html' || path === '/become-our-partner.html') return contactHubHref(lang);
+    if (/^mailto:/i.test(path)) return path;
+    if (path.startsWith('#')) return linkTo(langHome(lang), path);
+    if (lang === 'es' || lang === 'fr') {
+      if (path === '/about.html') return linkTo(langHome(lang), '#about');
+      if (path === '/projects.html') return linkTo(langHome(lang), '#projects');
+    }
     return linkTo(pageForAction(path, lang));
   }
   function routeForService(slug, lang) {
@@ -1143,20 +1154,97 @@
     const panel = el('div', 'content-panel');
     panel.appendChild(el('h2', '', t.downloads));
     if (record && record.downloadsIntro) panel.appendChild(el('p', '', record.downloadsIntro));
-    const grid = el('div', 'download-grid');
-    Object.entries(labels).forEach(([type, names]) => {
-      const card = el('article', 'download-card');
-      card.id = 'download-' + type;
-      card.appendChild(el('h3', '', names[lang] || names.en));
-      card.appendChild(el('p', '', descriptions[type][lang] || descriptions[type].en));
-      const actions = el('div', 'download-actions');
-      const download = el('a', '', t.downloadFile);
-      download.href = '/downloads/fcm-cmo/' + type + '-' + lang + '.html';
-      actions.appendChild(download);
-      card.appendChild(actions);
-      grid.appendChild(card);
+    const controls = el('div', 'api-tools');
+    const select = document.createElement('select');
+    select.className = 'field';
+    select.setAttribute('aria-label', t.downloadLanguage);
+    [['en','English'],['fa','فارسی'],['tr','Türkçe'],['es','Español'],['fr','Français']].forEach(([v,l]) => {
+      const o = el('option', '', l); o.value = v; o.selected = v === lang; select.appendChild(o);
     });
+    controls.appendChild(select);
+    panel.appendChild(controls);
+    const grid = el('div', 'download-grid');
+    function updateDownloads() {
+      grid.replaceChildren();
+      Object.entries(labels).forEach(([type,names]) => {
+        const card = el('article', 'download-card');
+        card.id = 'download-' + type;
+        card.appendChild(el('h3', '', names[select.value] || names.en));
+        card.appendChild(el('p', '', descriptions[type][select.value] || descriptions[type].en));
+        const actions = el('div', 'download-actions');
+        const selectedLanguage = ['en','fa','tr','es','fr'].includes(select.value) ? select.value : 'en';
+        const downloadBase = '/downloads/fcm-cmo/' + encodeURIComponent(type) + '-' + selectedLanguage;
+        const htmlLink = el('a', '', t.html);
+        htmlLink.href = downloadBase + '.html';
+        const rtfLink = el('a', '', t.rtf);
+        rtfLink.href = downloadBase + '.rtf';
+        actions.append(htmlLink, rtfLink);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+    select.addEventListener('change', updateDownloads);
+    updateDownloads();
     panel.appendChild(grid);
+    if (['en','fa','tr'].includes(lang)) {
+      const formMount = el('div', 'service-content');
+      formMount.setAttribute('data-fcm-form-mount', 'true');
+      panel.appendChild(formMount);
+    }
+    container.appendChild(panel);
+    section.appendChild(container);
+    return section;
+  }
+  function renderForm(record, lang) {
+    const t = COPY[lang] || COPY.en;
+    const source = (record.forms || [])[0];
+    if (!source || !source.fields || !source.fields.length) return null;
+    const section = el('section', 'section white');
+    const container = el('div', 'container');
+    const panel = el('div', 'content-panel');
+    const defaultTitle = lang === 'fa' ? 'ارسال درخواست' : lang === 'tr' ? 'Talep gönderin' : lang === 'es' ? 'Enviar una consulta' : lang === 'fr' ? 'Envoyer une demande' : 'Send an Enquiry';
+    panel.appendChild(el('h2', '', record.formTitle || defaultTitle));
+    if (record.formIntro) panel.appendChild(el('p', '', record.formIntro));
+    const form = document.createElement('form');
+    form.className = 'form-grid';
+    form.id = 'enquiry-form';
+    form.setAttribute('data-mailto-form', 'true');
+    form.setAttribute('data-mail-subject', 'NIAZ NET — ' + record.title);
+    source.fields.forEach((field, index) => {
+      const wrapper = el('div', 'form-field' + (field.tag === 'textarea' ? ' full' : ''));
+      const labelText = field.label || field.name || 'Field';
+      const label = el('label', '', labelText);
+      const id = 'field-' + index;
+      label.htmlFor = id;
+      let control;
+      if (field.tag === 'textarea') control = document.createElement('textarea');
+      else if (field.tag === 'select') {
+        control = document.createElement('select');
+        if (Array.isArray(field.options) && field.options.length) {
+          field.options.forEach(option => { const o = el('option', '', option.label); o.value = option.value; control.appendChild(o); });
+        } else {
+          const option = el('option', '', labelText);
+          option.value = '';
+          control.appendChild(option);
+        }
+      } else {
+        control = document.createElement('input');
+        control.type = field.type === 'email' ? 'email' : 'text';
+      }
+      control.id = id;
+      control.name = field.name || labelText;
+      control.required = !!field.required;
+      control.className = 'field';
+      wrapper.append(label, control);
+      form.appendChild(wrapper);
+    });
+    const actions = el('div', 'form-field full');
+    const submit = el('button', 'btn', t.send);
+    submit.type = 'submit';
+    actions.appendChild(submit);
+    form.appendChild(actions);
+    panel.appendChild(form);
+    panel.appendChild(el('p', 'form-note', t.mailNote));
     container.appendChild(panel);
     section.appendChild(container);
     return section;
@@ -1415,6 +1503,8 @@
       app.appendChild(isAboutPage ? renderAboutPage(record, lang) : renderBlocks(record, lang));
     }
     if (path.endsWith('/contract-manufacturing.html')) app.appendChild(renderDownloads(lang, record));
+    const form = renderForm(record, lang);
+    if (form) app.appendChild(form);
     const links = renderUsefulLinks(record, lang);
     if (links && !home && !isAboutPage) app.appendChild(links);
     app.appendChild(renderFooter(lang));
@@ -1433,6 +1523,13 @@
     wa.rel = 'noopener noreferrer';
     app.appendChild(wa);
 
+    if (path.endsWith('/contract-manufacturing.html') && ['en','fa','tr'].includes(lang) &&
+        !document.querySelector('script[data-fcm-cmo-forms]')) {
+      const formScript = document.createElement('script');
+      formScript.src = '/assets/js/fcm-cmo-forms.js';
+      formScript.dataset.fcmCmoForms = 'true';
+      document.body.appendChild(formScript);
+    }
     app.dataset.rebuildRendered = 'true';
   }
 

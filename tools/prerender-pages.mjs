@@ -178,52 +178,26 @@ function renderApiCatalogStatic(lang) {
     '</tbody></table></div></div></div></section>';
 }
 function renderDownloadsStatic(record) {
-  if (!record.path.endsWith('/contract-manufacturing.html')) return '';
+  if (!normalize(record.path).endsWith('/contract-manufacturing.html')) return '';
   const lang = record.lang || 'en';
-  const labels = {
-    solid:{en:'Solid dosage forms',fa:'اشکال دارویی جامد',tr:'Katı dozaj formları',es:'Formas farmacéuticas sólidas',fr:'Formes pharmaceutiques solides'},
-    nonsterile:{en:'Non-sterile liquids',fa:'مایعات غیراستریل',tr:'Steril olmayan sıvılar',es:'Líquidos no estériles',fr:'Liquides non stériles'},
-    sterile:{en:'Sterile liquids (injectables)',fa:'مایعات استریل (تزریقی)',tr:'Steril sıvılar (enjeksiyon)',es:'Líquidos estériles (inyectables)',fr:'Liquides stériles (injectables)'}
+  const titles = {
+    en:['Solid dosage forms','Non-sterile liquids','Sterile liquids (injectables)'],
+    fa:['اشکال دارویی جامد','مایعات غیراستریل','مایعات استریل (تزریقی)'],
+    tr:['Katı dozaj formları','Steril olmayan sıvılar','Steril sıvılar (enjeksiyon)'],
+    es:['Formas farmacéuticas sólidas','Líquidos no estériles','Líquidos estériles (inyectables)'],
+    fr:['Formes pharmaceutiques solides','Liquides non stériles','Liquides stériles (injectables)']
   };
-  const descriptions = {
-    solid:{
-      en:'Tablets and capsules, manufacturing process, equipment, packaging and testing requirements.',
-      tr:'Tablet ve kapsüller; üretim süreci, ekipman, ambalaj ve test gereklilikleri.',
-      fa:'قرص و کپسول، فرایند تولید، تجهیزات، بسته‌بندی و الزامات آزمون.',
-      es:'Tabletas y cápsulas, proceso de fabricación, equipos, envase y requisitos de ensayo.',
-      fr:'Comprimés et gélules, procédé de fabrication, équipements, conditionnement et exigences d’essai.'
-    },
-    nonsterile:{
-      en:'Solutions, syrups and drops, raw materials, storage, container and packaging specifications.',
-      tr:'Solüsyonlar, şuruplar ve damlalar; hammaddeler, depolama, kap ve ambalaj özellikleri.',
-      fa:'محلول‌ها، شربت‌ها و قطره‌ها، مواد اولیه، شرایط نگهداری، ظرف و مشخصات بسته‌بندی.',
-      es:'Soluciones, jarabes y gotas, materias primas, almacenamiento, envase y especificaciones de embalaje.',
-      fr:'Solutions, sirops et gouttes, matières premières, stockage, contenants et spécifications d’emballage.'
-    },
-    sterile:{
-      en:'Aseptic or terminal sterilization, ampoules and vials, storage, packaging and testing.',
-      tr:'Aseptik veya terminal sterilizasyon, ampul ve flakon, depolama, ambalaj ve test.',
-      fa:'استریلیزاسیون آسپتیک یا نهایی، آمپول و ویال، نگهداری، بسته‌بندی و آزمون.',
-      es:'Esterilización aséptica o terminal, ampollas y viales, almacenamiento, envase y pruebas.',
-      fr:'Stérilisation aseptique ou terminale, ampoules et flacons, stockage, conditionnement et essais.'
-    }
-  };
-  const downloadLabels = {en:'Download file',fa:'دانلود فایل',tr:'Dosyayı indir',es:'Descargar archivo',fr:'Télécharger le fichier'};
-  const downloadHeadings = {en:'Download FCM/CMO enquiry forms',fa:'دریافت فرم‌های درخواست FCM/CMO',tr:'FCM/CMO talep formlarını indir',es:'Descargar formularios de consulta FCM/CMO',fr:'Télécharger les formulaires FCM/CMO'};
-  const cards = Object.entries(labels).map(([type,names]) =>
-    '<article class="download-card" id="download-' + type + '">' +
-      '<h3>' + escapeHtml(names[lang] || names.en) + '</h3>' +
-      '<p>' + escapeHtml(descriptions[type][lang] || descriptions[type].en) + '</p>' +
-      '<div class="download-actions"><a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.html">' + escapeHtml(downloadLabels[lang] || downloadLabels.en) + '</a></div>' +
-    '</article>'
-  ).join('');
-  return '<section class="section white" id="fcm-downloads"><div class="container"><div class="content-panel">' +
-    '<h2>' + escapeHtml(downloadHeadings[lang] || downloadHeadings.en) + '</h2>' +
-    (record.downloadsIntro ? '<p>' + escapeHtml(record.downloadsIntro) + '</p>' : '') +
-    '<div class="download-grid">' + cards + '</div>' +
+  const names = titles[lang] || titles.en;
+  const downloadHeading = {en:'Download FCM/CMO enquiry forms',fa:'دریافت فرم‌های درخواست FCM/CMO',tr:'FCM/CMO talep formlarını indirin',es:'Descargar formularios de consulta FCM/CMO',fr:'Télécharger les formulaires FCM/CMO'}[lang] || 'Download FCM/CMO enquiry forms';
+  const types = ['solid','nonsterile','sterile'];
+  return '<section class="section white" id="fcm-downloads"><div class="container"><div class="content-panel"><h2>' + escapeHtml(downloadHeading) + '</h2><div class="download-grid">' +
+    types.map((type,index) => '<article class="download-card"><h3>' + escapeHtml(names[index]) + '</h3><div class="download-actions">' +
+      '<a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.html">HTML form</a>' +
+      '<a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.rtf">RTF form</a>' +
+      '</div></article>').join('') + '</div>' +
+    (['en','fa','tr'].includes(lang) ? '<div class="service-content" data-fcm-form-mount></div>' : '') +
     '</div></div></section>';
 }
-
 function twentyKgBagPrice(price) {
   const amount = Number(String(price || '').replace(/[^0-9.]/g, ''));
   return Number.isFinite(amount) && amount > 0 ? '€' + (amount * 20).toFixed(2) : '';
@@ -318,7 +292,7 @@ function renderAboutPage(record) {
       '<span class="about-market-arrow" aria-hidden="true">→</span></a>';
   }).join('');
   const ctaLinks = (record.links || []).filter(item => /become-our-partner|contact\.html/.test(item.href || '')).map(item => {
-    const href = contactHubPath(lang);
+    const href = /contact\.html/.test(item.href || '') ? localizedPath(lang, 'contact.html') : localizedPath(lang, 'become-our-partner.html');
     return '<a class="btn' + (/contact\.html/.test(item.href || '') ? ' btn-gold-cta' : '') + '" href="' + attr(href) + '">' + escapeHtml(item.text || item.href) + '</a>';
   }).join('');
   const facts = (layout.facts || []).map(([value,label]) => '<article><strong>' + escapeHtml(value) + '</strong><span>' + escapeHtml(label) + '</span></article>').join('');
@@ -396,6 +370,24 @@ function renderMarketCards(block, record) {
       '<span class="market-profile-cta">' + escapeHtml(item.cta) + '</span>' +
     '</a>'
   ).join('') + '</div>';
+}
+function renderForm(record) {
+  const form = record.forms?.[0];
+  if (!form?.fields?.length) return '';
+  const fields = form.fields.map((field, index) => {
+    const label = field.label || field.name || 'Field';
+    const id = 'field-' + index;
+    let input;
+    if (field.tag === 'textarea') input = '<textarea class="field" id="' + id + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '></textarea>';
+    else if (field.tag === 'select') input = '<select class="field" id="' + id + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '>' +
+      (field.options || []).map(option => '<option value="' + attr(option.value) + '">' + escapeHtml(option.label) + '</option>').join('') + '</select>';
+    else input = '<input class="field" id="' + id + '" type="' + (field.type === 'email' ? 'email' : 'text') + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '>';
+    return '<div class="form-field' + (field.tag === 'textarea' ? ' full' : '') + '"><label for="' + id + '">' + escapeHtml(label) + '</label>' + input + '</div>';
+  }).join('');
+  return '<section class="section white"><div class="container"><div class="content-panel"><h2>' +
+    escapeHtml(record.formTitle || 'Send an Enquiry') + '</h2>' + (record.formIntro ? '<p>' + escapeHtml(record.formIntro) + '</p>' : '') +
+    '<form id="enquiry-form" class="form-grid" action="mailto:info@niaznet.net" method="get">' + fields +
+    '<div class="form-field full"><button class="btn" type="submit">Send an Enquiry</button></div></form></div></div></section>';
 }
 function renderLinks(record) {
   const links = (record.links || []).filter(item => item.href && (item.href.startsWith('/') || item.href.startsWith('#') || item.href.startsWith('mailto:') || item.href.startsWith('tel:') || item.href.includes('.html')));
@@ -486,7 +478,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const isFcmPage = pathName.endsWith('/contract-manufacturing.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
-    (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderLinks(record);
+    (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredNodes = [
     { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' }

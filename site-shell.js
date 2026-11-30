@@ -42,8 +42,9 @@
   var contactTarget = isPreviewRenderer ? '?page=' + encodeURIComponent(homePath) + '#niaz-contact-hub' : homePath + '#niaz-contact-hub';
   // Contact visibility rules are defined by the homepage stylesheets.
 
-  // Keep one enquiry entry point: remove legacy form markup before injecting the shared homepage contact hub.
-  document.querySelectorAll('form').forEach(function (form) { form.remove(); });
+  // Remove only the obsolete newsletter form. The shared contact module owns the homepage form;
+  // the specialized FCM/CMO questionnaire remains intact.
+  document.querySelectorAll('form#newsletterForm').forEach(function (form) { form.remove(); });
   document.querySelectorAll('.footer-col.newsletter').forEach(function (column) {
     var footerCopy = {
       en: ['Contact NIAZ NET','For business enquiries and cooperation opportunities, contact our team.','CONTACT OUR TEAM →'],
