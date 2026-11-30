@@ -87,41 +87,18 @@
 
   }
 
-  function routeContactLinks(root) {
-    var scope = root || document;
-    var links = Array.prototype.slice.call(scope.querySelectorAll('a'));
-    if (scope.nodeType === 1 && scope.matches && scope.matches('a')) links.unshift(scope);
-    links.forEach(function (link) {
-      var label = (link.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      var href = (link.getAttribute('href') || '').toLowerCase();
-      var isContactAction = /^(become our partner|iş ortağımız olun|iş ortağımız ol|partner with us|partner with niaz net|start a partnership discussion|contact us|contact our team|contact details|contact|let’s discuss your brand|let's discuss your brand|discuss this service|discuss your requirements|discuss your infant-nutrition project|email our team|email your partnership enquiry|send enquiry by email|ekibimizle iletişime geçin|iletişim bilgileri|iletişim|iş ortağımız olun|ortaklık görüşmesi başlatın|ekibimize e-posta gönderin)$/.test(label);
-      var isContactDestination = /(?:contact\.html|become-our-partner\.html|mailto:.*(?:business|contact|partner|inquiry|enquiry|talep|iletişim))/i.test(href);
-      if (isContactAction || isContactDestination || href === '#contact') {
-        link.setAttribute('href', contactTarget);
-        link.removeAttribute('target');
-        link.removeAttribute('rel');
-      }
-    });
-  }
-  routeContactLinks(document);
-
   // Reveal the homepage contact area only when a contact CTA is activated.
   document.addEventListener('click', function (event) {
     var link = event.target && event.target.closest ? event.target.closest('a') : null;
     if (!link) return;
     var href = (link.getAttribute('href') || '').toLowerCase();
-    if (href !== contactTarget.toLowerCase() || !isLocalizedHomepage) return;
+    if ((href !== contactTarget.toLowerCase() && href !== '#niaz-contact-hub') || !isLocalizedHomepage) return;
     if (contactSection) contactSection.hidden = false;
     var contactHub = document.getElementById('niaz-contact-hub');
     if (contactHub) contactHub.hidden = false;
   }, true);
 
-  if (window.MutationObserver) {
-    var contactObserver = new MutationObserver(function (records) {
-      records.forEach(function (record) { record.addedNodes.forEach(function (node) { if (node.nodeType === 1) routeContactLinks(node); }); });
-    });
-    contactObserver.observe(document.body, { childList: true, subtree: true });
-  }
+
 
   var contactFlowScript = document.createElement('script');
   contactFlowScript.src = '/assets/js/contact-flow.js';
