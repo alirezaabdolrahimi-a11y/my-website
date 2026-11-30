@@ -870,6 +870,8 @@ test('API catalogue category filters update the count and empty state', async ({
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
       const cards = page.locator('.market-profile-card');
       await expect(cards).toHaveCount(3);
+      await expect(page.locator('.market-profile-grid')).toHaveCSS('display', 'grid');
+      await expect(cards.first()).toHaveCSS('display', 'flex');
       for (let index = 0; index < 3; index++) {
         await expect(cards.nth(index)).toContainText(titles[index]);
         await expect(cards.nth(index)).toHaveAttribute('href', hrefs[index]);
