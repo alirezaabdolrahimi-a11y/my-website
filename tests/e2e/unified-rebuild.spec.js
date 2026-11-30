@@ -351,6 +351,10 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       await expect(slideshow).toHaveCount(1);
       await expect(slideshow.locator('.slide')).toHaveCount(expected.length);
       await expect(slideshow.locator('.slide-dot')).toHaveCount(expected.length);
+      const actualOrder = await slideshow.locator('.slide img').evaluateAll(images =>
+        images.map(image => image.dataset.src || image.getAttribute('src'))
+      );
+      expect(actualOrder).toEqual(expected);
       const firstImage = slideshow.locator('.slide.is-active img');
       await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     }
@@ -384,6 +388,8 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     const activeSlide = page.locator('.slideshow .slide.is-active');
     await expect.poll(() => activeSlide.evaluate(slide => slide.classList.contains('image-missing'))).toBe(true);
     await expect(activeSlide.locator('img')).toHaveAttribute('alt', /.+/);
+    const nextSlideImage = page.locator('.slideshow .slide').nth(1).locator('img');
+    await expect.poll(() => nextSlideImage.getAttribute('src'), { timeout: 5000 }).toBe('/images/optimized-slides/01brand.webp');
     await page.locator('.slideshow .slide-dot').nth(1).click();
     const nextImage = page.locator('.slideshow .slide.is-active img');
     await expect.poll(() => nextImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
