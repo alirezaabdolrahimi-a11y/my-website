@@ -3,7 +3,7 @@
 **Audit baseline:** 2026-11-28  
 **Remediation branch:** `work/niaznet-completion-2026-11-30`  
 **Repository:** `alirezaabdolrahimi-a11y/my-website`  
-**Status:** Branch remediation and automated verification passed. Latest Playwright run `46400127250` completed with 74/74 tests passed (the prior run `46400127250` also passed). This is branch-only evidence and does not imply Production deployment.
+**Status:** Branch remediation and automated verification passed. Latest Playwright run `46405683093` completed with 74/74 tests passed. This is branch-only evidence and does not imply Production deployment.
 
 ## Current inventory on the remediation branch
 
@@ -22,7 +22,7 @@
 
 **Branch remediation:** The sitemap has been regenerated from the expanded inventory and now contains 103 URL entries. Redirect aliases are excluded. The sitemap includes language alternates and an `x-default` entry wherever an English counterpart exists.
 
-**Verification:** Passed in Playwright run `46400127250`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
+**Verification:** Passed in Playwright run `46405683093`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
 
 ### 2. x-default and reciprocal language alternates
 
@@ -75,3 +75,15 @@ The unified rebuild was browser-tested at desktop (1440px), tablet (820px) and m
 ## Release boundary
 
 The remediation is being prepared on a dedicated branch and draft PR. No `main` push, PR merge, Production deployment, or Vercel environment change has been made. The working branch contains source and test changes only; Production behavior must be checked after separate release approval.
+
+
+## 30 November verification update
+
+- Latest Playwright run `46405683093`: **74/74 tests passed**.
+- The generated inventory contains 106 records: 103 indexable pages and 3 redirect aliases.
+- The committed sitemap contains exactly 103 unique `<loc>` entries.
+- All 103 indexable records have non-empty, unique titles and descriptions; no title exceeds 60 characters and no description exceeds 160 characters.
+- The latest Vercel Preview build completed successfully and pre-rendered 103 indexable pages plus 3 redirect aliases. Production was not deployed or changed.
+- The latest CodeQL PR check reports no new alerts in changed code.
+
+**Still unmeasured:** PageSpeed Insights mobile Core Web Vitals for the homepage, Contact page and Sports Nutrition page. Google Search Console, backlink quality and live Production crawl/indexing observations also remain outside this branch-only audit.
