@@ -1,7 +1,8 @@
 (function(){
 'use strict';
 if(document.getElementById('fcm-cmo-forms'))return;
-const routeLanguage=(location.pathname.match(/^\/(tr|fa)\//)||[])[1];
+const routePath=new URLSearchParams(location.search).get('page')||location.pathname;
+const routeLanguage=(routePath.match(/^\/(tr|fa)\//)||[])[1];
 const queryLanguage=new URLSearchParams(location.search).get('lang');
 const lang=routeLanguage||(queryLanguage==='fa'?'fa':'en');
 const copy={
