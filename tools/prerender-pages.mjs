@@ -331,6 +331,7 @@ function renderBlocks(record) {
     const block = blocks[i];
     if (block.type === 'h1' && !skippedH1) { skippedH1 = true; continue; }
     if (block.type === 'p' && !skippedP) { skippedP = true; continue; }
+    if (record.partners?.length && block.type === 'h2' && /partner|ortak|socios|partenaires|شرکای|همکار/i.test(block.text || '')) continue;
     if (isSportsPage && pricingTitleIndex >= 0 && i >= pricingTitleIndex && i <= tableIndex) continue;
     if (isSportsPage && brandTitleIndex >= 0 && i >= brandTitleIndex && i <= brandTitleIndex + 1) continue;
     if (block.type === 'li') { list.push(block.text); continue; }
