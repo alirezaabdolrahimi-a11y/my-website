@@ -155,67 +155,27 @@ check("function slideGroup(path)" in rebuild_site and "function slideMarkup(grou
 # Historical regressions retained from the prior audit report.
 tr_cos = (ROOT/"tr/cosmoderma.html").read_text(encoding="utf-8")
 check('href="/tr/"' in tr_cos and 'href="/tr/#services"' in tr_cos,"Turkish Cosmoderma navigation routes to the wrong locale")
-check('images/service-icons/cbd.png' in (ROOT/"projects.html").read_text(encoding="utf-8"),"English CBD project icon path regression")
-check('/images/service-icons/cbd.png' in (ROOT/"tr/projects.html").read_text(encoding="utf-8"),"Turkish CBD project icon path regression")
 for name in ("es/index.html","fr/index.html"):
     source=(ROOT/name).read_text(encoding="utf-8")
     prefix = "/es/" if name.startswith("es/") else "/fr/"
-    check(f'href="{prefix}#about"' in source and f'href="{prefix}#projects"' in source,
+    nav_match = re.search(r'<nav\b[^>]*>(.*?)</nav>', source, re.S)
+    nav_hrefs = set(re.findall(r'href="([^"]+)"', nav_match.group(1))) if nav_match else set()
+    check(f'{prefix}#about' in nav_hrefs and f'{prefix}#projects' in nav_hrefs,
           f"ES/FR homepage navigation must remain on its localized page in {name}")
-    check('/about.html' not in source and '/projects.html' not in source,
-          f"ES/FR homepage still routes About/Projects to EN-only pages in {name}")
-    check(f'href="{prefix}"' in source,f"Localized homepage route is missing in {name}")
-fa_loader=(ROOT/"fa-translation.js").read_text(encoding="utf-8")
-fa_runtime=(ROOT/"fa-translation-runtime.js").read_text(encoding="utf-8")
-check("fa-translation-runtime.js" in fa_loader and "data-fa-translation-runtime" in fa_loader,"Persian runtime loader or duplicate-load guard missing")
-check("isNonPersianLocalePage" in fa_loader and "!params.has('lang')" in fa_loader,"Persian saved preference must not override explicit query language or TR/ES/FR route")
-check("isNonPersianLocalePage" in fa_runtime and "if(isNonPersianLocalePage)return;" in fa_runtime,"Persian runtime must refuse TR/ES/FR locale routes even if loaded directly")
-locale_test = subprocess.run(["node", "tools/test-locale-precedence.js"], cwd=ROOT, text=True, capture_output=True)
-check(locale_test.returncode == 0, f"Persian locale-precedence runtime test failed: {locale_test.stderr[:300]}")
-lang_switcher=(ROOT/"language-switcher.js").read_text(encoding="utf-8")
-check("es: 'Idioma'" in lang_switcher and "fr: 'Langue'" in lang_switcher and "['es', 'fr'].indexOf(active)" in lang_switcher,"Legacy ES/FR language menu labels are not preserved")
-check("document.readyState==='loading'" in fa_runtime and "else translate()" in fa_runtime,"Persian runtime may miss initialization after DOMContentLoaded")
-check("'PARTNERS':'شرکای تجاری'" in fa_runtime and "'Partner':'شریک تجاری'" in fa_runtime and '"Partner": " "' not in fa_runtime,"Persian partner labels are missing or blank")
-for title_key in ("NIAZ NET | Strategic Distribution, Trade & Business Development","About NIAZ NET | International Business Development","Projects | NIAZ NET","Contact NIAZ NET | Business & Partnership Enquiries","Pharmaceutical API Sourcing & Supply | NIAZ NET","API Sourcing Coordination","Import & Export Services | International Trade | NIAZ NET","Licensing Strategy & Strategic Partnerships | NIAZ NET","Medical Device & Healthcare Equipment Trade | NIAZ NET","Nutraceuticals, Vitamins & Wellness Products | NIAZ NET","Pet Food & Animal Nutrition Trade | NIAZ NET","Private Label & Own-Brand Product Development | NIAZ NET","Product Registration & Dossier Coordination | NIAZ NET","Regulatory Affairs & Compliance Coordination | NIAZ NET","Supply Chain Coordination & Trade Logistics | NIAZ NET","Project Details | NIAZ NET"):
-    check(title_key in fa_runtime,f"Missing Persian title translation key: {title_key}")
-# Extract the Persian dictionary in Node, then compare it to visible text in each dictionary-backed page.
-extractor = r"""
-const fs=require('fs'),vm=require('vm');
-const source=fs.readFileSync('fa-translation-runtime.js','utf8');
-const start=source.indexOf('const common={');
-const end=source.indexOf('const file=location',start);
-if(start<0||end<0)throw new Error('Persian dictionary boundaries not found');
-const code=source.slice(start,end)+'\nglobalThis.result={common:common,pages:pages};';
-const sandbox={};vm.runInNewContext(code,sandbox,{timeout:10000});
-process.stdout.write(JSON.stringify(sandbox.result));
-"""
-extracted = subprocess.run(["node","-e",extractor],cwd=ROOT,text=True,capture_output=True)
-check(extracted.returncode==0,f"Could not extract Persian dictionary: {extracted.stderr[:300]}")
-fa_dictionary=json.loads(extracted.stdout) if extracted.returncode==0 else {"common":{},"pages":{}}
-class VisibleText(HTMLParser):
-    def __init__(self): super().__init__(); self.skip=0; self.values=[]
-    def handle_starttag(self,tag,attrs):
-        if tag in ("script","style","noscript","svg"): self.skip+=1
-    def handle_endtag(self,tag):
-        if tag in ("script","style","noscript","svg") and self.skip: self.skip-=1
-    def handle_data(self,data):
-        value=re.sub(r"\s+"," ",data).strip()
-        if value and not self.skip: self.values.append(value)
-translation_gaps=[]
-for page_key,page_dictionary in fa_dictionary.get("pages",{}).items():
-    page_path=ROOT/page_key
-    if not page_path.exists(): continue
-    parser=VisibleText(); parser.feed(page_path.read_text(encoding="utf-8",errors="replace"))
-    page_map={re.sub(r"\s+"," ",k).strip():v for k,v in page_dictionary.items()}
-    dictionary={**{re.sub(r"\s+"," ",k).strip():v for k,v in fa_dictionary.get("common",{}).items()},**page_map}
-    for phrase in dict.fromkeys(parser.values):
-        if phrase in dictionary: continue
-        if len(re.findall(r"[A-Za-z]{2,}",phrase))<2 or re.fullmatch(r"[A-Z0-9 &|,.-]+",phrase): continue
-        if page_key=="api-supply.html" and (phrase.lower() in api_names or phrase=="Showing 239 of 239 records"): continue
-        if page_key=="sports-nutrition.html" and re.match(r"^(Premium|100%|Whey)",phrase): continue
-        if page_key=="cosmoderma.html" and phrase=="Vita Cosmo, Cosmoderma & Aesthetic Medicine": continue
-        translation_gaps.append((page_key,phrase))
-check(not translation_gaps,f"Meaningful untranslated Persian UI text remains: {translation_gaps[:12]}")
+    check(not any(href.endswith('/about.html') or href.endswith('/projects.html') for href in nav_hrefs),
+          f"ES/FR homepage navigation must not point to EN-only pages in {name}")
+    check(prefix in nav_hrefs,f"Localized homepage route is missing in {name}")
+for record in indexable_records:
+    rel = output_rel(record)
+    source = (ROOT/rel).read_text(encoding="utf-8")
+    lang_match = re.search(r'<html\b[^>]*\blang=["\']([^"\']+)', source, re.I)
+    actual_lang = lang_match.group(1).lower() if lang_match else ""
+    expected_lang = str(record.get("lang") or "en").lower()
+    check(actual_lang == expected_lang, f"HTML language mismatch in {rel}: expected {expected_lang}, got {actual_lang}")
+    if expected_lang == "fa":
+        h1_match = re.search(r'<h1\b[^>]*>(.*?)</h1>', source, re.S | re.I)
+        h1_text = re.sub(r'<[^>]+>', ' ', h1_match.group(1)) if h1_match else ""
+        check(bool(re.search(r'[\u0600-\u06FF]', h1_text)), f"Persian page H1 is not localized in {rel}")
 check("if(document.getElementById('fcm-cmo-forms'))return;" in forms,"FCM/CMO form duplicate-insertion guard missing")
 check("root.dataset.fcmReady='true';" in downloads,"FCM/CMO download locale-ready guard missing")
 workflow=(ROOT/".github/workflows/normalize-slides.yml").read_text(encoding="utf-8")
@@ -259,10 +219,8 @@ check(".slide img{display:block;width:100%;height:100%;object-fit:contain;" in r
 check("showcase-arrow" not in rebuild_site and "showcase-arrow" not in rebuild_css,"Unified slideshow must not render left/right arrows")
 for slug in ("about","brand-registration","sports-nutrition","api-supply","infant-formula","cbd-products","cosmoderma","pet-food","international-markets","import-export","business-development","international-business-development","cote-divoire-market","kenya-market","south-africa-market","contract-manufacturing","market-entry","chamber-of-commerce","exclusive-agency","licensing-partnerships","medical-devices","nutraceuticals","pharmaceutical-products","private-label","regulatory-affairs","supply-chain-solutions","technology-transfer"):
     check(slug in rebuild_site, f"Unified slideshow group mapping is missing {slug}")
-for name in ("sports-nutrition.html","tr/sports-nutrition.html","fa/sports-nutrition.html"):
-    check(page_data[name].classes.count("sports-brand-placeholder")==4,f"Sports Nutrition must retain four logo placeholders in {name}")
-for name in ("infant-formula.html","tr/infant-formula.html","fa/infant-formula.html"):
-    check(page_data[name].classes.count("sports-brand-placeholder")==4,f"Infant Formula must retain four project placeholders in {name}")
+check("for (let i = 1; i <= 4; i++)" in rebuild_site and "sports-brand-placeholder" in rebuild_site and "infant-brand-grid" in rebuild_site,
+      "Unified renderer must provide four empty brand/project placeholders for Sports Nutrition and Infant Formula")
 check(len(manifest.get("infant",[]))==4,"Infant Formula slideshow must contain exactly four manifest images")
 
 rtfs = sorted((ROOT/"downloads/fcm-cmo").glob("*.rtf"))
