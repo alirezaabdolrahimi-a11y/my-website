@@ -189,9 +189,10 @@
   document.addEventListener('click', function (event) {
     var link = event.target && event.target.closest ? event.target.closest('a') : null;
     if (!link || !isContactAction(link) || link.hasAttribute('data-no-outlook')) return;
-    var subject = /partner|ortak|همکاری|partenaire/i.test((link.textContent || '') + ' ' + (link.getAttribute('href') || ''))
+    var label = (link.textContent || '').replace(/\\s+/g, ' ').trim();
+    var subject = /partner|ortak|همکاری|partenaire|socio/i.test(label + ' ' + (link.getAttribute('href') || ''))
       ? 'NIAZ NET Partnership Enquiry'
-      : COPY[language()].subject;
+      : 'NIAZ NET — ' + (label || COPY[language()].subject).slice(0, 90);
     window.open('https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('info@niaznet.net') + '&subject=' + encodeURIComponent(subject), '_blank', 'noopener');
   }, true);
 
