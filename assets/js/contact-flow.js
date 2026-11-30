@@ -158,10 +158,6 @@
         if (!response.ok || !result.success) throw new Error(result.code || 'contact_delivery_failed');
         status.textContent = labels.success;
         form.reset();
-        if (form.id === 'fcmForm') {
-          var dosageType = form.querySelector('#fcmType');
-          if (dosageType) dosageType.dispatchEvent(new Event('change', { bubbles: true }));
-        }
       } catch (_) {
         status.textContent = labels.failure;
       } finally {
