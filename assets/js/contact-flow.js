@@ -340,13 +340,6 @@
   }
 
   function routeAction(link) {
-    var href = link.getAttribute('href') || '';
-    var label = linkLabel(link).toLowerCase();
-    var isPartner = /become.{0,24}partner|partnership|partner|iş ortağ|ortak|همکاری|socio|partenaire/i.test(label) || /become-our-partner/i.test(href);
-    if (/^mailto:/i.test(href) || /(?:contact|become-our-partner)\.html(?:[?#]|$)/i.test(href)) {
-      var locale = language();
-      var target = contactPath(locale, isPartner) + '#enquiry-form';
-      if ((window.loc  function routeAction(link) {
     if (!isContactAction(link)) return;
     var target = contactHubHref(language());
     if (link.getAttribute('href') !== target) link.setAttribute('href', target);
