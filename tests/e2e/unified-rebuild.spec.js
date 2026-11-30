@@ -761,11 +761,11 @@ test('contact and partnership CTAs resolve to the localized intake form and Outl
   }
 });
 
-test('localized contact form submits through the website endpoint and exposes an Outlook fallback', async ({ page }) => {
+test('localized contact form submits through the website endpoint and opens a prefilled Outlook fallback', async ({ page, context }) => {
   const cases = [
     ['/rebuild/?page=%2Fcontact.html', 'Business email', 'Request details'],
     ['/rebuild/?page=%2Ftr%2Fcontact.html', 'İş e-postası', 'Talep ayrıntıları'],
-    ['/rebuild/?page=%2Ffa%2Fcontact.html', 'ایمیل کاری', 'شرح درخواست و جزئیات'],
+    ['/rebuild/?page=%2Ffa%2Fcontact.html', 'ایمیل کاری', 'شرح درخواست'],
     ['/rebuild/?page=%2Fes%2Fcontact.html', 'Correo empresarial', 'Detalles de la solicitud'],
     ['/rebuild/?page=%2Ffr%2Fcontact.html', 'E-mail professionnel', 'Détails de la demande']
   ];
@@ -777,6 +777,18 @@ test('localized contact form submits through the website endpoint and exposes an
     await form.locator('input[type="email"]').fill('qa@example.com');
     await form.locator('textarea').fill('Automated enquiry flow verification');
     await expect(form.locator('[data-open-outlook]')).toBeVisible();
+    let outlookUrl = '';
+    await context.route('https://outlook.office.com/**', async route => {
+      outlookUrl = route.request().url();
+      await route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Outlook compose test</title>' });
+    });
+    await form.locator('[data-open-outlook]').click();
+    await expect.poll(() => outlookUrl).toContain('/mail/deeplink/compose');
+    const compose = new URL(outlookUrl);
+    expect(compose.searchParams.get('to')).toBe('info@niaznet.net');
+    expect(compose.searchParams.get('body')).toContain('qa@example.com');
+    expect(compose.searchParams.get('body')).toContain('Automated enquiry flow verification');
+    await context.unroute('https://outlook.office.com/**');
     let requestBody;
     await page.route('**/api/contact', async route => {
       requestBody = route.request().postDataJSON();
