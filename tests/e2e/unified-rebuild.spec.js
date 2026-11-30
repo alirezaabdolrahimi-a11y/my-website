@@ -835,7 +835,7 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
 });
 
 
-test('contact and partnership CTAs resolve to the localized intake form and Outlook compose', async ({ page, context }) => {
+test('contact and partnership CTAs route to the localized intake form without opening Outlook', async ({ page }) => {
   const cases = [
     ['/contact.html', 'en', '/become-our-partner.html#enquiry-form'],
     ['/tr/contact.html', 'tr', '/tr/become-our-partner.html#enquiry-form'],
@@ -844,6 +844,8 @@ test('contact and partnership CTAs resolve to the localized intake form and Outl
     ['/fr/contact.html', 'fr', '/fr/become-our-partner.html#enquiry-form']
   ];
   for (const [url, language, partnerHref] of cases) {
+    let popupCount = 0;
+    page.on('popup', () => { popupCount += 1; });
     await page.goto(url);
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     const form = page.locator('form#enquiry-form');
@@ -851,18 +853,11 @@ test('contact and partnership CTAs resolve to the localized intake form and Outl
     await expect(form.locator('[data-open-outlook]')).toBeVisible();
     const partnerLink = page.locator('a[href*="become-our-partner.html"]').first();
     await expect(partnerLink).toHaveAttribute('href', partnerHref);
-    let outlookRequest = '';
-    await context.route('https://outlook.office.com/**', async route => {
-      outlookRequest = route.request().url();
-      await route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Outlook compose test</title>' });
-    });
     await partnerLink.click();
-    await expect.poll(() => outlookRequest).toContain('outlook.office.com/mail/deeplink/compose');
-    expect(new URL(outlookRequest).searchParams.get('subject')).toContain('Partnership');
-    expect(new URL(outlookRequest).searchParams.get('body')).toContain('Enquiry:');
-    expect(new URL(outlookRequest).searchParams.get('body')).toContain('Page:');
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).hash).toBe(partnerHref);
     await expect(page.locator('form#enquiry-form')).toBeVisible();
-    await context.unroute('https://outlook.office.com/**');
+    expect(popupCount).toBe(0);
+    page.removeAllListeners('popup');
   }
 });
 
