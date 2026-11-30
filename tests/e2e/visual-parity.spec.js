@@ -4,13 +4,23 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
   test.setTimeout(300_000);
   const routes = [
     ['home', '/'],
+    ['about', '/about.html'],
     ['sports-nutrition', '/sports-nutrition.html'],
     ['contact', '/contact.html'],
-    ['partner', '/become-our-partner.html']
+    ['partner', '/become-our-partner.html'],
+    ['international-markets', '/international-markets.html'],
+    ['api-supply', '/api-supply.html'],
+    ['contract-manufacturing', '/contract-manufacturing.html'],
+    ['infant-formula', '/infant-formula.html'],
+    ['cosmoderma', '/cosmoderma.html'],
+    ['projects', '/projects.html'],
+    ['kenya-market', '/kenya-market.html'],
+    ['south-africa-market', '/south-africa-market.html'],
+    ['pet-food', '/pet-food.html']
   ];
   const viewports = [
     ['desktop', { width: 1440, height: 1000 }],
-    ['tablet', { width: 768, height: 1024 }],
+    ['tablet', { width: 820, height: 1024 }],
     ['mobile', { width: 390, height: 844 }]
   ];
   const failures = [];
@@ -22,6 +32,12 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await page.locator('#app[data-rebuild-rendered="true"]').waitFor({ state: 'attached', timeout: 20_000 });
       await page.locator('#app .site-header').waitFor({ state: 'visible', timeout: 20_000 });
+      if (route.endsWith('/contract-manufacturing.html')) {
+        await page.locator('#fcm-cmo-forms').waitFor({ state: 'visible', timeout: 20_000 });
+      }
+      if (route.endsWith('/api-supply.html')) {
+        await expect(page.locator('#api-catalogue .api-table tbody tr')).toHaveCount(239, { timeout: 20_000 });
+      }
       await page.waitForFunction(() => Boolean(window.NiazContactFlow));
       await page.evaluate(() => document.fonts.ready);
       const localWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -38,6 +54,9 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
           continue;
         }
         await page.locator('body').waitFor({ state: 'visible' });
+        if (route.endsWith('/contract-manufacturing.html')) {
+          await page.locator('#fcm-cmo-forms').waitFor({ state: 'visible', timeout: 20_000 });
+        }
         await page.evaluate(() => document.fonts.ready);
         await page.screenshot({ path: livePath, fullPage: true, animations: 'disabled' });
         await testInfo.attach('live-' + name + '-' + device, { path: livePath, contentType: 'image/png' });
