@@ -168,6 +168,10 @@ for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/beco
           f"Duplicate per-page contact form found in {name}")
 check("var whatsappRouteMatch = whatsappPath.match(" in shell and "(tr|es|fr|fa)" in shell and "es:" in shell and "fr:" in shell,"WhatsApp labels do not cover all localized routes")
 check("function slideGroup(path)" in rebuild_site and "function slideMarkup(group, lang, label)" in rebuild_site and "manifest[group]" in rebuild_site,"Unified renderer slideshow grouping or localization is missing")
+check("const rawHeroSlides = sportSlides.length ? sportSlides : isHome ? (slideManifest.home || []) : [];" in prerender,
+      "Homepage and Sports slides must be present in pre-rendered HTML")
+check("fetchpriority=\\"high\\"" in prerender and "loading=\\"' + (index === 0 ? 'eager' : 'lazy')" in prerender and 'width=\\"1944\\" height=\\"809\\"' in prerender,
+      "Pre-rendered hero slides must prioritize the first image, lazy-load the rest and reserve canonical dimensions")
 # Historical regressions retained from the prior audit report.
 tr_cos = (ROOT/"tr/cosmoderma.html").read_text(encoding="utf-8")
 check('href="/tr/"' in tr_cos and 'href="/tr/#services"' in tr_cos,"Turkish Cosmoderma navigation routes to the wrong locale")
