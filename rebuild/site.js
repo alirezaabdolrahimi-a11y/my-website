@@ -1258,7 +1258,7 @@
     };
     const marketLinks = isAboutPage ? filtered.filter(isMarketLink) : [];
     const otherLinks = isAboutPage ? filtered.filter(item => !isMarketLink(item)) : filtered;
-    const section = el('section', isAboutPage ? 'section about-market-links' : 'section');
+    const section = el('section', isAboutPage ? 'section about-market-links' : 'section useful-links-section');
     const container = el('div', 'container');
     const panel = el('div', 'content-panel');
 
