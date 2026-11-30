@@ -598,6 +598,15 @@ test('API catalogue category filters update the count and empty state', async ({
     await expect(page).toHaveURL(/page=%2Fproject-details.html/);
   });
 
+  test('Import and Export page includes Kenya, South Africa and International market profiles', async ({ page }) => {
+    await page.goto('/rebuild/?page=%2Fimport-export.html');
+    const cards = page.locator('.market-profile-card');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(0)).toContainText('Kenya');
+    await expect(cards.nth(1)).toContainText('South Africa');
+    await expect(cards.nth(2)).toContainText('International Markets');
+  });
+
   test('Persian homepage includes all three office cards', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Ffa%2F');
     await expect(page.locator('#offices .office-card')).toHaveCount(3);
