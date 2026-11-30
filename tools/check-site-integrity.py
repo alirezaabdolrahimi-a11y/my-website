@@ -119,7 +119,7 @@ check("const localizedServiceNames = isFrench ?" in localized and "IMPORTACIÓN 
 check("const additions=[" not in localized and "const data=baseData;" in localized,"ES/FR API page has a second catalogue source")
 check(localized.find("filter=document.getElementById('apiCategoryFilter')") < localized.find("filter.innerHTML="),"API filter is used before its DOM binding")
 
- shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
+shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
 contact_flow = (ROOT/"assets/js/contact-flow.js").read_text(encoding="utf-8")
 hero = (ROOT/"hero-slideshow.js").read_text(encoding="utf-8")
 api_js = (ROOT/"assets/js/api-catalog.js").read_text(encoding="utf-8")
@@ -158,7 +158,7 @@ for record in indexable_records:
     if contact_refs and rebuild_refs:
         check(contact_refs[0] < rebuild_refs[0], f"Contact flow must load before unified renderer in {rel}")
 check("niazContactHubForm" in contact_flow and "niaz-contact-hub" in contact_flow and "function ensureContactHub(root)" in contact_flow,"Homepage central enquiry hub is missing")
-check("form.id = 'niazContactHubForm';" in contact_flow and "form.id='fcmForm'" in forms,"Central enquiry and specialized FCM forms are not distinct")
+check("form.id = 'niazContactHubForm';" in contact_flow and 'id="fcmForm"' in forms,"Central enquiry and specialized FCM forms are not distinct")
 for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/become-our-partner.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
     check("data-mailto-form" not in source and "form.form-grid" not in source and "id=\"enquiry-form\"" not in source,
@@ -260,7 +260,7 @@ for key,count in expected_slides.items():
             try:
                 with target.open("rb") as image:
                     header = image.read(24)
-                is_png = len(header) == 24 and header[:8] == b"\\x89PNG\\r\\n\\x1a\\n" and header[12:16] == b"IHDR"
+                is_png = len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR"
                 dimensions = struct.unpack(">II", header[16:24]) if is_png else (0, 0)
                 check(is_png and dimensions == (1944,809), f"Slideshow image must be 1944x809 PNG: {raw} is {dimensions}")
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
