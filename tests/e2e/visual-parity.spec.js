@@ -54,9 +54,8 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
           continue;
         }
         await page.locator('body').waitFor({ state: 'visible' });
-        if (route.endsWith('/contract-manufacturing.html')) {
-          await page.locator('#fcm-cmo-forms').waitFor({ state: 'visible', timeout: 20_000 });
-        }
+        // Production is intentionally not updated until the user approves release.
+        // Compare its current rendering without requiring features that exist only in the rebuild.
         await page.evaluate(() => document.fonts.ready);
         await page.screenshot({ path: livePath, fullPage: true, animations: 'disabled' });
         await testInfo.attach('live-' + name + '-' + device, { path: livePath, contentType: 'image/png' });
