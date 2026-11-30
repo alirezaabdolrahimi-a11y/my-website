@@ -1,5 +1,5 @@
 # NIAZ NET — Master Technical Audit & Repair Checklist
-Last updated: 2026-11-30 (QA evidence refreshed after commit 7ab273a)
+Last updated: 2026-11-30 (QA evidence refreshed after commit e5121e3)
 Repository: alirezaabdolrahimi-a11y/my-website
 Working branch: work/niaznet-completion-2026-11-30
 Backup baseline commit: 3ac6b2823158e8fd4ad605f28f867cd1e3796bd3
@@ -248,7 +248,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 137. [x] First real GitHub Actions browser run (run 46020978759) completed with 27 passing and 4 failing tests. Root-cause review of source and inventory identified: (a) the homepage feature renderer correctly emits eight `.reason` items, while the test incorrectly queried `.feature-card`; (b) Spanish About/Projects paths were prematurely resolved to the Spanish homepage before the navigation helper could add the local section anchors; (c) the Persian API route exists and is translated, so the test's expected English fallback was incorrect; (d) the Persian sports-nutrition inventory repeats table block index 0, causing the shared renderer to display the same six-row table twice. Corrected the test selector and language-route assertions, changed header navigation to pass canonical page paths to one navigation resolver, and made `renderBlocks` render each table index once per page. These changes are isolated to the experimental branch. Re-run browser QA and inspect results before marking complete; responsive visual comparison and full page-family parity remain open.
 
 
-138. [x] Captured and inspected full-page screenshots for live Production and the rebuild at 1440px, 820px and 390px. The latest homepage images are pixel-identical at all three viewport sizes. The original header, hero/slideshow dimensions, 18 primary oval service tiles, separate VIP panel, section order and footer hierarchy are restored. Artifacts from Playwright run 46388363707 are retained; remaining non-homepage differences are tracked under #53/#101.
+138. [x] Captured and inspected full-page screenshots for live Production and the rebuild at 1440px, 820px and 390px. The latest homepage images are pixel-identical at all three viewport sizes. The original header, hero/slideshow dimensions, 18 primary oval service tiles, separate VIP panel, section order and footer hierarchy are restored. Artifacts from Playwright run 46390184014 are retained; remaining non-homepage differences are tracked under #53/#101.
 
 
 139. [x] Restored the homepage's original visual hierarchy and confirmed pixel-identical output against Production at desktop, tablet and mobile. Playwright verifies 18 primary service tiles, one Import/Export lead tile, three separate VIP tiles, the market links under About Us, and the shared navigation. No homepage visual difference remains in the current screenshot comparison.
@@ -285,3 +285,5 @@ This is the single numbered master list. Every newly discovered issue must be ap
 154. [x] Added and passed pre-rendered and hydrated image-alt audits across all 103 indexable pages. Decorative icons use intentional empty alt text/aria-hidden=true and meaningful images have alt text. Verified in Playwright run 46390184014.
 
 155. [x] Static and hydrated service tiles use the same service-card-title styling hook. The 18+3 layout, icon alignment and navy/gold treatment pass Playwright; homepage screenshots match Production pixel-for-pixel at desktop/tablet/mobile in run 46390184014.
+
+156. [~] Consolidated the nine redundant open PRs (#58–#66) after verifying each source branch had zero commits ahead of `main`; all nine PRs are now closed and PR #67 is the only open PR. Several non-archived feature branches still contain unique commits not yet in `main` and are intentionally retained. The connected GitHub integration exposes no branch-delete/ref-delete action, so stale branch refs have not been deleted. Final branch-ref cleanup remains pending a supported delete-ref action or direct user cleanup.
