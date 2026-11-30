@@ -102,6 +102,20 @@
       '&body=' + encodeURIComponent(body);
     return 'https://outlook.office.com/mail/deeplink/compose?' + query;
   }
+  function outlookCtaUrl(link) {
+    var lang = language();
+    var partner = /partner|partnership|iş orta|ortaklık|همکار|همکاری|partenaire|asociaci|socio/i.test(linkLabel(link));
+    var subjects = {
+      en: { business: 'NIAZ NET Business Enquiry', partner: 'NIAZ NET Partnership Enquiry' },
+      tr: { business: 'NIAZ NET İş Talebi', partner: 'NIAZ NET İş Ortaklığı Talebi' },
+      fa: { business: 'درخواست تماس با NIAZ NET', partner: 'درخواست همکاری با NIAZ NET' },
+      es: { business: 'Consulta comercial - NIAZ NET', partner: 'Consulta de colaboración - NIAZ NET' },
+      fr: { business: 'Demande commerciale - NIAZ NET', partner: 'Demande de partenariat - NIAZ NET' }
+    };
+    var subject = (subjects[lang] || subjects.en)[partner ? 'partner' : 'business'];
+    var query = 'to=' + encodeURIComponent('info@niaznet.net') + '&subject=' + encodeURIComponent(subject);
+    return 'https://outlook.office.com/mail/deeplink/compose?' + query;
+  }
 
   function statusNode(form) {
     var status = form.querySelector('[data-contact-status], #fcmStatus');
@@ -352,10 +366,15 @@
     if (scope.matches && scope.matches('a')) links.push(scope);
     if (scope.querySelectorAll) links = links.concat(Array.prototype.slice.call(scope.querySelectorAll('a')));
     links.forEach(function (link) {
-      if (isContactAction(link)) {
-        link.setAttribute('data-contact-cta', 'true');
-        routeAction(link);
-      }
+      if (!isContactAction(link)) return;
+      link.setAttribute('data-contact-cta', 'true');
+      routeAction(link);
+      if (link.dataset.contactFlowClickBound === 'true') return;
+      link.dataset.contactFlowClickBound = 'true';
+      link.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        window.open(outlookCtaUrl(link), '_blank', 'noopener,noreferrer');
+      });
     });
   }
 
