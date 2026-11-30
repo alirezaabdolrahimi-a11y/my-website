@@ -327,6 +327,7 @@ test('FCM/CMO forms use the shared website-send and Outlook fallback flow', asyn
     }
   });
 
+  await page.locator('#fcmType').selectOption('liquid');
   const fillRequired = async () => {
     await page.locator('#fcmForm [name="company"]').fill('Example Pharma');
     await page.locator('#fcmForm [name="contact"]').fill('Jane Doe');
@@ -338,6 +339,9 @@ test('FCM/CMO forms use the shared website-send and Outlook fallback flow', asyn
   await page.locator('#fcmForm button[type="submit"]').click();
   await expect(page.locator('#fcmStatus')).toContainText('successfully');
   expect(requestPayload.subject).toContain('FCM & CMO Enquiry');
+  expect(requestPayload.subject).toContain('Non-Sterile Liquids');
+  await expect(page.locator('#fcmType')).toHaveValue('solid');
+  await expect(page.locator('#fcmForm')).toHaveAttribute('data-mail-subject', /Solid Dosage Forms/);
   expect(requestPayload.fields['Contact name']).toBe('Jane Doe');
   expect(requestPayload.fields['Business email']).toBe('jane@example.com');
   expect(requestPayload.fields['Enquiry details']).toContain('Product name: Example tablets');
@@ -352,6 +356,7 @@ test('FCM/CMO forms use the shared website-send and Outlook fallback flow', asyn
   const popup = await popupPromise;
   await expect(popup).toHaveURL(/outlook\.office\.com\/mail\/deeplink\/compose/);
   expect(decodeURIComponent(popup.url())).toContain('info@niaznet.net');
+  expect(decodeURIComponent(popup.url())).toContain('Solid Dosage Forms');
 
   await page.goto('/rebuild/?page=%2Ffa%2Fcontract-manufacturing.html');
   await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('ارسال درخواست از طریق وب‌سایت');
