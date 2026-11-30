@@ -275,6 +275,26 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   const prerendered = fs.readFileSync(path.join(root, 'contract-manufacturing.html'), 'utf8');
   expect(prerendered).toContain('data-fcm-form-mount');
   expect(prerendered).toContain('/assets/css/fcm-cmo-downloads.css');
+  await page.goto('/contract-manufacturing.html');
+  await expect(page.locator('#fcm-cmo-forms')).toBeVisible();
+  await expect(page.locator('#fcmLang')).toHaveValue('en');
+});
+
+test('API catalogue category filters update the count and empty state', async ({ page }) => {
+  await page.goto('/rebuild/?page=%2Fapi-supply.html');
+  const category = page.locator('#api-catalogue .api-tools select').first();
+  await expect(category.locator('option')).toHaveCount(8);
+  const firstCategory = await category.locator('option').nth(1).getAttribute('value');
+  await category.selectOption(firstCategory);
+  const rows = page.locator('#api-catalogue .api-table tbody tr');
+  const rowCount = await rows.count();
+  expect(rowCount).toBeGreaterThan(0);
+  expect(rowCount).toBeLessThan(239);
+  await expect(page.locator('#api-catalogue .api-count')).toContainText(rowCount + ' / 239');
+  await page.locator('#api-catalogue .api-tools input[type="search"]').fill('NIAZNET-NO-SUCH-API-RECORD');
+  await expect(page.locator('#api-catalogue .empty-state')).toBeVisible();
+  await expect(page.locator('#api-catalogue .api-catalog-wrap')).toBeHidden();
+  await expect(page.locator('#api-catalogue .api-count')).toContainText('0 / 239');
 });
 
 test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ page }) => {
@@ -1001,6 +1021,21 @@ test('sitemap, canonical URLs, x-default alternates and structured data match al
     expect(metadata.types, record.path + ' Organization JSON-LD').toContain('Organization');
     expect(metadata.types.includes('WebSite'), record.path + ' WebSite JSON-LD').toBe(isHome);
     expect(metadata.homeCount, record.path + ' homepage anchor').toBe(isHome ? 1 : 0);
+  }
+});
+
+test('all 103 indexable routes render in the correct language', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
+    .filter(record => !record.redirectTo);
+  expect(records).toHaveLength(103);
+  for (const record of records) {
+    await page.goto('/rebuild/?page=' + encodeURIComponent(record.path));
+    await expect(page.locator('#app')).toHaveAttribute('data-rebuild-rendered', 'true');
+    await expect(page.locator('main.not-found')).toHaveCount(0);
+    await expect(page.locator('html')).toHaveAttribute('lang', record.lang);
+    await expect(page.locator('h1').first()).toBeVisible();
   }
 });
 
