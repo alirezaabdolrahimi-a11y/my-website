@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test('capture desktop and mobile visual evidence for live Production and the unified rebuild', async ({ page }, testInfo) => {
+test('capture desktop, tablet and mobile visual evidence for live Production and the unified rebuild', async ({ page }, testInfo) => {
   test.setTimeout(300_000);
   const routes = [
     ['home', '/'],
