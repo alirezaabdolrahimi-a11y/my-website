@@ -43,6 +43,10 @@ function localizedPath(lang, page) {
   const english = '/' + page;
   return byPath.has(english) ? english : languageHome(lang);
 }
+function localizedSectionOrPage(lang, page, section) {
+  const localized = (lang === 'en' ? '/' : '/' + lang + '/') + page;
+  return byPath.has(normalize(localized)) ? localized : languageHome(lang) + '#' + section;
+}
 function contactHubPath(lang) {
   return languageHome(lang) + '#niaz-contact-hub';
 }
@@ -75,10 +79,10 @@ function renderHeader(record) {
   const prefix = languagePrefix(lang);
   const items = [
     [names[0], languageHome(lang)],
-    [names[1], localizedPath(lang, 'about.html')],
+    [names[1], localizedSectionOrPage(lang, 'about.html', 'about')],
     [names[2], languageHome(lang) + '#services'],
     [names[3], languageHome(lang) + '#partners'],
-    [names[4], localizedPath(lang, 'projects.html')],
+    [names[4], localizedSectionOrPage(lang, 'projects.html', 'projects')],
     [names[5], languageHome(lang) + '#news'],
     [names[6], contactHubPath(lang)],
     ...(lang === 'fa' ? [] : [[names[7], contactHubPath(lang)]])
