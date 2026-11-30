@@ -21,7 +21,7 @@ concurrency:
 jobs:
   browser-smoke-tests:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: tests
@@ -44,6 +44,20 @@ jobs:
         run: cd .. && python3 tools/check-site-integrity.py
       - name: Run multilingual homepage smoke tests
         run: npm run test:e2e -- --config=playwright.config.js
+      - name: Run Google PageSpeed Insights (Production baseline)
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        continue-on-error: true
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: cd .. && node tools/run-pagespeed.mjs
+      - name: Upload PageSpeed Insights results
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        uses: actions/upload-artifact@v4
+        with:
+          name: niaznet-pagespeed-insights
+          path: artifacts/pagespeed/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload Playwright QA artifacts
         if: always()
         uses: actions/upload-artifact@v4
