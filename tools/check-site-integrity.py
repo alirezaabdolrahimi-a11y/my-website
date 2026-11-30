@@ -138,6 +138,7 @@ check("function isContactAction(link)" in contact_flow and "function routeAction
 check("observer.observe(document.documentElement" in contact_flow and "bindLinks(scope)" in contact_flow,"Dynamic contact-link observer is missing from contact-flow.js")
 check("function bindForm(form)" in contact_flow and "form#niazContactHubForm, form#fcmForm" in contact_flow,"Only the central enquiry form and FCM questionnaire should be bound")
 check("https://outlook.office.com/mail/deeplink/compose?" in contact_flow and "fetch('/api/contact'" in contact_flow,"Website send and Outlook fallback actions are missing")
+check("function outlookCtaUrl(link)" in contact_flow and "window.open(outlookCtaUrl(link), '_blank', 'noopener,noreferrer')" in contact_flow,"Contact and Partner CTAs must open Outlook compose directly from the click")
 check("nav.classList.toggle('open')" in shell and "toggle.setAttribute('aria-expanded', String(open))" in shell,"Mobile navigation state/ARIA handler is missing")
 check("function renderForm(record)" not in prerender and "renderForm(record)" not in prerender,"Unused per-page form renderer must not reintroduce duplicate enquiry forms")
 # Generated indexable pages must use the unified renderer and the shared contact flow exactly once.
