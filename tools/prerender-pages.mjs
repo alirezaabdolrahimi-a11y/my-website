@@ -24,11 +24,11 @@ const navLabels = {
   fr:['Accueil','À propos','Services','Partenaires','Projets','Actualités','Contact','Nous contacter']
 };
 const labels = {
-  en:{tagline:'Connecting markets worldwide',services:'Our Services',vip:'VIP SERVICES',importExportLabel:'IMPORT / EXPORT',contact:'Contact Our Team',partner:'Become Our Partner',useful:'Useful Links',marketPages:'Market Profiles',address:'Tehran Office',email:'Email',whatsapp:'WhatsApp'},
-  fa:{tagline:'پیونددهنده بازارهای جهان',services:'خدمات ما',vip:'خدمات ویژه',importExportLabel:'واردات / صادرات',contact:'تماس با تیم ما',partner:'همکاری با ما',useful:'پیوندهای مفید',marketPages:'صفحات بازار',address:'دفتر تهران',email:'ایمیل',whatsapp:'واتساپ'},
-  tr:{tagline:'Dünya pazarlarını birbirine bağlıyoruz',services:'Hizmetlerimiz',vip:'ÖZEL HİZMETLER',importExportLabel:'İTHALAT / İHRACAT',contact:'Ekibimizle İletişime Geçin',partner:'İş Ortağımız Olun',useful:'Faydalı Bağlantılar',marketPages:'Pazar Profilleri',address:'Tahran Ofisi',email:'E-posta',whatsapp:'WhatsApp'},
-  es:{tagline:'Conectando mercados en todo el mundo',services:'Nuestros servicios',vip:'SERVICIOS VIP',importExportLabel:'IMPORTACIÓN / EXPORTACIÓN',contact:'Contactar con nuestro equipo',partner:'Conviértase en socio',useful:'Enlaces útiles',marketPages:'Perfiles de mercado',address:'Oficina de Teherán',email:'Correo',whatsapp:'WhatsApp'},
-  fr:{tagline:'Connecter les marchés du monde entier',services:'Nos services',vip:'SERVICES VIP',importExportLabel:'IMPORT / EXPORT',contact:'Contacter notre équipe',partner:'Devenir partenaire',useful:'Liens utiles',marketPages:'Profils de marché',address:'Bureau de Téhéran',email:'E-mail',whatsapp:'WhatsApp'}
+  en:{tagline:'Connecting markets worldwide',services:'Our Services',vip:'VIP SERVICES',partners:'Global Partners',importExportLabel:'IMPORT / EXPORT',contact:'Contact Our Team',partner:'Become Our Partner',useful:'Useful Links',marketPages:'Market Profiles',address:'Tehran Office',email:'Email',whatsapp:'WhatsApp'},
+  fa:{tagline:'پیونددهنده بازارهای جهان',services:'خدمات ما',vip:'خدمات ویژه',partners:'شرکای جهانی',importExportLabel:'واردات / صادرات',contact:'تماس با تیم ما',partner:'همکاری با ما',useful:'پیوندهای مفید',marketPages:'صفحات بازار',address:'دفتر تهران',email:'ایمیل',whatsapp:'واتساپ'},
+  tr:{tagline:'Dünya pazarlarını birbirine bağlıyoruz',services:'Hizmetlerimiz',vip:'ÖZEL HİZMETLER',partners:'Küresel İş Ortakları',importExportLabel:'İTHALAT / İHRACAT',contact:'Ekibimizle İletişime Geçin',partner:'İş Ortağımız Olun',useful:'Faydalı Bağlantılar',marketPages:'Pazar Profilleri',address:'Tahran Ofisi',email:'E-posta',whatsapp:'WhatsApp'},
+  es:{tagline:'Conectando mercados en todo el mundo',services:'Nuestros servicios',vip:'SERVICIOS VIP',partners:'Socios Globales',importExportLabel:'IMPORTACIÓN / EXPORTACIÓN',contact:'Contactar con nuestro equipo',partner:'Conviértase en socio',useful:'Enlaces útiles',marketPages:'Perfiles de mercado',address:'Oficina de Teherán',email:'Correo',whatsapp:'WhatsApp'},
+  fr:{tagline:'Connecter les marchés du monde entier',services:'Nos services',vip:'SERVICES VIP',partners:'Partenaires Mondiaux',importExportLabel:'IMPORT / EXPORT',contact:'Contacter notre équipe',partner:'Devenir partenaire',useful:'Liens utiles',marketPages:'Profils de marché',address:'Bureau de Téhéran',email:'E-mail',whatsapp:'WhatsApp'}
 };
 function normalize(value) {
   let result = String(value || '/').replace(/\/+/g, '/');
@@ -78,13 +78,13 @@ function renderHeader(record) {
     [names[4], localizedPath(lang, 'projects.html')],
     [names[5], languageHome(lang) + '#news'],
     [names[6], localizedPath(lang, 'contact.html')],
-    [names[7], localizedPath(lang, 'contact.html')]
+    ...(lang === 'fa' ? [] : [[names[7], localizedPath(lang, 'contact.html')]])
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
     '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="NIAZ NET"></a>' +
     '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation">☰</button>' +
     '<nav class="nav-links main-nav" id="main-nav">' + items.map((item, index) =>
-      '<a' + (index === 7 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
+      '<a' + (index === items.length - 1 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
     ).join('') + '</nav>' +
     '<select class="language-select lang" aria-label="Language">' +
     Object.entries(languageNames).map(([code, name]) => '<option value="' + code + '"' + (code === lang ? ' selected' : '') + '>' + name + '</option>').join('') +
@@ -95,6 +95,8 @@ function renderHero(record) {
   const description = firstBlock(record, 'p') || pageDescription(record);
   const lang = record.lang || 'en';
   const text = labels[lang] || labels.en;
+  const pagePath = normalize(record.path);
+  const isHome = pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath);
   const sportSlides = normalize(record.path).endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
   const showcase = sportSlides.length
     ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
@@ -110,7 +112,7 @@ function renderHero(record) {
   const ctaMarkup = backLink
     ? '<div class="hero-cta-stack">' + actions + backLink + '</div>'
     : actions;
-  return '<section class="hero"><div class="container hero-inner hero-grid"><div class="hero-copy">' +
+  return '<section class="hero"' + (isHome ? ' id="home"' : '') + '><div class="container hero-inner hero-grid"><div class="hero-copy">' +
     '<div class="eyebrow">' + escapeHtml(text.tagline) + '</div><h1>' + escapeHtml(heading) + '</h1>' +
     '<p class="hero-description">' + escapeHtml(description) + '</p>' + ctaMarkup + '</div>' + showcase + '</div></section>';
 }
@@ -143,11 +145,15 @@ function renderServices(lang) {
     const href = prefix + service.slug + '.html';
     const target = byPath.has(normalize(href)) ? href : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
     return '<a class="service-card' + (service.slug === 'import-export' ? ' import-export-card' : '') + '" href="' + attr(target) + '">' +
-      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy"></span><h3>' + escapeHtml(title) + '</h3></a>';
+      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="" aria-hidden="true" loading="lazy"></span><p class="service-card-title">' + escapeHtml(title) + '</p></a>';
   }).join('');
-  const vipCards = vip.map(service => { const target = byPath.has(normalize(prefix + service.slug + '.html')) ? prefix + service.slug + '.html' : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang); return '<a class="vip-service-link" href="' + attr(target) + '">' +
-    '<img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy"><span class="vip-label">' +
-    escapeHtml(service[lang] || service.en || service.slug) + '</span></a>'; }).join('');
+  const vipCards = vip.map(service => {
+    const target = byPath.has(normalize(prefix + service.slug + '.html')) ? prefix + service.slug + '.html' : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
+    const title = service[lang] || service.en || service.slug;
+    return '<a class="vip-service-link" href="' + attr(target) + '">' +
+      '<img src="/images/service-icons/' + attr(service.icon) + '" alt="" aria-hidden="true" loading="lazy"><span class="vip-label">' +
+      escapeHtml(title) + '</span></a>';
+  }).join('');
   return '<section class="container service-section" id="services" aria-label="' + attr(text.services) + '">' +
     '<div class="services-layout"><div class="services-grid">' + cards + '</div>' +
     (vipCards ? '<aside class="vip-services" id="vip-services"><h2>' + escapeHtml(text.vip) + '</h2><div class="vip-service-list">' + vipCards + '</div></aside>' : '') +
@@ -340,7 +346,10 @@ function renderBlocks(record) {
   if (record.partners?.length) body += '<h2>' + escapeHtml((labels[lang] || labels.en).partners || 'Global Partners') + '</h2><div class="partner-strip">' +
     record.partners.map(partner => '<div class="partner">' + (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') + escapeHtml(partner.name) + '</div>').join('') + '</div>';
   if (record.network?.locations?.length) body += '<h3>' + escapeHtml(record.network.locations.map(point => point.name).join(' · ')) + '</h3>' + (record.network.caption ? '<p>' + escapeHtml(record.network.caption) + '</p>' : '');
-  if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => '<img src="' + attr(src) + '" alt="" loading="lazy">').join('') + '</div>';
+  if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => {
+    const imageLabel = path.basename(src).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+    return '<img src="' + attr(src) + '" alt="' + attr(imageLabel) + '" loading="lazy">';
+  }).join('') + '</div>';
   const pricing = isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0 ? renderSportsPricing(record, lang, pricingTitleIndex, tableIndex) : '';
   const brand = isSportsPage ? renderSportsBrandSection(lang) : '';
   return '<section class="section white"><div class="container">' + pricing + '<div class="content-panel">' + body + '</div>' + brand + '</div></section>';
@@ -440,12 +449,12 @@ function renderServiceBackLink(record) {
     attr(languageHome(lang) + '#services') + '">' + escapeHtml(labels[lang] || labels.en) + '</a></div>';
 }
 
-function pageHtml(record, canonical, titleCounts, descriptionCounts) {
+function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCounts) {
   const lang = record.lang || 'en';
   const description = pageDescription(record, descriptionCounts);
   if (record.redirectTo) {
     const target = normalize(record.redirectTo);
-    return '<!doctype html><html lang="' + attr(lang) + '"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">' +
+    return '<!doctype html><html lang="' + attr(lang) + '"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><meta name="robots" content="noindex,follow">' +
       '<meta http-equiv="refresh" content="0;url=' + attr(target) + '"><link rel="canonical" href="' + attr(canonical) + '">' +
       '<title>Redirecting to NIAZ NET</title></head><body><p>This page has moved. <a href="' + attr(target) + '">Continue to the updated page</a>.</p></body></html>';
   }
@@ -455,21 +464,30 @@ function pageHtml(record, canonical, titleCounts, descriptionCounts) {
   const title = titleCounts.get(baseTitle) > 1 ? baseTitle + ' — ' + pathName.split('/').filter(Boolean).pop().replace(/\.html$/, '').replace(/-/g, ' ') : baseTitle;
   const alternates = records.filter(other => other.path.split('/').pop() === pathName.split('/').pop() &&
     (other.path === '/' || other.path.endsWith('/' + pathName.split('/').pop())) && other.lang);
-  const alternateTags = [...new Map(alternates.map(other => [other.lang, other])).values()]
-    .map(other => '<link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(other.canonical || SITE + normalize(other.path)) + '">').join('');
+  const uniqueAlternates = [...new Map(alternates.map(other => [other.lang, other])).values()];
+  const alternateTags = uniqueAlternates.map(other => '<link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '">').join('') +
+    (uniqueAlternates.some(other => other.lang === 'en') ? '<link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(uniqueAlternates.find(other => other.lang === 'en'), canonicalCounts)) + '">' : '');
   const isAboutPage = pathName.endsWith('/about.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
+  const structuredNodes = [
+    { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' }
+  ];
+  if (home) structuredNodes.push({
+    '@type': 'WebSite', '@id': SITE + '#website', name: 'NIAZ NET', url: SITE + '/', publisher: { '@id': SITE + '#organization' }
+  });
+  const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredNodes });
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
-    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">' +
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' +
     '<title>' + escapeHtml(title) + '</title><meta name="description" content="' + attr(description) + '">' +
     '<link rel="canonical" href="' + attr(canonical) + '">' + alternateTags +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="NIAZ NET">' +
     '<meta property="og:title" content="' + attr(title) + '"><meta property="og:description" content="' + attr(description) + '">' +
     '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/niaz-net-logo.png">' +
+    '<script type="application/ld+json">' + structuredData + '</script>' +
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
@@ -479,6 +497,7 @@ function pageHtml(record, canonical, titleCounts, descriptionCounts) {
     '<script src="/rebuild/site.js" defer></script></body></html>';
 }
 function build() {
+  if (!fs.existsSync(path.join(ROOT, 'favicon.png'))) throw new Error('Required existing favicon.png is missing.');
   const canonicalCounts = new Map(), titleCounts = new Map(), descriptionCounts = new Map();
   for (const record of records) {
     const canonical = record.canonical || SITE + normalize(record.path);
@@ -492,7 +511,7 @@ function build() {
     const file = outputPath(record.path);
     const canonical = canonicalFor(record, canonicalCounts);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, pageHtml(record, canonical, titleCounts, descriptionCounts), 'utf8');
+    fs.writeFileSync(file, pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCounts), 'utf8');
   }
   const sitemapRecords = records.filter(record => !record.redirectTo);
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>' +
@@ -501,9 +520,10 @@ function build() {
       const canonical = canonicalFor(record, canonicalCounts);
       const basename = normalize(record.path).split('/').pop();
       const translations = sitemapRecords.filter(other => normalize(other.path).split('/').pop() === basename);
-      return '<url><loc>' + escapeHtml(canonical) + '</loc>' + translations.map(other =>
-        '<xhtml:link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '"/>'
-      ).join('') + '</url>';
+      const languageLinks = translations.map(other => '<xhtml:link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '"/>').join('');
+      const englishTranslation = translations.find(other => other.lang === 'en');
+      const defaultLink = englishTranslation ? '<xhtml:link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(englishTranslation, canonicalCounts)) + '"/>' : '';
+      return '<url><loc>' + escapeHtml(canonical) + '</loc>' + languageLinks + defaultLink + '</url>';
     }).join('') + '</urlset>';
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n', 'utf8');
@@ -511,7 +531,7 @@ function build() {
   const canonicalSet = new Set(indexable.map(record => canonicalFor(record, canonicalCounts)));
   const titleSet = new Set(indexable.map(record => {
     const base = record.title || firstBlock(record, 'h1') || 'NIAZ NET';
-    return titleCounts.get(base) > 1 ? base + ' — ' + normalize(record.path).split('/').filter(Boolean).pop().replace(/\\.html$/, '').replace(/-/g, ' ') : base;
+    return titleCounts.get(base) > 1 ? base + ' — ' + normalize(record.path).split('/').filter(Boolean).pop().replace(/\.html$/, '').replace(/-/g, ' ') : base;
   }));
   const descriptionSet = new Set(indexable.map(record => pageDescription(record, descriptionCounts)));
   if (canonicalSet.size !== indexable.length || titleSet.size !== indexable.length || descriptionSet.size !== indexable.length) {
@@ -521,6 +541,31 @@ function build() {
     const html = fs.readFileSync(outputPath(record.path), 'utf8');
     if (!/<h1\b/.test(html) || !/<meta name="description"/.test(html) || !/<link rel="canonical"/.test(html) || !/<a\s/.test(html)) {
       throw new Error('Pre-render validation failed for ' + record.path + ': missing heading, metadata or internal links.');
+    }
+  }
+  const sitemapOutput = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const sitemapUrlCount = (sitemapOutput.match(/<url><loc>/g) || []).length;
+  if (sitemapUrlCount !== indexable.length) throw new Error('SEO validation failed: sitemap URL count does not match indexable pages.');
+  const homeRecords = indexable.filter(record => {
+    const pagePath = normalize(record.path);
+    return pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath);
+  });
+  const homePaths = new Set(homeRecords.map(record => normalize(record.path)));
+  for (const record of indexable) {
+    const html = fs.readFileSync(outputPath(record.path), 'utf8');
+    if (!html.includes('application/ld+json')) throw new Error('Missing Organization/WebSite structured data: ' + record.path);
+    const homeAnchorCount = (html.match(/\bid="home"/g) || []).length;
+    const isHome = homePaths.has(normalize(record.path));
+    if (isHome && homeAnchorCount !== 1) throw new Error('Homepage must contain exactly one #home destination: ' + record.path);
+    if (!isHome && homeAnchorCount !== 0) throw new Error('Non-homepage must not contain a #home destination: ' + record.path);
+    for (const link of record.links || []) {
+      const href = String(link.href || '');
+      if (!href.includes('#home')) continue;
+      const rawPath = href.split(/[?#]/)[0];
+      const targetPath = resolvePageLink(record, rawPath);
+      if (!homePaths.has(normalize(targetPath))) throw new Error('Broken #home link target from ' + record.path + ': ' + href);
+      const targetHtml = fs.readFileSync(outputPath(targetPath), 'utf8');
+      if (!/\bid="home"/.test(targetHtml)) throw new Error('Missing #home destination for link from ' + record.path + ': ' + href);
     }
   }
   console.log('Pre-rendered and validated ' + indexable.length + ' indexable pages plus ' + (records.length - indexable.length) + ' redirect aliases.');

@@ -1,6 +1,11 @@
 (() => {
   'use strict';
 
+  const contactFlowScript = document.createElement('script');
+  contactFlowScript.src = '/assets/js/contact-flow.js';
+  contactFlowScript.async = true;
+  document.head.appendChild(contactFlowScript);
+
   const DATA = {
     pages: '/data/live-page-inventory.jsonl',
     slides: '/images/slideshow-manifest.json',
@@ -113,6 +118,10 @@
     return pageMap.has(candidate) ? candidate : langHome(lang);
   }
   function pageForAction(path, lang) {
+    if ((lang === 'es' || lang === 'fr') && (path === '/contact.html' || path === '/become-our-partner.html')) {
+      const localized = '/' + lang + path;
+      if (pageMap.has(localized)) return localized;
+    }
     const candidate = pageForLanguage(path, lang);
     if ((path === '/contact.html' || path === '/become-our-partner.html') &&
         candidate === langHome(lang) && pageMap.has(path)) return path;
@@ -288,7 +297,7 @@
       [t.projects, '/projects.html'],
       [t.news, '#news'],
       [t.contact, '/contact.html'],
-      [t.getInTouch, '/contact.html']
+      ...(lang === 'fa' ? [] : [[t.getInTouch, '/contact.html']])
     ];
     items.forEach(([label, path]) => {
       const a = el('a', label === t.getInTouch ? 'nav-cta' : '', label);
@@ -326,6 +335,8 @@
   function renderHero(record, path, lang) {
     const t = COPY[lang] || COPY.en;
     const hero = el('section', 'hero');
+    const pagePath = normalizePath(record.path || path || '/');
+    if (pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath)) hero.id = 'home';
     const grid = el('div', 'container hero-inner hero-grid');
     const copy = el('div', 'hero-copy');
     copy.appendChild(el('div', 'eyebrow', t.tagline));
@@ -557,6 +568,7 @@
     const image = document.createElement('img');
     image.src = '/images/service-icons/' + service.icon;
     image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
     image.loading = 'lazy';
     image.decoding = 'async';
     return image;
@@ -576,7 +588,7 @@
       card.href = linkTo(routeForService(service.slug, lang));
       const icon = el('span', 'service-icon');
       icon.appendChild(createServiceImage(service));
-      card.append(icon, el('h3', '', isLead ? t.importExportLabel : textFor(service, lang)));
+      card.append(icon, el('p', 'service-card-title', isLead ? t.importExportLabel : textFor(service, lang)));
       grid.appendChild(card);
     });
     layout.appendChild(grid);
@@ -1184,6 +1196,8 @@
     const form = document.createElement('form');
     form.className = 'form-grid';
     form.id = 'enquiry-form';
+    form.setAttribute('data-mailto-form', 'true');
+    form.setAttribute('data-mail-subject', 'NIAZ NET — ' + record.title);
     source.fields.forEach((field, index) => {
       const wrapper = el('div', 'form-field' + (field.tag === 'textarea' ? ' full' : ''));
       const labelText = field.label || field.name || 'Field';
@@ -1217,13 +1231,6 @@
     submit.type = 'submit';
     actions.appendChild(submit);
     form.appendChild(actions);
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const subject = 'NIAZ NET — ' + record.title;
-      const body = [...data.entries()].map(([key, value]) => key + ': ' + value).join('\n');
-      window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
     panel.appendChild(form);
     panel.appendChild(el('p', 'form-note', t.mailNote));
     container.appendChild(panel);

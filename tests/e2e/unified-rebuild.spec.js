@@ -33,7 +33,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   test('static pre-render output preserves 18 primary tiles, 3 VIP tiles and About market links', async () => {
     const root = path.resolve(__dirname, '../..');
     const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-    expect((homepage.match(/class="service-card/g) || []).length).toBe(18);
+    expect((homepage.match(/class="service-card(?: |")/g) || []).length).toBe(18);
     expect((homepage.match(/class="vip-service-link/g) || []).length).toBe(3);
     expect(homepage).toContain('BD / R&amp;D');
     for (const [file, marketPaths] of [
@@ -93,7 +93,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await page.goto('/rebuild/');
     const card = page.locator('.services-grid .service-card').nth(1);
     const icon = await card.locator('.service-icon').boundingBox();
-    const label = await card.locator('h3').boundingBox();
+    const label = await card.locator('.service-card-title').boundingBox();
     const tile = await card.boundingBox();
     expect(icon.width).toBeGreaterThanOrEqual(50);
     const groupCenter = (icon.x + label.x + label.width) / 2;
@@ -710,4 +710,235 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     expect(hoverGradient).toContain('linear-gradient');
   });
 
+});
+
+
+test('contact and partnership CTAs resolve to the localized intake form and Outlook compose', async ({ page, context }) => {
+  const cases = [
+    ['/contact.html', 'en', '/become-our-partner.html#enquiry-form'],
+    ['/tr/contact.html', 'tr', '/tr/become-our-partner.html#enquiry-form'],
+    ['/fa/contact.html', 'fa', '/fa/become-our-partner.html#enquiry-form'],
+    ['/es/contact.html', 'es', '/es/become-our-partner.html#enquiry-form'],
+    ['/fr/contact.html', 'fr', '/fr/become-our-partner.html#enquiry-form']
+  ];
+  for (const [url, language, partnerHref] of cases) {
+    await page.goto(url);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    const form = page.locator('form#enquiry-form');
+    await expect(form).toHaveAttribute('data-contact-flow', 'true');
+    await expect(form.locator('[data-open-outlook]')).toBeVisible();
+    const partnerLink = page.locator('a[href*="become-our-partner.html"]').first();
+    await expect(partnerLink).toHaveAttribute('href', partnerHref);
+    let outlookRequest = '';
+    await context.route('https://outlook.office.com/**', async route => {
+      outlookRequest = route.request().url();
+      await route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Outlook compose test</title>' });
+    });
+    await partnerLink.click();
+    await expect.poll(() => outlookRequest).toContain('outlook.office.com/mail/deeplink/compose');
+    await expect(page.locator('form#enquiry-form')).toBeVisible();
+    await context.unroute('https://outlook.office.com/**');
+  }
+});
+
+test('localized contact form submits through the website endpoint and exposes an Outlook fallback', async ({ page }) => {
+  const cases = [
+    ['/rebuild/?page=%2Fcontact.html', 'Business email', 'Request details'],
+    ['/rebuild/?page=%2Ftr%2Fcontact.html', 'İş e-postası', 'Talep ayrıntıları'],
+    ['/rebuild/?page=%2Ffa%2Fcontact.html', 'ایمیل کاری', 'شرح درخواست و جزئیات'],
+    ['/rebuild/?page=%2Fes%2Fcontact.html', 'Correo empresarial', 'Detalles de la solicitud'],
+    ['/rebuild/?page=%2Ffr%2Fcontact.html', 'E-mail professionnel', 'Détails de la demande']
+  ];
+  for (const [url, emailName, messageName] of cases) {
+    await page.goto(url);
+    const form = page.locator('form#enquiry-form');
+    await expect(form).toHaveAttribute('data-contact-flow', 'true');
+    await form.locator('input[type="text"]').first().fill('NIAZ NET QA');
+    await form.locator('input[type="email"]').fill('qa@example.com');
+    await form.locator('textarea').fill('Automated enquiry flow verification');
+    await expect(form.locator('[data-open-outlook]')).toBeVisible();
+    let requestBody;
+    await page.route('**/api/contact', async route => {
+      requestBody = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
+    });
+    await form.locator('button[type="submit"]').click();
+    await expect(form.locator('[data-contact-status]')).toContainText(/success|موفقیت|başarıyla|enviado|envoyée/i);
+    expect(requestBody.fields[emailName]).toBe('qa@example.com');
+    expect(requestBody.fields[messageName]).toBe('Automated enquiry flow verification');
+    await page.unroute('**/api/contact');
+  }
+});
+
+test('contact API validates all five language field sets without attempting real email delivery', async () => {
+  const handler = require('../../api/contact');
+  const original = {
+    tenant: process.env.MS_GRAPH_TENANT_ID,
+    client: process.env.MS_GRAPH_CLIENT_ID,
+    secret: process.env.MS_GRAPH_CLIENT_SECRET
+  };
+  delete process.env.MS_GRAPH_TENANT_ID;
+  delete process.env.MS_GRAPH_CLIENT_ID;
+  delete process.env.MS_GRAPH_CLIENT_SECRET;
+  const cases = [
+    { 'Full name': 'QA User', 'Business email': 'qa@example.com', 'Request details': 'Test request' },
+    { 'Ad Soyad': 'QA User', 'İş e-postası': 'qa@example.com', 'Talep ayrıntıları': 'Test request' },
+    { 'نام و نام خانوادگی': 'QA User', 'ایمیل کاری': 'qa@example.com', 'شرح درخواست': 'Test request' },
+    { 'Nombre completo': 'QA User', 'Correo empresarial': 'qa@example.com', 'Detalles de la solicitud': 'Test request' },
+    { 'Nom complet': 'QA User', 'E-mail professionnel': 'qa@example.com', 'Détails de la demande': 'Test request' },
+    { 'Full name': 'QA User', 'Business email': 'qa@example.com', 'Partnership proposal': 'Test proposal' },
+    { 'Ad Soyad': 'QA User', 'İş e-postası': 'qa@example.com', 'İş birliği önerisi': 'Test proposal' },
+    { 'نام و نام خانوادگی': 'QA User', 'ایمیل کاری': 'qa@example.com', 'پیشنهاد همکاری': 'Test proposal' },
+    { 'Nombre completo': 'QA User', 'Correo empresarial': 'qa@example.com', 'Propuesta de colaboración': 'Test proposal' },
+    { 'Nom complet': 'QA User', 'E-mail professionnel': 'qa@example.com', 'Proposition de partenariat': 'Test proposal' }
+  ];
+  try {
+    for (const fields of cases) {
+      let status = 0, body = {};
+      const response = {
+        status(code) { status = code; return this; },
+        setHeader() {},
+        json(value) { body = value; return this; }
+      };
+      await handler({ method: 'POST', headers: { origin: 'https://www.niaznet.net' }, body: { fields } }, response);
+      expect(status).toBe(503);
+      expect(body.code).toBe('email_service_not_configured');
+    }
+  } finally {
+    if (original.tenant !== undefined) process.env.MS_GRAPH_TENANT_ID = original.tenant;
+    if (original.client !== undefined) process.env.MS_GRAPH_CLIENT_ID = original.client;
+    if (original.secret !== undefined) process.env.MS_GRAPH_CLIENT_SECRET = original.secret;
+  }
+});
+
+
+test('all indexable pages have unique concise SEO titles and descriptions', () => {
+  const root = path.resolve(__dirname, '../..');
+  const inventory = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
+    .filter(record => !record.redirectTo);
+  const titles = [];
+  const descriptions = [];
+  for (const record of inventory) {
+    const file = record.path === '/' ? 'index.html' :
+      record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    const decodeHtml = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    const title = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '');
+    const description = decodeHtml(html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/i)?.[1]?.trim() || '');
+    expect(title, record.path + ' title').toBeTruthy();
+    expect(description, record.path + ' description').toBeTruthy();
+    expect(title.length, record.path + ' title length').toBeLessThanOrEqual(60);
+    expect(description.length, record.path + ' description length').toBeLessThanOrEqual(160);
+    titles.push(title);
+    descriptions.push(description);
+  }
+  expect(new Set(titles).size).toBe(titles.length);
+  expect(new Set(descriptions).size).toBe(descriptions.length);
+});
+
+test('all pre-rendered pages have one h1 and no skipped heading levels', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+  const failures = [];
+  for (const record of records) {
+    const file = record.path === '/' ? 'index.html' :
+      record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    const audit = await page.evaluate(source => {
+      const doc = new DOMParser().parseFromString(source, 'text/html');
+      const headings = [...doc.querySelectorAll('h1,h2,h3,h4')]
+        .map(node => ({ level: Number(node.tagName.slice(1)), text: node.textContent.replace(/\s+/g, ' ').trim() }))
+        .filter(item => item.text);
+      const h1Count = headings.filter(item => item.level === 1).length;
+      const skipped = [];
+      if (headings.length && headings[0].level !== 1) skipped.push('outline does not start with h1');
+      for (let i = 1; i < headings.length; i++) {
+        if (headings[i].level > headings[i - 1].level + 1) skipped.push('h' + headings[i - 1].level + ' to h' + headings[i].level + ': ' + headings[i].text);
+      }
+      const seen = new Set();
+      const duplicates = [];
+      for (const item of headings) {
+        const key = item.text.toLowerCase();
+        if (seen.has(key)) duplicates.push(item.text);
+        else seen.add(key);
+      }
+      return { h1Count, skipped, duplicates };
+    }, html);
+    if (audit.h1Count !== 1 || audit.skipped.length || audit.duplicates.length) failures.push({ path: record.path, ...audit });
+  }
+  expect(failures).toEqual([]);
+});
+
+test('legacy Persian FCM/CMO URLs use exact HTTP 301 redirects', async () => {
+  const root = path.resolve(__dirname, '../..');
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  const sources = ['/fa/fcm-cmo-fa-1.html','/fa/fcm-cmo-fa-2.html','/fa/fcm-cmo-fa-3.html'];
+  const redirects = config.redirects.filter(rule => sources.includes(rule.source));
+  expect(redirects).toHaveLength(3);
+  expect(config.redirects).toHaveLength(9);
+  for (const source of sources) {
+    expect(redirects.find(rule => rule.source === source)).toEqual({
+      source, destination: '/fa/contract-manufacturing.html', statusCode: 301
+    });
+  }
+});
+
+test('Persian navigation contains one contact action while EN and TR remain unchanged', async ({ page }) => {
+  for (const [path, language, expectedCount, contactLabel] of [
+    ['/rebuild/?page=%2Ffa%2F','fa',7,'تماس با ما'],
+    ['/rebuild/?page=%2F','en',8,'Contact'],
+    ['/rebuild/?page=%2Ftr%2F','tr',8,'İletişim']
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
+    await expect(page.locator('.main-nav a')).toHaveCount(expectedCount);
+    await expect(page.locator('.main-nav a').filter({ hasText: contactLabel })).toHaveCount(1);
+  }
+  const root = path.resolve(__dirname, '../..');
+  const staticFa = fs.readFileSync(path.join(root, 'fa/index.html'), 'utf8');
+  const staticNav = staticFa.match(/<nav class="nav-links main-nav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
+  expect((staticNav.match(/<a\b/g) || []).length).toBe(7);
+  expect(staticNav).toContain('class="nav-cta"');
+});
+
+test('Sports Nutrition content is localized and retains four reserved brand slots', async ({ page }) => {
+  const cases = [
+    ['/sports-nutrition.html', ['Access to Leading European & US Sports Nutrition Brands','Bulk Whey Protein Supply at Competitive Prices','Authentic German Creapure® Creatine for the Iranian Market','International Athlete Endorsements & Sports Marketing']],
+    ['/tr/sports-nutrition.html', ["Avrupa ve ABD'nin Önde Gelen Sporcu Beslenmesi Markalarına Erişim",'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki','İran Pazarı İçin Orijinal Alman Creapure® Kreatin','Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması']],
+    ['/fa/sports-nutrition.html', ['دسترسی به برندهای معتبر تغذیه ورزشی اروپا و آمریکا','تأمین عمده پروتئین وی با قیمت رقابتی','تأمین کراتین اصل Creapure® آلمان برای بازار ایران','قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی']]
+  ];
+  for (const [route, headings] of cases) {
+    await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+    const article = page.locator('.content-panel');
+    for (const heading of headings) await expect(article.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.locator('.sports-brand-placeholder')).toHaveCount(4);
+  }
+});
+
+
+test('contact API rejects unsupported methods and silently handles the honeypot', async () => {
+  const handler = require('../../api/contact');
+  const invoke = async request => {
+    let status = 0, body = {};
+    const response = {
+      status(code) { status = code; return this; },
+      setHeader() {},
+      json(value) { body = value; return this; }
+    };
+    await handler(request, response);
+    return { status, body };
+  };
+  const method = await invoke({ method: 'GET', headers: {} });
+  expect(method.status).toBe(405);
+  expect(method.body.code).toBe('method_not_allowed');
+  const spam = await invoke({
+    method: 'POST',
+    headers: { origin: 'https://www.niaznet.net' },
+    body: { website_url: 'automated spam', fields: {} }
+  });
+  expect(spam.status).toBe(200);
+  expect(spam.body.success).toBe(true);
 });

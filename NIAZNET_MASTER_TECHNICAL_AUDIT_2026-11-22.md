@@ -1,7 +1,7 @@
 # NIAZ NET — Master Technical Audit & Repair Checklist
-Last updated: 2026-11-22
+Last updated: 2026-11-30
 Repository: alirezaabdolrahimi-a11y/my-website
-Working branch: fix/sitewide-rebuild-2026-11-21
+Working branch: work/niaznet-completion-2026-11-30
 Backup baseline commit: 3ac6b2823158e8fd4ad605f28f867cd1e3796bd3
 Latest repair commit: b89f6d8ba0cfe8edcbc9e9615a5c56e64d128b95
 Production/main: untouched; no merge or production deployment without separate approval.
@@ -269,3 +269,19 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 146. [~] Owner request (2026-11-28): restore the homepage Services panel to exactly 18 primary navy/gold oval service tiles, with Import / Export as the lead tile, plus 3 separate VIP tiles. Rename the English Business Development tile to “BD / R&D”. Move the International Markets, South Africa Market and Kenya Market entry points from the homepage grid to About Us in EN/TR/FA, while preserving all three market-detail routes and their content. Retain the other non-homepage service-detail routes, existing order, button treatments, localized routing, forms, API catalogue, slideshows and all visual assets. Keep the ordered service data in one source and make static pre-rendering and hydration render the same 18+3 structure. Browser QA and release verification remain open until the updated CI and Production checks complete.
 
+147. [~] Remove the duplicate Persian homepage navigation action: keep the existing «تماس با ما» item and omit only the redundant second contact CTA for Persian (`getInTouch`). Preserve the English and Turkish navigation items and all link destinations. Add a focused Playwright regression assertion for the Persian menu; await CI/browser execution before closing this item.
+148. [~] Consolidate all legacy and unified-renderer contact forms behind one shared client-side flow (assets/js/contact-flow.js). Remove duplicated mailto submit handlers from site-shell.js and rebuild/site.js; make every Contact/Partner CTA route to the relevant localized enquiry form and open an Outlook Web compose window on the same user click. Provide a separate Outlook fallback button on each form and submit the same form fields to /api/contact. Playwright coverage added for EN/FA/TR/ES/FR; keep open until CI passes and every CTA family is verified.
+
+149. [~] Add localized Spanish and French Contact and Become Our Partner pages with localized form labels, required fields, page metadata and reciprocal language routing. Inventory now contains 106 records (103 indexable and 3 redirects); browser and SEO checks remain open.
+
+150. [~] Add server-side Microsoft Graph delivery in api/contact.js, with validation, origin checks, honeypot handling, reply-to address and explicit failure responses. The endpoint intentionally contains no credentials. Real delivery remains blocked until the Microsoft Entra application has Graph application Mail.Send permission/admin consent and Vercel environment variables MS_GRAPH_TENANT_ID, MS_GRAPH_CLIENT_ID, MS_GRAPH_CLIENT_SECRET (optional MS_GRAPH_SENDER) are configured. Do not claim live sending before a real end-to-end email test.
+
+151. [~] Integrate technical SEO remediation: regenerate the sitemap for 103 indexable pages; preserve x-default alternates; emit Organization/WebSite JSON-LD; preserve the #home target in static and hydrated homepages; add unique title/description and heading-structure regression tests. Keep open until the complete prerender and browser workflows pass.
+
+152. [~] Add three exact HTTP 301 redirects from the legacy Persian FCM/CMO URLs to the shared Persian Contract Manufacturing page. Keep open until the redirect tests and Vercel configuration checks pass.
+
+153. [~] Integrate the approved Sports Nutrition content update across EN/TR/FA, including updated headings, whey protein and Creapure positioning, Persian translation runtime, and four reserved brand-logo placeholders. Keep open until the content and responsive browser tests pass.
+
+154. [~] Add image alternative-text checks for all pre-rendered and hydrated pages. Decorative icons use empty alt text and aria-hidden=true; meaningful project images use descriptive alt text. Keep open until the full 103-page browser audit passes.
+
+155. [~] Align static and hydrated service tiles on the same service-card-title semantic styling hook, preserving the approved navy/gold visual design and 18 primary + 3 VIP structure. Keep open until the full browser and desktop/tablet/mobile screenshot comparisons pass.

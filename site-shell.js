@@ -30,22 +30,6 @@
     document.body.appendChild(whatsappLink);
   }
 
-  document.querySelectorAll('form[data-mailto-form]').forEach(function (form) {
-    if (form.dataset.mailtoBound === 'true') return;
-    form.dataset.mailtoBound = 'true';
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      var lines = [];
-      new FormData(form).forEach(function (value, key) {
-        lines.push(key + ': ' + String(value));
-      });
-      var subject = form.getAttribute('data-mail-subject') || 'NIAZ NET Business Enquiry';
-      var body = lines.join('\n');
-      window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-  });
-
   // One shared contact destination and one single enquiry form across the site.
   var currentLocale = (document.documentElement.lang || 'en').toLowerCase();
   var localeMatch = (window.location.pathname || '/').match(/^\/(tr|es|fr|fa)(?:\/|$)/i);
@@ -85,7 +69,7 @@
     var section = document.createElement('section');
     section.className = 'container section niaz-contact-hub';
     section.id = 'niaz-contact-hub';
-    section.innerHTML = '<div class="page-panel"><h2>' + t[0] + '</h2><form id="niazContactHubForm" class="niaz-inquiry-form"><div class="niaz-form-grid">' +
+    section.innerHTML = '<div class="page-panel"><h2>' + t[0] + '</h2><form id="niazContactHubForm" class="niaz-inquiry-form" data-mailto-form data-mail-subject="NIAZ NET Business Enquiry"><div class="niaz-form-grid">' +
       '<label class="niaz-form-field">' + t[1] + '<input name="' + t[1].replace(' *','') + '" autocomplete="name" required></label>' +
       '<label class="niaz-form-field">' + t[2] + '<input name="' + t[2] + '" autocomplete="organization"></label>' +
       '<label class="niaz-form-field">' + t[3] + '<input name="' + t[3] + '"></label>' +
@@ -100,15 +84,7 @@
       section.hidden = !showContactHub;
       if (showContactHub) window.requestAnimationFrame(function () { section.scrollIntoView({ block: 'start' }); });
     }
-    var centralForm = section.querySelector('#niazContactHubForm');
-    centralForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!centralForm.reportValidity()) return;
-      var body = [];
-      new FormData(centralForm).forEach(function (value, key) { body.push(key + ': ' + String(value)); });
-      var subject = locale === 'fa' ? 'درخواست تجاری - نیازنت' : locale === 'tr' ? 'NIAZ NET Ticari Talep' : locale === 'es' ? 'Consulta comercial - NIAZ NET' : locale === 'fr' ? 'Demande commerciale - NIAZ NET' : 'NIAZ NET Business Enquiry';
-      window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.join('\n'));
-    });
+
   }
 
   function routeContactLinks(root) {
@@ -146,6 +122,11 @@
     });
     contactObserver.observe(document.body, { childList: true, subtree: true });
   }
+
+  var contactFlowScript = document.createElement('script');
+  contactFlowScript.src = '/assets/js/contact-flow.js';
+  contactFlowScript.async = true;
+  document.head.appendChild(contactFlowScript);
 
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
