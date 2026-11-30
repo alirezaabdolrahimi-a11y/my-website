@@ -893,6 +893,57 @@ test('all indexable pages have unique concise SEO titles and descriptions', () =
   expect(new Set(descriptions).size).toBe(descriptions.length);
 });
 
+test('sitemap, canonical URLs, x-default alternates and structured data match all indexable pages', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const site = 'https://www.niaznet.net';
+  const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line))
+    .filter(record => !record.redirectTo);
+  const rawCanonicals = records.map(record => record.canonical || site + record.path);
+  const canonicalCounts = new Map();
+  rawCanonicals.forEach(value => canonicalCounts.set(value, (canonicalCounts.get(value) || 0) + 1));
+  const canonicalFor = record => {
+    const value = record.canonical || site + record.path;
+    return canonicalCounts.get(value) > 1 ? site + record.path : value;
+  };
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const entries = sitemap.split('<url>').slice(1).map(part => part.split('</url>')[0]);
+  const sitemapLocs = entries.map(entry => entry.split('<loc>')[1]?.split('</loc>')[0]).filter(Boolean);
+  expect(sitemapLocs).toHaveLength(records.length);
+  expect(new Set(sitemapLocs).size).toBe(records.length);
+  expect(new Set(sitemapLocs)).toEqual(new Set(records.map(canonicalFor)));
+  const sitemapByUrl = new Map(entries.map(entry => [entry.split('<loc>')[1]?.split('</loc>')[0], entry]));
+  const familyKey = record => record.path === '/' || record.path.endsWith('/')
+    ? '/' : '/' + record.path.split('/').pop();
+  const englishFamilies = new Set(records.filter(record => record.lang === 'en').map(familyKey));
+
+  for (const record of records) {
+    const relativePath = record.path === '/' ? 'index.html' :
+      record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
+    const html = fs.readFileSync(path.join(root, relativePath), 'utf8');
+    const metadata = await page.evaluate(source => {
+      const doc = new DOMParser().parseFromString(source, 'text/html');
+      const script = doc.querySelector('script[type="application/ld+json"]');
+      const graph = script ? JSON.parse(script.textContent)['@graph'] || [] : [];
+      return {
+        canonical: doc.querySelector('link[rel="canonical"]')?.href || '',
+        alternates: [...doc.querySelectorAll('link[rel="alternate"]')].map(node => node.getAttribute('hreflang')),
+        types: graph.map(node => node['@type']),
+        homeCount: doc.querySelectorAll('#home').length
+      };
+    }, html);
+    const canonical = canonicalFor(record);
+    const hasEnglish = englishFamilies.has(familyKey(record));
+    const isHome = record.path === '/' || ['/fa/','/tr/','/es/','/fr/'].includes(record.path);
+    expect(metadata.canonical, record.path + ' canonical').toBe(canonical);
+    expect(metadata.alternates.includes('x-default'), record.path + ' HTML x-default').toBe(hasEnglish);
+    expect(sitemapByUrl.get(canonical)?.includes('hreflang="x-default"') || false, record.path + ' sitemap x-default').toBe(hasEnglish);
+    expect(metadata.types, record.path + ' Organization JSON-LD').toContain('Organization');
+    expect(metadata.types.includes('WebSite'), record.path + ' WebSite JSON-LD').toBe(isHome);
+    expect(metadata.homeCount, record.path + ' homepage anchor').toBe(isHome ? 1 : 0);
+  }
+});
+
 test('all pre-rendered pages have one h1 and no skipped heading levels', async ({ page }) => {
   const root = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
