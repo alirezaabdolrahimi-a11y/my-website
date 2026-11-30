@@ -498,6 +498,12 @@
     let brandTitleIndex = -1;
     if (isSportsPage && tableIndex >= 0) {
       for (let i = tableIndex + 1; i < blocks.length; i++) if (blocks[i].type === 'h2') brandTitleIndex = i;
+    } else if (isInfantPage) {
+      brandTitleIndex = blocks.findIndex((block, index) =>
+        block.type === 'h2' &&
+        /selected brands|seçilmiş markalar|برندهای منتخب/i.test(block.text || '') &&
+        blocks[index + 1]?.type === 'p'
+      );
     }
     let skippedH1 = false, skippedP = false, list = [];
     const flushList = () => {
@@ -511,7 +517,7 @@
       if (block.type === 'h1' && !skippedH1) { skippedH1 = true; return; }
       if (block.type === 'p' && !skippedP) { skippedP = true; return; }
       if (isSportsPage && pricingTitleIndex >= 0 && index >= pricingTitleIndex && index <= tableIndex) return;
-      if (isSportsPage && brandTitleIndex >= 0 && index >= brandTitleIndex && index <= brandTitleIndex + 1) return;
+      if ((isSportsPage || isInfantPage) && brandTitleIndex >= 0 && index >= brandTitleIndex && index <= brandTitleIndex + 1) return;
       if (block.type === 'li') { list.push(block.text); return; }
       flushList();
       if (block.type === 'h2') panel.appendChild(el('h2', '', block.text));
@@ -547,18 +553,24 @@
       const brandSection = el('section', 'service-content niaz-brand-network');
       const brandPanel = el('div', 'panel');
       const sportsCopy = sportsPageCopy(lang);
-      const heading = isSportsPage ? sportsCopy.brandTitle : 'Selected Brands, Technology & Supply Experience';
+      const infantCopy = {
+        en: { label: 'BRAND / PROJECT ', pending: 'To be added' },
+        tr: { label: 'MARKA / PROJE ', pending: 'Eklenecek' },
+        fa: { label: 'برند / پروژه ', pending: 'پس از تأیید' }
+      };
+      const infantLabels = infantCopy[lang] || infantCopy.en;
+      const heading = isSportsPage ? sportsCopy.brandTitle : (blocks[brandTitleIndex]?.text || 'Selected Brands, Technology & Supply Experience');
       const intro = isSportsPage
         ? sportsCopy.brandIntro
-        : 'Four spaces are reserved for infant-nutrition brands or selected project references. Logos or approved references will be added after the brands and projects are confirmed.';
+        : (blocks[brandTitleIndex + 1]?.text || 'Four spaces are reserved for infant-nutrition brands or selected project references. Logos or approved references will be added after the brands and projects are confirmed.');
       brandPanel.appendChild(el('h2', '', heading));
       brandPanel.appendChild(el('p', '', intro));
       const brandGrid = el('div', 'sports-brand-grid' + (isInfantPage ? ' infant-brand-grid' : ''));
       brandGrid.setAttribute('aria-label', heading);
       for (let i = 1; i <= 4; i++) {
         const placeholder = el('div', 'sports-brand-placeholder');
-        const label = isSportsPage ? sportsCopy.brandLabel : 'BRAND / PROJECT ';
-        const pending = isSportsPage ? sportsCopy.pending : 'To be added';
+        const label = isSportsPage ? sportsCopy.brandLabel : infantLabels.label;
+        const pending = isSportsPage ? sportsCopy.pending : infantLabels.pending;
         placeholder.appendChild(el('span', '', label + String(i).padStart(2, '0') + '\n' + pending));
         brandGrid.appendChild(placeholder);
       }
