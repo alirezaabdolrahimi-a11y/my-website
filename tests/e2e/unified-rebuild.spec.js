@@ -630,6 +630,21 @@ test('API catalogue category filters update the count and empty state', async ({
     await expect(page.locator('.footer-contact')).not.toContainText('Contact NIAZ NET');
   });
 
+  test('Infant Formula renders one localized brand panel with four placeholders', async ({ page }) => {
+    const cases = [
+      ['/rebuild/?page=%2Finfant-formula.html', 'Selected Brands, Technology & Supply Experience', 'BRAND / PROJECT 01'],
+      ['/rebuild/?page=%2Ftr%2Finfant-formula.html', 'Seçilmiş Markalar, Teknoloji ve Tedarik Deneyimi', 'MARKA / PROJE 01'],
+      ['/rebuild/?page=%2Ffa%2Finfant-formula.html', 'برندهای منتخب، فناوری و تجربه تأمین', 'برند / پروژه 01']
+    ];
+    for (const [url, heading, placeholder] of cases) {
+      await page.goto(url);
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toHaveCount(1);
+      await expect(page.locator('.content-panel').getByRole('heading', { name: heading, exact: true })).toHaveCount(0);
+      await expect(page.locator('.infant-brand-grid .sports-brand-placeholder')).toHaveCount(4);
+      await expect(page.locator('.infant-brand-grid .sports-brand-placeholder').first()).toContainText(placeholder);
+    }
+  });
+
   test('Persian API catalogue and translated service pages are present', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Ffa%2Fapi-supply.html');
     await expect(page.locator('.api-count')).toContainText('239 / 239');
