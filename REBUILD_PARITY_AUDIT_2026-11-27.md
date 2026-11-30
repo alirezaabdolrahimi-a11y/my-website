@@ -53,10 +53,11 @@ No Vercel settings or secrets have been changed. Until that configuration is sep
 
 ## Browser and visual verification status
 
-Latest GitHub Actions Playwright run `46389316233` completed its browser test step successfully with **71/71 tests passed**. It verifies:
+Latest GitHub Actions Playwright run `46390184014` completed its browser test step successfully with **72/72 tests passed**. It verifies:
 - All 103 indexable routes and the five-language Contact/Partner forms.
 - Contact/partner CTAs route to localized forms without opening Outlook; the separate Outlook fallback uses the same entered fields.
 - Persian-only duplicate navigation removal while EN/TR remain unchanged.
+- Mobile navigation open/close behavior and localized accessible labels in EN/FA/TR/ES/FR.
 - Sports Nutrition content, localization and four reserved brand placeholders.
 - SEO title/description uniqueness and length, sitemap/canonical/hreflang/x-default coverage, structured data and heading hierarchy.
 - Static and hydrated image alternative text across all 103 routes.

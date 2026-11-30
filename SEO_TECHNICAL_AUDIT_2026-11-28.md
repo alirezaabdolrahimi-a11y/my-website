@@ -3,7 +3,7 @@
 **Audit baseline:** 2026-11-28  
 **Remediation branch:** `work/niaznet-completion-2026-11-30`  
 **Repository:** `alirezaabdolrahimi-a11y/my-website`  
-**Status:** Branch remediation and automated verification passed. Latest Playwright run `46389316233` completed with 71/71 tests passed. This is branch-only evidence and does not imply Production deployment.
+**Status:** Branch remediation and automated verification passed. Latest Playwright run `46390184014` completed with 72/72 tests passed. This is branch-only evidence and does not imply Production deployment.
 
 ## Current inventory on the remediation branch
 
@@ -22,7 +22,7 @@
 
 **Branch remediation:** The sitemap has been regenerated from the expanded inventory and now contains 103 URL entries. Redirect aliases are excluded. The sitemap includes language alternates and an `x-default` entry wherever an English counterpart exists.
 
-**Verification:** Passed in Playwright run `46389316233`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
+**Verification:** Passed in Playwright run `46390184014`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
 
 ### 2. x-default and reciprocal language alternates
 
@@ -30,7 +30,7 @@
 
 **Branch remediation:** The generator now emits `x-default` for page groups with an English version. The new Spanish and French contact/partner pages participate in their respective alternate groups.
 
-**Verification:** Passed in Playwright run `46389316233`: generated page and sitemap language alternates, including x-default and the five-language Contact/Partner groups, are checked.
+**Verification:** Passed in Playwright run `46390184014`: generated page and sitemap language alternates, including x-default and the five-language Contact/Partner groups, are checked.
 
 ### 3. Structured data
 
@@ -46,19 +46,19 @@
 
 **Branch remediation:** Both the prerendered hero and the hydrated renderer now assign `id="home"` to the five localized homepage routes.
 
-**Verification:** Passed in Playwright run `46389316233`: static and hydrated homepages preserve the #home target; non-homepage routes do not receive the homepage target.
+**Verification:** Passed in Playwright run `46390184014`: static and hydrated homepages preserve the #home target; non-homepage routes do not receive the homepage target.
 
 ### 5. Metadata uniqueness and length
 
 **Branch remediation:** SEO titles and descriptions have been merged into the page inventory and checked for uniqueness and length across all 103 indexable records. A Playwright regression test now checks the generated HTML rather than trusting the source inventory alone.
 
-**Verification:** Passed in Playwright run `46389316233`: generated HTML metadata is unique across 103 indexable pages, with title and description length constraints checked.
+**Verification:** Passed in Playwright run `46390184014`: generated HTML metadata is unique across 103 indexable pages, with title and description length constraints checked.
 
 ### 6. Service tile semantics and image accessibility
 
 **Branch remediation:** Service tile labels use the shared `.service-card-title` style hook in both static and hydrated rendering. Decorative service icons have empty alt text and are hidden from assistive technology. Image-alt regression tests have been added.
 
-**Verification:** Passed in Playwright run `46389316233`: pre-rendered and hydrated image alt attributes were checked across all 103 indexable routes; no missing alt attributes remain.
+**Verification:** Passed in Playwright run `46390184014`: pre-rendered and hydrated image alt attributes were checked across all 103 indexable routes; no missing alt attributes remain.
 
 ## Responsive and visual checks
 

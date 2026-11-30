@@ -1,9 +1,9 @@
 # NIAZ NET — Master Technical Audit & Repair Checklist
-Last updated: 2026-11-30 (QA evidence refreshed after commit b13e70c4)
+Last updated: 2026-11-30 (QA evidence refreshed after commit 7ab273a)
 Repository: alirezaabdolrahimi-a11y/my-website
 Working branch: work/niaznet-completion-2026-11-30
 Backup baseline commit: 3ac6b2823158e8fd4ad605f28f867cd1e3796bd3
-Latest repair commit: b13e70c4eeb05794048913a933a23b64495f0e83
+Latest repair commit: 7ab273afd3033a218ef99958a56cb1bcd8455173
 Production/main: untouched; no merge or production deployment without separate approval.
 
 ## Operating rule
@@ -34,7 +34,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 20. [x] Audited `fa-translation-runtime.js` (330 KB / 2,250 lines): translation covers body text nodes, placeholders, ARIA labels, mail-form field names, document title, meta description, localized links and dynamic FCM/CMO downloads/content. Runtime and loader guards prevent duplicate ownership. Fixed duplicate style insertion with `fa-translation-runtime-style` ID guard; changed full-body MutationObserver retranslation from per-frame scheduling to a 120 ms debounced callback that ignores script/style/link/SVG-only additions; set the dynamically inserted runtime script to `async=false` to preserve predictable dynamic-script execution order. Text/attribute mutations are not observed, preventing a self-trigger loop.
 21. [~] Extracted the exact existing slideshow-standard, global button, WhatsApp, form, API-table, sports-brand, About/project and contact-visibility rules from `site-shell.js` into `assets/css/site-shell-enhancements.css` (15,049 characters). The shell now loads one cacheable stylesheet instead of constructing two large inline style elements plus the contact visibility style. Extracted CSS brace counts match; no declarations, selectors, values or asset references were intentionally rewritten. Updated `tools/normalize-slides.py` to validate the mandatory slideshow overrides in the extracted stylesheet rather than only inside `site-shell.js`. Actual computed-style/browser comparison remains part of #23, so visual equivalence is not yet claimed.
 22. [x] Reviewed representative EN/TR homepage, contact and about pages: each contains exactly one server-rendered `<header>`, one `<main>`, one `<footer>`, one canonical URL and one `site-shell.js` reference. `site-shell.js` does not create or clone Header/Footer; it only rewrites the legacy newsletter footer column into a contact CTA. Retained static semantic markup and canonical/hreflang metadata; no client-side Header/Footer replacement introduced.
-23. [~] Static and browser interaction checks now verify contact CTA routing, language switching, WhatsApp uniqueness, slideshow behavior and form flows. The latest Playwright run passes 71/71 tests. A dedicated real mobile-menu open/close interaction test is still absent, so this item remains partial.
+23. [x] Added and passed a focused mobile navigation regression in EN/FA/TR/ES/FR: the menu opens/closes, `aria-expanded` stays synchronized, and the accessible open/close labels are localized. Verified in Playwright run 46390184014 (72/72 passed).
 
 ## CSS and visual regression
 24. [x] Compare CSS overlap against actual page stylesheet loading. `service-page-shared.css` and `service-tile-system.css` are co-loaded on 54 pages; 20 selectors overlap and static comparison found 100 same-context property conflicts. The latter is a deliberate hard-override layer using `!important`; visual validation is required before cleanup.
@@ -52,21 +52,21 @@ This is the single numbered master list. Every newly discovered issue must be ap
 34. [x] Confirm Sports Nutrition EN/TR each retain four empty logo placeholders.
 35. [x] Confirm Infant Formula EN/TR dynamically receive four existing slideshow images, each 1944x809.
 36. [x] Confirm Infant Formula EN/TR each retain four empty brand/project placeholders.
-37. [x] Browser-tested slideshow order and loading across all ten manifest families; dot counts and order match the manifest, dots are keyboard-operable, touch swipe advances one slide, reduced-motion disables autoplay, and a missing image shows its accessible fallback without blocking the next slide. Verified in Playwright run 46388363707 (71/71 passed).
+37. [x] Browser-tested slideshow order and loading across all ten manifest families; dot counts and order match the manifest, dots are keyboard-operable, touch swipe advances one slide, reduced-motion disables autoplay, and a missing image shows its accessible fallback without blocking the next slide. Verified in Playwright run 46390184014 (72/72 passed).
 38. [x] Preserve all existing slideshow artwork and order except the explicitly restored homepage slide 09 and the specifically requested Vitacosmetic replacement in the offline Cosmoderma build; all other source artwork remains unchanged.
 
 ## API catalogue
 39. [x] Confirm EN API table has 239 unique rows.
 40. [x] Confirm TR API table has the same 239 unique product names as EN.
 41. [x] Unify ES/FR data: api-catalog.json now has the canonical 239 EN/TR records; localized-homepage.js consumes this single source and builds all seven category filters with ES/FR labels.
-42. [x] Browser-tested the canonical 239-row API catalogue: search, all seven category filters, A–Z/Z–A/category sorting, result counts, empty state, 20-row scroll window and mobile control visibility. Verified in Playwright run 46388363707 (71/71 passed).
+42. [x] Browser-tested the canonical 239-row API catalogue: search, all seven category filters, A–Z/Z–A/category sorting, result counts, empty state, 20-row scroll window and mobile control visibility. Verified in Playwright run 46390184014 (72/72 passed).
 
 ## Forms, downloads and locale
 43. [x] Confirm 15 FCM/CMO RTF files exist (3 form types × EN/FA/TR/ES/FR).
 44. [x] Validate RTF headers, balanced braces and info@niaznet.net address in all 15.
 45. [x] Confirm FCM/CMO EN/TR download cards and required data attributes.
 46. [~] Browser-tested dynamic fields for solid/liquid/sterile forms, EN/FA/TR locale switching, editable HTML download, print invocation and required-field validation. Source review confirms successful submission constructs a mailto addressed to info@niaznet.net; automated CI does not launch a user's external mail application or prove receipt.
-47. [x] Browser-tested Contact and Become Our Partner forms and CTA routing in EN/FA/TR/ES/FR, including the Persian query route, website endpoint success/failure states and the explicit Outlook fallback. The CTA now navigates to the form without opening Outlook prematurely. Verified in Playwright run 46388363707 (71/71 passed).
+47. [x] Browser-tested Contact and Become Our Partner forms and CTA routing in EN/FA/TR/ES/FR, including the Persian query route, website endpoint success/failure states and the explicit Outlook fallback. The CTA now navigates to the form without opening Outlook prematurely. Verified in Playwright run 46390184014 (72/72 passed).
 48. [x] Audited the Contact, Become Partner, Get in Touch, Discuss and email-enquiry routes across all 69 shared-shell pages. Existing `contact.html` and `become-our-partner.html` destinations are redirected by `routeContactLinks()` to the correct locale-specific homepage contact hub; direct mailto actions retain `info@niaznet.net` (or the approved partner inquiry sender) and the shared dynamic-link observer applies the same routing to subsequently inserted links. Dedicated EN/TR forms and the EN/FA/TR/ES/FR homepage contact hub retain their localized field labels and mailto destination. Real form submission/click confirmation remains under #46/#47/#53.
 49. [x] Completed the source-level EN/FA/TR locale-routing and translation-coverage audit: language-switcher targets, route-priority handling, WhatsApp accessible labels, slideshow labels/content, API catalogue language, service-grid links, FCM/CMO form/download locale, Persian dynamic text, placeholders and ARIA labels are all covered by the integrity checks. The Persian visible-text dictionary audit remains automated by #89; real browser interaction is still tracked separately under #46/#47/#53.
 50. [x] Audited ES/FR legacy homepage/service routes, labels and catalogue. Fixed About/Projects navigation to stay on the localized `/es/index.html` and `/fr/index.html` sections; preserved the ES/FR language-menu labels (`Idioma`/`Langue`); localized all 23 service names, service-card labels, VIP labels and Import/Export labels; verified service-detail query routes return to the correct localized homepage; and retained the single canonical 239-record API catalogue with ES/FR category labels. Legacy descriptive service paragraphs remain the original English copy; no separate ES/FR service-detail HTML pages are claimed.
@@ -74,7 +74,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 52. [x] Fix mixed-language Turkish service label: International İş Geliştirme → Uluslararası İş Geliştirme.
 
 ## Regression, QA and release
-53. [~] Real Chromium regression now runs in GitHub Actions: 71/71 tests passed, with full-page live/rebuild screenshots for 14 representative routes at desktop 1440px, tablet 820px and mobile 390px. Homepage screenshots are pixel-identical at all three sizes. Contact/partner form additions, the FCM questionnaire and approved Sports Nutrition content intentionally change page height/content; remaining route-by-route visual review and acceptance are still open.
+53. [~] Real Chromium regression now runs in GitHub Actions: 72/72 tests passed, with full-page live/rebuild screenshots for 14 representative routes at desktop 1440px, tablet 820px and mobile 390px. Homepage screenshots are pixel-identical at all three sizes. Contact/partner form additions, the FCM questionnaire and approved Sports Nutrition content intentionally change page height/content; remaining route-by-route visual review and acceptance are still open.
 54. [x] Re-run all prior static checks after every repair batch; the final local integrity, syntax, normalization, route, asset and ZIP checks passed. Browser-only checks remain explicitly open.
 55. [x] Keep this numbered checklist in sync with every new finding and repair; unresolved browser, visual and binary-commit items remain explicitly open.
 56. [x] Keep PR #67 draft/unmerged; no merge or publication approval has been assumed.
@@ -86,7 +86,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 61. [x] Deep-review the co-loaded `service-page-shared.css` + `service-tile-system.css` cascade and representative EN/TR route markup. Confirmed the 54-page load order (shared stylesheet first, tile override second; see #72). Compared matching selectors and media contexts: the conflicts are concentrated in the service-card grid, Import/Export lead card, VIP panel/links and responsive layout. Sampled EN/TR detail pages (`import-export`, `business-development`, `market-entry`) contain none of the `.services-layout`, `.services-grid`, `.vip-services`, `.vip-service-list` or `.service-card` elements, so those grid-specific conflicts are not active on those detail pages; the conflicts matter only where the matching service-grid markup is rendered. The later tile layer deliberately fixes the 5 cm × 2 cm service tiles, card/icon treatment, Import/Export lead-card geometry and VIP layout; its 761–900 px two-column tablet layout changes to one column at 760 px and below, while narrow screens use centered auto-fit tiles. The overrides are explicit and use `!important`; no demonstrably dead declaration can be safely removed from source-only evidence. No CSS was changed. Browser visual confirmation remains open under #62/#27/#28.
 
-62. [x] Browser testing is now running in the GitHub Actions Chromium environment rather than the blocked local runtime. The latest Playwright run 46388363707 completed successfully with 71/71 tests, and screenshot artifacts were uploaded for review.
+62. [x] Browser testing is now running in the GitHub Actions Chromium environment rather than the blocked local runtime. The latest Playwright run 46390184014 completed successfully with 72/72 tests, and screenshot artifacts were uploaded for review.
 
 63. [x] Correct the API filter initialization order introduced during catalogue unification: bind the `filter` DOM element before assigning its dynamically generated options. Verified by source-order assertion and `node --check`; browser interaction remains open.
 
@@ -126,7 +126,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 
 80. [x] Created the final standalone Vitacosmetic slide for the third image in the three-slide Cosmoderma portfolio sequence (overall slide 05 of the eight-image page). Final PNG is exactly 1944×809, with no crop or stretch; SHA-256 `a6f5c13b80c7033c29e280d6f98a30480f253c387573cef976eeb4d54cd8942e`. The normalized offline build replaces only slide 05 in EN/TR, preserves the eight-slide count and matching order, and validates 27 exact-size slide assets.
-81. [~] The Vitacosmetic slide and its EN/TR slide-05 references are complete in the new offline normalized package, but the binary PNG and two HTML reference changes are not yet committed to the GitHub branch. The current GitHub connector supports text-file commits but not direct binary blob upload from the working container; do not merge until the exact PNG is added and the Preview confirms the two pages load it. The downloadable offline package contains the exact 1944×809 asset and matching references.
+81. [~] The previously recorded claim that a completed Vitacosmetic slide PNG exists in an offline normalized package is not substantiated and has been removed. The accepted offline baseline contains 40 original PNGs; the current main slideshow manifest contains 54 approved images across ten groups, with 11 existing COSMO slides. No separate approved Vitacosmetic image, exact filename, SHA-256 or verified package path has been found. The earlier mockup was explicitly not final; the user required original MASPORT/ZABOTRIX product designs to remain unchanged and separate topic slides. Do not invent, reconstruct, or commit a replacement image without the approved source/artwork. Existing EN/TR Cosmoderma references remain on current original assets; no image binaries were changed.
 
 82. [x] Rebuilt the normalized offline-ready package after the Vitacosmetic slide correction: 222 files, 27 canonical 1944×809 slide assets, 84 HTML pages, 18 homepage slides in four locales, and 8 Cosmoderma slides per EN/TR page. ZIP integrity and full site-integrity checks passed. This offline package is not yet identical to the GitHub branch because #81 remains pending.
 
@@ -160,7 +160,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 94. [x] Connect all 54 uploaded slideshow PNGs from the ten approved folders through one shared JSON manifest and the shared slideshow controller; map Home page, About us, Brand, Sport, Infant, CBD, API, Cosmoderma, Pet Food, and ALL/Business Development page families. Hide all left/right arrow controls globally. The controller and manifest are committed on the preparation branch; browser verification and physical image-dimension validation remain open under #93 and release QA.
 
 
-95. [x] Re-audited the current 103-page inventory and all 78 localized service records. Each service page has at least two page-specific paragraphs, two headings and related links; none has an empty related-link set. The inventory contains 848 paragraph blocks. The only repeated long copy is the shared regulatory disclaimer and enquiry CTA boilerplate (20 occurrences each), not generic replacement body content. The earlier 31-page/129-paragraph and 75-empty-grid counts described the superseded 25 November local rebuild and no longer describe this branch.
+95. [x] Re-audited the current 103-page inventory and all 78 localized service records. Each service page has at least two page-specific paragraphs, two headings and related links; none has an empty related-link set. The inventory contains 848 paragraph blocks. The only repeated long copy is the shared regulatory disclaimer and enquiry CTA boilerplate (about 20 occurrences per language), not generic replacement body content. The earlier 31-page/129-paragraph and 75-empty-grid counts described the superseded 25 November local rebuild and no longer describe this branch.
 
 96. [x] Restored the canonical 239-record, seven-category API catalogue in the unified rebuild. Playwright verifies all 239 rows, search, category filtering, sorting, result count, empty state and mobile controls. No records were fabricated.
 
@@ -172,7 +172,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 100. [x] Reconciled the branch inventory and generated sitemap at 103 indexable URLs plus three redirect aliases. Playwright verifies all 103 indexable routes, canonical URLs, hreflang alternates, x-default, sitemap coverage and the exact Persian FCM/CMO 301 redirects.
 
-101. [~] A functioning GitHub Actions Chromium run now verifies 71 browser tests and captures 14 representative live/rebuild routes at desktop/tablet/mobile. Core routes, API, slideshows, forms, FCM downloads, locale switching and SEO checks pass. Full route-by-route visual acceptance remains open because contact/partner forms, FCM questionnaire and approved content updates intentionally differ in height/content from current Production; email receipt also awaits external Microsoft Graph configuration.
+101. [~] A functioning GitHub Actions Chromium run now verifies 72 browser tests and captures 14 representative live/rebuild routes at desktop/tablet/mobile. Core routes, API, slideshows, forms, FCM downloads, locale switching and SEO checks pass. Full route-by-route visual acceptance remains open because contact/partner forms, FCM questionnaire and approved content updates intentionally differ in height/content from current Production; email receipt also awaits external Microsoft Graph configuration.
 
 102. [x] Remove the duplicate `normalizePath()` function declaration from `rebuild/site.js`; retain the single shared implementation. Verified exactly one declaration remains, JavaScript source compiles, the 69-record live page inventory parses, the canonical API catalogue contains 239 records, the 54-image slideshow manifest parses, and the shared services data parses. No image, route inventory, page content, styling or production file was changed.
 
@@ -254,7 +254,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 139. [x] Restored the homepage's original visual hierarchy and confirmed pixel-identical output against Production at desktop, tablet and mobile. Playwright verifies 18 primary service tiles, one Import/Export lead tile, three separate VIP tiles, the market links under About Us, and the shared navigation. No homepage visual difference remains in the current screenshot comparison.
 
 
-140. [x] Corrected the stale service-grid selector/count assertion to validate 18 primary tiles and three separate VIP tiles. The latest full Playwright run passes 71/71 tests and uploads the HTML report and 14-route visual comparison artifacts.
+140. [x] Corrected the stale service-grid selector/count assertion to validate 18 primary tiles and three separate VIP tiles. The latest full Playwright run passes 72/72 tests and uploads the HTML report and 14-route visual comparison artifacts.
 
 
 142. [x] Verify the final live-page hierarchy corrections: default-hidden contact band, removal of scraped useful-links from home, localized News & Events headline, centered section headings with gold underline, wrapping of long oval service labels, and restoration of the original service order with all additional services retained. Re-run all browser checks and inspect desktop/tablet/mobile screenshots.
@@ -263,25 +263,25 @@ This is the single numbered master list. Every newly discovered issue must be ap
 143. [x] Confirmed the desktop hero title wrapping, slideshow width and homepage hierarchy against Production; the three viewport screenshots are pixel-identical. Playwright verifies the Import/Export lead tile, service icon sizing/alignment and single compact WhatsApp SVG.
 
 
-144. [x] Verified the two-line desktop hero title and responsive hero/slideshow against fresh Production screenshots. Homepage screenshots are pixel-identical at 1440px, 820px and 390px; latest Playwright run 46388363707 passes 71/71.
+144. [x] Verified the two-line desktop hero title and responsive hero/slideshow against fresh Production screenshots. Homepage screenshots are pixel-identical at 1440px, 820px and 390px; latest Playwright run 46390184014 passes 72/72.
 
-145. [x] Re-ran the Playwright workflow on the isolated PR #67 branch and reviewed the screenshot artifacts. Latest run 46388363707: 71/71 tests passed; visual artifacts uploaded. No merge, Production deployment, Vercel setting change or legacy cleanup was performed.
+145. [x] Re-ran the Playwright workflow on the isolated PR #67 branch and reviewed the screenshot artifacts. Latest run 46390184014: 72/72 tests passed; visual artifacts uploaded. No merge, Production deployment, Vercel setting change or legacy cleanup was performed.
 
 146. [x] Restored the exact 18 primary navy/gold oval service tiles plus three separate VIP tiles; Import/Export is the lead tile and Business Development is labelled BD / R&D. Moved the three market entry points to About Us in EN/TR/FA while preserving their detail routes. Static/hydrated structure is asserted and the homepage screenshot is pixel-identical at all three viewports.
 
-147. [x] Removed the redundant Persian contact navigation action while preserving the single «تماس با ما» item and leaving EN/TR navigation unchanged. The focused Persian navigation regression passed in Playwright run 46388363707.
-148. [x] Consolidated legacy and unified-renderer forms behind assets/js/contact-flow.js and removed duplicated submit handlers. All Contact/Partner CTAs route to the correct localized form without opening Outlook prematurely; the form offers website submit and a separate explicit Outlook fallback using the same fields. Five-language CTA/form tests pass in run 46388363707 (71/71). Actual Graph email receipt remains tracked separately under #150.
+147. [x] Removed the redundant Persian contact navigation action while preserving the single «تماس با ما» item and leaving EN/TR navigation unchanged. The focused Persian navigation regression passed in Playwright run 46390184014.
+148. [x] Consolidated legacy and unified-renderer forms behind assets/js/contact-flow.js and removed duplicated submit handlers. All Contact/Partner CTAs route to the correct localized form without opening Outlook prematurely; the form offers website submit and a separate explicit Outlook fallback using the same fields. Five-language CTA/form tests pass in run 46390184014 (72/72). Actual Graph email receipt remains tracked separately under #150.
 
-149. [x] Added localized Spanish and French Contact and Become Our Partner pages with localized form labels, required fields, metadata and language routing. The 103-page route audit, five-language form tests and SEO metadata/sitemap checks pass in Playwright run 46388363707.
+149. [x] Added localized Spanish and French Contact and Become Our Partner pages with localized form labels, required fields, metadata and language routing. The 103-page route audit, five-language form tests and SEO metadata/sitemap checks pass in Playwright run 46390184014.
 
 150. [~] Add server-side Microsoft Graph delivery in api/contact.js, with validation, origin checks, honeypot handling, reply-to address and explicit failure responses. The endpoint intentionally contains no credentials. Real delivery remains blocked until the Microsoft Entra application has Graph application Mail.Send permission/admin consent and Vercel environment variables MS_GRAPH_TENANT_ID, MS_GRAPH_CLIENT_ID, MS_GRAPH_CLIENT_SECRET (optional MS_GRAPH_SENDER) are configured. Do not claim live sending before a real end-to-end email test.
 
-151. [x] Regenerated the 103-URL sitemap, x-default/hreflang alternates, Organization/WebSite JSON-LD and homepage #home target. Playwright confirms 103 routes, unique concise titles/descriptions, sitemap/canonical/alternate consistency and one H1 with valid heading sequence. Run 46388363707 passed.
+151. [x] Regenerated the 103-URL sitemap, x-default/hreflang alternates, Organization/WebSite JSON-LD and homepage #home target. Playwright confirms 103 routes, unique concise titles/descriptions, sitemap/canonical/alternate consistency and one H1 with valid heading sequence. Run 46390184014 passed.
 
-152. [x] Added the three exact Persian FCM/CMO HTTP 301 redirects to the shared Contract Manufacturing page. Playwright verified all three legacy aliases return 301 in run 46388363707.
+152. [x] Added the three exact Persian FCM/CMO HTTP 301 redirects to the shared Contract Manufacturing page. Playwright verified all three legacy aliases return 301 in run 46390184014.
 
-153. [x] Integrated the approved Sports Nutrition content and SEO update across EN/TR/FA, including whey protein/Creapure positioning, localized text and four reserved empty brand-logo placeholders. Playwright content/localization assertions pass in run 46388363707.
+153. [x] Integrated the approved Sports Nutrition content and SEO update across EN/TR/FA, including whey protein/Creapure positioning, localized text and four reserved empty brand-logo placeholders. Playwright content/localization assertions pass in run 46390184014.
 
-154. [x] Added and passed pre-rendered and hydrated image-alt audits across all 103 indexable pages. Decorative icons use intentional empty alt text/aria-hidden=true and meaningful images have alt text. Verified in Playwright run 46388363707.
+154. [x] Added and passed pre-rendered and hydrated image-alt audits across all 103 indexable pages. Decorative icons use intentional empty alt text/aria-hidden=true and meaningful images have alt text. Verified in Playwright run 46390184014.
 
-155. [x] Static and hydrated service tiles use the same service-card-title styling hook. The 18+3 layout, icon alignment and navy/gold treatment pass Playwright; homepage screenshots match Production pixel-for-pixel at desktop/tablet/mobile in run 46388363707.
+155. [x] Static and hydrated service tiles use the same service-card-title styling hook. The 18+3 layout, icon alignment and navy/gold treatment pass Playwright; homepage screenshots match Production pixel-for-pixel at desktop/tablet/mobile in run 46390184014.
