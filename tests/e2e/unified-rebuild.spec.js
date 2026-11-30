@@ -346,7 +346,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('#contact')).toBeHidden();
   });
 
-  test('Spanish navigation uses its local sections and working English contact fallback', async ({ page }) => {
+  test('Spanish navigation uses local sections and its localized contact form', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fes%2F');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Quiénes somos' })).toHaveAttribute('href', '?page=%2Fes%2F#about');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Proyectos' })).toHaveAttribute('href', '?page=%2Fes%2F#projects');
@@ -385,7 +385,8 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(7);
     await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
     await page.goto('/rebuild/?page=%2Ffa%2Fbecome-our-partner.html');
-    await expect(page.locator('form.form-grid input, form.form-grid textarea, form.form-grid select')).toHaveCount(9);
+    await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(9);
+    await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
     await page.goto('/rebuild/?page=%2Ffa%2Fprojects.html');
     await expect(page.locator('h1')).toContainText('پروژه‌ها');
   });
@@ -630,12 +631,12 @@ test.describe('NIAZ NET unified rebuild preview', () => {
         'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki',
         'İran Pazarı İçin Orijinal Alman Creapure® Kreatin',
         'Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması'
-      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır', 'DHT değeri Creapure® numunelerinde tespit sınırının altında'],
+      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır', 'Creapure® numunelerinde DHT tespit edilememiş'],
       ['/fa/sports-nutrition.html', [
         'تأمین عمده پروتئین وی با قیمت رقابتی',
         'تأمین کراتین اصل Creapure® آلمان برای بازار ایران',
         'قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی'
-      ], 'حدود ۵٫۸ برابر بیشتر', 'گزارش در این وب‌سایت منتشر نمی‌شود', 'میانگین DHT در نمونه‌های Creapure® قابل تشخیص نبوده است']
+      ], 'حدود ۵٫۸ برابر بیشتر', 'گزارش در این وب‌سایت منتشر نمی‌شود', 'میانگین DHT در نمونه‌های Creapure® قابل تشخیص نبوده']
     ];
     for (const [route, headings, impurityClaim, reportNote, dhtNote] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
