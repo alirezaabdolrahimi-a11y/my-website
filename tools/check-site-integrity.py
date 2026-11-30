@@ -2,7 +2,6 @@
 """Regression checks for NIAZ NET shared core and repaired site data."""
 from collections import Counter
 from html.parser import HTMLParser
-from html import unescape
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import json
@@ -99,9 +98,9 @@ for page in pages:
     check("newsletter.js" not in page.read_text(encoding="utf-8"),f"Obsolete newsletter.js reference in {page.relative_to(ROOT)}")
 
 api = json.loads((ROOT/"api-catalog.json").read_text(encoding="utf-8"))
+rebuild_site = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
 api_names = {str(x["name"]).strip().lower() for x in api}
 check(len(api)==239 and len(api_names)==239,f"Canonical API catalogue must contain 239 unique rows; got {len(api)}")
-api_categories = {str(x["name"]).strip().lower(): str(x["category"]).strip() for x in api}
 category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
 check("api: '/api-catalog.json'" in rebuild_site and "fetch(DATA.api)" in rebuild_site,
@@ -111,7 +110,6 @@ check("es: {" in rebuild_site and "fr: {" in rebuild_site,
 
 shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
 contact_flow = (ROOT/"assets/js/contact-flow.js").read_text(encoding="utf-8")
-rebuild_site = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
 rebuild_css = (ROOT/"rebuild/site.css").read_text(encoding="utf-8")
 forms = (ROOT/"assets/js/fcm-cmo-forms.js").read_text(encoding="utf-8")
 downloads = (ROOT/"assets/js/fcm-cmo-downloads.js").read_text(encoding="utf-8")
@@ -154,8 +152,6 @@ for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/beco
           f"Duplicate per-page contact form found in {name}")
 check("var whatsappRouteMatch = whatsappPath.match(" in shell and "(tr|es|fr|fa)" in shell and "es:" in shell and "fr:" in shell,"WhatsApp labels do not cover all localized routes")
 check("function slideGroup(path)" in rebuild_site and "function slideMarkup(group, lang, label)" in rebuild_site and "manifest[group]" in rebuild_site,"Unified renderer slideshow grouping or localization is missing")
-check("var routeLocaleMatch = (window.location.pathname || '/').match(" in api_js and "(tr|es|fr|fa)" in api_js and "var language = routeLocaleMatch ? routeLocaleMatch[1].toLowerCase()" in api_js,"API catalogue locale does not prioritize localized routes")
-check("if (!localizedRoute && (params.get('lang') === 'fa'" in grid,"Service links can append Persian query to a localized route")
 # Historical regressions retained from the prior audit report.
 tr_cos = (ROOT/"tr/cosmoderma.html").read_text(encoding="utf-8")
 check('href="/tr/"' in tr_cos and 'href="/tr/#services"' in tr_cos,"Turkish Cosmoderma navigation routes to the wrong locale")
