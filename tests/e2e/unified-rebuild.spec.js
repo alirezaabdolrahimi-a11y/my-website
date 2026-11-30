@@ -618,15 +618,35 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('Sports Nutrition content is localized and brand cards remain empty until approval', async ({ page }) => {
+  test('Sports Nutrition content is localized, evidence-specific and retains four reserved brand slots', async ({ page }) => {
     const cases = [
-      ['/sports-nutrition.html', ['European Brand Representation & Strategic Partnerships', 'Premium European Sports Nutrition Ingredients & Bulk Sourcing', 'Premium Creatine Sourcing: Creapure®', 'Brand Development & Sports Marketing in Iran']],
-      ['/tr/sports-nutrition.html', ['Avrupa Markalarının Temsili ve Stratejik İş Ortaklıkları', 'Premium Avrupa Sporcu Beslenmesi Hammaddeleri ve Dökme Tedarik', 'Premium Kreatin Tedariki: Creapure®', "İran'da Marka Geliştirme ve Spor Pazarlaması"]],
-      ['/fa/sports-nutrition.html', ['نمایندگی برندهای معتبر اروپایی و مشارکت‌های راهبردی', 'تأمین مواد اولیه ممتاز اروپایی و محصولات ورزشی فله', 'تأمین کراتین ممتاز: Creapure®', 'توسعه برند و بازاریابی ورزشی در ایران']]
+      ['/sports-nutrition.html', [
+        'Bulk Whey Protein Supply at Competitive Prices',
+        'Authentic German Creapure® Creatine for the Iranian Market',
+        'International Athlete Endorsements & Sports Marketing',
+        'Scientific Quality & Impurity Control'
+      ], 'about 5.8 times higher in the tested generic samples', 'The report is not hosted on this website'],
+      ['/tr/sports-nutrition.html', [
+        'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki',
+        'İran Pazarı İçin Orijinal Alman Creapure® Kreatin',
+        'Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması',
+        'Bilimsel Kalite ve Safsızlık Kontrolü'
+      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır'],
+      ['/fa/sports-nutrition.html', [
+        'تأمین عمده پروتئین وی با قیمت رقابتی',
+        'تأمین کراتین اصل Creapure® آلمان برای بازار ایران',
+        'قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی',
+        'کنترل علمی کیفیت و ناخالصی‌ها'
+      ], 'حدود ۵٫۸ برابر بیشتر', 'گزارش در این وب‌سایت منتشر نمی‌شود']
     ];
-    for (const [route, headings] of cases) {
+    for (const [route, headings, impurityClaim, reportNote] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
-      for (const heading of headings) await expect(page.locator('.content-panel').first()).toContainText(heading);
+      const content = page.locator('.content-panel').first();
+      for (const heading of headings) await expect(content).toContainText(heading);
+      const text = await content.innerText();
+      expect(text).toContain(impurityClaim);
+      expect(text).toContain(reportNote);
+      expect(text).not.toMatch(/40[- ]fold|40 times|۴۰ برابر|چهل برابر/i);
       await expect(page.locator('.sports-brand-placeholder')).toHaveCount(4);
       await expect(page.locator('.sports-brand-placeholder img')).toHaveCount(0);
     }
@@ -901,21 +921,6 @@ test('Persian navigation contains one contact action while EN and TR remain unch
   expect((staticNav.match(/<a\b/g) || []).length).toBe(7);
   expect(staticNav).toContain('class="nav-cta"');
 });
-
-test('Sports Nutrition content is localized and retains four reserved brand slots', async ({ page }) => {
-  const cases = [
-    ['/sports-nutrition.html', ['Access to Leading European & US Sports Nutrition Brands','Bulk Whey Protein Supply at Competitive Prices','Authentic German Creapure® Creatine for the Iranian Market','International Athlete Endorsements & Sports Marketing']],
-    ['/tr/sports-nutrition.html', ["Avrupa ve ABD'nin Önde Gelen Sporcu Beslenmesi Markalarına Erişim",'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki','İran Pazarı İçin Orijinal Alman Creapure® Kreatin','Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması']],
-    ['/fa/sports-nutrition.html', ['دسترسی به برندهای معتبر تغذیه ورزشی اروپا و آمریکا','تأمین عمده پروتئین وی با قیمت رقابتی','تأمین کراتین اصل Creapure® آلمان برای بازار ایران','قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی']]
-  ];
-  for (const [route, headings] of cases) {
-    await page.goto('/rebuild/?page=' + encodeURIComponent(route));
-    const article = page.locator('.content-panel');
-    for (const heading of headings) await expect(article.getByRole('heading', { name: heading })).toBeVisible();
-    await expect(page.locator('.sports-brand-placeholder')).toHaveCount(4);
-  }
-});
-
 
 test('contact API rejects unsupported methods and silently handles the honeypot', async () => {
   const handler = require('../../api/contact');
