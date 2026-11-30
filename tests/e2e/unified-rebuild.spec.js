@@ -757,6 +757,8 @@ test('contact and partnership CTAs resolve to the localized intake form and Outl
     await partnerLink.click();
     await expect.poll(() => outlookRequest).toContain('outlook.office.com/mail/deeplink/compose');
     expect(new URL(outlookRequest).searchParams.get('subject')).toContain('Partnership');
+    expect(new URL(outlookRequest).searchParams.get('body')).toContain('Enquiry:');
+    expect(new URL(outlookRequest).searchParams.get('body')).toContain('Page:');
     await expect(page.locator('form#enquiry-form')).toBeVisible();
     await context.unroute('https://outlook.office.com/**');
   }
