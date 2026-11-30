@@ -104,13 +104,14 @@ function renderHero(record) {
   const text = labels[lang] || labels.en;
   const pagePath = normalize(record.path);
   const isHome = pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath);
-  const sportSlides = normalize(record.path).endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
-  const showcase = sportSlides.length
+  const sportSlides = pagePath.endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
+  const heroSlides = sportSlides.length ? sportSlides : isHome ? (slideManifest.home || []) : [];
+  const showcase = heroSlides.length
     ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
-      sportSlides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
-        '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" decoding="async"></div>').join('') +
+      heroSlides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
+        '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" width="1944" height="809" loading="' + (index === 0 ? 'eager' : 'lazy') + '"' + (index === 0 ? ' fetchpriority="high"' : '') + ' decoding="async"></div>').join('') +
       '<div class="slide-dots showcase-dots" role="group" aria-label="Slideshow navigation">' +
-      sportSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
+      heroSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
     : '';
   const actions = '<div class="hero-actions"><a class="btn btn-gold-cta" href="' + attr(contactHubPath(lang)) + '">' + escapeHtml(text.contact) + '</a>' +
@@ -132,7 +133,7 @@ function renderAboutHero(record) {
   const showcase = slides.length
     ? '<div class="slideshow hero-showcase about-hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
       slides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
-        '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" decoding="async"></div>').join('') +
+        '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" width="1944" height="809" loading="' + (index === 0 ? 'eager' : 'lazy') + '"' + (index === 0 ? ' fetchpriority="high"' : '') + ' decoding="async"></div>').join('') +
       '<div class="slide-dots showcase-dots" role="group" aria-label="Slideshow navigation">' +
       slides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
