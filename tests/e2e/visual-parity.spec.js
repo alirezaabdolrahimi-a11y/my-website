@@ -20,9 +20,12 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
       const localPath = testInfo.outputPath('rebuild-' + name + '-' + device + '.png');
       await page.setExtraHTTPHeaders({ Referer: 'https://www.niaznet.net/' });
       await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await page.locator('#app[data-rebuild-rendered="true"]').waitFor({ state: 'attached', timeout: 20_000 });
       await page.locator('#app .site-header').waitFor({ state: 'visible', timeout: 20_000 });
       await page.waitForFunction(() => Boolean(window.NiazContactFlow));
       await page.evaluate(() => document.fonts.ready);
+      const localWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(localWidth).toBeLessThanOrEqual(viewport.width);
       await page.screenshot({ path: localPath, fullPage: true, animations: 'disabled' });
       await testInfo.attach('rebuild-' + name + '-' + device, { path: localPath, contentType: 'image/png' });
 
