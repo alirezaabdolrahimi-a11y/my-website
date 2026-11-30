@@ -248,7 +248,6 @@
     var form = document.createElement('form');
     form.id = 'niazContactHubForm';
     form.className = 'niaz-inquiry-form';
-    form.setAttribute('data-mailto-form', 'true');
     form.setAttribute('data-mail-subject', COPY[lang].subject);
     form.setAttribute('aria-label', t.title);
     var grid = document.createElement('div');
@@ -364,8 +363,8 @@
     var scope = root || document;
     ensureContactHub(scope);
     bindLinks(scope);
-    if (scope.matches && scope.matches('form')) bindForm(scope);
-    if (scope.querySelectorAll) scope.querySelectorAll('form[data-mailto-form], form#enquiry-form, form#niazContactHubForm, form#fcmForm').forEach(bindForm);
+    if (scope.matches && scope.matches('form#niazContactHubForm, form#fcmForm')) bindForm(scope);
+    if (scope.querySelectorAll) scope.querySelectorAll('form#niazContactHubForm, form#fcmForm').forEach(bindForm);
   }
 
   init(document);
