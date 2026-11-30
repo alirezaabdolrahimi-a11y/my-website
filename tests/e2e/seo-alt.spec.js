@@ -107,6 +107,36 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
   expect(issues).toEqual([]);
 });
 
+test('pre-rendered home and Sports hero slides prioritize the first image and lazy-load the rest', async ({ page }) => {
+  const siteRoot = path.resolve(__dirname, '../..');
+  const cases = [
+    { file: 'index.html', first: '/images/optimized-slides/00ALL.webp', count: 19 },
+    { file: 'sports-nutrition.html', first: '/images/Sport/01sports.png', count: 3 }
+  ];
+  for (const item of cases) {
+    const html = fs.readFileSync(path.join(siteRoot, item.file), 'utf8');
+    const slides = await page.evaluate(source => {
+      const doc = new DOMParser().parseFromString(source, 'text/html');
+      return [...doc.querySelectorAll('.hero-showcase img')].map(image => ({
+        src: image.getAttribute('src'),
+        loading: image.getAttribute('loading'),
+        priority: image.getAttribute('fetchpriority'),
+        width: image.getAttribute('width'),
+        height: image.getAttribute('height')
+      }));
+    }, html);
+    expect(slides).toHaveLength(item.count);
+    expect(slides[0]).toMatchObject({
+      src: item.first,
+      loading: 'eager',
+      priority: 'high',
+      width: '1944',
+      height: '809'
+    });
+    expect(slides.slice(1).every(slide => slide.loading === 'lazy')).toBe(true);
+  }
+});
+
 test('all static hero-showcase image references resolve to existing local assets', async ({ page }) => {
   const siteRoot = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
