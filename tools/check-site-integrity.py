@@ -59,8 +59,10 @@ def local_target(page, raw):
     if parsed.scheme not in ("http","https") or parsed.netloc not in ("www.niaznet.net","niaznet.net"): return None
     return ROOT / (unquote(parsed.path).lstrip("/") or "index.html")
 
-pages = sorted(ROOT.rglob("*.html"))
-check(len(pages) >= 84, f"Expected at least 84 HTML pages; found {len(pages)}")
+excluded_dirs = {".git", "node_modules", "test-results", "playwright-report", "coverage", ".vercel", ".next"}
+pages = sorted(page for page in ROOT.rglob("*.html")
+               if not (set(page.relative_to(ROOT).parts) & excluded_dirs))
+check(len(pages) >= 84, f"Expected at least 84 site HTML pages; found {len(pages)}")
 inventory_records = [json.loads(line) for line in (ROOT/"data/live-page-inventory.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 indexable_records = [record for record in inventory_records if not record.get("redirectTo")]
 check(len(indexable_records) == 103, f"Expected 103 indexable inventory records; found {len(indexable_records)}")
@@ -99,32 +101,18 @@ for page in pages:
 api = json.loads((ROOT/"api-catalog.json").read_text(encoding="utf-8"))
 api_names = {str(x["name"]).strip().lower() for x in api}
 check(len(api)==239 and len(api_names)==239,f"Canonical API catalogue must contain 239 unique rows; got {len(api)}")
-for name in ("api-supply.html","tr/api-supply.html"):
-    source = (ROOT/name).read_text(encoding="utf-8")
-    names = {x.lower() for x in re.findall(r'data-name="([^"]+)"',source)}
-    check(len(names)==239 and names==api_names,f"API catalogue mismatch in {name}: {len(names)} unique rows")
 api_categories = {str(x["name"]).strip().lower(): str(x["category"]).strip() for x in api}
 category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
-for name in ("api-supply.html","tr/api-supply.html"):
-    source = (ROOT/name).read_text(encoding="utf-8")
-    table_rows = re.findall(r'<tr data-name="([^"]+)" data-category="([^"]+)"',source)
-    mismatches = [(product,category,api_categories.get(product.lower())) for product,category in table_rows if api_categories.get(product.lower()) != category]
-    check(len(table_rows)==239 and not mismatches,f"API filter categories diverge from canonical data in {name}: {mismatches[:8]}")
-    options = {unescape(x) for x in re.findall(r'<option value="([^"]+)"',source)} - {"all"}
-    check(options==category_set,f"API category filter options do not match canonical categories in {name}")
-localized = (ROOT/"assets/js/localized-homepage.js").read_text(encoding="utf-8")
-check("const homePath = isFrench ? '/fr/index.html' : '/es/index.html';" in localized and "queryPrefix: isFrench ? '/fr/' : '/es/'" in localized,"ES/FR service query routes do not return to the correct localized homepage")
-check("const localizedServiceNames = isFrench ?" in localized and "IMPORTACIÓN / EXPORTACIÓN" in localized and "IMPORTATION / EXPORTATION" in localized,"ES/FR service labels are not fully localized")
-check("const additions=[" not in localized and "const data=baseData;" in localized,"ES/FR API page has a second catalogue source")
-check(localized.find("filter=document.getElementById('apiCategoryFilter')") < localized.find("filter.innerHTML="),"API filter is used before its DOM binding")
+check("api: '/api-catalog.json'" in rebuild_site and "fetch(DATA.api)" in rebuild_site,
+      "Unified renderer must load the single canonical API catalogue")
+check("es: {" in rebuild_site and "fr: {" in rebuild_site,
+      "Unified renderer must include Spanish and French localized copy")
 
 shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
 contact_flow = (ROOT/"assets/js/contact-flow.js").read_text(encoding="utf-8")
 rebuild_site = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
 rebuild_css = (ROOT/"rebuild/site.css").read_text(encoding="utf-8")
-api_js = (ROOT/"assets/js/api-catalog.js").read_text(encoding="utf-8")
-grid = (ROOT/"assets/js/service-grid.js").read_text(encoding="utf-8")
 forms = (ROOT/"assets/js/fcm-cmo-forms.js").read_text(encoding="utf-8")
 downloads = (ROOT/"assets/js/fcm-cmo-downloads.js").read_text(encoding="utf-8")
 prerender = (ROOT/"tools/prerender-pages.mjs").read_text(encoding="utf-8")
