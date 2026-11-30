@@ -897,7 +897,7 @@ test('sitemap, canonical URLs, x-default alternates and structured data match al
   const root = path.resolve(__dirname, '../..');
   const site = 'https://www.niaznet.net';
   const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
-    .split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line))
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
     .filter(record => !record.redirectTo);
   const rawCanonicals = records.map(record => record.canonical || site + record.path);
   const canonicalCounts = new Map();
