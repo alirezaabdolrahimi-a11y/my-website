@@ -9,6 +9,7 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
     ['contact', '/contact.html'],
     ['partner', '/become-our-partner.html'],
     ['international-markets', '/international-markets.html'],
+    ['import-export', '/import-export.html'],
     ['api-supply', '/api-supply.html'],
     ['contract-manufacturing', '/contract-manufacturing.html'],
     ['infant-formula', '/infant-formula.html'],
@@ -37,6 +38,9 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
       }
       if (route.endsWith('/api-supply.html')) {
         await expect(page.locator('#api-catalogue .api-table tbody tr')).toHaveCount(239, { timeout: 20_000 });
+      }
+      if (route.endsWith('/import-export.html')) {
+        await expect(page.locator('.market-profile-card')).toHaveCount(3, { timeout: 20_000 });
       }
       await page.waitForFunction(() => Boolean(window.NiazContactFlow));
       await page.evaluate(() => document.fonts.ready);
