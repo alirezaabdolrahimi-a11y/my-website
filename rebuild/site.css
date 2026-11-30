@@ -240,3 +240,10 @@ body{background:#fff}
 /* Keep outlined hero actions tactile without changing their dark premium treatment. */
 .btn.btn-outline{box-shadow:0 3px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.btn-outline:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+
+
+/* Keep secondary page links readable and prevent CTA overlap. */
+.useful-links-section .content-panel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.useful-links-section .content-panel>h2{flex:0 0 100%;margin-bottom:2px}
+.useful-links-section .content-panel>a{margin:0;max-width:100%}
+@media(max-width:640px){.useful-links-section .content-panel>a{flex:1 1 auto;justify-content:center}}
