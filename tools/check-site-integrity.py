@@ -170,7 +170,7 @@ check("var whatsappRouteMatch = whatsappPath.match(" in shell and "(tr|es|fr|fa)
 check("function slideGroup(path)" in rebuild_site and "function slideMarkup(group, lang, label)" in rebuild_site and "manifest[group]" in rebuild_site,"Unified renderer slideshow grouping or localization is missing")
 check("const rawHeroSlides = sportSlides.length ? sportSlides : isHome ? (slideManifest.home || []) : [];" in prerender,
       "Homepage and Sports slides must be present in pre-rendered HTML")
-check(r'fetchpriority=\"high\"' in prerender and r"loading=\"' + (index === 0 ? 'eager' : 'lazy')" in prerender and r'width=\"1944\" height=\"809\"' in prerender,
+check('fetchpriority="high"' in prerender and "loading=\"' + (index === 0 ? 'eager' : 'lazy')" in prerender and 'width="1944" height="809"' in prerender,
       "Pre-rendered hero slides must prioritize the first image, lazy-load the rest and reserve canonical dimensions")
 # Historical regressions retained from the prior audit report.
 tr_cos = (ROOT/"tr/cosmoderma.html").read_text(encoding="utf-8")
