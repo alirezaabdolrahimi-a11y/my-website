@@ -64,6 +64,10 @@ function outputPath(urlPath) {
 function firstBlock(record, type) {
   return (record.blocks || []).find(block => block.type === type)?.text || '';
 }
+function pageTitle(record, titleCounts) {
+  const base = record.title || firstBlock(record, 'h1') || 'NIAZ NET';
+  return titleCounts.get(base) > 1 ? base + ' — ' + normalize(record.path).split('/').filter(Boolean).pop().replace(/\.html$/, '').replace(/-/g, ' ') : base;
+}
 function pageDescription(record, descriptionCounts) {
   const base = record.description || firstBlock(record, 'p') || record.title || 'NIAZ NET — International business development, strategic distribution, trade and partnerships.';
   return descriptionCounts.get(base) > 1 ? base + ' ' + (firstBlock(record, 'h1') || record.title) : base;
@@ -454,8 +458,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   }
   const pathName = normalize(record.path);
   const home = pathName === '/' || /^\/(fa|tr|es|fr)\/$/.test(pathName);
-  const baseTitle = record.title || firstBlock(record, 'h1') || 'NIAZ NET';
-  const title = titleCounts.get(baseTitle) > 1 ? baseTitle + ' — ' + pathName.split('/').filter(Boolean).pop().replace(/\.html$/, '').replace(/-/g, ' ') : baseTitle;
+  const title = pageTitle(record, titleCounts);
   const alternates = records.filter(other => other.path.split('/').pop() === pathName.split('/').pop() &&
     (other.path === '/' || other.path.endsWith('/' + pathName.split('/').pop())) && other.lang);
   const uniqueAlternates = [...new Map(alternates.map(other => [other.lang, other])).values()];
@@ -525,11 +528,12 @@ function build() {
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n', 'utf8');
   const indexable = records.filter(record => !record.redirectTo);
   const canonicalSet = new Set(indexable.map(record => canonicalFor(record, canonicalCounts)));
-  const titleSet = new Set(indexable.map(record => {
-    const base = record.title || firstBlock(record, 'h1') || 'NIAZ NET';
-    return titleCounts.get(base) > 1 ? base + ' — ' + normalize(record.path).split('/').filter(Boolean).pop().replace(/\.html$/, '').replace(/-/g, ' ') : base;
-  }));
+  const titleSet = new Set(indexable.map(record => pageTitle(record, titleCounts)));
   const descriptionSet = new Set(indexable.map(record => pageDescription(record, descriptionCounts)));
+  const overlongTitles = indexable.filter(record => pageTitle(record, titleCounts).length > 60);
+  const overlongDescriptions = indexable.filter(record => pageDescription(record, descriptionCounts).length > 160);
+  if (overlongTitles.length) throw new Error('SEO titles exceed 60 characters: ' + overlongTitles.map(record => record.path).join(', '));
+  if (overlongDescriptions.length) throw new Error('SEO descriptions exceed 160 characters: ' + overlongDescriptions.map(record => record.path).join(', '));
   if (canonicalSet.size !== indexable.length || titleSet.size !== indexable.length || descriptionSet.size !== indexable.length) {
     throw new Error('SEO validation failed: canonical URLs, titles and descriptions must be unique for indexable pages.');
   }

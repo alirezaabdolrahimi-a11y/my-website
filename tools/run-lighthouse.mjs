@@ -25,7 +25,7 @@ for (const page of pages) {
     const outputPath = path.join(outputDir, page.key + '-' + strategy + '.json');
     const args = [
       '--yes',
-      'lighthouse@latest',
+      'lighthouse@13.6.0',
       targetUrl,
       '--only-categories=performance',
       '--output=json',
