@@ -37,8 +37,10 @@ jobs:
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock @playwright/test@1.56.1
       - name: Install Chromium
+        id: chromium
         run: npx playwright install --with-deps chromium
       - name: Pre-render all localized routes
+        id: prerender
         run: cd .. && node tools/prerender-pages.mjs
       - name: Run static site integrity audit
         run: cd .. && python3 tools/check-site-integrity.py
@@ -52,7 +54,7 @@ jobs:
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
         run: cd .. && node tools/run-pagespeed.mjs
       - name: Run Lighthouse lab fallback when PSI quota is unavailable
-        if: always() && steps.pagespeed.outcome == 'failure' && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        if: always() && steps.pagespeed.outcome == 'failure' && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
         continue-on-error: true
         run: |
           cd ..
