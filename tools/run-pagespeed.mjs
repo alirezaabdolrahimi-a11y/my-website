@@ -14,10 +14,10 @@ fs.mkdirSync(outputDir, { recursive: true });
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const round = (value, places = 0) => Number.isFinite(value) ? Number(value.toFixed(places)) : null;
-const metricValue = (audits, id) => round(audits?.[id]?.numericValue);
-const fieldValue = (metrics, id, divisor = 1) => {
+const metricValue = (audits, id, places = 0) => round(audits?.[id]?.numericValue, places);
+const fieldValue = (metrics, id, divisor = 1, places = 0) => {
   const value = metrics?.[id]?.percentile;
-  return Number.isFinite(value) ? round(value / divisor) : null;
+  return Number.isFinite(value) ? round(value / divisor, places) : null;
 };
 
 const results = [];
@@ -62,7 +62,7 @@ for (const page of pages) {
         field: {
           lcpMs: fieldValue(fieldMetrics, 'LARGEST_CONTENTFUL_PAINT_MS'),
           inpMs: fieldValue(fieldMetrics, 'INTERACTION_TO_NEXT_PAINT'),
-          cls: fieldValue(fieldMetrics, 'CUMULATIVE_LAYOUT_SHIFT_SCORE', 1000),
+          cls: fieldValue(fieldMetrics, 'CUMULATIVE_LAYOUT_SHIFT_SCORE', 1000, 3),
           fcpMs: fieldValue(fieldMetrics, 'FIRST_CONTENTFUL_PAINT_MS'),
           ttfbMs: fieldValue(fieldMetrics, 'EXPERIMENTAL_TIME_TO_FIRST_BYTE')
         },
