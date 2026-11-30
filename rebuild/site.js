@@ -582,6 +582,7 @@
       const card = el('a', 'service-card' + (isLead ? ' import-export-card' : ''));
       card.href = linkTo(routeForService(service.slug, lang));
       const icon = el('span', 'service-icon');
+      icon.setAttribute('aria-hidden', 'true');
       icon.appendChild(createServiceImage(service));
       card.append(icon, el('p', 'service-card-title', isLead ? t.importExportLabel : textFor(service, lang)));
       grid.appendChild(card);
