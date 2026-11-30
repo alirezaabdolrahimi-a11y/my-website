@@ -7,7 +7,6 @@ from urllib.parse import unquote, urljoin, urlsplit
 import json
 import re
 import sys
-import subprocess
 import struct
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +56,22 @@ def local_target(page, raw):
     parsed = urlsplit(joined)
     if parsed.scheme not in ("http","https") or parsed.netloc not in ("www.niaznet.net","niaznet.net"): return None
     return ROOT / (unquote(parsed.path).lstrip("/") or "index.html")
+def image_dimensions(path):
+    header = path.read_bytes()[:64]
+    if len(header) >= 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR":
+        return struct.unpack(">II", header[16:24])
+    if len(header) >= 30 and header[:4] == b"RIFF" and header[8:12] == b"WEBP":
+        chunk, payload = header[12:16], header[20:]
+        if chunk == b"VP8X":
+            return (1 + int.from_bytes(payload[4:7], "little"),
+                    1 + int.from_bytes(payload[7:10], "little"))
+        if chunk == b"VP8L" and payload[0:1] == b"\x2f":
+            bits = int.from_bytes(payload[1:5], "little")
+            return (1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff))
+        if chunk == b"VP8 " and payload[3:6] == b"\x9d\x01\x2a":
+            return (int.from_bytes(payload[6:8], "little") & 0x3fff,
+                    int.from_bytes(payload[8:10], "little") & 0x3fff)
+    return None
 
 excluded_dirs = {".git", "node_modules", "test-results", "playwright-report", "coverage", ".vercel", ".next"}
 pages = sorted(page for page in ROOT.rglob("*.html")
@@ -207,11 +222,8 @@ for key,count in expected_slides.items():
         check(raw.startswith("/images/") and target.is_file(),f"Missing or invalid slideshow asset for {key}: {raw}")
         if target.is_file():
             try:
-                with target.open("rb") as image:
-                    header = image.read(24)
-                is_png = len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR"
-                dimensions = struct.unpack(">II", header[16:24]) if is_png else (0, 0)
-                check(is_png and dimensions == (1944,809), f"Slideshow image must be 1944x809 PNG: {raw} is {dimensions}")
+                dimensions = image_dimensions(target)
+                check(dimensions == (1944,809), f"Slideshow image must be 1944x809 PNG/WebP: {raw} is {dimensions}")
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
 check(sum(len(manifest.get(k,[])) for k in expected_slides)==54,"The ten uploaded folders must map exactly 54 slides")
 check("slides: '/images/slideshow-manifest.json'" in rebuild_site and "fetch(DATA.slides)" in rebuild_site,"Unified renderer does not load the slideshow manifest")
