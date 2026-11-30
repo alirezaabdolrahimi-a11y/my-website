@@ -1107,19 +1107,39 @@ test('sitemap, canonical URLs, x-default alternates and structured data match al
   }
 });
 
-test('all 103 indexable routes render in the correct language', async ({ page }) => {
+test('all 103 indexable routes render in the correct language without viewport overflow', async ({ page }) => {
+  test.setTimeout(300_000);
   const root = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
     .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
     .filter(record => !record.redirectTo);
+  const viewports = [
+    { name: 'desktop', width: 1440, height: 1000 },
+    { name: 'tablet', width: 820, height: 1024 },
+    { name: 'mobile', width: 390, height: 844 }
+  ];
+  const overflow = [];
   expect(records).toHaveLength(103);
-  for (const record of records) {
-    await page.goto('/rebuild/?page=' + encodeURIComponent(record.path));
-    await expect(page.locator('#app')).toHaveAttribute('data-rebuild-rendered', 'true');
-    await expect(page.locator('main.not-found')).toHaveCount(0);
-    await expect(page.locator('html')).toHaveAttribute('lang', record.lang);
-    await expect(page.locator('h1').first()).toBeVisible();
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    for (const record of records) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(record.path), { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#app')).toHaveAttribute('data-rebuild-rendered', 'true');
+      await expect(page.locator('main.not-found')).toHaveCount(0);
+      await expect(page.locator('html')).toHaveAttribute('lang', record.lang);
+      await expect(page.locator('h1').first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const widths = await page.evaluate(() => ({
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+        viewport: window.innerWidth
+      }));
+      if (Math.max(widths.document, widths.body) > viewport.width + 1) {
+        overflow.push({ path: record.path, viewport: viewport.name, ...widths });
+      }
+    }
   }
+  expect(overflow, 'Every indexable route should fit desktop, tablet and mobile widths').toEqual([]);
 });
 
 test('all pre-rendered pages have one h1 and no skipped heading levels', async ({ page }) => {
