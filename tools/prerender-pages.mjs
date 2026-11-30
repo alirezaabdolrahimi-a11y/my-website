@@ -114,7 +114,7 @@ function renderHero(record) {
   const showcase = heroSlides.length
     ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
       heroSlides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
-        '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" width="1944" height="809" loading="' + (index === 0 ? 'eager' : 'lazy') + '"' + (index === 0 ? ' fetchpriority="high"' : '') + ' decoding="async"></div>').join('') +
+        '<img ' + (index === 0 ? 'src="' + attr(src) + '"' : 'data-src="' + attr(src) + '"') + ' alt="' + attr(heading + ' — ' + (index + 1)) + '" width="1944" height="809" loading="' + (index === 0 ? 'eager' : 'lazy') + '"' + (index === 0 ? ' fetchpriority="high"' : '') + ' decoding="async"></div>').join('') +
       '<div class="slide-dots showcase-dots" role="group" aria-label="Slideshow navigation">' +
       heroSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
@@ -138,7 +138,7 @@ function renderAboutHero(record) {
   const showcase = slides.length
     ? '<div class="slideshow hero-showcase about-hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
       slides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
-        '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" width="1944" height="809" loading="' + (index === 0 ? 'eager' : 'lazy') + '"' + (index === 0 ? ' fetchpriority="high"' : '') + ' decoding="async"></div>').join('') +
+        '<img ' + (index === 0 ? 'src="' + attr(src) + '"' : 'data-src="' + attr(src) + '"') + ' alt="' + attr(heading + ' — ' + (index + 1)) + '" width="1944" height="809" loading="' + (index === 0 ? 'eager' : 'lazy') + '"' + (index === 0 ? ' fetchpriority="high"' : '') + ' decoding="async"></div>').join('') +
       '<div class="slide-dots showcase-dots" role="group" aria-label="Slideshow navigation">' +
       slides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'

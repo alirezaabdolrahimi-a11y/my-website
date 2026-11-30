@@ -475,6 +475,7 @@ test('API catalogue category filters update the count and empty state', async ({
       expect(actualOrder).toEqual(expected);
       const firstImage = slideshow.locator('.slide.is-active img');
       await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      await expect.poll(() => slideshow.locator('.slide img').evaluateAll(images => images.filter(image => image.hasAttribute('src')).length), { timeout: 5000 }).toBeLessThanOrEqual(2);
     }
   });
 
