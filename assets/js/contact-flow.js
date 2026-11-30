@@ -138,8 +138,21 @@
     });
   }
 
+  function linkLabel(link) {
+    var labelled = link.getAttribute('aria-label') || link.getAttribute('title');
+    if (labelled) return labelled.replace(/\s+/g, ' ').trim();
+    var heading = link.querySelector('h1,h2,h3,h4,.service-card-title');
+    if (heading) return heading.textContent.replace(/\s+/g, ' ').trim();
+    var directText = Array.prototype.filter.call(link.childNodes, function (node) {
+      return node.nodeType === 3;
+    }).map(function (node) { return node.textContent; }).join(' ').replace(/\s+/g, ' ').trim();
+    if (directText) return directText;
+    var span = link.querySelector('span');
+    return span ? span.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
   function isContactAction(link) {
-    var label = (link.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var label = linkLabel(link).toLowerCase();
     var href = (link.getAttribute('href') || '').toLowerCase();
     if (/^#partners(?:$|[?#])/.test(href)) return false;
     var contactLabel = /contact|get in touch|enquir|inquir|discuss|request|email.{0,12}(our team|us)|send.{0,12}email|talep|iletişim|تماس|ایمیل|درخواست|consulta|demande|contactar|contacter|envoyer|e-posta|e-mail|correo/i.test(label);
@@ -150,7 +163,7 @@
 
   function routeAction(link) {
     var href = link.getAttribute('href') || '';
-    var label = (link.textContent || '').toLowerCase();
+    var label = linkLabel(link).toLowerCase();
     var isPartner = /become.{0,24}partner|partnership|partner|iş ortağ|ortak|همکاری|socio|partenaire/i.test(label) || /become-our-partner/i.test(href);
     if (/^mailto:/i.test(href) || /(?:contact|become-our-partner)\.html(?:[?#]|$)/i.test(href)) {
       var locale = language();
@@ -189,7 +202,7 @@
   document.addEventListener('click', function (event) {
     var link = event.target && event.target.closest ? event.target.closest('a') : null;
     if (!link || !isContactAction(link) || link.hasAttribute('data-no-outlook')) return;
-    var label = (link.textContent || '').replace(/\s+/g, ' ').trim();
+    var label = linkLabel(link);
     var subject = /partner|ortak|همکاری|partenaire|socio/i.test(label + ' ' + (link.getAttribute('href') || ''))
       ? 'NIAZ NET Partnership Enquiry'
       : 'NIAZ NET — ' + (label || COPY[language()].subject).slice(0, 90);
