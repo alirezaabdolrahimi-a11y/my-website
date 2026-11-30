@@ -62,3 +62,29 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
   }
   expect(issues).toEqual([]);
 });
+
+test('all static hero-showcase image references resolve to existing local assets', async ({ page }) => {
+  const siteRoot = path.resolve(__dirname, '../..');
+  const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
+    .trim().split(/\\r?\\n/).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+  const missing = [];
+  for (const record of records) {
+    const relativePath = record.path === '/'
+      ? 'index.html'
+      : record.path.endsWith('/')
+        ? record.path.slice(1) + 'index.html'
+        : record.path.slice(1);
+    const html = fs.readFileSync(path.join(siteRoot, relativePath), 'utf8');
+    const sources = await page.evaluate(source => {
+      const doc = new DOMParser().parseFromString(source, 'text/html');
+      return [...doc.querySelectorAll('.hero-showcase img[src]')].map(image => image.getAttribute('src'));
+    }, html);
+    for (const source of sources) {
+      const url = new URL(source, 'https://www.niaznet.net/');
+      if (!['www.niaznet.net', 'niaznet.net'].includes(url.hostname) || !url.pathname.startsWith('/images/')) continue;
+      const assetPath = path.join(siteRoot, decodeURIComponent(url.pathname).replace(/^\\//, ''));
+      if (!fs.existsSync(assetPath)) missing.push({ path: record.path, source });
+    }
+  }
+  expect(missing).toEqual([]);
+});
