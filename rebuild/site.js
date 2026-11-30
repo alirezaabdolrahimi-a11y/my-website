@@ -192,6 +192,8 @@
       img.dataset.src = src;
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
+      img.onerror = () => slide.classList.add('image-missing');
+      img.onload = () => slide.classList.remove('image-missing');
       slide.appendChild(img);
       wrap.appendChild(slide);
       slides.push(slide);
@@ -228,7 +230,10 @@
           }, 1200);
         };
         if (activeImage && activeImage.complete) queueNext();
-        else if (activeImage) activeImage.addEventListener('load', queueNext, { once: true });
+        else if (activeImage) {
+          activeImage.addEventListener('load', queueNext, { once: true });
+          activeImage.addEventListener('error', queueNext, { once: true });
+        }
       }
       slides.forEach((s, n) => {
         s.classList.toggle('is-active', n === active);

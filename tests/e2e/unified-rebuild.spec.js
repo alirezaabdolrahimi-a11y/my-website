@@ -327,6 +327,68 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(slideshow.locator('.slide').nth(1)).toHaveClass(/is-active/);
   });
 
+  test('all ten slideshow families render their locale-appropriate manifest slides', async ({ page }) => {
+    const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../images/slideshow-manifest.json'), 'utf8'));
+    const cases = [
+      ['/', 'home', 'en'],
+      ['/about.html', 'about', 'en'],
+      ['/brand-registration.html', 'brand', 'en'],
+      ['/sports-nutrition.html', 'sport', 'en'],
+      ['/infant-formula.html', 'infant', 'en'],
+      ['/cbd-products.html', 'cbd', 'en'],
+      ['/api-supply.html', 'api', 'en'],
+      ['/cosmoderma.html', 'cosmo', 'en'],
+      ['/pet-food.html', 'pet', 'en'],
+      ['/import-export.html', 'all', 'en'],
+      ['/fa/about.html', 'about', 'fa']
+    ];
+    for (const [route, group, language] of cases) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+      const expected = manifest[group].filter(src =>
+        language === 'fa' || !/(^|\\/)(FA[^/]*|[^/]*FA_[^/]*)\\.png$/i.test(src)
+      );
+      const slideshow = page.locator('.slideshow');
+      await expect(slideshow).toHaveCount(1);
+      await expect(slideshow.locator('.slide')).toHaveCount(expected.length);
+      await expect(slideshow.locator('.slide-dot')).toHaveCount(expected.length);
+      const firstImage = slideshow.locator('.slide.is-active img');
+      await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    }
+  });
+
+  test('slideshow dots are keyboard-operable and touch swipe advances one slide', async ({ page }) => {
+    await page.goto('/rebuild/');
+    const dots = page.locator('.slideshow .slide-dot');
+    await dots.nth(1).focus();
+    await expect(dots.nth(1)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+    await page.evaluate(() => {
+      const root = document.querySelector('.slideshow');
+      const makeTouch = x => new Touch({ identifier: 1, target: root, clientX: x, clientY: 100 });
+      const start = makeTouch(300);
+      const end = makeTouch(220);
+      root.dispatchEvent(new TouchEvent('touchstart', {
+        bubbles: true, cancelable: true, touches: [start], changedTouches: [start]
+      }));
+      root.dispatchEvent(new TouchEvent('touchend', {
+        bubbles: true, cancelable: true, touches: [], changedTouches: [end]
+      }));
+    });
+    await expect(dots.nth(2)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('a failed slide image shows its accessible fallback state and does not block the next slide', async ({ page }) => {
+    await page.route('**/images/optimized-slides/00ALL.webp', route => route.abort());
+    await page.goto('/rebuild/');
+    const activeSlide = page.locator('.slideshow .slide.is-active');
+    await expect.poll(() => activeSlide.evaluate(slide => slide.classList.contains('image-missing'))).toBe(true);
+    await expect(activeSlide.locator('img')).toHaveAttribute('alt', /.+/);
+    await page.locator('.slideshow .slide-dot').nth(1).click();
+    const nextImage = page.locator('.slideshow .slide.is-active img');
+    await expect.poll(() => nextImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  });
+
   test('reduced-motion preference disables slideshow autoplay', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/rebuild/');
