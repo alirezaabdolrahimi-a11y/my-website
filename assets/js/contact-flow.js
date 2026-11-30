@@ -175,7 +175,7 @@
       link.removeAttribute('rel');
     } else if (/#niaz-contact-hub$/i.test(href) || /^#enquiry-form$/i.test(href)) {
       return;
-    } else if (/^#contact$/i.test(href)) {
+    } else if (/#contact(?:$|[?])/i.test(href)) {
       if (document.querySelector('form#enquiry-form')) link.setAttribute('href', '#enquiry-form');
       else if (document.querySelector('form#niazContactHubForm')) link.setAttribute('href', '#niaz-contact-hub');
       else {
