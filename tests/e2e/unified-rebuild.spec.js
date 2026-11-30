@@ -264,7 +264,9 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   }
   const formScript = fs.readFileSync(path.join(root, 'assets/js/fcm-cmo-forms.js'), 'utf8');
-  expect(formScript).toContain('mailto:info@niaznet.net?subject=');
+  const contactFlow = fs.readFileSync(path.join(root, 'assets/js/contact-flow.js'), 'utf8');
+  expect(contactFlow).toContain("form.id === 'fcmForm'");
+  expect(contactFlow).toContain('form#fcmForm');
 
   for (const [route, language] of [
     ['/rebuild/?page=%2Fcontract-manufacturing.html','en'],
@@ -306,6 +308,57 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   await page.goto('/contract-manufacturing.html');
   await expect(page.locator('#fcm-cmo-forms')).toBeVisible();
   await expect(page.locator('#fcmLang')).toHaveValue('en');
+});
+
+test('FCM/CMO forms use the shared website-send and Outlook fallback flow', async ({ page }) => {
+  await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
+  await expect(page.locator('#fcmForm [data-open-outlook]')).toBeVisible();
+  await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('Send via website');
+
+  let requestPayload;
+  let attempt = 0;
+  await page.route('**/api/contact', async route => {
+    attempt += 1;
+    requestPayload = JSON.parse(route.request().postData() || '{}');
+    if (attempt === 1) {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
+    } else {
+      await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ success: false, code: 'email_service_not_configured' }) });
+    }
+  });
+
+  const fillRequired = async () => {
+    await page.locator('#fcmForm [name="company"]').fill('Example Pharma');
+    await page.locator('#fcmForm [name="contact"]').fill('Jane Doe');
+    await page.locator('#fcmForm [name="email"]').fill('jane@example.com');
+    await page.locator('#fcmForm [name="product"]').fill('Example tablets');
+    await page.locator('#fcmForm [name="consent"]').check();
+  };
+  await fillRequired();
+  await page.locator('#fcmForm button[type="submit"]').click();
+  await expect(page.locator('#fcmStatus')).toContainText('successfully');
+  expect(requestPayload.subject).toContain('FCM & CMO Enquiry');
+  expect(requestPayload.fields['Contact name']).toBe('Jane Doe');
+  expect(requestPayload.fields['Business email']).toBe('jane@example.com');
+  expect(requestPayload.fields['Enquiry details']).toContain('Product name: Example tablets');
+  expect(Object.keys(requestPayload.fields).length).toBeLessThanOrEqual(5);
+  expect(requestPayload.website_url).toBe('');
+
+  await fillRequired();
+  await page.locator('#fcmForm button[type="submit"]').click();
+  await expect(page.locator('#fcmStatus')).toContainText('not available');
+  const popupPromise = page.waitForEvent('popup');
+  await page.locator('#fcmForm [data-open-outlook]').click();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(/outlook\.office\.com\/mail\/deeplink\/compose/);
+  expect(decodeURIComponent(popup.url())).toContain('info@niaznet.net');
+
+  await page.goto('/rebuild/?page=%2Ffa%2Fcontract-manufacturing.html');
+  await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('ارسال درخواست از طریق وب‌سایت');
+  await expect(page.locator('#fcmForm [data-open-outlook]')).toHaveText('بازکردن پیش‌نویس Outlook');
+  await page.goto('/rebuild/?page=%2Ftr%2Fcontract-manufacturing.html');
+  await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('Web sitesi üzerinden gönder');
+  await expect(page.locator('#fcmForm [data-open-outlook]')).toHaveText('Outlook taslağını aç');
 });
 
 test('API catalogue category filters update the count and empty state', async ({ page }) => {

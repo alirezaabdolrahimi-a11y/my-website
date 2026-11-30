@@ -3,15 +3,15 @@
   if (window.NiazContactFlow) return;
 
   var COPY = {
-    en: { website: 'Send via website', outlook: 'Open Outlook draft', success: 'Your enquiry was sent successfully.', hint: 'Send through this website or open a prefilled Outlook draft.', failure: 'Website sending is not available right now. Please use the Outlook draft option.', subject: 'NIAZ NET Business Enquiry' },
-    fa: { website: 'ارسال درخواست از طریق وب‌سایت', outlook: 'بازکردن پیش‌نویس Outlook', success: 'درخواست شما با موفقیت ارسال شد.', hint: 'درخواست را از طریق وب‌سایت ارسال کنید یا پیش‌نویس Outlook را باز کنید.', failure: 'ارسال مستقیم وب‌سایت در حال حاضر در دسترس نیست. لطفاً از گزینه پیش‌نویس Outlook استفاده کنید.', subject: 'درخواست تجاری - نیازنت' },
-    tr: { website: 'Web sitesi üzerinden gönder', outlook: 'Outlook taslağını aç', success: 'Talebiniz başarıyla gönderildi.', hint: 'Talebinizi web sitesi üzerinden gönderin veya önceden doldurulmuş Outlook taslağını açın.', failure: 'Web sitesi üzerinden gönderim şu anda kullanılamıyor. Lütfen Outlook taslağını kullanın.', subject: 'NIAZ NET Ticari Talep' },
-    es: { website: 'Enviar desde el sitio web', outlook: 'Abrir borrador de Outlook', success: 'Su consulta se ha enviado correctamente.', hint: 'Envíe su consulta desde el sitio web o abra un borrador de Outlook con los datos.', failure: 'El envío desde el sitio web no está disponible. Utilice la opción de borrador de Outlook.', subject: 'Consulta comercial - NIAZ NET' },
-    fr: { website: 'Envoyer depuis le site web', outlook: 'Ouvrir le brouillon Outlook', success: 'Votre demande a été envoyée.', hint: 'Envoyez votre demande depuis le site ou ouvrez un brouillon Outlook prérempli.', failure: 'L’envoi depuis le site web est indisponible. Utilisez le brouillon Outlook.', subject: 'Demande commerciale - NIAZ NET' }
+    en: { website: 'Send via website', outlook: 'Open Outlook draft', success: 'Your enquiry was sent successfully.', hint: 'Send through this website or open a prefilled Outlook draft.', failure: 'Website sending is not available right now. Please use the Outlook draft option.', required: 'Please complete the required fields.', subject: 'NIAZ NET Business Enquiry' },
+    fa: { website: 'ارسال درخواست از طریق وب‌سایت', outlook: 'بازکردن پیش‌نویس Outlook', success: 'درخواست شما با موفقیت ارسال شد.', hint: 'درخواست را از طریق وب‌سایت ارسال کنید یا پیش‌نویس Outlook را باز کنید.', failure: 'ارسال مستقیم وب‌سایت در حال حاضر در دسترس نیست. لطفاً از گزینه پیش‌نویس Outlook استفاده کنید.', required: 'لطفاً فیلدهای الزامی را تکمیل کنید.', subject: 'درخواست تجاری - نیازنت' },
+    tr: { website: 'Web sitesi üzerinden gönder', outlook: 'Outlook taslağını aç', success: 'Talebiniz başarıyla gönderildi.', hint: 'Talebinizi web sitesi üzerinden gönderin veya önceden doldurulmuş Outlook taslağını açın.', failure: 'Web sitesi üzerinden gönderim şu anda kullanılamıyor. Lütfen Outlook taslağını kullanın.', required: 'Lütfen zorunlu alanları doldurun.', subject: 'NIAZ NET Ticari Talep' },
+    es: { website: 'Enviar desde el sitio web', outlook: 'Abrir borrador de Outlook', success: 'Su consulta se ha enviado correctamente.', hint: 'Envíe su consulta desde el sitio web o abra un borrador de Outlook con los datos.', failure: 'El envío desde el sitio web no está disponible. Utilice la opción de borrador de Outlook.', required: 'Complete los campos obligatorios.', subject: 'Consulta comercial - NIAZ NET' },
+    fr: { website: 'Envoyer depuis le site web', outlook: 'Ouvrir le brouillon Outlook', success: 'Votre demande a été envoyée.', hint: 'Envoyez votre demande depuis le site ou ouvrez un brouillon Outlook prérempli.', failure: 'L’envoi depuis le site web est indisponible. Utilisez le brouillon Outlook.', required: 'Veuillez remplir les champs obligatoires.', subject: 'Demande commerciale - NIAZ NET' }
   };
 
   function language() {
-    var path = window.location.pathname || '/';
+    var path = new URLSearchParams(window.location.search).get('page') || window.location.pathname || '/';
     var match = path.match(/^\/(fa|tr|es|fr)(?:\/|$)/i);
     var lang = match ? match[1].toLowerCase() : (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
     return COPY[lang] ? lang : 'en';
@@ -22,8 +22,33 @@
   }
 
   function formData(form) {
+    var raw = new FormData(form);
+    if (form.id === 'fcmForm') {
+      var grouped = {};
+      raw.forEach(function (value, key) {
+        if (['company', 'contact', 'email', 'consent', 'website', 'website_url'].indexOf(key) !== -1) return;
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(String(value));
+      });
+      var details = Object.keys(grouped).map(function (key) {
+        var control = Array.prototype.find.call(form.elements, function (element) { return element.name === key; });
+        var field = control && control.closest('.fcm-field');
+        var choice = control && control.closest('.fcm-choice');
+        var label = field
+          ? Array.prototype.filter.call(field.childNodes, function (node) { return node.nodeType === 3; }).map(function (node) { return node.textContent; }).join(' ').trim()
+          : choice ? ((choice.querySelector('strong') || {}).textContent || key).trim() : key;
+        return label + ': ' + grouped[key].join(', ');
+      }).join('\n');
+      return {
+        'Contact name': String(raw.get('contact') || ''),
+        'Business email': String(raw.get('email') || ''),
+        'Company': String(raw.get('company') || ''),
+        'Enquiry details': details,
+        website_url: String(raw.get('website') || raw.get('website_url') || '')
+      };
+    }
     var result = {};
-    new FormData(form).forEach(function (value, key) {
+    raw.forEach(function (value, key) {
       result[key] = String(value);
     });
     return result;
@@ -40,7 +65,7 @@
   }
 
   function statusNode(form) {
-    var status = form.querySelector('[data-contact-status]');
+    var status = form.querySelector('[data-contact-status], #fcmStatus');
     if (!status) {
       status = document.createElement('p');
       status.className = 'form-note';
@@ -60,7 +85,10 @@
     button.setAttribute('data-open-outlook', 'true');
     button.textContent = labels.outlook;
     button.addEventListener('click', function () {
-      if (!form.reportValidity()) return;
+      if (!form.reportValidity()) {
+        statusNode(form).textContent = COPY[language()].required;
+        return;
+      }
       window.open(outlookComposeUrl(form), '_blank', 'noopener');
     });
     actions.appendChild(button);
@@ -72,7 +100,7 @@
     form.setAttribute('data-contact-flow', 'true');
     var labels = COPY[language()];
     var submit = form.querySelector('button[type="submit"], input[type="submit"]');
-    var actions = form.querySelector('.niaz-form-actions, .form-field.full');
+    var actions = form.querySelector('.niaz-form-actions, .fcm-actions, .form-field.full');
     if (!actions) {
       actions = document.createElement('div');
       actions.className = 'niaz-form-actions';
@@ -82,10 +110,10 @@
     if (submit && submit.parentNode !== actions) actions.appendChild(submit);
     if (submit && submit.tagName === 'BUTTON') submit.textContent = labels.website;
     ensureOutlookButton(form, actions, labels);
-    var hint = form.parentElement && form.parentElement.querySelector('.form-note, .niaz-form-note');
+    var hint = form.parentElement && form.parentElement.querySelector('.form-note, .niaz-form-note, .fcm-hint');
     if (hint) hint.textContent = labels.hint;
 
-    if (!form.querySelector('[name="website_url"]')) {
+    if (!form.querySelector('[name="website_url"], [name="website"]')) {
       var honeypot = document.createElement('input');
       honeypot.type = 'text';
       honeypot.name = 'website_url';
@@ -101,8 +129,11 @@
 
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      if (!form.reportValidity()) return;
       var status = statusNode(form);
+      if (!form.reportValidity()) {
+        status.textContent = labels.required;
+        return;
+      }
       var originalText = submit && submit.textContent;
       if (submit) {
         submit.disabled = true;
@@ -119,7 +150,7 @@
             locale: language(),
             page: window.location.pathname,
             fields: values,
-            website_url: values.website_url || ''
+            website_url: values.website_url || values.website || ''
           })
         });
         var result = {};
@@ -203,7 +234,7 @@
     var scope = root || document;
     bindLinks(scope);
     if (scope.matches && scope.matches('form')) bindForm(scope);
-    if (scope.querySelectorAll) scope.querySelectorAll('form[data-mailto-form], form#enquiry-form, form#niazContactHubForm').forEach(bindForm);
+    if (scope.querySelectorAll) scope.querySelectorAll('form[data-mailto-form], form#enquiry-form, form#niazContactHubForm, form#fcmForm').forEach(bindForm);
   }
 
   init(document);
