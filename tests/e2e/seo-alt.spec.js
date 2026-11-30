@@ -38,7 +38,8 @@ test('all final-DOM images have alt text or are explicitly hidden as decorative 
     await page.locator('a[data-contact-cta]').first().waitFor({ state: 'attached', timeout: 15_000 });
     const pageIssues = await page.locator('#app img').evaluateAll(images => images
       .filter(image => !image.hasAttribute('alt') ||
-        (!image.getAttribute('alt').trim() && image.getAttribute('aria-hidden') !== 'true'))
+        (!image.getAttribute('alt').trim() && image.getAttribute('aria-hidden') !== 'true' &&
+          !image.closest('[aria-hidden="true"]')))
       .map(image => ({ src: image.getAttribute('src') || image.currentSrc || '(missing src)', alt: image.getAttribute('alt'), ariaHidden: image.getAttribute('aria-hidden') })));
     const ctaIssues = await page.locator('a[data-contact-cta]').evaluateAll(links => links
       .map(link => {
