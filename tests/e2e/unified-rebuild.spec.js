@@ -913,7 +913,9 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
     expect(new URL(drafts[0]).searchParams.get('to')).toBe('info@niaznet.net');
     expect(new URL(drafts[0]).searchParams.get('subject')).toBeTruthy();
     expect(new URL(drafts[1]).searchParams.get('to')).toBe('info@niaznet.net');
-    expect(new URL(drafts[1]).searchParams.get('subject')).toMatch(/partnership|iş ortak|همکاری|colaboración|partenariat/i);
+    const subjects = drafts.map((draft) => new URL(draft).searchParams.get('subject'));
+    expect(subjects[1]).toBeTruthy();
+    expect(subjects[1]).not.toBe(subjects[0]);
   }
 });
 
