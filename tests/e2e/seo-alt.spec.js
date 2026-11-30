@@ -45,7 +45,7 @@ test('all final-DOM images have alt text or are explicitly hidden as decorative 
         const directText = Array.prototype.filter.call(link.childNodes, node => node.nodeType === 3)
           .map(node => node.textContent).join(' ').replace(/\s+/g, ' ').trim();
         return {
-          label: (link.getAttribute('aria-label') || link.getAttribute('title') || heading?.textContent || directText).replace(/\s+/g, ' ').trim(),
+          label: ((link.getAttribute('aria-label') || link.getAttribute('title') || heading?.textContent || directText) || '').replace(/\s+/g, ' ').trim(),
           href: link.getAttribute('href') || ''
         };
       })
