@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('capture desktop and mobile visual evidence for live Production and the unified rebuild', async ({ page }, testInfo) => {
-  test.setTimeout(240_000);
+  test.setTimeout(300_000);
   const routes = [
     ['home', '/'],
     ['sports-nutrition', '/sports-nutrition.html'],
@@ -10,6 +10,7 @@ test('capture desktop and mobile visual evidence for live Production and the uni
   ];
   const viewports = [
     ['desktop', { width: 1440, height: 1000 }],
+    ['tablet', { width: 768, height: 1024 }],
     ['mobile', { width: 390, height: 844 }]
   ];
   const failures = [];
