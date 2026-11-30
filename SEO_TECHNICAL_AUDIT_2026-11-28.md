@@ -46,19 +46,19 @@
 
 **Branch remediation:** Both the prerendered hero and the hydrated renderer now assign `id="home"` to the five localized homepage routes.
 
-**Verification:** Passed in Playwright run `46390184014`: static and hydrated homepages preserve the #home target; non-homepage routes do not receive the homepage target.
+**Verification:** Passed in Playwright run `46395098653`: static and hydrated homepages preserve the #home target; non-homepage routes do not receive the homepage target.
 
 ### 5. Metadata uniqueness and length
 
 **Branch remediation:** SEO titles and descriptions have been merged into the page inventory and checked for uniqueness and length across all 103 indexable records. A Playwright regression test now checks the generated HTML rather than trusting the source inventory alone.
 
-**Verification:** Passed in Playwright run `46390184014`: generated HTML metadata is unique across 103 indexable pages, with title and description length constraints checked.
+**Verification:** Passed in Playwright run `46395098653`: generated HTML metadata is unique across 103 indexable pages, with title and description length constraints checked.
 
 ### 6. Service tile semantics and image accessibility
 
 **Branch remediation:** Service tile labels use the shared `.service-card-title` style hook in both static and hydrated rendering. Decorative service icons have empty alt text and are hidden from assistive technology. Image-alt regression tests have been added.
 
-**Verification:** Passed in Playwright run `46390184014`: pre-rendered and hydrated image alt attributes were checked across all 103 indexable routes; no missing alt attributes remain.
+**Verification:** Passed in Playwright run `46395098653`: pre-rendered and hydrated image alt attributes were checked across all 103 indexable routes; no missing alt attributes remain.
 
 ## Responsive and visual checks
 
