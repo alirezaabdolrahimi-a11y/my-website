@@ -9,7 +9,7 @@ import json
 import re
 import sys
 import subprocess
-from PIL import Image
+import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS = []
@@ -61,6 +61,10 @@ def local_target(page, raw):
 
 pages = sorted(ROOT.rglob("*.html"))
 check(len(pages) >= 84, f"Expected at least 84 HTML pages; found {len(pages)}")
+inventory_records = [json.loads(line) for line in (ROOT/"data/live-page-inventory.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+indexable_records = [record for record in inventory_records if not record.get("redirectTo")]
+check(len(indexable_records) == 103, f"Expected 103 indexable inventory records; found {len(indexable_records)}")
+check(not any(record.get("forms") for record in inventory_records), "Per-page enquiry forms reintroduced; the site must use one central enquiry form")
 page_data = {}
 for page in pages:
     parser = PageAudit()
@@ -115,35 +119,50 @@ check("const localizedServiceNames = isFrench ?" in localized and "IMPORTACIÓN 
 check("const additions=[" not in localized and "const data=baseData;" in localized,"ES/FR API page has a second catalogue source")
 check(localized.find("filter=document.getElementById('apiCategoryFilter')") < localized.find("filter.innerHTML="),"API filter is used before its DOM binding")
 
-shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
+ shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
+contact_flow = (ROOT/"assets/js/contact-flow.js").read_text(encoding="utf-8")
 hero = (ROOT/"hero-slideshow.js").read_text(encoding="utf-8")
 api_js = (ROOT/"assets/js/api-catalog.js").read_text(encoding="utf-8")
 grid = (ROOT/"assets/js/service-grid.js").read_text(encoding="utf-8")
 forms = (ROOT/"assets/js/fcm-cmo-forms.js").read_text(encoding="utf-8")
 downloads = (ROOT/"assets/js/fcm-cmo-downloads.js").read_text(encoding="utf-8")
+prerender = (ROOT/"tools/prerender-pages.mjs").read_text(encoding="utf-8")
 check("if (!localeMatch && queryLang === 'fa') locale = 'fa';" in shell,"site-shell query language overrides a localized route")
 check("niazSiteShellInitialized" in shell,"site-shell duplicate initialization guard is missing")
 check("document.querySelectorAll('form#newsletterForm')" in shell and "document.querySelectorAll('form').forEach" not in shell,"site-shell must remove only the obsolete newsletter form, not all forms")
-check("form[data-mailto-form]" in shell and "form.dataset.mailtoBound = 'true'" in shell,"Shared mailto forms are not protected against duplicate submit binding")
+check("contactFlowScript.src = '/assets/js/contact-flow.js';" in shell and "contactFlowScript.async = false;" in shell,"Legacy shell must load the shared contact-flow module in order")
+check("if (window.NiazContactFlow) return;" in contact_flow and "window.NiazContactFlow = { init: init, contactHubHref: contactHubHref };" in contact_flow,"Shared contact-flow duplicate initialization guard or export is missing")
+check("function isContactAction(link)" in contact_flow and "function routeAction(link)" in contact_flow and "function bindLinks(root)" in contact_flow,"Contact/partner CTA routing is not centralized in contact-flow.js")
+check("observer.observe(document.documentElement" in contact_flow and "bindLinks(scope)" in contact_flow,"Dynamic contact-link observer is missing from contact-flow.js")
+check("function bindForm(form)" in contact_flow and "form#niazContactHubForm, form#fcmForm" in contact_flow,"Only the central enquiry form and FCM questionnaire should be bound")
+check("https://outlook.office.com/mail/deeplink/compose?" in contact_flow and "fetch('/api/contact'" in contact_flow,"Website send and Outlook fallback actions are missing")
 check("nav.classList.toggle('open')" in shell and "toggle.setAttribute('aria-expanded', String(open))" in shell,"Mobile navigation state/ARIA handler is missing")
-check("contactObserver.observe(document.body, { childList: true, subtree: true })" in shell,"Dynamic contact-link observer is missing")
-check("routeContactLinks(document)" in shell and r"contact\.html|become-our-partner\.html" in shell,"Contact/partner CTA routing is not applied to static and dynamic links")
-# Static load-order/dependency audit for all pages that include the shared shell.
-shell_pages=[]
-for rel, audit in page_data.items():
-    shell_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('site-shell.js')]
-    language_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('language-switcher.js')]
-    if shell_refs:
-        shell_pages.append(rel)
-        check(len(shell_refs)==1,f"site-shell.js must load exactly once in {rel}")
-        if language_refs:
-            check(len(language_refs)==1 and shell_refs[0]<language_refs[0],f"Shared shell/language-switcher order is invalid in {rel}")
-expected_shell_pages=[rel for rel in page_data if not rel.startswith('downloads/fcm-cmo/')]
-check(len(shell_pages)==len(expected_shell_pages),f"Expected every non-download page to load the shared shell once; found {len(shell_pages)} of {len(expected_shell_pages)}")
-check("form[data-mailto-form]" in shell and "mailto:info@niaznet.net?subject=" in shell,"Shared mailto form handler or destination is missing")
-check("niazContactHubForm" in shell and "niaz-contact-hub" in shell,"Homepage contact hub is missing")
+check("function renderForm(record)" not in prerender and "renderForm(record)" not in prerender,"Unused per-page form renderer must not reintroduce duplicate enquiry forms")
+# Generated indexable pages must use the unified renderer and the shared contact flow exactly once.
+def output_rel(record):
+    page_path = str(record["path"])
+    if page_path == "/": return "index.html"
+    if page_path.endswith("/"): return page_path.lstrip("/") + "index.html"
+    return page_path.lstrip("/")
+for record in indexable_records:
+    rel = output_rel(record)
+    audit = page_data.get(rel)
+    check(audit is not None, f"Missing generated indexable page: {rel}")
+    if not audit: continue
+    contact_refs = [i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('assets/js/contact-flow.js')]
+    rebuild_refs = [i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('rebuild/site.js')]
+    legacy_refs = [x for x in audit.scripts if x.rstrip('/').endswith('site-shell.js')]
+    check(len(contact_refs) == 1, f"contact-flow.js must load exactly once in {rel}")
+    check(len(rebuild_refs) == 1, f"rebuild/site.js must load exactly once in {rel}")
+    check(not legacy_refs, f"Legacy site-shell.js must not duplicate the unified renderer in {rel}")
+    if contact_refs and rebuild_refs:
+        check(contact_refs[0] < rebuild_refs[0], f"Contact flow must load before unified renderer in {rel}")
+check("niazContactHubForm" in contact_flow and "niaz-contact-hub" in contact_flow and "function ensureContactHub(root)" in contact_flow,"Homepage central enquiry hub is missing")
+check("form.id = 'niazContactHubForm';" in contact_flow and "form.id='fcmForm'" in forms,"Central enquiry and specialized FCM forms are not distinct")
 for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/become-our-partner.html"):
-    check("data-mailto-form" in (ROOT/name).read_text(encoding="utf-8"),f"Shared enquiry form marker missing in {name}")
+    source = (ROOT/name).read_text(encoding="utf-8")
+    check("data-mailto-form" not in source and "form.form-grid" not in source and "id=\"enquiry-form\"" not in source,
+          f"Duplicate per-page contact form found in {name}")
 check("var whatsappRouteMatch = whatsappPath.match(" in shell and "(tr|es|fr|fa)" in shell and "es:" in shell and "fr:" in shell,"WhatsApp labels do not cover all localized routes")
 check("var route = path.match(" in hero and "(tr|es|fr|fa)" in hero and "route ? route[1]" in hero,"Slideshow locale does not prioritize localized routes")
 check("var routeLocaleMatch = (window.location.pathname || '/').match(" in api_js and "(tr|es|fr|fa)" in api_js and "var language = routeLocaleMatch ? routeLocaleMatch[1].toLowerCase()" in api_js,"API catalogue locale does not prioritize localized routes")
@@ -239,7 +258,11 @@ for key,count in expected_slides.items():
         check(raw.startswith("/images/") and target.is_file(),f"Missing or invalid slideshow asset for {key}: {raw}")
         if target.is_file():
             try:
-                with Image.open(target) as image: check(image.format=="PNG" and image.size==(1944,809),f"Slideshow image must be 1944x809 PNG: {raw} is {image.format} {image.size}")
+                with target.open("rb") as image:
+                    header = image.read(24)
+                is_png = len(header) == 24 and header[:8] == b"\\x89PNG\\r\\n\\x1a\\n" and header[12:16] == b"IHDR"
+                dimensions = struct.unpack(">II", header[16:24]) if is_png else (0, 0)
+                check(is_png and dimensions == (1944,809), f"Slideshow image must be 1944x809 PNG: {raw} is {dimensions}")
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
 check(sum(len(manifest.get(k,[])) for k in expected_slides)==54,"The ten uploaded folders must map exactly 54 slides")
 check("fetch('/images/slideshow-manifest.json'" in hero,"Shared slideshow controller does not load the folder manifest")
