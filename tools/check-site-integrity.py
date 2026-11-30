@@ -170,14 +170,17 @@ check("var routeLocaleMatch = (window.location.pathname || '/').match(" in api_j
 check("if (!localizedRoute && (params.get('lang') === 'fa'" in grid,"Service links can append Persian query to a localized route")
 # Historical regressions retained from the prior audit report.
 tr_cos = (ROOT/"tr/cosmoderma.html").read_text(encoding="utf-8")
-check('/tr/index.html#home' in tr_cos and '/tr/index.html#services' in tr_cos,"Turkish Cosmoderma navigation routes to the wrong locale")
+check('href="/tr/"' in tr_cos and 'href="/tr/#services"' in tr_cos,"Turkish Cosmoderma navigation routes to the wrong locale")
 check('images/service-icons/cbd.png' in (ROOT/"projects.html").read_text(encoding="utf-8"),"English CBD project icon path regression")
 check('/images/service-icons/cbd.png' in (ROOT/"tr/projects.html").read_text(encoding="utf-8"),"Turkish CBD project icon path regression")
 for name in ("es/index.html","fr/index.html"):
     source=(ROOT/name).read_text(encoding="utf-8")
-    check('href="#about"' in source and 'href="#projects"' in source,f"ES/FR homepage navigation leaves its localized page in {name}")
-    check('/about.html' not in source and '/projects.html' not in source,f"ES/FR homepage still routes About/Projects to EN-only pages in {name}")
-    check('href="/es/index.html#home"' in source if name.startswith('es/') else 'href="/fr/index.html#home"' in source,f"Localized homepage route is missing in {name}")
+    prefix = "/es/" if name.startswith("es/") else "/fr/"
+    check(f'href="{prefix}#about"' in source and f'href="{prefix}#projects"' in source,
+          f"ES/FR homepage navigation must remain on its localized page in {name}")
+    check('/about.html' not in source and '/projects.html' not in source,
+          f"ES/FR homepage still routes About/Projects to EN-only pages in {name}")
+    check(f'href="{prefix}"' in source,f"Localized homepage route is missing in {name}")
 fa_loader=(ROOT/"fa-translation.js").read_text(encoding="utf-8")
 fa_runtime=(ROOT/"fa-translation-runtime.js").read_text(encoding="utf-8")
 check("fa-translation-runtime.js" in fa_loader and "data-fa-translation-runtime" in fa_loader,"Persian runtime loader or duplicate-load guard missing")
