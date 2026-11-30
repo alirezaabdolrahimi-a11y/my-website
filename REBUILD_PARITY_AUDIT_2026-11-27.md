@@ -53,7 +53,7 @@ No Vercel settings or secrets have been changed. Until that configuration is sep
 
 ## Browser and visual verification status
 
-Latest GitHub Actions Playwright run `46398811223` completed successfully with **74/74 tests passed** (the prior runs `46395982561` and `46395098653` also passed). It verifies:
+Latest GitHub Actions Playwright run `46400127250` completed successfully with **74/74 tests passed** (the prior runs `46395982561` and `46395098653` also passed). It verifies:
 - All 103 indexable routes and the five-language Contact/Partner forms.
 - Contact/partner CTAs route to localized forms without opening Outlook; the separate Outlook fallback uses the same entered fields.
 - Persian-only duplicate navigation removal while EN/TR remain unchanged.
