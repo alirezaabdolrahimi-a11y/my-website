@@ -206,7 +206,8 @@
     var subject = /partner|ortak|همکاری|partenaire|socio/i.test(label + ' ' + (link.getAttribute('href') || ''))
       ? 'NIAZ NET Partnership Enquiry'
       : 'NIAZ NET — ' + (label || COPY[language()].subject).slice(0, 90);
-    window.open('https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('info@niaznet.net') + '&subject=' + encodeURIComponent(subject), '_blank', 'noopener');
+    var body = 'Enquiry: ' + (label || COPY[language()].subject) + '\nPage: ' + window.location.href;
+    window.open('https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('info@niaznet.net') + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
   }, true);
 
   function init(root) {
