@@ -1,11 +1,6 @@
 (() => {
   'use strict';
 
-  const contactFlowScript = document.createElement('script');
-  contactFlowScript.src = '/assets/js/contact-flow.js';
-  contactFlowScript.async = true;
-  document.head.appendChild(contactFlowScript);
-
   const DATA = {
     pages: '/data/live-page-inventory.jsonl',
     slides: '/images/slideshow-manifest.json',
