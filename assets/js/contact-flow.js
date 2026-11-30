@@ -199,17 +199,6 @@
     });
   }
 
-  document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest ? event.target.closest('a') : null;
-    if (!link || !isContactAction(link) || link.hasAttribute('data-no-outlook')) return;
-    var label = linkLabel(link);
-    var subject = /partner|ortak|همکاری|partenaire|socio/i.test(label + ' ' + (link.getAttribute('href') || ''))
-      ? 'NIAZ NET Partnership Enquiry'
-      : 'NIAZ NET — ' + (label || COPY[language()].subject).slice(0, 90);
-    var body = 'Enquiry: ' + (label || COPY[language()].subject) + '\nPage: ' + window.location.href;
-    window.open('https://outlook.office.com/mail/deeplink/compose?to=' + encodeURIComponent('info@niaznet.net') + '&subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank', 'noopener');
-  }, true);
-
   function init(root) {
     var scope = root || document;
     bindLinks(scope);
