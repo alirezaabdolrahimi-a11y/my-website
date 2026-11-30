@@ -718,9 +718,9 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
     ];
     for (const [route, hash] of aliases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
-      const finalUrl = new URL(page.url());
-      expect(finalUrl.searchParams.get('page')).toBe('/fa/contract-manufacturing.html');
-      expect(finalUrl.hash).toBe(hash);
+      await expect(page).toHaveURL(url =>
+        url.searchParams.get('page') === '/fa/contract-manufacturing.html' && url.hash === hash
+      );
     }
   });
 
