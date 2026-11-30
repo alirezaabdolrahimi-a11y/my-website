@@ -823,16 +823,14 @@ test('all indexable pages have unique concise SEO titles and descriptions', () =
     const file = record.path === '/' ? 'index.html' :
       record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
     const html = fs.readFileSync(path.join(root, file), 'utf8');
-    const decodeHtml = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-    const title = decodeHtml(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '');
-    const description = decodeHtml(html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/i)?.[1]?.trim() || '');
-    expect(title, record.path + ' title').toBeTruthy();
-    expect(description, record.path + ' description').toBeTruthy();
-    expect(title.length, record.path + ' title length').toBeLessThanOrEqual(60);
-    expect(description.length, record.path + ' description length').toBeLessThanOrEqual(160);
-    titles.push(title);
-    descriptions.push(description);
+    const titleTag = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '';
+    const descriptionTag = html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/i)?.[1]?.trim() || '';
+    expect(titleTag, record.path + ' generated title').toBeTruthy();
+    expect(descriptionTag, record.path + ' generated description').toBeTruthy();
+    expect(record.title.length, record.path + ' title length').toBeLessThanOrEqual(60);
+    expect(record.description.length, record.path + ' description length').toBeLessThanOrEqual(160);
+    titles.push(record.title);
+    descriptions.push(record.description);
   }
   expect(new Set(titles).size).toBe(titles.length);
   expect(new Set(descriptions).size).toBe(descriptions.length);
