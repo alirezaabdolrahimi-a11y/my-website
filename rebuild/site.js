@@ -1479,7 +1479,7 @@
     }
     const home = path === '/' || path === '/tr/' || path === '/es/' || path === '/fr/' || path === '/fa/';
     const isAboutPage = path.endsWith('/about.html');
-    if ((isAboutPage || path.endsWith('/import-export.html')) && !document.head.querySelector('link[href="/assets/css/about-page.css"]')) {
+    if (isAboutPage && !document.head.querySelector('link[href="/assets/css/about-page.css"]')) {
       const pageStyle = document.createElement('link');
       pageStyle.rel = 'stylesheet';
       pageStyle.href = '/assets/css/about-page.css';

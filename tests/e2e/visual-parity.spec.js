@@ -45,6 +45,14 @@ test('capture desktop, tablet and mobile visual evidence for live Production and
       await page.waitForFunction(() => Boolean(window.NiazContactFlow));
       await page.evaluate(() => document.fonts.ready);
       const localWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (localWidth > viewport.width) {
+        const offenders = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).map((element) => {
+          const rect = element.getBoundingClientRect();
+          const style = window.getComputedStyle(element);
+          return { tag: element.tagName.toLowerCase(), id: element.id, className: String(element.className || ''), left: Math.round(rect.left * 100) / 100, right: Math.round(rect.right * 100) / 100, width: Math.round(rect.width * 100) / 100, scrollWidth: element.scrollWidth, position: style.position, overflowX: style.overflowX, minWidth: style.minWidth, maxWidth: style.maxWidth };
+        }).filter((item) => item.right > window.innerWidth + 0.5 || item.left < -0.5).sort((a, b) => b.right - a.right).slice(0, 20));
+        console.log('[overflow-debug] ' + name + ' ' + device + ' viewport=' + viewport.width + ' document=' + localWidth + ' offenders=' + JSON.stringify(offenders));
+      }
       expect(localWidth).toBeLessThanOrEqual(viewport.width);
       await page.screenshot({ path: localPath, fullPage: true, animations: 'disabled' });
       await testInfo.attach('rebuild-' + name + '-' + device, { path: localPath, contentType: 'image/png' });
