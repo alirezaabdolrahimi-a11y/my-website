@@ -197,14 +197,23 @@
       /(?:contact\.html|become-our-partner\.html|#contact|#enquiry-form|#niaz-contact-hub|mailto:.*(?:business|contact|partner|inquiry|enquiry|talep|iletişim))/i.test(href);
   }
 
+  function contactPath(locale, partner) {
+    switch (locale) {
+      case 'fa': return partner ? '/fa/become-our-partner.html' : '/fa/contact.html';
+      case 'tr': return partner ? '/tr/become-our-partner.html' : '/tr/contact.html';
+      case 'es': return partner ? '/es/become-our-partner.html' : '/es/contact.html';
+      case 'fr': return partner ? '/fr/become-our-partner.html' : '/fr/contact.html';
+      default: return partner ? '/become-our-partner.html' : '/contact.html';
+    }
+  }
+
   function routeAction(link) {
     var href = link.getAttribute('href') || '';
     var label = linkLabel(link).toLowerCase();
     var isPartner = /become.{0,24}partner|partnership|partner|iş ortağ|ortak|همکاری|socio|partenaire/i.test(label) || /become-our-partner/i.test(href);
     if (/^mailto:/i.test(href) || /(?:contact|become-our-partner)\.html(?:[?#]|$)/i.test(href)) {
       var locale = language();
-      var prefix = locale === 'en' ? '/' : '/' + locale + '/';
-      var target = prefix + (isPartner ? 'become-our-partner.html' : 'contact.html') + '#enquiry-form';
+      var target = contactPath(locale, isPartner) + '#enquiry-form';
       if ((window.location.pathname || '/').replace(/\/$/, '') === target.split('#')[0].replace(/\/$/, '')) target = '#enquiry-form';
       if (href.toLowerCase() !== target.toLowerCase()) link.setAttribute('href', target);
       link.removeAttribute('target');
@@ -216,8 +225,7 @@
       else if (document.querySelector('form#niazContactHubForm')) link.setAttribute('href', '#niaz-contact-hub');
       else {
         var lang = language();
-        var base = lang === 'en' ? '/' : '/' + lang + '/';
-        link.setAttribute('href', base + 'contact.html#enquiry-form');
+        link.setAttribute('href', contactPath(lang, false) + '#enquiry-form');
       }
     }
   }
