@@ -631,12 +631,12 @@ test.describe('NIAZ NET unified rebuild preview', () => {
         'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki',
         'İran Pazarı İçin Orijinal Alman Creapure® Kreatin',
         'Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması'
-      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır', 'Creapure® numunelerinde DHT tespit edilememiş'],
+      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır', 'Creapure® numunelerinde ortalama DHT tespit edilmemiş'],
       ['/fa/sports-nutrition.html', [
         'تأمین عمده پروتئین وی با قیمت رقابتی',
         'تأمین کراتین اصل Creapure® آلمان برای بازار ایران',
         'قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی'
-      ], 'حدود ۵٫۸ برابر بیشتر', 'گزارش در این وب‌سایت منتشر نمی‌شود', 'میانگین DHT در نمونه‌های Creapure® قابل تشخیص نبوده']
+      ], 'حدود ۵٫۸ برابر بیشتر', 'فایل گزارش در این وب‌سایت قرار نمی‌گیرد', 'میانگین DHT در نمونه‌های Creapure® قابل تشخیص نبوده']
     ];
     for (const [route, headings, impurityClaim, reportNote, dhtNote] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
