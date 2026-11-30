@@ -2,6 +2,50 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
+test('all 103 indexable pages fit desktop, tablet and mobile viewports', async ({ page }) => {
+  test.setTimeout(360_000);
+  const siteRoot = path.resolve(__dirname, '../..');
+  const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
+    .trim().split(String.fromCharCode(10)).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+  const viewports = [
+    { name: 'desktop', width: 1440, height: 900 },
+    { name: 'tablet', width: 820, height: 1180 },
+    { name: 'mobile', width: 390, height: 844 }
+  ];
+  const pages = [page, await page.context().newPage(), await page.context().newPage()];
+  const issues = [];
+  try {
+    await Promise.all(pages.map((view, index) => view.setViewportSize({
+      width: viewports[index].width,
+      height: viewports[index].height
+    })));
+    await Promise.all(pages.map(async (view, index) => {
+      const viewport = viewports[index];
+      for (const record of records) {
+        await view.goto(record.path, { waitUntil: 'domcontentloaded' });
+        await view.locator('#app[data-rebuild-rendered="true"]').waitFor({ state: 'attached', timeout: 15_000 });
+        await view.evaluate(() => new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        ));
+        const metrics = await view.evaluate(() => ({
+          viewport: window.innerWidth,
+          document: document.documentElement.scrollWidth,
+          body: document.body.scrollWidth,
+          app: document.getElementById('app')?.scrollWidth || 0
+        }));
+        if (metrics.document > metrics.viewport + 1 ||
+            metrics.body > metrics.viewport + 1 ||
+            metrics.app > metrics.viewport + 1) {
+          issues.push({ path: record.path, viewport: viewport.name, ...metrics });
+        }
+      }
+    }));
+  } finally {
+    await Promise.all(pages.slice(1).map(view => view.close()));
+  }
+  expect(issues).toEqual([]);
+});
+
 test('all pre-rendered images include an alt attribute', async ({ page }) => {
   const siteRoot = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
