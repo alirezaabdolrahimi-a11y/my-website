@@ -5,7 +5,7 @@ const path = require('node:path');
 test('all pre-rendered images include an alt attribute', async ({ page }) => {
   const siteRoot = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
-    .trim().split(/\r?\n/).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+    .trim().split(String.fromCharCode(10)).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
   const missing = [];
   for (const record of records) {
     const relativePath = record.path === '/'
@@ -28,7 +28,7 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
   test.setTimeout(240_000);
   const siteRoot = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
-    .trim().split(/\r?\n/).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+    .trim().split(String.fromCharCode(10)).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
   const issues = [];
   for (const record of records) {
     await page.goto(record.path, { waitUntil: 'domcontentloaded' });
@@ -66,7 +66,7 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
 test('all static hero-showcase image references resolve to existing local assets', async ({ page }) => {
   const siteRoot = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
-    .trim().split(/\\r?\\n/).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+    .trim().split(String.fromCharCode(10)).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
   const missing = [];
   for (const record of records) {
     const relativePath = record.path === '/'
@@ -82,7 +82,7 @@ test('all static hero-showcase image references resolve to existing local assets
     for (const source of sources) {
       const url = new URL(source, 'https://www.niaznet.net/');
       if (!['www.niaznet.net', 'niaznet.net'].includes(url.hostname) || !url.pathname.startsWith('/images/')) continue;
-      const assetPath = path.join(siteRoot, decodeURIComponent(url.pathname).replace(/^\\//, ''));
+      const assetPath = path.join(siteRoot, decodeURIComponent(url.pathname.slice(1)));
       if (!fs.existsSync(assetPath)) missing.push({ path: record.path, source });
     }
   }
