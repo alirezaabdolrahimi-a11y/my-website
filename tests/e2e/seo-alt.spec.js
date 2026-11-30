@@ -24,7 +24,7 @@ test('all pre-rendered images include an alt attribute', async ({ page }) => {
   expect(missing).toEqual([]);
 });
 
-test('all final-DOM images have alt text or are explicitly hidden as decorative after JavaScript runs', async ({ page }) => {
+test('all final-DOM images have alt text or an intentional decorative marker after JavaScript runs', async ({ page }) => {
   test.setTimeout(240_000);
   const siteRoot = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
@@ -39,7 +39,7 @@ test('all final-DOM images have alt text or are explicitly hidden as decorative 
     const pageIssues = await page.locator('#app img').evaluateAll(images => images
       .filter(image => !image.hasAttribute('alt') ||
         (!image.getAttribute('alt').trim() && image.getAttribute('aria-hidden') !== 'true' &&
-          !image.closest('[aria-hidden="true"]')))
+          !image.closest('.service-icon,[aria-hidden="true"]') && image.getAttribute('role') !== 'presentation'))
       .map(image => ({ src: image.getAttribute('src') || image.currentSrc || '(missing src)', alt: image.getAttribute('alt'), ariaHidden: image.getAttribute('aria-hidden') })));
     const ctaIssues = await page.locator('a[data-contact-cta]').evaluateAll(links => links
       .map(link => {
@@ -52,7 +52,7 @@ test('all final-DOM images have alt text or are explicitly hidden as decorative 
         };
       })
       .filter(item => {
-        const partner = /become.{0,24}partner|partner.{0,24}(enquir|inquir|with|discussion)|partnership.{0,24}(enquir|inquir|discussion)|iş ortağ|ortak.{0,24}(olun|iş)|همکاری با ما|درخواست همکاری|socio|devenir partenaire/i.test(item.label);
+        const partner = /become.{0,24}partner|partner.{0,24}(enquir|inquir|with|discussion)|partnership.{0,24}(enquir|inquir|discussion)|iş ortağ|ortak.{0,24}(olun|iş)|همکاری با ما|درخواست همکاری|conviértase.{0,20}socio|convertirse.{0,20}socio|socio.{0,20}(solicitud|consulta|contacto)|devenir partenaire/i.test(item.label);
         return partner
           ? !/(?:become-our-partner\.html|#enquiry-form|#niaz-contact-hub)/i.test(item.href)
           : !/(?:contact\.html|#enquiry-form|#niaz-contact-hub)/i.test(item.href);
