@@ -184,7 +184,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('.hero-actions .btn-gold-cta')).toHaveCSS('border-radius', '999px');
     await page.goto('/rebuild/?page=%2Fcontact.html');
     await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('.form-note')).toContainText('does not submit directly to a server');
+    await expect(page.locator('.form-note')).toContainText('Send through this website or open a prefilled Outlook draft.');
     await expect(page.locator('form#enquiry-form')).toBeVisible();
     await expect(page.locator('a').filter({ hasText: 'EMAIL OUR TEAM' })).toHaveAttribute('href', /#enquiry-form/);
     await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
@@ -350,7 +350,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await page.goto('/rebuild/?page=%2Fes%2F');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Quiénes somos' })).toHaveAttribute('href', '?page=%2Fes%2F#about');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Proyectos' })).toHaveAttribute('href', '?page=%2Fes%2F#projects');
-    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '?page=%2Fcontact.html');
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '/es/contact.html#enquiry-form');
   });
 
   test('homepage retains partner strip, network map, project icons and contact details', async ({ page }) => {
@@ -382,7 +382,8 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('#partners .partner')).toHaveCount(11);
     await page.goto('/rebuild/?page=%2Ffa%2Fcontact.html');
     await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('form.form-grid input, form.form-grid textarea, form.form-grid select')).toHaveCount(7);
+    await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(7);
+    await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
     await page.goto('/rebuild/?page=%2Ffa%2Fbecome-our-partner.html');
     await expect(page.locator('form.form-grid input, form.form-grid textarea, form.form-grid select')).toHaveCount(9);
     await page.goto('/rebuild/?page=%2Ffa%2Fprojects.html');
@@ -623,29 +624,27 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       ['/sports-nutrition.html', [
         'Bulk Whey Protein Supply at Competitive Prices',
         'Authentic German Creapure® Creatine for the Iranian Market',
-        'International Athlete Endorsements & Sports Marketing',
-        'Scientific Quality & Impurity Control'
-      ], 'about 5.8 times higher in the tested generic samples', 'The report is not hosted on this website'],
+        'International Athlete Endorsements & Sports Marketing'
+      ], 'about 5.8 times higher in the tested generic samples', 'The report is not hosted on this website', 'average DHT was not detectable in the Creapure® samples'],
       ['/tr/sports-nutrition.html', [
         'Rekabetçi Fiyatlarla Dökme Whey Protein Tedariki',
         'İran Pazarı İçin Orijinal Alman Creapure® Kreatin',
-        'Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması',
-        'Bilimsel Kalite ve Safsızlık Kontrolü'
-      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır'],
+        'Uluslararası Sporcu Reklam Anlaşmaları ve Spor Pazarlaması'
+      ], 'yaklaşık 5,8 kat daha yüksek', 'Rapor bu web sitesinde yayımlanmamaktadır', 'DHT değeri Creapure® numunelerinde tespit sınırının altında'],
       ['/fa/sports-nutrition.html', [
         'تأمین عمده پروتئین وی با قیمت رقابتی',
         'تأمین کراتین اصل Creapure® آلمان برای بازار ایران',
-        'قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی',
-        'کنترل علمی کیفیت و ناخالصی‌ها'
-      ], 'حدود ۵٫۸ برابر بیشتر', 'گزارش در این وب‌سایت منتشر نمی‌شود']
+        'قراردادهای تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی'
+      ], 'حدود ۵٫۸ برابر بیشتر', 'گزارش در این وب‌سایت منتشر نمی‌شود', 'میانگین DHT در نمونه‌های Creapure® قابل تشخیص نبوده است']
     ];
-    for (const [route, headings, impurityClaim, reportNote] of cases) {
+    for (const [route, headings, impurityClaim, reportNote, dhtNote] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
       const content = page.locator('.content-panel').first();
       for (const heading of headings) await expect(content).toContainText(heading);
       const text = await content.innerText();
       expect(text).toContain(impurityClaim);
       expect(text).toContain(reportNote);
+      expect(text).toContain(dhtNote);
       expect(text).not.toMatch(/40[- ]fold|40 times|۴۰ برابر|چهل برابر/i);
       await expect(page.locator('.sports-brand-placeholder')).toHaveCount(4);
       await expect(page.locator('.sports-brand-placeholder img')).toHaveCount(0);
