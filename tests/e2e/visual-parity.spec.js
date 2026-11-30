@@ -18,6 +18,7 @@ test('capture desktop and mobile visual evidence for live Production and the uni
     await page.setViewportSize(viewport);
     for (const [name, route] of routes) {
       const localPath = testInfo.outputPath('rebuild-' + name + '-' + device + '.png');
+      await page.setExtraHTTPHeaders({ Referer: 'https://www.niaznet.net/' });
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await page.locator('#app .site-header').waitFor({ state: 'visible', timeout: 20_000 });
       await page.waitForFunction(() => Boolean(window.NiazContactFlow));
@@ -26,6 +27,7 @@ test('capture desktop and mobile visual evidence for live Production and the uni
       await testInfo.attach('rebuild-' + name + '-' + device, { path: localPath, contentType: 'image/png' });
 
       const livePath = testInfo.outputPath('live-' + name + '-' + device + '.png');
+      await page.setExtraHTTPHeaders({});
       try {
         const response = await page.goto('https://www.niaznet.net' + route, { waitUntil: 'domcontentloaded', timeout: 30_000 });
         if (!response || !response.ok()) {
