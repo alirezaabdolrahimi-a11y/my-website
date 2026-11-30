@@ -125,7 +125,7 @@
 
   var contactFlowScript = document.createElement('script');
   contactFlowScript.src = '/assets/js/contact-flow.js';
-  contactFlowScript.async = true;
+  contactFlowScript.async = false;
   document.head.appendChild(contactFlowScript);
 
   var year = document.getElementById('year');
