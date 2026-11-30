@@ -234,6 +234,10 @@ for slug in ("about","brand-registration","sports-nutrition","api-supply","infan
     check(slug in rebuild_site, f"Unified slideshow group mapping is missing {slug}")
 check("for (let i = 1; i <= 4; i++)" in rebuild_site and "sports-brand-placeholder" in rebuild_site and "infant-brand-grid" in rebuild_site,
       "Unified renderer must provide four empty brand/project placeholders for Sports Nutrition and Infant Formula")
+check("brandTitleIndex = blocks.findIndex" in rebuild_site and "(isSportsPage || isInfantPage)" in rebuild_site and "blocks[brandTitleIndex + 1]?.text" in rebuild_site,
+      "Infant brand heading and description must be reused once from localized inventory blocks")
+check("fa: { label: 'برند / پروژه '" in rebuild_site and "tr: { label: 'MARKA / PROJE '" in rebuild_site,
+      "Infant Formula placeholder labels must be localized in Persian and Turkish")
 check(len(manifest.get("infant",[]))==4,"Infant Formula slideshow must contain exactly four manifest images")
 
 rtfs = sorted((ROOT/"downloads/fcm-cmo").glob("*.rtf"))
