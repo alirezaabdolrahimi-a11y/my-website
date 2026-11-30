@@ -802,7 +802,7 @@ test('localized contact form submits through the website endpoint and opens a pr
   }
 });
 
-test('contact API validates all five language field sets without attempting real email delivery', async () => {
+test('contact API validates contact and partnership fields in all five languages without attempting real email delivery', async () => {
   const handler = require('../../api/contact');
   const original = {
     tenant: process.env.MS_GRAPH_TENANT_ID,
