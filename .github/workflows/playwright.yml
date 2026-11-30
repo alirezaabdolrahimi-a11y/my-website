@@ -40,6 +40,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Pre-render all localized routes
         run: cd .. && node tools/prerender-pages.mjs
+      - name: Run static site integrity audit
+        run: cd .. && python3 tools/check-site-integrity.py
       - name: Run multilingual homepage smoke tests
         run: npm run test:e2e -- --config=playwright.config.js
       - name: Upload Playwright QA artifacts
