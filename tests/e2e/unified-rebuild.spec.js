@@ -345,7 +345,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     for (const [route, group, language] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
       const expected = manifest[group].filter(src =>
-        language === 'fa' || !/(^|\\/)(FA[^/]*|[^/]*FA_[^/]*)\\.png$/i.test(src)
+        language === 'fa' || !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src)
       );
       const slideshow = page.locator('.slideshow');
       await expect(slideshow).toHaveCount(1);
