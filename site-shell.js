@@ -31,18 +31,21 @@
   }
 
   // One shared contact destination and one single enquiry form across the site.
-  var currentLocale = (document.documentElement.lang || 'en').toLowerCase();
-  var localeMatch = (window.location.pathname || '/').match(/^\/(tr|es|fr|fa)(?:\/|$)/i);
-  var locale = localeMatch ? localeMatch[1].toLowerCase() : (currentLocale.slice(0,2) || 'en');
-  var queryLang = new URLSearchParams(window.location.search).get('lang');
-  if (!localeMatch && queryLang === 'fa') locale = 'fa';
-  var homePath = locale === 'tr' ? '/tr/index.html' : locale === 'es' ? '/es/index.html' : locale === 'fr' ? '/fr/index.html' : '/index.html';
-  var contactTarget = homePath + (locale === 'fa' ? '?lang=fa' : '') + '#niaz-contact-hub';
-  var isLocalizedHomepage = window.location.pathname === '/' || /\/index\.html$/i.test(window.location.pathname);
+  var params = new URLSearchParams(window.location.search);
+  var previewPage = params.get('page');
+  var requestedPath = previewPage || (/^\/rebuild\/?$/i.test(window.location.pathname) ? '/' : (window.location.pathname || '/'));
+  var localeMatch = requestedPath.match(/^\/(tr|es|fr|fa)(?:\/|$)/i);
+  var localeValue = localeMatch ? localeMatch[1] : (params.get('lang') || document.documentElement.lang || 'en');
+  var locale = String(localeValue).slice(0, 2).toLowerCase();
+  var homePath = locale === 'fa' ? '/fa/' : locale === 'tr' ? '/tr/' : locale === 'es' ? '/es/' : locale === 'fr' ? '/fr/' : '/';
+  var isPreviewRenderer = /^\/rebuild(?:\/|$)/i.test(window.location.pathname);
+  var contactTarget = isPreviewRenderer ? '?page=' + encodeURIComponent(homePath) + '#niaz-contact-hub' : homePath + '#niaz-contact-hub';
+  var normalizedRequestedPath = requestedPath.replace(/\/index\.html$/i, '/').replace(/\/+$/, '/') || '/';
+  var isLocalizedHomepage = normalizedRequestedPath === '/' || /^\/(?:fa|tr|es|fr)\/$/i.test(normalizedRequestedPath);
   // Contact visibility rules are defined by the homepage stylesheets.
 
-  // Remove only the legacy newsletter form; preserve contact and partnership enquiry forms.
-  document.querySelectorAll('form#newsletterForm').forEach(function (form) { form.remove(); });
+  // Keep one enquiry entry point: remove legacy form markup before injecting the shared homepage contact hub.
+  document.querySelectorAll('form').forEach(function (form) { form.remove(); });
   document.querySelectorAll('.footer-col.newsletter').forEach(function (column) {
     var footerCopy = {
       en: ['Contact NIAZ NET','For business enquiries and cooperation opportunities, contact our team.','CONTACT OUR TEAM →'],

@@ -43,6 +43,9 @@ function localizedPath(lang, page) {
   const english = '/' + page;
   return byPath.has(english) ? english : languageHome(lang);
 }
+function contactHubPath(lang) {
+  return languageHome(lang) + '#niaz-contact-hub';
+}
 function resolvePageLink(record, rawPath) {
   const prefix = record.path.startsWith('/tr/') ? '/tr/' : record.path.startsWith('/fa/') ? '/fa/' : record.path.startsWith('/es/') ? '/es/' : record.path.startsWith('/fr/') ? '/fr/' : '/';
   const candidate = rawPath.startsWith('/') ? normalize(rawPath) : normalize(prefix + rawPath.replace(/^\.\//, ''));
@@ -77,8 +80,8 @@ function renderHeader(record) {
     [names[3], languageHome(lang) + '#partners'],
     [names[4], localizedPath(lang, 'projects.html')],
     [names[5], languageHome(lang) + '#news'],
-    [names[6], localizedPath(lang, 'contact.html')],
-    ...(lang === 'fa' ? [] : [[names[7], localizedPath(lang, 'contact.html')]])
+    [names[6], contactHubPath(lang)],
+    ...(lang === 'fa' ? [] : [[names[7], contactHubPath(lang)]])
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
     '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="NIAZ NET"></a>' +
@@ -106,8 +109,8 @@ function renderHero(record) {
       sportSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
     : '';
-  const actions = '<div class="hero-actions"><a class="btn btn-gold-cta" href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml(text.contact) + '</a>' +
-    '<a class="btn partner-hero-btn" href="' + attr(localizedPath(lang, 'become-our-partner.html')) + '">' + escapeHtml(text.partner) + '</a></div>';
+  const actions = '<div class="hero-actions"><a class="btn btn-gold-cta" href="' + attr(contactHubPath(lang)) + '">' + escapeHtml(text.contact) + '</a>' +
+    '<a class="btn partner-hero-btn" href="' + attr(contactHubPath(lang)) + '">' + escapeHtml(text.partner) + '</a></div>';
   const backLink = renderServiceBackLink(record);
   const ctaMarkup = backLink
     ? '<div class="hero-cta-stack">' + actions + backLink + '</div>'
@@ -175,26 +178,51 @@ function renderApiCatalogStatic(lang) {
     '</tbody></table></div></div></div></section>';
 }
 function renderDownloadsStatic(record) {
-  if (!normalize(record.path).endsWith('/contract-manufacturing.html')) return '';
+  if (!record.path.endsWith('/contract-manufacturing.html')) return '';
   const lang = record.lang || 'en';
-  const titles = {
-    en:['Solid dosage forms','Non-sterile liquids','Sterile liquids (injectables)'],
-    fa:['اشکال دارویی جامد','مایعات غیراستریل','مایعات استریل (تزریقی)'],
-    tr:['Katı dozaj formları','Steril olmayan sıvılar','Steril sıvılar (enjeksiyon)'],
-    es:['Formas farmacéuticas sólidas','Líquidos no estériles','Líquidos estériles (inyectables)'],
-    fr:['Formes pharmaceutiques solides','Liquides non stériles','Liquides stériles (injectables)']
+  const labels = {
+    solid:{en:'Solid dosage forms',fa:'اشکال دارویی جامد',tr:'Katı dozaj formları',es:'Formas farmacéuticas sólidas',fr:'Formes pharmaceutiques solides'},
+    nonsterile:{en:'Non-sterile liquids',fa:'مایعات غیراستریل',tr:'Steril olmayan sıvılar',es:'Líquidos no estériles',fr:'Liquides non stériles'},
+    sterile:{en:'Sterile liquids (injectables)',fa:'مایعات استریل (تزریقی)',tr:'Steril sıvılar (enjeksiyon)',es:'Líquidos estériles (inyectables)',fr:'Liquides stériles (injectables)'}
   };
-  const names = titles[lang] || titles.en;
-  const downloadHeading = {en:'Download FCM/CMO enquiry forms',fa:'دریافت فرم‌های درخواست FCM/CMO',tr:'FCM/CMO talep formlarını indirin',es:'Descargar formularios de consulta FCM/CMO',fr:'Télécharger les formulaires FCM/CMO'}[lang] || 'Download FCM/CMO enquiry forms';
-  const types = ['solid','nonsterile','sterile'];
-  return '<section class="section white" id="fcm-downloads"><div class="container"><div class="content-panel"><h2>' + escapeHtml(downloadHeading) + '</h2><div class="download-grid">' +
-    types.map((type,index) => '<article class="download-card"><h3>' + escapeHtml(names[index]) + '</h3><div class="download-actions">' +
-      '<a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.html">HTML form</a>' +
-      '<a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.rtf">RTF form</a>' +
-      '</div></article>').join('') + '</div>' +
-    (['en','fa','tr'].includes(lang) ? '<div class="service-content" data-fcm-form-mount></div>' : '') +
+  const descriptions = {
+    solid:{
+      en:'Tablets and capsules, manufacturing process, equipment, packaging and testing requirements.',
+      tr:'Tablet ve kapsüller; üretim süreci, ekipman, ambalaj ve test gereklilikleri.',
+      fa:'قرص و کپسول، فرایند تولید، تجهیزات، بسته‌بندی و الزامات آزمون.',
+      es:'Tabletas y cápsulas, proceso de fabricación, equipos, envase y requisitos de ensayo.',
+      fr:'Comprimés et gélules, procédé de fabrication, équipements, conditionnement et exigences d’essai.'
+    },
+    nonsterile:{
+      en:'Solutions, syrups and drops, raw materials, storage, container and packaging specifications.',
+      tr:'Solüsyonlar, şuruplar ve damlalar; hammaddeler, depolama, kap ve ambalaj özellikleri.',
+      fa:'محلول‌ها، شربت‌ها و قطره‌ها، مواد اولیه، شرایط نگهداری، ظرف و مشخصات بسته‌بندی.',
+      es:'Soluciones, jarabes y gotas, materias primas, almacenamiento, envase y especificaciones de embalaje.',
+      fr:'Solutions, sirops et gouttes, matières premières, stockage, contenants et spécifications d’emballage.'
+    },
+    sterile:{
+      en:'Aseptic or terminal sterilization, ampoules and vials, storage, packaging and testing.',
+      tr:'Aseptik veya terminal sterilizasyon, ampul ve flakon, depolama, ambalaj ve test.',
+      fa:'استریلیزاسیون آسپتیک یا نهایی، آمپول و ویال، نگهداری، بسته‌بندی و آزمون.',
+      es:'Esterilización aséptica o terminal, ampollas y viales, almacenamiento, envase y pruebas.',
+      fr:'Stérilisation aseptique ou terminale, ampoules et flacons, stockage, conditionnement et essais.'
+    }
+  };
+  const downloadLabels = {en:'Download file',fa:'دانلود فایل',tr:'Dosyayı indir',es:'Descargar archivo',fr:'Télécharger le fichier'};
+  const cards = Object.entries(labels).map(([type,names]) =>
+    '<article class="download-card" id="download-' + type + '">' +
+      '<h3>' + escapeHtml(names[lang] || names.en) + '</h3>' +
+      '<p>' + escapeHtml(descriptions[type][lang] || descriptions[type].en) + '</p>' +
+      '<div class="download-actions"><a href="/downloads/fcm-cmo/' + type + '-' + attr(lang) + '.html">' + escapeHtml(downloadLabels[lang] || downloadLabels.en) + '</a></div>' +
+    '</article>'
+  ).join('');
+  return '<section class="section white" id="fcm-downloads"><div class="container"><div class="content-panel">' +
+    '<h2>' + escapeHtml('Download FCM/CMO enquiry forms') + '</h2>' +
+    (record.downloadsIntro ? '<p>' + escapeHtml(record.downloadsIntro) + '</p>' : '') +
+    '<div class="download-grid">' + cards + '</div>' +
     '</div></div></section>';
 }
+
 function twentyKgBagPrice(price) {
   const amount = Number(String(price || '').replace(/[^0-9.]/g, ''));
   return Number.isFinite(amount) && amount > 0 ? '€' + (amount * 20).toFixed(2) : '';
@@ -289,7 +317,7 @@ function renderAboutPage(record) {
       '<span class="about-market-arrow" aria-hidden="true">→</span></a>';
   }).join('');
   const ctaLinks = (record.links || []).filter(item => /become-our-partner|contact\.html/.test(item.href || '')).map(item => {
-    const href = /contact\.html/.test(item.href || '') ? localizedPath(lang, 'contact.html') : localizedPath(lang, 'become-our-partner.html');
+    const href = /contact\.html/.test(item.href || '') ? contactHubPath(lang) : contactHubPath(lang);
     return '<a class="btn' + (/contact\.html/.test(item.href || '') ? ' btn-gold-cta' : '') + '" href="' + attr(href) + '">' + escapeHtml(item.text || item.href) + '</a>';
   }).join('');
   const facts = (layout.facts || []).map(([value,label]) => '<article><strong>' + escapeHtml(value) + '</strong><span>' + escapeHtml(label) + '</span></article>').join('');
@@ -368,24 +396,6 @@ function renderMarketCards(block, record) {
     '</a>'
   ).join('') + '</div>';
 }
-function renderForm(record) {
-  const form = record.forms?.[0];
-  if (!form?.fields?.length) return '';
-  const fields = form.fields.map((field, index) => {
-    const label = field.label || field.name || 'Field';
-    const id = 'field-' + index;
-    let input;
-    if (field.tag === 'textarea') input = '<textarea class="field" id="' + id + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '></textarea>';
-    else if (field.tag === 'select') input = '<select class="field" id="' + id + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '>' +
-      (field.options || []).map(option => '<option value="' + attr(option.value) + '">' + escapeHtml(option.label) + '</option>').join('') + '</select>';
-    else input = '<input class="field" id="' + id + '" type="' + (field.type === 'email' ? 'email' : 'text') + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '>';
-    return '<div class="form-field' + (field.tag === 'textarea' ? ' full' : '') + '"><label for="' + id + '">' + escapeHtml(label) + '</label>' + input + '</div>';
-  }).join('');
-  return '<section class="section white"><div class="container"><div class="content-panel"><h2>' +
-    escapeHtml(record.formTitle || 'Send an Enquiry') + '</h2>' + (record.formIntro ? '<p>' + escapeHtml(record.formIntro) + '</p>' : '') +
-    '<form id="enquiry-form" class="form-grid" action="mailto:info@niaznet.net" method="get">' + fields +
-    '<div class="form-field full"><button class="btn" type="submit">Send an Enquiry</button></div></form></div></div></section>';
-}
 function renderLinks(record) {
   const links = (record.links || []).filter(item => item.href && (item.href.startsWith('/') || item.href.startsWith('#') || item.href.startsWith('mailto:') || item.href.startsWith('tel:') || item.href.includes('.html')));
   if (!links.length) return '';
@@ -407,7 +417,8 @@ function renderLinks(record) {
     const label = String(item.text || raw).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const formAction = !marketLink && /(?:contact|discuss|partner|business enquiry|enquiry|request|talep|demande|solicitud|تماس|درخواست|همکاری|iletisim|is ortagimiz|equipo|partenaire|api bilgi)/i.test(label) && (raw.startsWith('#enquiry-form') || /(?:contact|become-our-partner)\.html$/i.test(rawPath));
     const linkClass = marketLink ? 'content-link about-market-link' : formAction ? 'btn btn-gold-cta' : 'content-link';
-    return '<a class="' + linkClass + '" href="' + attr(href) + '">' + escapeHtml(item.text || raw) + '</a>';
+    const targetHref = formAction ? contactHubPath(record.lang || 'en') : href;
+    return '<a class="' + linkClass + '" href="' + attr(targetHref) + '">' + escapeHtml(item.text || raw) + '</a>';
   };
   const marketSection = isAboutPage && marketLinks.length
     ? '<h2>' + escapeHtml((labels[record.lang] || labels.en).marketPages) + '</h2>' + marketLinks.slice(0, 3).map(item => renderItem(item, true)).join('')
@@ -431,9 +442,9 @@ function renderFooter(record) {
   const copy = footerCopy[lang] || footerCopy.en;
   return '<footer class="footer" id="site-footer"><div class="container"><div class="footer-grid">' +
     '<div class="footer-brand"><img src="/images/niaz-net-logo.png" alt="NIAZ NET"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
-    '<div class="footer-col"><h3>' + escapeHtml(copy.quick) + '</h3><a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml(copy.about) + '</a><a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml(copy.projects) + '</a><a href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml(copy.contact) + '</a></div>' +
+    '<div class="footer-col"><h3>' + escapeHtml(copy.quick) + '</h3><a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml(copy.about) + '</a><a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml(copy.projects) + '</a><a href="' + attr(contactHubPath(lang)) + '">' + escapeHtml(copy.contact) + '</a></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(text.services) + '</h3>' + services.filter(item => !item.vip).slice(0, 5).map(item => '<a href="' + attr(localizedPath(lang, item.slug + '.html')) + '">' + escapeHtml(item[lang] || item.en || item.slug) + '</a>').join('') + '</div>' +
-    '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="https://wa.me/905340143473">+90 534 014 3473</a></div>' +
+    '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="${contactHubPath(lang)}">+90 534 014 3473</a></div>' +
     '</div><div class="footer-bottom">' + escapeHtml(copy.tagline) + '</div></div></footer>';
 }
 
@@ -474,7 +485,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const isFcmPage = pathName.endsWith('/contract-manufacturing.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
-    (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
+    (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredNodes = [
     { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' }
@@ -497,7 +508,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
     (isFcmPage ? '<link rel="stylesheet" href="/assets/css/fcm-cmo-downloads.css">' : '') +
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : renderHero(record)) + mainContent + renderFooter(record) +
-    '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="WhatsApp">WhatsApp</a></div>' +
+    '<a class="whatsapp whatsapp-float" href="${contactHubPath(lang)}">WhatsApp</a></div>' +
     '<noscript><nav aria-label="Essential pages"><a href="/">Home</a> · <a href="/about.html">About Us</a> · <a href="/projects.html">Projects</a> · <a href="/contact.html">Contact</a> · <a href="/become-our-partner.html">Become Our Partner</a></nav></noscript>' +
     '<script src="/assets/js/contact-flow.js" defer></script><script src="/rebuild/site.js" defer></script></body></html>';
 }

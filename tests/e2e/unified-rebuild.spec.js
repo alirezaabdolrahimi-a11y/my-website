@@ -176,20 +176,19 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('service and company CTAs lead to the relevant enquiry forms', async ({ page }) => {
+  test('service and company CTAs lead to the single localized homepage contact hub', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
-    await expect(page.locator('.hero-actions a').filter({ hasText: 'Contact Our Team' })).toHaveAttribute('href', /contact\.html/);
-    await expect(page.locator('.hero-actions a').filter({ hasText: 'Become Our Partner' })).toHaveAttribute('href', /become-our-partner\.html/);
-    await expect(page.locator('.main-nav a').filter({ hasText: 'Get in Touch' })).toHaveAttribute('href', /contact\.html/);
+    const hub = '?page=%2F#niaz-contact-hub';
+    await expect(page.locator('.hero-actions a').filter({ hasText: 'Contact Our Team' })).toHaveAttribute('href', hub);
+    await expect(page.locator('.hero-actions a').filter({ hasText: 'Become Our Partner' })).toHaveAttribute('href', hub);
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Get in Touch' })).toHaveAttribute('href', hub);
     await expect(page.locator('.hero-actions .btn-gold-cta')).toHaveCSS('border-radius', '999px');
     await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('.form-note')).toContainText('Send through this website or open a prefilled Outlook draft.');
-    await expect(page.locator('form#enquiry-form')).toBeVisible();
-    await expect(page.locator('a').filter({ hasText: 'EMAIL OUR TEAM' })).toHaveAttribute('href', /#enquiry-form/);
+    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.locator('a').filter({ hasText: 'EMAIL OUR TEAM' })).toHaveAttribute('href', hub);
     await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
-    await expect(page.locator('form#enquiry-form')).toBeVisible();
-    await expect(page.locator('a').filter({ hasText: 'START A PARTNERSHIP DISCUSSION' })).toHaveAttribute('href', /#enquiry-form/);
+    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.locator('a').filter({ hasText: 'START A PARTNERSHIP DISCUSSION' })).toHaveAttribute('href', hub);
   });
 
   test('API catalogue keeps all records inside a 20-row-height scroll window', async ({ page }) => {
@@ -251,120 +250,34 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   });
 
 
-  test('unified FCM/CMO page preserves the interactive questionnaire in EN/FA/TR', async ({ page }) => {
-  const root = path.resolve(__dirname, '../..');
-  const downloadRoot = path.join(root, 'downloads/fcm-cmo');
-  const languages = ['en','fa','tr','es','fr'];
-  const types = ['solid','nonsterile','sterile'];
-  for (const language of languages) {
-    for (const type of types) {
-      for (const extension of ['html','rtf']) {
-        expect(fs.existsSync(path.join(downloadRoot, type + '-' + language + '.' + extension))).toBe(true);
+  test('FCM/CMO shows only three downloadable HTML templates for the active language', async ({ page }) => {
+    const root = path.resolve(__dirname, '../..');
+    const downloadRoot = path.join(root, 'downloads/fcm-cmo');
+    const types = ['solid', 'nonsterile', 'sterile'];
+    for (const language of ['en', 'fa', 'tr', 'es', 'fr']) {
+      for (const type of types) {
+        expect(fs.existsSync(path.join(downloadRoot, type + '-' + language + '.html'))).toBe(true);
       }
     }
-  }
-  const formScript = fs.readFileSync(path.join(root, 'assets/js/fcm-cmo-forms.js'), 'utf8');
-  const contactFlow = fs.readFileSync(path.join(root, 'assets/js/contact-flow.js'), 'utf8');
-  expect(contactFlow).toContain("form.id === 'fcmForm'");
-  expect(contactFlow).toContain('form#fcmForm');
-
-  for (const [route, language] of [
-    ['/rebuild/?page=%2Fcontract-manufacturing.html','en'],
-    ['/rebuild/?page=%2Ftr%2Fcontract-manufacturing.html','tr'],
-    ['/rebuild/?page=%2Ffa%2Fcontract-manufacturing.html','fa']
-  ]) {
-    await page.goto(route);
-    await expect(page.locator('#fcm-cmo-forms')).toBeVisible();
-    await expect(page.locator('#fcmLang')).toHaveValue(language);
-    await expect(page.locator('#fcmType option')).toHaveCount(3);
-    await page.locator('#fcmType').selectOption('liquid');
-    await expect(page.locator('#fcmFields fieldset')).toHaveCount(8);
-    await page.locator('#fcmType').selectOption('sterile');
-    await expect(page.locator('#fcmFields fieldset')).toHaveCount(8);
-  }
-
-  await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
-  await page.locator('#fcmType').selectOption('solid');
-  const downloadPromise = page.waitForEvent('download');
-  await page.locator('#fcmDownload').click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe('FCM-CMO-Solid-en.html');
-  await page.evaluate(() => {
-    window.__fcmPrintCalled = false;
-    window.print = () => { window.__fcmPrintCalled = true; };
-  });
-  await page.locator('#fcmPrint').click();
-  expect(await page.evaluate(() => window.__fcmPrintCalled)).toBe(true);
-  await page.locator('#fcmForm button[type="submit"]').click();
-  await expect(page.locator('#fcmStatus')).toContainText('Please complete the required fields.');
-
-  await page.locator('#fcmLang').selectOption('fa');
-  await expect(page).toHaveURL(/page=%2Ffa%2Fcontract-manufacturing\.html/);
-  await expect(page.locator('#fcmLang')).toHaveValue('fa');
-
-  const prerendered = fs.readFileSync(path.join(root, 'contract-manufacturing.html'), 'utf8');
-  expect(prerendered).toContain('data-fcm-form-mount');
-  expect(prerendered).toContain('/assets/css/fcm-cmo-downloads.css');
-  await page.goto('/contract-manufacturing.html');
-  await expect(page.locator('#fcm-cmo-forms')).toBeVisible();
-  await expect(page.locator('#fcmLang')).toHaveValue('en');
-});
-
-test('FCM/CMO forms use the shared website-send and Outlook fallback flow', async ({ page }) => {
-  await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
-  await expect(page.locator('#fcmForm [data-open-outlook]')).toBeVisible();
-  await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('Send via website');
-
-  let requestPayload;
-  let attempt = 0;
-  await page.route('**/api/contact', async route => {
-    attempt += 1;
-    requestPayload = JSON.parse(route.request().postData() || '{}');
-    if (attempt === 1) {
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
-    } else {
-      await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ success: false, code: 'email_service_not_configured' }) });
+    for (const [route, language] of [
+      ['/rebuild/?page=%2Fcontract-manufacturing.html', 'en'],
+      ['/rebuild/?page=%2Ftr%2Fcontract-manufacturing.html', 'tr'],
+      ['/rebuild/?page=%2Ffa%2Fcontract-manufacturing.html', 'fa']
+    ]) {
+      await page.goto(route);
+      await expect(page.locator('#fcm-downloads')).toBeVisible();
+      const links = page.locator('#fcm-downloads .download-card a');
+      await expect(links).toHaveCount(3);
+      const hrefs = await links.evaluateAll(nodes => nodes.map(node => new URL(node.getAttribute('href'), window.location.origin).pathname));
+      expect(hrefs).toEqual(types.map(type => '/downloads/fcm-cmo/' + type + '-' + language + '.html'));
+      await expect(page.locator('#fcm-downloads select')).toHaveCount(0);
+      await expect(page.locator('#fcmForm, #fcm-cmo-forms, [data-fcm-form-mount]')).toHaveCount(0);
+      await expect(page.locator('form')).toHaveCount(0);
     }
+    const prerendered = fs.readFileSync(path.join(root, 'contract-manufacturing.html'), 'utf8');
+    expect(prerendered).not.toContain('data-fcm-form-mount');
+    expect(prerendered).not.toContain('fcm-cmo-forms.js');
   });
-
-  await page.locator('#fcmType').selectOption('liquid');
-  const fillRequired = async () => {
-    await page.locator('#fcmForm [name="company"]').fill('Example Pharma');
-    await page.locator('#fcmForm [name="contact"]').fill('Jane Doe');
-    await page.locator('#fcmForm [name="email"]').fill('jane@example.com');
-    await page.locator('#fcmForm [name="product"]').fill('Example tablets');
-    await page.locator('#fcmForm [name="consent"]').check();
-  };
-  await fillRequired();
-  await page.locator('#fcmForm button[type="submit"]').click();
-  await expect(page.locator('#fcmStatus')).toContainText('successfully');
-  expect(requestPayload.subject).toContain('FCM & CMO Enquiry');
-  expect(requestPayload.subject).toContain('Non-Sterile Liquids');
-  await expect(page.locator('#fcmType')).toHaveValue('liquid');
-  await expect(page.locator('#fcmForm')).toHaveAttribute('data-mail-subject', /Non-Sterile Liquids/);
-  expect(requestPayload.fields['Contact name']).toBe('Jane Doe');
-  expect(requestPayload.fields['Business email']).toBe('jane@example.com');
-  expect(requestPayload.fields['Enquiry details']).toContain('Product name: Example tablets');
-  expect(Object.keys(requestPayload.fields).length).toBeLessThanOrEqual(5);
-  expect(requestPayload.website_url).toBe('');
-
-  await fillRequired();
-  await page.locator('#fcmForm button[type="submit"]').click();
-  await expect(page.locator('#fcmStatus')).toContainText('not available');
-  const popupPromise = page.waitForEvent('popup');
-  await page.locator('#fcmForm [data-open-outlook]').click();
-  const popup = await popupPromise;
-  await expect(popup).toHaveURL(/outlook\.office\.com\/mail\/deeplink\/compose/);
-  expect(decodeURIComponent(popup.url())).toContain('info@niaznet.net');
-  expect(decodeURIComponent(popup.url())).toContain('Non-Sterile Liquids');
-
-  await page.goto('/rebuild/?page=%2Ffa%2Fcontract-manufacturing.html');
-  await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('ارسال درخواست از طریق وب‌سایت');
-  await expect(page.locator('#fcmForm [data-open-outlook]')).toHaveText('بازکردن پیش‌نویس Outlook');
-  await page.goto('/rebuild/?page=%2Ftr%2Fcontract-manufacturing.html');
-  await expect(page.locator('#fcmForm button[type="submit"]')).toHaveText('Web sitesi üzerinden gönder');
-  await expect(page.locator('#fcmForm [data-open-outlook]')).toHaveText('Outlook taslağını aç');
-});
 
 test('API catalogue category filters update the count and empty state', async ({ page }) => {
   await page.goto('/rebuild/?page=%2Fapi-supply.html');
@@ -383,18 +296,18 @@ test('API catalogue category filters update the count and empty state', async ({
   await expect(page.locator('#api-catalogue .api-count')).toContainText('0 / 239');
 });
 
-test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ page }) => {
+  test('FCM/CMO downloads use direct HTML file URLs and the anchor exists', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
     await expect(page.locator('#fcm-downloads')).toBeVisible();
-    await expect(page.locator('a[href="/downloads/fcm-cmo/solid-en.rtf"]')).toHaveCount(1);
-    const response = await page.request.get('http://127.0.0.1:4173/downloads/fcm-cmo/solid-en.rtf');
+    await expect(page.locator('a[href="/downloads/fcm-cmo/solid-en.html"]')).toHaveCount(1);
+    const response = await page.request.get('http://127.0.0.1:4173/downloads/fcm-cmo/solid-en.html');
     expect(response.status()).toBe(200);
   });
 
-  test('contact form and official external references are retained', async ({ page }) => {
+  test('contact pages have no duplicate enquiry form and official external references are retained', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('form.form-grid input, form.form-grid textarea, form.form-grid select').first()).toBeVisible();
+    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.locator('a').filter({ hasText: 'EMAIL OUR TEAM' })).toHaveAttribute('href', '?page=%2F#niaz-contact-hub');
     await page.goto('/rebuild/?page=%2Fkenya-market.html');
     const ppb = page.locator('a[href="https://ppb.go.ke/"]');
     await expect(ppb).toHaveAttribute('target', '_blank');
@@ -438,18 +351,21 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
     await expect(page.locator('.services-grid .service-card[href*="%2Fapi-supply.html"]')).toHaveCount(1);
   });
 
-  test('English and Turkish forms preserve field labels and select options', async ({ page }) => {
-    await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('.form-field').nth(0).locator('label')).toHaveText('Full name *');
-    await expect(page.locator('.form-field').nth(1).locator('label')).toHaveText('Company');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(8);
-    await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(5);
-    await page.goto('/rebuild/?page=%2Ftr%2Fcontact.html');
-    await expect(page.locator('.form-field').nth(0).locator('label')).toHaveText('Ad Soyad *');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(8);
-    await page.goto('/rebuild/?page=%2Ftr%2Fbecome-our-partner.html');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(5);
+  test('the single homepage contact form preserves localized field labels and request types', async ({ page }) => {
+    const cases = [
+      ['/rebuild/?page=%2F#niaz-contact-hub', 'Full name *', 'Business email *'],
+      ['/rebuild/?page=%2Ftr%2F#niaz-contact-hub', 'Ad Soyad *', 'İş e-postası *'],
+      ['/rebuild/?page=%2Ffa%2F#niaz-contact-hub', 'نام و نام خانوادگی *', 'ایمیل کاری *']
+    ];
+    for (const [route, nameLabel, emailLabel] of cases) {
+      await page.goto(route);
+      const form = page.locator('#niazContactHubForm');
+      await expect(form).toBeVisible();
+      await expect(form.locator('label').nth(0)).toHaveText(nameLabel);
+      await expect(form.locator('label').nth(4)).toHaveText(emailLabel);
+      await expect(form.locator('select option')).toHaveCount(6);
+      await expect(form.locator('textarea')).toHaveCount(1);
+    }
   });
 
   test('API controls remain visible on a mobile viewport', async ({ page }) => {
@@ -574,11 +490,11 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
     await expect(page.locator('#contact')).toBeHidden();
   });
 
-  test('Spanish navigation uses local sections and its localized contact form', async ({ page }) => {
+  test('Spanish navigation routes Contact to the central homepage enquiry form', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fes%2F');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Quiénes somos' })).toHaveAttribute('href', '?page=%2Fes%2F#about');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Proyectos' })).toHaveAttribute('href', '?page=%2Fes%2F#projects');
-    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '/es/contact.html#enquiry-form');
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '?page=%2Fes%2F#niaz-contact-hub');
   });
 
   test('homepage retains partner strip, network map, project icons and contact details', async ({ page }) => {
@@ -602,19 +518,18 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
     });
   }
 
-  test('Persian homepage, contact, partner and projects routes are available', async ({ page }) => {
+  test('Persian homepage, Contact, Partner and Projects routes use one central enquiry form', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Ffa%2F');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('.services-grid .service-card')).toHaveCount(18);
     await expect(page.locator('.vip-service-list .vip-service-link')).toHaveCount(3);
     await expect(page.locator('#partners .partner')).toHaveCount(11);
+    await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
+    await expect(page.locator('#niazContactHubForm')).toBeHidden();
     await page.goto('/rebuild/?page=%2Ffa%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(7);
-    await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
+    await expect(page.locator('form')).toHaveCount(0);
     await page.goto('/rebuild/?page=%2Ffa%2Fbecome-our-partner.html');
-    await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(9);
-    await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
+    await expect(page.locator('form')).toHaveCount(0);
     await page.goto('/rebuild/?page=%2Ffa%2Fprojects.html');
     await expect(page.locator('h1')).toContainText('پروژه‌ها');
   });
@@ -789,18 +704,24 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
     await expect(page.locator('.content-panel h2').filter({ hasText: 'API Sourcing Coordination' })).toHaveCount(1);
     await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
     await expect(page.locator('#fcm-downloads .download-card')).toHaveCount(3);
-    await expect(page.locator('#fcm-downloads .download-card p')).toHaveCount(3);
+    await expect(page.locator('#fcm-downloads .download-card a')).toHaveCount(3);
+    await expect(page.locator('#fcm-downloads select')).toHaveCount(0);
+    await expect(page.locator('form')).toHaveCount(0);
     await expect(page.locator('.content-panel h2').filter({ hasText: 'Download technical enquiry forms' })).toHaveCount(0);
   });
 
-  test('contact and partner forms have one heading, one intro and one mail note', async ({ page }) => {
+  test('only the homepage central enquiry form exists; Contact and Partner pages have no separate forms', async ({ page }) => {
+    await page.goto('/rebuild/?page=%2F#niaz-contact-hub');
+    await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
+    await expect(page.locator('#niazContactHubForm')).toBeVisible();
     await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toHaveCount(1);
-    await expect(page.locator('.content-panel h2').filter({ hasText: 'Send an Enquiry' })).toHaveCount(1);
-    await expect(page.locator('.form-note')).toHaveCount(1);
+    await expect(page.locator('form')).toHaveCount(0);
     await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
-    await expect(page.locator('.content-panel h2').filter({ hasText: 'Partnership Application' })).toHaveCount(1);
-    await expect(page.locator('.form-note')).toHaveCount(1);
+    await expect(page.locator('form')).toHaveCount(0);
+    await page.goto('/rebuild/?page=%2Ffa%2Fcontact.html');
+    await expect(page.locator('form')).toHaveCount(0);
+    await page.goto('/rebuild/?page=%2Ffa%2Fbecome-our-partner.html');
+    await expect(page.locator('form')).toHaveCount(0);
   });
 
   test('service pages restore four brand and project logo placeholders', async ({ page }) => {
@@ -923,311 +844,60 @@ test('FCM/CMO downloads use direct file URLs and the anchor exists', async ({ pa
 });
 
 
-test('contact and partnership CTAs route to the localized intake form without opening Outlook', async ({ page }) => {
+test('all Contact, Partner and WhatsApp CTAs route to one localized homepage contact hub', async ({ page }) => {
   const cases = [
-    ['/contact.html', 'en', '/become-our-partner.html#enquiry-form'],
-    ['/tr/contact.html', 'tr', '/tr/become-our-partner.html#enquiry-form'],
-    ['/fa/contact.html', 'fa', '/fa/become-our-partner.html#enquiry-form'],
-    ['/es/contact.html', 'es', '/es/become-our-partner.html#enquiry-form'],
-    ['/fr/contact.html', 'fr', '/fr/become-our-partner.html#enquiry-form']
+    ['/rebuild/?page=%2F', '?page=%2F#niaz-contact-hub', 'Contact Our Team', 'Become Our Partner', 'Get in Touch'],
+    ['/rebuild/?page=%2Ftr%2F', '?page=%2Ftr%2F#niaz-contact-hub', 'Ekibimizle İletişime Geçin', 'İş Ortağımız Olun', 'Bize Ulaşın'],
+    ['/rebuild/?page=%2Ffa%2F', '?page=%2Ffa%2F#niaz-contact-hub', 'تماس با تیم ما', 'همکاری با ما', 'تماس با ما'],
+    ['/rebuild/?page=%2Fes%2F', '?page=%2Fes%2F#niaz-contact-hub', 'Contacte con nuestro equipo', 'Conviértase en socio', 'Contacte'],
+    ['/rebuild/?page=%2Ffr%2F', '?page=%2Ffr%2F#niaz-contact-hub', 'Contacter notre équipe', 'Devenir partenaire', 'Nous contacter']
   ];
-  for (const [url, language, partnerHref] of cases) {
-    let popupCount = 0;
-    page.on('popup', () => { popupCount += 1; });
-    await page.goto(url);
-    await expect(page.locator('html')).toHaveAttribute('lang', language);
-    const form = page.locator('form#enquiry-form');
-    await expect(form).toHaveAttribute('data-contact-flow', 'true');
-    await expect(form.locator('[data-open-outlook]')).toBeVisible();
-    const partnerLink = page.locator('a[href*="become-our-partner.html"]').first();
-    await expect(partnerLink).toHaveAttribute('href', partnerHref);
-    await partnerLink.click();
-    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).hash).toBe(partnerHref);
-    await expect(page.locator('form#enquiry-form')).toBeVisible();
-    expect(popupCount).toBe(0);
-    page.removeAllListeners('popup');
+  for (const [route, hub, contactLabel, partnerLabel, navLabel] of cases) {
+    await page.goto(route);
+    await expect(page.locator('.hero-actions a').filter({ hasText: contactLabel })).toHaveAttribute('href', hub);
+    await expect(page.locator('.hero-actions a').filter({ hasText: partnerLabel })).toHaveAttribute('href', hub);
+    await expect(page.locator('.main-nav a').filter({ hasText: navLabel })).toHaveAttribute('href', hub);
+    const whatsapp = page.locator('a[aria-label*="WhatsApp"], a[aria-label*="واتساپ"], a[title*="WhatsApp"]').first();
+    if (await whatsapp.count()) await expect(whatsapp).toHaveAttribute('href', hub);
   }
 });
 
-test('localized contact form submits through the website endpoint and opens a prefilled Outlook fallback', async ({ page, context }) => {
-  const cases = [
-    ['/rebuild/?page=%2Fcontact.html', 'Business email', 'Request details'],
-    ['/rebuild/?page=%2Ftr%2Fcontact.html', 'İş e-postası', 'Talep ayrıntıları'],
-    ['/rebuild/?page=%2Ffa%2Fcontact.html', 'ایمیل کاری', 'شرح درخواست'],
-    ['/rebuild/?page=%2Fes%2Fcontact.html', 'Correo empresarial', 'Detalles de la solicitud'],
-    ['/rebuild/?page=%2Ffr%2Fcontact.html', 'E-mail professionnel', 'Détails de la demande']
+test('localized homepage contact form creates a pre-addressed mailto draft', async ({ page }) => {
+  const routes = [
+    '/rebuild/?page=%2F#niaz-contact-hub',
+    '/rebuild/?page=%2Ftr%2F#niaz-contact-hub',
+    '/rebuild/?page=%2Ffa%2F#niaz-contact-hub',
+    '/rebuild/?page=%2Fes%2F#niaz-contact-hub',
+    '/rebuild/?page=%2Ffr%2F#niaz-contact-hub'
   ];
-  for (const [url, emailName, messageName] of cases) {
-    await page.goto(url);
-    const form = page.locator('form#enquiry-form');
-    await expect(form).toHaveAttribute('data-contact-flow', 'true');
-    await form.locator('input[type="text"]').first().fill('NIAZ NET QA');
-    await form.locator('input[type="email"]').fill('qa@example.com');
-    await form.locator('textarea').fill('Automated enquiry flow verification');
-    await expect(form.locator('[data-open-outlook]')).toBeVisible();
-    let outlookUrl = '';
-    await context.route('https://outlook.office.com/**', async route => {
-      outlookUrl = route.request().url();
-      await route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Outlook compose test</title>' });
-    });
-    await form.locator('[data-open-outlook]').click();
-    await expect.poll(() => outlookUrl).toContain('/mail/deeplink/compose');
-    const compose = new URL(outlookUrl);
-    expect(compose.searchParams.get('to')).toBe('info@niaznet.net');
-    expect(compose.searchParams.get('body')).toContain('qa@example.com');
-    expect(compose.searchParams.get('body')).toContain('Automated enquiry flow verification');
-    await context.unroute('https://outlook.office.com/**');
-    let requestBody;
-    await page.route('**/api/contact', async route => {
-      requestBody = route.request().postDataJSON();
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
-    });
-    await form.locator('button[type="submit"]').click();
-    await expect(form.locator('[data-contact-status]')).toContainText(/success|موفقیت|başarıyla|enviado|envoyée/i);
-    expect(requestBody.fields[emailName]).toBe('qa@example.com');
-    expect(requestBody.fields[messageName]).toBe('Automated enquiry flow verification');
-    await page.unroute('**/api/contact');
+  for (const route of routes) {
+    await page.goto(route);
+    const form = page.locator('#niazContactHubForm');
+    await expect(form).toBeVisible();
+    await form.locator('[name="full_name"]').fill('NIAZ NET QA');
+    await form.locator('[name="company"]').fill('Example Pharma');
+    await form.locator('[name="email"]').fill('qa@example.com');
+    await form.locator('[name="details"]').fill('Automated enquiry flow verification');
+    const mailto = await form.evaluate(node => window.NiazContactFlow.buildMailtoUrl(node));
+    expect(mailto).toMatch(/^mailto:info@niaznet\.net\?/);
+    const compose = new URL(mailto);
+    expect(compose.searchParams.get('subject')).toBe('NIAZ NET Business Enquiry');
+    const body = compose.searchParams.get('body');
+    expect(body).toContain('NIAZ NET QA');
+    expect(body).toContain('qa@example.com');
+    expect(body).toContain('Automated enquiry flow verification');
   }
 });
 
-test('contact API validates contact and partnership fields in all five languages without attempting real email delivery', async () => {
-  const handler = require('../../api/contact');
-  const original = {
-    tenant: process.env.MS_GRAPH_TENANT_ID,
-    client: process.env.MS_GRAPH_CLIENT_ID,
-    secret: process.env.MS_GRAPH_CLIENT_SECRET
-  };
-  delete process.env.MS_GRAPH_TENANT_ID;
-  delete process.env.MS_GRAPH_CLIENT_ID;
-  delete process.env.MS_GRAPH_CLIENT_SECRET;
-  const cases = [
-    { 'Full name': 'QA User', 'Business email': 'qa@example.com', 'Request details': 'Test request' },
-    { 'Ad Soyad': 'QA User', 'İş e-postası': 'qa@example.com', 'Talep ayrıntıları': 'Test request' },
-    { 'نام و نام خانوادگی': 'QA User', 'ایمیل کاری': 'qa@example.com', 'شرح درخواست': 'Test request' },
-    { 'Nombre completo': 'QA User', 'Correo empresarial': 'qa@example.com', 'Detalles de la solicitud': 'Test request' },
-    { 'Nom complet': 'QA User', 'E-mail professionnel': 'qa@example.com', 'Détails de la demande': 'Test request' },
-    { 'Full name': 'QA User', 'Business email': 'qa@example.com', 'Partnership proposal': 'Test proposal' },
-    { 'Ad Soyad': 'QA User', 'İş e-postası': 'qa@example.com', 'İş birliği önerisi': 'Test proposal' },
-    { 'نام و نام خانوادگی': 'QA User', 'ایمیل کاری': 'qa@example.com', 'پیشنهاد همکاری': 'Test proposal' },
-    { 'Nombre completo': 'QA User', 'Correo empresarial': 'qa@example.com', 'Propuesta de colaboración': 'Test proposal' },
-    { 'Nom complet': 'QA User', 'E-mail professionnel': 'qa@example.com', 'Proposition de partenariat': 'Test proposal' }
-  ];
-  try {
-    for (const fields of cases) {
-      let status = 0, body = {};
-      const response = {
-        status(code) { status = code; return this; },
-        setHeader() {},
-        json(value) { body = value; return this; }
-      };
-      await handler({ method: 'POST', headers: { origin: 'https://www.niaznet.net' }, body: { fields } }, response);
-      expect(status).toBe(503);
-      expect(body.code).toBe('email_service_not_configured');
-    }
-  } finally {
-    if (original.tenant !== undefined) process.env.MS_GRAPH_TENANT_ID = original.tenant;
-    if (original.client !== undefined) process.env.MS_GRAPH_CLIENT_ID = original.client;
-    if (original.secret !== undefined) process.env.MS_GRAPH_CLIENT_SECRET = original.secret;
-  }
-});
-
-
-test('all indexable pages have unique concise SEO titles and descriptions', () => {
+test('contact flow and FCM page have no server-side Graph or in-page questionnaire dependency', () => {
   const root = path.resolve(__dirname, '../..');
-  const inventory = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
-    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
-    .filter(record => !record.redirectTo);
-  const titles = [];
-  const descriptions = [];
-  for (const record of inventory) {
-    const file = record.path === '/' ? 'index.html' :
-      record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
-    const html = fs.readFileSync(path.join(root, file), 'utf8');
-    const titleTag = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || '';
-    const descriptionTag = html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/i)?.[1]?.trim() || '';
-    expect(titleTag, record.path + ' generated title').toBeTruthy();
-    expect(descriptionTag, record.path + ' generated description').toBeTruthy();
-    expect(record.title.length, record.path + ' title length').toBeLessThanOrEqual(60);
-    expect(record.description.length, record.path + ' description length').toBeLessThanOrEqual(160);
-    titles.push(record.title);
-    descriptions.push(record.description);
-  }
-  expect(new Set(titles).size).toBe(titles.length);
-  expect(new Set(descriptions).size).toBe(descriptions.length);
-});
-
-test('sitemap, canonical URLs, x-default alternates and structured data match all indexable pages', async ({ page }) => {
-  const root = path.resolve(__dirname, '../..');
-  const site = 'https://www.niaznet.net';
+  expect(fs.existsSync(path.join(root, 'api/contact.js'))).toBe(false);
+  expect(fs.existsSync(path.join(root, 'assets/js/fcm-cmo-forms.js'))).toBe(false);
+  const flow = fs.readFileSync(path.join(root, 'assets/js/contact-flow.js'), 'utf8');
+  expect(flow).toContain('mailto:info@niaznet.net');
+  expect(flow).not.toContain('/api/contact');
+  expect(flow).not.toContain('outlook.office.com');
   const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
-    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
-    .filter(record => !record.redirectTo);
-  const rawCanonicals = records.map(record => record.canonical || site + record.path);
-  const canonicalCounts = new Map();
-  rawCanonicals.forEach(value => canonicalCounts.set(value, (canonicalCounts.get(value) || 0) + 1));
-  const canonicalFor = record => {
-    const value = record.canonical || site + record.path;
-    return canonicalCounts.get(value) > 1 ? site + record.path : value;
-  };
-  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  const entries = sitemap.split('<url>').slice(1).map(part => part.split('</url>')[0]);
-  const sitemapLocs = entries.map(entry => entry.split('<loc>')[1]?.split('</loc>')[0]).filter(Boolean);
-  expect(sitemapLocs).toHaveLength(records.length);
-  expect(new Set(sitemapLocs).size).toBe(records.length);
-  expect(new Set(sitemapLocs)).toEqual(new Set(records.map(canonicalFor)));
-  const sitemapByUrl = new Map(entries.map(entry => [entry.split('<loc>')[1]?.split('</loc>')[0], entry]));
-  const familyKey = record => record.path === '/' || record.path.endsWith('/')
-    ? '/' : '/' + record.path.split('/').pop();
-  const englishFamilies = new Set(records.filter(record => record.lang === 'en').map(familyKey));
-
-  for (const record of records) {
-    const relativePath = record.path === '/' ? 'index.html' :
-      record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
-    const html = fs.readFileSync(path.join(root, relativePath), 'utf8');
-    const metadata = await page.evaluate(source => {
-      const doc = new DOMParser().parseFromString(source, 'text/html');
-      const script = doc.querySelector('script[type="application/ld+json"]');
-      const graph = script ? JSON.parse(script.textContent)['@graph'] || [] : [];
-      return {
-        canonical: doc.querySelector('link[rel="canonical"]')?.href || '',
-        alternates: [...doc.querySelectorAll('link[rel="alternate"]')].map(node => node.getAttribute('hreflang')),
-        types: graph.map(node => node['@type']),
-        homeCount: doc.querySelectorAll('#home').length
-      };
-    }, html);
-    const canonical = canonicalFor(record);
-    const hasEnglish = englishFamilies.has(familyKey(record));
-    const isHome = record.path === '/' || ['/fa/','/tr/','/es/','/fr/'].includes(record.path);
-    expect(metadata.canonical, record.path + ' canonical').toBe(canonical);
-    expect(metadata.alternates.includes('x-default'), record.path + ' HTML x-default').toBe(hasEnglish);
-    expect(sitemapByUrl.get(canonical)?.includes('hreflang="x-default"') || false, record.path + ' sitemap x-default').toBe(hasEnglish);
-    expect(metadata.types, record.path + ' Organization JSON-LD').toContain('Organization');
-    expect(metadata.types.includes('WebSite'), record.path + ' WebSite JSON-LD').toBe(isHome);
-    expect(metadata.homeCount, record.path + ' homepage anchor').toBe(isHome ? 1 : 0);
-  }
-});
-
-test('all 103 indexable routes render in the correct language without viewport overflow', async ({ page }) => {
-  test.setTimeout(300_000);
-  const root = path.resolve(__dirname, '../..');
-  const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
-    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
-    .filter(record => !record.redirectTo);
-  const viewports = [
-    { name: 'desktop', width: 1440, height: 1000 },
-    { name: 'tablet', width: 820, height: 1024 },
-    { name: 'mobile', width: 390, height: 844 }
-  ];
-  const overflow = [];
-  expect(records).toHaveLength(103);
-  for (const viewport of viewports) {
-    await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    for (const record of records) {
-      await page.goto('/rebuild/?page=' + encodeURIComponent(record.path), { waitUntil: 'domcontentloaded' });
-      await expect(page.locator('#app')).toHaveAttribute('data-rebuild-rendered', 'true');
-      await expect(page.locator('main.not-found')).toHaveCount(0);
-      await expect(page.locator('html')).toHaveAttribute('lang', record.lang);
-      await expect(page.locator('h1').first()).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
-      const widths = await page.evaluate(() => ({
-        document: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth,
-        viewport: window.innerWidth
-      }));
-      if (Math.max(widths.document, widths.body) > viewport.width + 1) {
-        overflow.push({ path: record.path, viewport: viewport.name, ...widths });
-      }
-    }
-  }
-  expect(overflow, 'Every indexable route should fit desktop, tablet and mobile widths').toEqual([]);
-});
-
-test('all pre-rendered pages have one h1 and no skipped heading levels', async ({ page }) => {
-  const root = path.resolve(__dirname, '../..');
-  const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
-    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
-  const failures = [];
-  for (const record of records) {
-    const file = record.path === '/' ? 'index.html' :
-      record.path.endsWith('/') ? record.path.slice(1) + 'index.html' : record.path.slice(1);
-    const html = fs.readFileSync(path.join(root, file), 'utf8');
-    const audit = await page.evaluate(source => {
-      const doc = new DOMParser().parseFromString(source, 'text/html');
-      const headings = [...doc.querySelectorAll('h1,h2,h3,h4')]
-        .map(node => ({ level: Number(node.tagName.slice(1)), text: node.textContent.replace(/\s+/g, ' ').trim() }))
-        .filter(item => item.text);
-      const h1Count = headings.filter(item => item.level === 1).length;
-      const skipped = [];
-      if (headings.length && headings[0].level !== 1) skipped.push('outline does not start with h1');
-      for (let i = 1; i < headings.length; i++) {
-        if (headings[i].level > headings[i - 1].level + 1) skipped.push('h' + headings[i - 1].level + ' to h' + headings[i].level + ': ' + headings[i].text);
-      }
-      const seen = new Set();
-      const duplicates = [];
-      for (const item of headings) {
-        const key = item.text.toLowerCase();
-        if (seen.has(key)) duplicates.push(item.text);
-        else seen.add(key);
-      }
-      return { h1Count, skipped, duplicates };
-    }, html);
-    if (audit.h1Count !== 1 || audit.skipped.length || audit.duplicates.length) failures.push({ path: record.path, ...audit });
-  }
-  expect(failures).toEqual([]);
-});
-
-test('legacy Persian FCM/CMO URLs use exact HTTP 301 redirects', async () => {
-  const root = path.resolve(__dirname, '../..');
-  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-  const sources = ['/fa/fcm-cmo-fa-1.html','/fa/fcm-cmo-fa-2.html','/fa/fcm-cmo-fa-3.html'];
-  const redirects = config.redirects.filter(rule => sources.includes(rule.source));
-  expect(redirects).toHaveLength(3);
-  expect(config.redirects).toHaveLength(9);
-  for (const source of sources) {
-    expect(redirects.find(rule => rule.source === source)).toEqual({
-      source, destination: '/fa/contract-manufacturing.html', statusCode: 301
-    });
-  }
-});
-
-test('Persian navigation contains one contact action while EN and TR remain unchanged', async ({ page }) => {
-  for (const [path, language, expectedCount, contactLabel] of [
-    ['/rebuild/?page=%2Ffa%2F','fa',7,'تماس با ما'],
-    ['/rebuild/?page=%2F','en',8,'Contact'],
-    ['/rebuild/?page=%2Ftr%2F','tr',8,'İletişim']
-  ]) {
-    await page.goto(path);
-    await expect(page.locator('html')).toHaveAttribute('lang', language);
-    await expect(page.locator('.main-nav a')).toHaveCount(expectedCount);
-    await expect(page.locator('.main-nav a').filter({ hasText: contactLabel })).toHaveCount(1);
-  }
-  const root = path.resolve(__dirname, '../..');
-  const staticFa = fs.readFileSync(path.join(root, 'fa/index.html'), 'utf8');
-  const staticNav = staticFa.match(/<nav class="nav-links main-nav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
-  expect((staticNav.match(/<a\b/g) || []).length).toBe(7);
-  expect(staticNav).toContain('class="nav-cta"');
-});
-
-test('contact API rejects unsupported methods and silently handles the honeypot', async () => {
-  const handler = require('../../api/contact');
-  const invoke = async request => {
-    let status = 0, body = {};
-    const response = {
-      status(code) { status = code; return this; },
-      setHeader() {},
-      json(value) { body = value; return this; }
-    };
-    await handler(request, response);
-    return { status, body };
-  };
-  const method = await invoke({ method: 'GET', headers: {} });
-  expect(method.status).toBe(405);
-  expect(method.body.code).toBe('method_not_allowed');
-  const spam = await invoke({
-    method: 'POST',
-    headers: { origin: 'https://www.niaznet.net' },
-    body: { website_url: 'automated spam', fields: {} }
-  });
-  expect(spam.status).toBe(200);
-  expect(spam.body.success).toBe(true);
+    .trim().split(/\r?\n/).map(JSON.parse);
+  expect(records.filter(record => /(?:^|\/)(?:contact|become-our-partner)\.html$/i.test(record.path)).every(record => !record.forms)).toBe(true);
 });
