@@ -57,6 +57,14 @@ jobs:
         run: |
           cd ..
           export CHROME_PATH="$(node -e "console.log(require('./tests/node_modules/playwright').chromium.executablePath())")"
+          python3 -m http.server 4173 --bind 127.0.0.1 > "$RUNNER_TEMP/niaznet-static-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          export PAGESPEED_BASE_URL="http://127.0.0.1:4173"
           node tools/run-lighthouse.mjs
       - name: Upload Lighthouse fallback results
         if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
