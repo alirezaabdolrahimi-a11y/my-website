@@ -371,24 +371,6 @@ function renderMarketCards(block, record) {
     '</a>'
   ).join('') + '</div>';
 }
-function renderForm(record) {
-  const form = record.forms?.[0];
-  if (!form?.fields?.length) return '';
-  const fields = form.fields.map((field, index) => {
-    const label = field.label || field.name || 'Field';
-    const id = 'field-' + index;
-    let input;
-    if (field.tag === 'textarea') input = '<textarea class="field" id="' + id + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '></textarea>';
-    else if (field.tag === 'select') input = '<select class="field" id="' + id + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '>' +
-      (field.options || []).map(option => '<option value="' + attr(option.value) + '">' + escapeHtml(option.label) + '</option>').join('') + '</select>';
-    else input = '<input class="field" id="' + id + '" type="' + (field.type === 'email' ? 'email' : 'text') + '" name="' + attr(field.name || label) + '"' + (field.required ? ' required' : '') + '>';
-    return '<div class="form-field' + (field.tag === 'textarea' ? ' full' : '') + '"><label for="' + id + '">' + escapeHtml(label) + '</label>' + input + '</div>';
-  }).join('');
-  return '<section class="section white"><div class="container"><div class="content-panel"><h2>' +
-    escapeHtml(record.formTitle || 'Send an Enquiry') + '</h2>' + (record.formIntro ? '<p>' + escapeHtml(record.formIntro) + '</p>' : '') +
-    '<form id="enquiry-form" class="form-grid" action="mailto:info@niaznet.net" method="get">' + fields +
-    '<div class="form-field full"><button class="btn" type="submit">Send an Enquiry</button></div></form></div></div></section>';
-}
 function renderLinks(record) {
   const links = (record.links || []).filter(item => item.href && (item.href.startsWith('/') || item.href.startsWith('#') || item.href.startsWith('mailto:') || item.href.startsWith('tel:') || item.href.includes('.html')));
   if (!links.length) return '';
@@ -478,7 +460,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const isFcmPage = pathName.endsWith('/contract-manufacturing.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
-    (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
+    (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredNodes = [
     { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' }
