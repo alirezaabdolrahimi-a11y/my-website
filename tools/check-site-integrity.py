@@ -160,7 +160,7 @@ for record in indexable_records:
         check(contact_refs[0] < rebuild_refs[0], f"Contact flow must load before unified renderer in {rel}")
 check("niazContactHubForm" in contact_flow and "niaz-contact-hub" in contact_flow and "function ensureContactHub(root)" in contact_flow,"Homepage central enquiry hub is missing")
 check("form.id = 'niazContactHubForm';" in contact_flow and 'id="fcmForm"' in forms,"Central enquiry and specialized FCM forms are not distinct")
-for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/become-our-partner.html"):
+for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/become-our-partner.html","fa/contact.html","fa/become-our-partner.html","es/contact.html","es/become-our-partner.html","fr/contact.html","fr/become-our-partner.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
     check("data-mailto-form" not in source and "form.form-grid" not in source and "id=\"enquiry-form\"" not in source,
           f"Duplicate per-page contact form found in {name}")
