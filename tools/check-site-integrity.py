@@ -79,6 +79,11 @@ for page in pages:
     for raw in parser.refs:
         target = local_target(page,raw)
         if target is not None: check(target.exists(),f"Missing local reference in {rel}: {raw}")
+    # Static hero-showcase images are intentionally excluded from generic references
+    # because they may be replaced by the shared slideshow controller; validate them separately.
+    for raw in parser.slide_sources:
+        target = local_target(page,raw)
+        if target is not None: check(target.exists(),f"Missing static hero showcase image in {rel}: {raw}")
     for fragment in parser.fragments:
         if fragment not in ("contact","home","niaz-contact-hub"):
             check(fragment in parser.ids,f"Broken same-page fragment in {rel}: #{fragment}")
