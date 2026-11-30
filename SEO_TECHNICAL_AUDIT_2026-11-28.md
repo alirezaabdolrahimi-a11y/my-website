@@ -3,7 +3,7 @@
 **Audit baseline:** 2026-11-28  
 **Remediation branch:** `work/niaznet-completion-2026-11-30`  
 **Repository:** `alirezaabdolrahimi-a11y/my-website`  
-**Status:** Branch remediation and automated verification passed. Latest Playwright run `46395982561` completed with 73/73 tests passed (the prior run `46395982561` also passed). This is branch-only evidence and does not imply Production deployment.
+**Status:** Branch remediation and automated verification passed. Latest Playwright run `46398811223` completed with 73/73 tests passed (the prior run `46395982561` also passed). This is branch-only evidence and does not imply Production deployment.
 
 ## Current inventory on the remediation branch
 
@@ -22,7 +22,7 @@
 
 **Branch remediation:** The sitemap has been regenerated from the expanded inventory and now contains 103 URL entries. Redirect aliases are excluded. The sitemap includes language alternates and an `x-default` entry wherever an English counterpart exists.
 
-**Verification:** Passed in Playwright run `46395982561`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
+**Verification:** Passed in Playwright run `46398811223`: all 103 indexable inventory URLs are represented in the generated sitemap; three redirect aliases are excluded.
 
 ### 2. x-default and reciprocal language alternates
 
