@@ -81,3 +81,16 @@ Do not remove legacy source or release the rebuild until the remaining non-homep
 The working branch is a consolidated remediation candidate, not a Production release. Keep PR #67 unmerged until all available CI/browser checks pass, the visual parity comparison is accepted, and the Microsoft Graph configuration dependency is resolved or explicitly accepted as a remaining external blocker.
 
 No merge, Production deployment, or legacy-source cleanup is authorized by this report.
+
+
+## 30 November follow-up — latest consolidated verification
+
+- Latest branch commit at the time of this check: `c0376db330fcb0595d208f41ef112df4705b7598`.
+- Latest Playwright run `46405683093`: **74/74 tests passed**. This includes the 103 indexable routes checked at desktop (1440px), tablet (820px) and mobile (390px) for horizontal overflow and the five-language Contact/Partner flows.
+- The previous all-route run exposed a horizontal-overflow regression on Persian Contact and Become Our Partner pages. The cause was the hidden honeypot input positioned at `left:-10000px`. The shared contact-flow module now clips the honeypot within a one-pixel visually-hidden treatment; the latest all-route viewport test passes.
+- Localized CTA destinations now resolve through fixed EN/FA/TR/ES/FR route choices. The CodeQL PR check reports no new alerts in changed code.
+- The latest 14-route visual artifact was captured at all three viewport sizes and manually inspected. Homepage and About remain pixel-identical to Production at all three sizes. Other sampled pages remain closely aligned; approved Contact/Partner controls, the FCM/CMO questionnaire and the Sports Nutrition content revision account for intentional content/height differences.
+- Vercel Preview deployment `dpl_HZTYbMdpwLJMAXVcqjDCC36RAVR1` is READY. Its build log confirms 103 indexable pages and 3 redirect aliases. This is a Preview only; Production and `main` remain untouched.
+- The 54 original slideshow PNG files remain unchanged and validate at 1944×809.
+
+**Still open:** route-by-route visual acceptance for unsampled page families; real Graph email receipt pending Microsoft Entra Mail.Send consent and the required Vercel environment variables; approved separate Vitacosmetic slide artwork not yet supplied; PageSpeed Insights/Core Web Vitals measurements; safe branch cleanup (no deletion is authorized).
