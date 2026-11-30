@@ -33,10 +33,10 @@
     var fields = formData(form);
     var body = Object.keys(fields).filter(function (key) { return key !== 'website_url'; })
       .map(function (key) { return key + ': ' + fields[key]; }).join('\n');
-    var email = fields['Business email'] || fields['İş e-postası'] || fields['ایمیل کاری'] || fields['Correo empresarial'] || fields['E-mail professionnel'];
-    var query = 'subject=' + encodeURIComponent(getFormSubject(form)) + '&body=' + encodeURIComponent(body);
-    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) query += '&reply-to=' + encodeURIComponent(email);
-    return 'mailto:info@niaznet.net?' + query;
+    var query = 'to=' + encodeURIComponent('info@niaznet.net') +
+      '&subject=' + encodeURIComponent(getFormSubject(form)) +
+      '&body=' + encodeURIComponent(body);
+    return 'https://outlook.office.com/mail/deeplink/compose?' + query;
   }
 
   function statusNode(form) {
