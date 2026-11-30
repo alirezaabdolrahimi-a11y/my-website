@@ -37,8 +37,10 @@ jobs:
           node --check fa-translation.js
           node --check fa-translation-runtime.js
           node --check assets/js/api-catalog.js
-          node --check assets/js/fcm-cmo-forms.js
+          node --check assets/js/contact-flow.js
           node --check assets/js/fcm-cmo-downloads.js
+          node --check rebuild/site.js
+          node --check tools/prerender-pages.mjs
           node --check assets/js/localized-homepage.js
           node --check assets/js/service-grid.js
           node --check assets/js/homepage.js

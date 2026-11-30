@@ -209,6 +209,7 @@ function renderDownloadsStatic(record) {
     }
   };
   const downloadLabels = {en:'Download file',fa:'دانلود فایل',tr:'Dosyayı indir',es:'Descargar archivo',fr:'Télécharger le fichier'};
+  const downloadHeadings = {en:'Download FCM/CMO enquiry forms',fa:'دریافت فرم‌های درخواست FCM/CMO',tr:'FCM/CMO talep formlarını indir',es:'Descargar formularios de consulta FCM/CMO',fr:'Télécharger les formulaires FCM/CMO'};
   const cards = Object.entries(labels).map(([type,names]) =>
     '<article class="download-card" id="download-' + type + '">' +
       '<h3>' + escapeHtml(names[lang] || names.en) + '</h3>' +
@@ -217,7 +218,7 @@ function renderDownloadsStatic(record) {
     '</article>'
   ).join('');
   return '<section class="section white" id="fcm-downloads"><div class="container"><div class="content-panel">' +
-    '<h2>' + escapeHtml('Download FCM/CMO enquiry forms') + '</h2>' +
+    '<h2>' + escapeHtml(downloadHeadings[lang] || downloadHeadings.en) + '</h2>' +
     (record.downloadsIntro ? '<p>' + escapeHtml(record.downloadsIntro) + '</p>' : '') +
     '<div class="download-grid">' + cards + '</div>' +
     '</div></div></section>';
