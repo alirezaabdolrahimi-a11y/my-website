@@ -40,12 +40,17 @@ test('all final-DOM images have alt text or are explicitly hidden as decorative 
         (!image.getAttribute('alt').trim() && image.getAttribute('aria-hidden') !== 'true'))
       .map(image => ({ src: image.getAttribute('src') || image.currentSrc || '(missing src)', alt: image.getAttribute('alt'), ariaHidden: image.getAttribute('aria-hidden') })));
     const ctaIssues = await page.locator('a[data-contact-cta]').evaluateAll(links => links
-      .map(link => ({
-        label: (link.textContent || '').replace(/\s+/g, ' ').trim(),
-        href: link.getAttribute('href') || ''
-      }))
+      .map(link => {
+        const heading = link.querySelector('h1,h2,h3,h4,.service-card-title');
+        const directText = Array.prototype.filter.call(link.childNodes, node => node.nodeType === 3)
+          .map(node => node.textContent).join(' ').replace(/\s+/g, ' ').trim();
+        return {
+          label: (link.getAttribute('aria-label') || link.getAttribute('title') || heading?.textContent || directText).replace(/\s+/g, ' ').trim(),
+          href: link.getAttribute('href') || ''
+        };
+      })
       .filter(item => {
-        const partner = /become|partnership|partner|ortak|همکاری|socio|partenaire/i.test(item.label);
+        const partner = /become.{0,24}partner|partner.{0,24}(enquir|inquir|with|discussion)|partnership.{0,24}(enquir|inquir|discussion)|iş ortağ|ortak.{0,24}(olun|iş)|همکاری با ما|درخواست همکاری|socio|devenir partenaire/i.test(item.label);
         return partner
           ? !/(?:become-our-partner\.html|#enquiry-form|#niaz-contact-hub)/i.test(item.href)
           : !/(?:contact\.html|#enquiry-form|#niaz-contact-hub)/i.test(item.href);
