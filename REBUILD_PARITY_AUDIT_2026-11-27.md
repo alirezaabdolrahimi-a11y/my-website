@@ -23,7 +23,7 @@ This report now distinguishes repository/branch changes from verified Production
 - SEO metadata has been merged for the 103 indexable records; the source inventory has unique titles up to 60 characters and descriptions up to 160 characters.
 - The sitemap has been regenerated to 103 indexable URL entries with language alternates and x-default where an English counterpart exists.
 - The prerender generator now emits Organization JSON-LD and homepage WebSite JSON-LD, preserves the homepage #home fragment, and checks sitemap count and structured data.
-- The same shared contact-flow module is loaded by the legacy shell and unified renderer. Contact/partner CTAs route to the corresponding localized form and open Outlook Web compose. Forms expose a separate Outlook fallback and a website submission path.
+- The same shared contact-flow module is loaded by the legacy shell and unified renderer. Contact/partner CTAs route to the corresponding localized form without opening Outlook prematurely. Forms expose a separate, explicit Outlook fallback and a website submission path.
 - A server-side Microsoft Graph endpoint exists, but actual delivery is not enabled until Microsoft Entra application permissions and Vercel environment variables are configured.
 - The Sports Nutrition content update is included in EN/TR/FA; four reserved brand-logo placeholders remain empty.
 - Static and hydrated service tile titles now use the same semantic styling hook. The target remains 18 primary tiles plus 3 separate VIP tiles.
@@ -37,7 +37,7 @@ This report now distinguishes repository/branch changes from verified Production
 
 - A single shared browser-side contact flow is used instead of duplicated submit handlers.
 - Contact and partnership links route to the correct language-specific intake page.
-- Clicking a CTA opens an Outlook Web compose window and navigates/scrolls to the relevant form.
+- Clicking a CTA only navigates to the relevant localized enquiry form. Outlook opens only if the visitor explicitly selects the Outlook fallback inside the form.
 - Each form has a website-send action and a prefilled Outlook fallback action.
 - The same submitted fields are passed to the website API and Outlook compose path.
 - The server endpoint validates fields, rejects unexpected origins, uses a honeypot, and returns explicit failure states instead of showing false success.
@@ -53,20 +53,26 @@ No Vercel settings or secrets have been changed. Until that configuration is sep
 
 ## Browser and visual verification status
 
-A draft PR and GitHub Actions QA workflow are being used to verify:
-- EN/FA/TR/ES/FR contact and partner form routes.
-- Outlook Web compose navigation and website form submission handling.
+Latest GitHub Actions Playwright run `46389316233` completed its browser test step successfully with **71/71 tests passed**. It verifies:
+- All 103 indexable routes and the five-language Contact/Partner forms.
+- Contact/partner CTAs route to localized forms without opening Outlook; the separate Outlook fallback uses the same entered fields.
 - Persian-only duplicate navigation removal while EN/TR remain unchanged.
-- Sports Nutrition content and reserved brand slots.
-- SEO title/description uniqueness and length.
-- One H1 and heading-level sequence.
-- Static and hydrated image alternative text.
-- FCM/CMO 301 redirects.
-- Prerender sitemap, x-default, JSON-LD and homepage anchor validations.
+- Sports Nutrition content, localization and four reserved brand placeholders.
+- SEO title/description uniqueness and length, sitemap/canonical/hreflang/x-default coverage, structured data and heading hierarchy.
+- Static and hydrated image alternative text across all 103 routes.
+- The three Persian FCM/CMO 301 redirects.
+- API catalogue search, seven category filters, sorting, counts and empty state.
+- All ten slideshow families, slide order/dots, keyboard/touch operation, reduced-motion and missing-image fallback.
+- FCM/CMO form selection, localized fields, editable HTML downloads, print and required-field validation.
 
-These tests are not marked complete until the current workflow run succeeds and its artifacts are reviewed.
+The same run captures 14 representative routes at desktop (1440px), tablet (820px) and mobile (390px), and checks for horizontal overflow on the rebuild at every tested viewport. The 54 original slideshow PNGs remain unchanged and validate at 1944×809.
 
-**Visual parity remains open.** The previous screenshot comparison identified differences in header, hero, slideshow size, service tile layout, cards, section hierarchy and footer. The current branch has not yet passed a complete fresh desktop/tablet/mobile screenshot comparison against Production. Do not remove legacy source or release the rebuild until that comparison is reviewed.
+**Visual parity is now split by scope:**
+- Homepage: complete. Live and rebuild full-page screenshots are pixel-identical at desktop, tablet and mobile.
+- Other pages: all 14 desktop pairs have been reviewed. The layouts remain closely aligned except for approved content/function additions: Contact/Partner pages have the new explicit website-send and Outlook-fallback controls; Contract Manufacturing now includes the interactive FCM/CMO questionnaire and download options; Sports Nutrition contains the approved SEO/content revision. These changes intentionally alter page height/content.
+- Tablet/mobile: screenshot evidence and overflow checks pass for all 14 routes; remaining detailed visual acceptance is still open for non-homepage pages, especially the long FCM/CMO questionnaire and updated Sports Nutrition content.
+
+Do not remove legacy source or release the rebuild until the remaining non-homepage visual acceptance and external email dependency are resolved or explicitly accepted.
 
 ## Release decision
 
