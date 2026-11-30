@@ -504,7 +504,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '<meta property="og:title" content="' + attr(title) + '"><meta property="og:description" content="' + attr(description) + '">' +
     '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/niaz-net-logo.png">' +
     '<script type="application/ld+json">' + structuredData + '</script>' +
-    '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
+    '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css"><link rel="stylesheet" href="/assets/css/contact-hub.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
     (isFcmPage ? '<link rel="stylesheet" href="/assets/css/fcm-cmo-downloads.css">' : '') +

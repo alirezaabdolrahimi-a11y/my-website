@@ -715,13 +715,18 @@ test('API catalogue category filters update the count and empty state', async ({
     await page.goto('/rebuild/?page=%2F#niaz-contact-hub');
     await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
     await expect(page.locator('#niazContactHubForm')).toBeVisible();
-    await page.goto('/rebuild/?page=%2Fcontact.html');
+    await page.goto('/');
+    await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
+    await expect(page.locator('link[href="/assets/css/contact-hub.css"]')).toHaveCount(1);
+    await page.goto('/fa/');
+    await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
+    await page.goto('/contact.html');
     await expect(page.locator('form')).toHaveCount(0);
-    await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
+    await page.goto('/become-our-partner.html');
     await expect(page.locator('form')).toHaveCount(0);
-    await page.goto('/rebuild/?page=%2Ffa%2Fcontact.html');
+    await page.goto('/fa/contact.html');
     await expect(page.locator('form')).toHaveCount(0);
-    await page.goto('/rebuild/?page=%2Ffa%2Fbecome-our-partner.html');
+    await page.goto('/fa/become-our-partner.html');
     await expect(page.locator('form')).toHaveCount(0);
   });
 
