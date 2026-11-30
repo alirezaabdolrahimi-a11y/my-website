@@ -334,10 +334,11 @@ test('API catalogue category filters update the count and empty state', async ({
     expect(response.status()).toBe(200);
   });
 
-  test('contact form and official external references are retained', async ({ page }) => {
+  test('contact page retains contact details and official external references', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('form.form-grid input, form.form-grid textarea, form.form-grid select').first()).toBeVisible();
+    await expect(page.locator('#app')).toContainText('info@niaznet.net');
+    await expect(page.locator('#app')).toContainText('+98 21 8832 2100');
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Contact' })).toHaveAttribute('href', '?page=%2F#niaz-contact-hub');
     await page.goto('/rebuild/?page=%2Fkenya-market.html');
     const ppb = page.locator('a[href="https://ppb.go.ke/"]');
     await expect(ppb).toHaveAttribute('target', '_blank');
@@ -381,18 +382,32 @@ test('API catalogue category filters update the count and empty state', async ({
     await expect(page.locator('.services-grid .service-card[href*="%2Fapi-supply.html"]')).toHaveCount(1);
   });
 
-  test('English and Turkish forms preserve field labels and select options', async ({ page }) => {
-    await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('.form-field').nth(0).locator('label')).toHaveText('Full name *');
-    await expect(page.locator('.form-field').nth(1).locator('label')).toHaveText('Company');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(8);
-    await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(5);
-    await page.goto('/rebuild/?page=%2Ftr%2Fcontact.html');
-    await expect(page.locator('.form-field').nth(0).locator('label')).toHaveText('Ad Soyad *');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(8);
-    await page.goto('/rebuild/?page=%2Ftr%2Fbecome-our-partner.html');
-    await expect(page.locator('.form-field').nth(5).locator('select option')).toHaveCount(5);
+  test('one central contact form preserves localized fields and options in all five languages', async ({ page }) => {
+    const cases = [
+      ['/rebuild/?page=%2F#niaz-contact-hub', 'Full name *', 'Company', 'Your request and relevant details *'],
+      ['/rebuild/?page=%2Ftr%2F#niaz-contact-hub', 'Ad Soyad *', 'Şirket', 'Talebiniz ve ilgili ayrıntılar *'],
+      ['/rebuild/?page=%2Ffa%2F#niaz-contact-hub', 'نام و نام خانوادگی *', 'شرکت', 'شرح درخواست و جزئیات *'],
+      ['/rebuild/?page=%2Fes%2F#niaz-contact-hub', 'Nombre completo *', 'Empresa', 'Su solicitud y detalles relevantes *'],
+      ['/rebuild/?page=%2Ffr%2F#niaz-contact-hub', 'Nom complet *', 'Entreprise', 'Votre demande et les détails utiles *']
+    ];
+    for (const [route, name, company, details] of cases) {
+      await page.goto(route);
+      const form = page.locator('#niazContactHubForm');
+      await expect(form).toBeVisible();
+      await expect(form.locator('.niaz-form-field')).toHaveCount(7);
+      await expect(form.locator('.niaz-form-field').nth(0)).toContainText(name);
+      await expect(form.locator('.niaz-form-field').nth(1)).toContainText(company);
+      await expect(form.locator('.niaz-form-field').nth(5).locator('select option')).toHaveCount(6);
+      await expect(form.locator('.niaz-form-field').nth(6)).toContainText(details);
+    }
+    await page.goto('/rebuild/?page=%2F#niaz-contact-hub');
+    await expect(page.locator('#niaz-contact-hub h2')).toHaveCount(1);
+    await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
+    await expect(page.locator('#niazContactHubForm .niaz-form-note')).toHaveCount(1);
+    for (const route of ['/contact.html', '/become-our-partner.html', '/tr/contact.html', '/tr/become-our-partner.html']) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+      await expect(page.locator('form.form-grid, #niazContactHubForm')).toHaveCount(0);
+    }
   });
 
   test('API controls remain visible on a mobile viewport', async ({ page }) => {
@@ -517,11 +532,14 @@ test('API catalogue category filters update the count and empty state', async ({
     await expect(page.locator('#contact')).toBeHidden();
   });
 
-  test('Spanish navigation uses local sections and its localized contact form', async ({ page }) => {
+  test('Spanish navigation uses local sections and the central contact hub', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fes%2F');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Quiénes somos' })).toHaveAttribute('href', '?page=%2Fes%2F#about');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Proyectos' })).toHaveAttribute('href', '?page=%2Fes%2F#projects');
-    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '/es/contact.html#enquiry-form');
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '?page=%2Fes%2F#niaz-contact-hub');
+    await page.goto('/rebuild/?page=%2Fes%2F#niaz-contact-hub');
+    await expect(page.locator('#niazContactHubForm')).toBeVisible();
+    await expect(page.locator('#niazContactHubForm .niaz-form-field').first()).toContainText('Nombre completo *');
   });
 
   test('homepage retains partner strip, network map, project icons and contact details', async ({ page }) => {
@@ -545,19 +563,24 @@ test('API catalogue category filters update the count and empty state', async ({
     });
   }
 
-  test('Persian homepage, contact, partner and projects routes are available', async ({ page }) => {
+  test('Persian homepage, contact, partner and projects routes use the central enquiry form', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Ffa%2F');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('.services-grid .service-card')).toHaveCount(18);
     await expect(page.locator('.vip-service-list .vip-service-link')).toHaveCount(3);
     await expect(page.locator('#partners .partner')).toHaveCount(11);
-    await page.goto('/rebuild/?page=%2Ffa%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toBeVisible();
-    await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(7);
-    await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
-    await page.goto('/rebuild/?page=%2Ffa%2Fbecome-our-partner.html');
-    await expect(page.locator('form.form-grid input:not([name="website_url"]), form.form-grid textarea, form.form-grid select')).toHaveCount(9);
-    await expect(page.locator('form.form-grid input[name="website_url"]')).toHaveCount(1);
+    for (const [route, heading] of [
+      ['/fa/contact.html', 'برای موفقیت مشترک'],
+      ['/fa/become-our-partner.html', 'همکاری با ما']
+    ]) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+      await expect(page.locator('h1')).toContainText(heading);
+      await expect(page.locator('form.form-grid, #niazContactHubForm')).toHaveCount(0);
+      await expect(page.locator('.main-nav a').filter({ hasText: 'تماس با ما' })).toHaveAttribute('href', '?page=%2Ffa%2F#niaz-contact-hub');
+    }
+    await page.goto('/rebuild/?page=%2Ffa%2F#niaz-contact-hub');
+    await expect(page.locator('#niazContactHubForm')).toBeVisible();
+    await expect(page.locator('#niazContactHubForm .niaz-form-field').first()).toContainText('نام و نام خانوادگی *');
     await page.goto('/rebuild/?page=%2Ffa%2Fprojects.html');
     await expect(page.locator('h1')).toContainText('پروژه‌ها');
   });
@@ -736,15 +759,7 @@ test('API catalogue category filters update the count and empty state', async ({
     await expect(page.locator('.content-panel h2').filter({ hasText: 'Download technical enquiry forms' })).toHaveCount(0);
   });
 
-  test('contact and partner forms have one heading, one intro and one mail note', async ({ page }) => {
-    await page.goto('/rebuild/?page=%2Fcontact.html');
-    await expect(page.locator('form.form-grid')).toHaveCount(1);
-    await expect(page.locator('.content-panel h2').filter({ hasText: 'Send an Enquiry' })).toHaveCount(1);
-    await expect(page.locator('.form-note')).toHaveCount(1);
-    await page.goto('/rebuild/?page=%2Fbecome-our-partner.html');
-    await expect(page.locator('.content-panel h2').filter({ hasText: 'Partnership Application' })).toHaveCount(1);
-    await expect(page.locator('.form-note')).toHaveCount(1);
-  });
+
 
   test('service pages restore four brand and project logo placeholders', async ({ page }) => {
     for (const route of ['/sports-nutrition.html', '/infant-formula.html']) {
