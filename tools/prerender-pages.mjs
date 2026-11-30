@@ -494,7 +494,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : renderHero(record)) + mainContent + renderFooter(record) +
     '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="WhatsApp">WhatsApp</a></div>' +
     '<noscript><nav aria-label="Essential pages"><a href="/">Home</a> · <a href="/about.html">About Us</a> · <a href="/projects.html">Projects</a> · <a href="/contact.html">Contact</a> · <a href="/become-our-partner.html">Become Our Partner</a></nav></noscript>' +
-    '<script src="/rebuild/site.js" defer></script></body></html>';
+    '<script src="/assets/js/contact-flow.js" defer></script><script src="/rebuild/site.js" defer></script></body></html>';
 }
 function build() {
   if (!fs.existsSync(path.join(ROOT, 'favicon.png'))) throw new Error('Required existing favicon.png is missing.');
