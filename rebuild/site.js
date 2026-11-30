@@ -1420,6 +1420,7 @@
   }
 
   function renderPage(path) {
+    delete app.dataset.rebuildRendered;
     const record = pageMap.get(path);
     if (!record) {
       app.replaceChildren(el('main', 'not-found', COPY.en.notFound));
@@ -1496,6 +1497,7 @@
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
     app.appendChild(wa);
+    app.dataset.rebuildRendered = 'true';
   }
 
 
