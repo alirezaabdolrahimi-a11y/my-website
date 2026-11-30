@@ -121,7 +121,8 @@ check(localized.find("filter=document.getElementById('apiCategoryFilter')") < lo
 
 shell = (ROOT/"site-shell.js").read_text(encoding="utf-8")
 contact_flow = (ROOT/"assets/js/contact-flow.js").read_text(encoding="utf-8")
-hero = (ROOT/"hero-slideshow.js").read_text(encoding="utf-8")
+rebuild_site = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
+rebuild_css = (ROOT/"rebuild/site.css").read_text(encoding="utf-8")
 api_js = (ROOT/"assets/js/api-catalog.js").read_text(encoding="utf-8")
 grid = (ROOT/"assets/js/service-grid.js").read_text(encoding="utf-8")
 forms = (ROOT/"assets/js/fcm-cmo-forms.js").read_text(encoding="utf-8")
@@ -164,7 +165,7 @@ for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/beco
     check("data-mailto-form" not in source and "form.form-grid" not in source and "id=\"enquiry-form\"" not in source,
           f"Duplicate per-page contact form found in {name}")
 check("var whatsappRouteMatch = whatsappPath.match(" in shell and "(tr|es|fr|fa)" in shell and "es:" in shell and "fr:" in shell,"WhatsApp labels do not cover all localized routes")
-check("var route = path.match(" in hero and "(tr|es|fr|fa)" in hero and "route ? route[1]" in hero,"Slideshow locale does not prioritize localized routes")
+check("function slideGroup(path)" in rebuild_site and "function slideMarkup(group, lang, label)" in rebuild_site and "manifest[group]" in rebuild_site,"Unified renderer slideshow grouping or localization is missing")
 check("var routeLocaleMatch = (window.location.pathname || '/').match(" in api_js and "(tr|es|fr|fa)" in api_js and "var language = routeLocaleMatch ? routeLocaleMatch[1].toLowerCase()" in api_js,"API catalogue locale does not prioritize localized routes")
 check("if (!localizedRoute && (params.get('lang') === 'fa'" in grid,"Service links can append Persian query to a localized route")
 # Historical regressions retained from the prior audit report.
@@ -266,32 +267,14 @@ for key,count in expected_slides.items():
                 check(is_png and dimensions == (1944,809), f"Slideshow image must be 1944x809 PNG: {raw} is {dimensions}")
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
 check(sum(len(manifest.get(k,[])) for k in expected_slides)==54,"The ten uploaded folders must map exactly 54 slides")
-check("fetch('/images/slideshow-manifest.json'" in hero,"Shared slideshow controller does not load the folder manifest")
-check("object-fit:contain!important;" in (ROOT/"assets/css/site-shell-enhancements.css").read_text(encoding="utf-8"),"Shared slideshow must preserve complete artwork without cropping")
-check(".showcase-arrow{display:none!important;" in (ROOT/"assets/css/site-shell-enhancements.css").read_text(encoding="utf-8"),"Left/right slideshow arrows must be hidden globally")
-page_map = {
-    "home":["index.html","tr/index.html","es/index.html","fr/index.html"],
-    "about":["about.html","fa/about.html","tr/about.html"],
-    "brand":["brand-registration.html","tr/brand-registration.html"],
-    "sport":["sports-nutrition.html","tr/sports-nutrition.html"],
-    "infant":["infant-formula.html","tr/infant-formula.html"],
-    "cbd":["cbd-products.html","tr/cbd-products.html"],
-    "api":["api-supply.html","tr/api-supply.html"],
-    "cosmo":["cosmoderma.html","tr/cosmoderma.html"],
-    "pet":["pet-food.html","tr/pet-food.html"],
-    "all":["business-development.html","tr/business-development.html"],
-}
-for key,names in page_map.items():
-    for name in names:
-        source=ROOT/name
-        check(source.is_file(),f"Missing page for slideshow {key}: {name}")
-        if source.is_file():
-            content=source.read_text(encoding="utf-8")
-            check("hero-showcase" in content and "hero-slideshow.js" in content,f"{name} does not load the shared slideshow root/controller")
-
-for name in ("sports-nutrition.html","tr/sports-nutrition.html"):
+check("slides: '/images/slideshow-manifest.json'" in rebuild_site and "fetch(DATA.slides)" in rebuild_site,"Unified renderer does not load the slideshow manifest")
+check(".slide img{display:block;width:100%;height:100%;object-fit:contain;" in rebuild_css,"Unified slideshow must preserve complete artwork without cropping")
+check("showcase-arrow" not in rebuild_site and "showcase-arrow" not in rebuild_css,"Unified slideshow must not render left/right arrows")
+for slug in ("about","brand-registration","sports-nutrition","api-supply","infant-formula","cbd-products","cosmoderma","pet-food","international-markets","import-export","business-development","international-business-development","cote-divoire-market","kenya-market","south-africa-market","contract-manufacturing","market-entry","chamber-of-commerce","exclusive-agency","licensing-partnerships","medical-devices","nutraceuticals","pharmaceutical-products","private-label","regulatory-affairs","supply-chain-solutions","technology-transfer"):
+    check(slug in rebuild_site, f"Unified slideshow group mapping is missing {slug}")
+for name in ("sports-nutrition.html","tr/sports-nutrition.html","fa/sports-nutrition.html"):
     check(page_data[name].classes.count("sports-brand-placeholder")==4,f"Sports Nutrition must retain four logo placeholders in {name}")
-for name in ("infant-formula.html","tr/infant-formula.html"):
+for name in ("infant-formula.html","tr/infant-formula.html","fa/infant-formula.html"):
     check(page_data[name].classes.count("sports-brand-placeholder")==4,f"Infant Formula must retain four project placeholders in {name}")
 check(len(manifest.get("infant",[]))==4,"Infant Formula slideshow must contain exactly four manifest images")
 
