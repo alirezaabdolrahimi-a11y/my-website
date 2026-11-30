@@ -223,6 +223,34 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('.main-nav')).toContainText('Accueil');
   });
 
+  test('mobile navigation opens and closes with localized accessible labels', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const cases = [
+      ['/', 'Open navigation', 'Close navigation'],
+      ['/tr/', 'Menüyü aç', 'Menüyü kapat'],
+      ['/fa/', 'باز کردن فهرست', 'بستن فهرست'],
+      ['/es/', 'Abrir navegación', 'Cerrar navegación'],
+      ['/fr/', 'Ouvrir la navigation', 'Fermer la navigation']
+    ];
+    for (const [route, openLabel, closeLabel] of cases) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+      const toggle = page.locator('.nav-toggle');
+      const nav = page.locator('.main-nav');
+      await expect(toggle).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-label', openLabel);
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(nav).toBeHidden();
+      await toggle.click();
+      await expect(nav).toBeVisible();
+      await expect(toggle).toHaveAttribute('aria-label', closeLabel);
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await toggle.click();
+      await expect(nav).toBeHidden();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    }
+  });
+
+
   test('unified FCM/CMO page preserves the interactive questionnaire in EN/FA/TR', async ({ page }) => {
   const root = path.resolve(__dirname, '../..');
   const downloadRoot = path.join(root, 'downloads/fcm-cmo');

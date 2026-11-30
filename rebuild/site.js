@@ -283,10 +283,18 @@
     brand.appendChild(logo);
     inner.appendChild(brand);
 
+    const menuLabels = {
+      en: { open: 'Open navigation', close: 'Close navigation' },
+      fa: { open: 'باز کردن فهرست', close: 'بستن فهرست' },
+      tr: { open: 'Menüyü aç', close: 'Menüyü kapat' },
+      es: { open: 'Abrir navegación', close: 'Cerrar navegación' },
+      fr: { open: 'Ouvrir la navigation', close: 'Fermer la navigation' }
+    };
+    const menuCopy = menuLabels[lang] || menuLabels.en;
     const toggle = el('button', 'mobile-toggle nav-toggle', '☰');
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
+    toggle.setAttribute('aria-label', menuCopy.open);
     const nav = el('nav', 'nav-links main-nav');
     nav.id = 'main-nav';
     const items = [
@@ -325,7 +333,7 @@
       const open = nav.classList.toggle('is-open');
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      toggle.setAttribute('aria-label', open ? menuCopy.close : menuCopy.open);
       toggle.textContent = open ? '×' : '☰';
     });
     inner.append(toggle, nav, select);
