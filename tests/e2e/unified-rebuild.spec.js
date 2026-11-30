@@ -360,6 +360,7 @@ test('API catalogue category filters update the count and empty state', async ({
     for (const [route, nameLabel, emailLabel] of cases) {
       await page.goto(route);
       const form = page.locator('#niazContactHubForm');
+      await expect(page.locator('link[href="/assets/css/contact-hub.css"]')).toHaveCount(1);
       await expect(form).toBeVisible();
       await expect(form.locator('label').nth(0)).toHaveText(nameLabel);
       await expect(form.locator('label').nth(4)).toHaveText(emailLabel);

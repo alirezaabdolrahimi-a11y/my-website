@@ -40,8 +40,6 @@
   var homePath = locale === 'fa' ? '/fa/' : locale === 'tr' ? '/tr/' : locale === 'es' ? '/es/' : locale === 'fr' ? '/fr/' : '/';
   var isPreviewRenderer = /^\/rebuild(?:\/|$)/i.test(window.location.pathname);
   var contactTarget = isPreviewRenderer ? '?page=' + encodeURIComponent(homePath) + '#niaz-contact-hub' : homePath + '#niaz-contact-hub';
-  var normalizedRequestedPath = requestedPath.replace(/\/index\.html$/i, '/').replace(/\/+$/, '/') || '/';
-  var isLocalizedHomepage = normalizedRequestedPath === '/' || /^\/(?:fa|tr|es|fr)\/$/i.test(normalizedRequestedPath);
   // Contact visibility rules are defined by the homepage stylesheets.
 
   // Keep one enquiry entry point: remove legacy form markup before injecting the shared homepage contact hub.
@@ -58,50 +56,14 @@
     column.innerHTML = '<h3>' + ft[0] + '</h3><p>' + ft[1] + '</p><a class="footer-contact-link" href="' + contactTarget + '">' + ft[2] + '</a>';
   });
 
-  // Create the only form on the localized homepage.
-  var contactSection = document.getElementById('contact');
-  if (contactSection && !document.getElementById('niazContactHubForm')) {
-    var copy = {
-      en: ['Contact our team','Full name *','Company','Job title / Position','Phone / WhatsApp','Business email *','Request type','General business enquiry','Partnership / distribution','Product sourcing / API','FCM / CMO / contract manufacturing','Regulatory / registration','Other','Your request and relevant details *','SEND ENQUIRY BY EMAIL →','Your email application will open with the details addressed to info@niaznet.net. Review and press Send.'],
-      tr: ['Ekibimizle iletişime geçin','Ad Soyad *','Şirket','Görev / Pozisyon','Telefon / WhatsApp','İş e-postası *','Talep türü','Genel ticari talep','İş ortaklığı / distribütörlük','Ürün tedariki / API','FCM / CMO / fason üretim','Mevzuat / ruhsatlandırma','Diğer','Talebiniz ve ilgili ayrıntılar *','E-POSTA İLE TALEP GÖNDER →','E-posta uygulamanız info@niaznet.net adresine hazırlanmış bir taslak açacaktır. Kontrol edip Gönder’e basın.'],
-      fa: ['ارتباط با تیم ما','نام و نام خانوادگی *','شرکت','عنوان شغلی / سمت','تلفن / واتساپ','ایمیل کاری *','نوع درخواست','درخواست عمومی تجاری','همکاری / نمایندگی / توزیع','تأمین محصول / API','تولید قراردادی FCM / CMO','رگولاتوری / ثبت محصول','سایر','شرح درخواست و جزئیات *','ارسال درخواست از طریق ایمیل ←','ایمیل پیش‌نویس‌شده به info@niaznet.net باز می‌شود؛ اطلاعات را بررسی و ارسال کنید.'],
-      es: ['Contacte con nuestro equipo','Nombre completo *','Empresa','Cargo / Puesto','Teléfono / WhatsApp','Correo empresarial *','Tipo de solicitud','Consulta comercial general','Alianza / distribución','Abastecimiento de productos / API','FCM / CMO / fabricación por contrato','Regulación / registro','Otro','Su solicitud y detalles relevantes *','ENVIAR CONSULTA POR CORREO →','Se abrirá un borrador dirigido a info@niaznet.net. Revíselo y pulse Enviar.'],
-      fr: ['Contactez notre équipe','Nom complet *','Entreprise','Fonction / Poste','Téléphone / WhatsApp','E-mail professionnel *','Type de demande','Demande commerciale générale','Partenariat / distribution','Approvisionnement / API','FCM / CMO / fabrication sous contrat','Réglementation / enregistrement','Autre','Votre demande et les détails utiles *','ENVOYER PAR E-MAIL →','Un brouillon adressé à info@niaznet.net sera ouvert. Vérifiez-le puis envoyez-le.']
-    };
-    var t = copy[locale] || copy.en;
-    var section = document.createElement('section');
-    section.className = 'container section niaz-contact-hub';
-    section.id = 'niaz-contact-hub';
-    section.innerHTML = '<div class="page-panel"><h2>' + t[0] + '</h2><form id="niazContactHubForm" class="niaz-inquiry-form" data-mailto-form data-mail-subject="NIAZ NET Business Enquiry"><div class="niaz-form-grid">' +
-      '<label class="niaz-form-field">' + t[1] + '<input name="' + t[1].replace(' *','') + '" autocomplete="name" required></label>' +
-      '<label class="niaz-form-field">' + t[2] + '<input name="' + t[2] + '" autocomplete="organization"></label>' +
-      '<label class="niaz-form-field">' + t[3] + '<input name="' + t[3] + '"></label>' +
-      '<label class="niaz-form-field">' + t[4] + '<input name="' + t[4] + '" autocomplete="tel"></label>' +
-      '<label class="niaz-form-field">' + t[5] + '<input name="' + t[5].replace(' *','') + '" type="email" autocomplete="email" required></label>' +
-      '<label class="niaz-form-field">' + t[6] + '<select name="' + t[6] + '"><option>' + t[7] + '</option><option>' + t[8] + '</option><option>' + t[9] + '</option><option>' + t[10] + '</option><option>' + t[11] + '</option><option>' + t[12] + '</option></select></label>' +
-      '<label class="niaz-form-field wide">' + t[13] + '<textarea name="' + t[13].replace(' *','') + '" required></textarea></label></div><div class="niaz-form-actions"><button class="btn" type="submit">' + t[14] + '</button></div><p class="niaz-form-note">' + t[15] + '</p></form></div>';
-    contactSection.insertAdjacentElement('afterend', section);
-    if (isLocalizedHomepage) {
-      var showContactHub = window.location.hash.toLowerCase() === '#niaz-contact-hub';
-      contactSection.hidden = !showContactHub;
-      section.hidden = !showContactHub;
-      if (showContactHub) window.requestAnimationFrame(function () { section.scrollIntoView({ block: 'start' }); });
-    }
-
+  // Shared contact-hub styling and behavior are loaded once for legacy pages.
+  if (!document.querySelector('link[data-contact-hub-styles]')) {
+    var contactHubStyles = document.createElement('link');
+    contactHubStyles.rel = 'stylesheet';
+    contactHubStyles.href = '/assets/css/contact-hub.css';
+    contactHubStyles.setAttribute('data-contact-hub-styles', 'true');
+    document.head.appendChild(contactHubStyles);
   }
-
-  // Reveal the homepage contact area only when a contact CTA is activated.
-  document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest ? event.target.closest('a') : null;
-    if (!link) return;
-    var href = (link.getAttribute('href') || '').toLowerCase();
-    if ((href !== contactTarget.toLowerCase() && href !== '#niaz-contact-hub') || !isLocalizedHomepage) return;
-    if (contactSection) contactSection.hidden = false;
-    var contactHub = document.getElementById('niaz-contact-hub');
-    if (contactHub) contactHub.hidden = false;
-  }, true);
-
-
 
   var contactFlowScript = document.createElement('script');
   contactFlowScript.src = '/assets/js/contact-flow.js';
