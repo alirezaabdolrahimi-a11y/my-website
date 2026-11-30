@@ -34,6 +34,7 @@ test('all final-DOM images have alt text or are explicitly hidden as decorative 
     await page.goto(record.path, { waitUntil: 'domcontentloaded' });
     await page.locator('#app .whatsapp svg').waitFor({ state: 'attached', timeout: 15_000 });
     await page.waitForFunction(() => Boolean(window.NiazContactFlow));
+    await page.locator('#app[data-rebuild-rendered="true"]').waitFor({ state: 'attached' });
     await page.locator('a[data-contact-cta]').first().waitFor({ state: 'attached', timeout: 15_000 });
     const pageIssues = await page.locator('#app img').evaluateAll(images => images
       .filter(image => !image.hasAttribute('alt') ||
