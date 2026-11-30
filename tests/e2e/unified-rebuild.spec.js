@@ -880,7 +880,14 @@ test('API catalogue category filters update the count and empty state', async ({
 
 });
 
-test('all Contact, Partner and WhatsApp CTAs route to one localized homepage contact hub', async ({ page }) => {
+test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Outlook', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__openedOutlookDrafts = [];
+    window.open = function (url) {
+      window.__openedOutlookDrafts.push(String(url));
+      return null;
+    };
+  });
   const cases = [
     ['/rebuild/?page=%2F', '?page=%2F#niaz-contact-hub', 'Contact Our Team', 'Become Our Partner', 'Get in Touch'],
     ['/rebuild/?page=%2Ftr%2F', '?page=%2Ftr%2F#niaz-contact-hub', 'Ekibimizle İletişime Geçin', 'İş Ortağımız Olun', 'Bize Ulaşın'],
@@ -890,11 +897,23 @@ test('all Contact, Partner and WhatsApp CTAs route to one localized homepage con
   ];
   for (const [route, hub, contactLabel, partnerLabel, navLabel] of cases) {
     await page.goto(route);
-    await expect(page.locator('.hero-actions a').filter({ hasText: contactLabel })).toHaveAttribute('href', hub);
-    await expect(page.locator('.hero-actions a').filter({ hasText: partnerLabel })).toHaveAttribute('href', hub);
+    const contact = page.locator('.hero-actions a').filter({ hasText: contactLabel });
+    const partner = page.locator('.hero-actions a').filter({ hasText: partnerLabel });
+    await expect(contact).toHaveAttribute('href', hub);
+    await expect(partner).toHaveAttribute('href', hub);
     await expect(page.locator('.main-nav a').filter({ hasText: navLabel })).toHaveAttribute('href', hub);
     const whatsapp = page.locator('a[aria-label*="WhatsApp"], a[aria-label*="واتساپ"], a[title*="WhatsApp"]').first();
     if (await whatsapp.count()) await expect(whatsapp).toHaveAttribute('href', hub);
+
+    await contact.click();
+    await expect(page.locator('#niazContactHubForm')).toBeVisible();
+    await partner.click();
+    const drafts = await page.evaluate(() => window.__openedOutlookDrafts);
+    expect(drafts).toHaveLength(2);
+    expect(new URL(drafts[0]).searchParams.get('to')).toBe('info@niaznet.net');
+    expect(new URL(drafts[0]).searchParams.get('subject')).toBeTruthy();
+    expect(new URL(drafts[1]).searchParams.get('to')).toBe('info@niaznet.net');
+    expect(new URL(drafts[1]).searchParams.get('subject')).toMatch(/partnership|iş ortak|همکاری|colaboración|partenariat/i);
   }
 });
 
