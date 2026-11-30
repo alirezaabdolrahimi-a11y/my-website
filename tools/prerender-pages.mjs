@@ -393,8 +393,7 @@ function renderLinks(record) {
     const href = raw.startsWith('mailto:') || raw.startsWith('tel:') || raw.startsWith('http') || raw.startsWith('#')
       ? raw
       : resolvePageLink(record, rawPath) + hash;
-    const label = String(item.text || raw).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-    const formAction = !marketLink && /(?:contact|discuss|partner|business enquiry|enquiry|request|talep|demande|solicitud|تماس|درخواست|همکاری|iletisim|is ortagimiz|equipo|partenaire|api bilgi)/i.test(label) && (raw.startsWith('#enquiry-form') || /(?:contact|become-our-partner)\.html$/i.test(rawPath));
+    const formAction = !marketLink && (raw.startsWith('#enquiry-form') || raw.startsWith('#niaz-contact-hub') || /(?:contact|become-our-partner)\.html$/i.test(rawPath));
     const linkClass = marketLink ? 'content-link about-market-link' : formAction ? 'btn btn-gold-cta' : 'content-link';
     const targetHref = formAction ? contactHubPath(record.lang || 'en') : href;
     return '<a class="' + linkClass + '" href="' + attr(targetHref) + '">' + escapeHtml(item.text || raw) + '</a>';
