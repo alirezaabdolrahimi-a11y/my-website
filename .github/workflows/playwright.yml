@@ -54,7 +54,7 @@ jobs:
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
         run: cd .. && node tools/run-pagespeed.mjs
       - name: Run Lighthouse lab fallback when PSI quota is unavailable
-        if: !cancelled() && steps.pagespeed.outcome == 'failure' && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        if: ${{ !cancelled() && steps.pagespeed.outcome == 'failure' && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30' }}
         continue-on-error: true
         run: |
           cd ..
