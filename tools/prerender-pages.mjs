@@ -318,7 +318,7 @@ function renderAboutPage(record) {
       '<span class="about-market-arrow" aria-hidden="true">→</span></a>';
   }).join('');
   const ctaLinks = (record.links || []).filter(item => /become-our-partner|contact\.html/.test(item.href || '')).map(item => {
-    const href = /contact\.html/.test(item.href || '') ? contactHubPath(lang) : contactHubPath(lang);
+    const href = contactHubPath(lang);
     return '<a class="btn' + (/contact\.html/.test(item.href || '') ? ' btn-gold-cta' : '') + '" href="' + attr(href) + '">' + escapeHtml(item.text || item.href) + '</a>';
   }).join('');
   const facts = (layout.facts || []).map(([value,label]) => '<article><strong>' + escapeHtml(value) + '</strong><span>' + escapeHtml(label) + '</span></article>').join('');
@@ -445,7 +445,7 @@ function renderFooter(record) {
     '<div class="footer-brand"><img src="/images/niaz-net-logo.png" alt="NIAZ NET"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(copy.quick) + '</h3><a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml(copy.about) + '</a><a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml(copy.projects) + '</a><a href="' + attr(contactHubPath(lang)) + '">' + escapeHtml(copy.contact) + '</a></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(text.services) + '</h3>' + services.filter(item => !item.vip).slice(0, 5).map(item => '<a href="' + attr(localizedPath(lang, item.slug + '.html')) + '">' + escapeHtml(item[lang] || item.en || item.slug) + '</a>').join('') + '</div>' +
-    '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="${contactHubPath(lang)}">+90 534 014 3473</a></div>' +
+    '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="' + attr(contactHubPath(lang)) + '">+90 534 014 3473</a></div>' +
     '</div><div class="footer-bottom">' + escapeHtml(copy.tagline) + '</div></div></footer>';
 }
 
@@ -509,7 +509,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
     (isFcmPage ? '<link rel="stylesheet" href="/assets/css/fcm-cmo-downloads.css">' : '') +
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : renderHero(record)) + mainContent + renderFooter(record) +
-    '<a class="whatsapp whatsapp-float" href="${contactHubPath(lang)}">WhatsApp</a></div>' +
+    '<a class="whatsapp whatsapp-float" href="' + attr(contactHubPath(lang)) + '">WhatsApp</a></div>' +
     '<noscript><nav aria-label="Essential pages"><a href="/">Home</a> · <a href="/about.html">About Us</a> · <a href="/projects.html">Projects</a> · <a href="/contact.html">Contact</a> · <a href="/become-our-partner.html">Become Our Partner</a></nav></noscript>' +
     '<script src="/assets/js/contact-flow.js" defer></script><script src="/rebuild/site.js" defer></script></body></html>';
 }
