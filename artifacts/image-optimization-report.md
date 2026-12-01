@@ -3,9 +3,9 @@
 - Slideshow manifest entries validated: 54
 - Unique non-home slide derivatives: 34
 - Optimized files/variants: 62
-- Measured source bytes: 70,019,802
-- Measured optimized bytes: 5,191,833
-- Measured saving: 64,827,969 bytes (92.6%)
+- Newly optimized asset subset (non-homepage slides, logo, service icons and favicon): 70,019,802 bytes → 5,191,833 bytes; 64,827,969 bytes saved (92.6%). This subset excludes the 19 homepage WebP slides that were already optimized before this task.
+- **Complete active site image set (unique referenced files, including those 19 existing homepage WebP slides): 74,371,554 bytes → 7,878,923 bytes; 66,492,631 bytes saved (89.4%).**
+- The complete active-set comparison excludes retained, unreferenced original PNG backups. All original source files remain in the repository for rollback.
 - Original source images retained for rollback.
 - No cropping, stretching, canvas resizing, color, layout, font or page design changes.
 
