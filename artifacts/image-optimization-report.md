@@ -12,8 +12,8 @@
 - Quality settings were lossy WebP (slides 82, icons 90, logo 92). Format, dimensions and alpha-channel retention were validated where applicable; no independent perceptual/pixel comparison was performed, so this report does not claim visually identical pixels or the mathematically smallest possible file size.
 - All rendered local raster image references are now covered by the integrity checker and must use WebP/AVIF; SVG vector assets remain allowed.
 - Two external CSS image URLs remain remotely hosted: an Unsplash hero photo and a Wikimedia SVG map. The Unsplash URL already requests dynamic `auto=format`, 1800px width and quality 85; external transfer sizes are excluded from local byte totals. The Wikimedia map is a vector SVG and remains externally hosted.
-- Lighthouse lab audit against the Preview completed 6/6 runs. Performance scores: Homepage 82 mobile / 99 desktop; Contact 83 / 99; Sports Nutrition 80 / 99. Mobile LCP ranged 3,019–3,059 ms; desktop LCP 727–770 ms. CLS was 0 on all six runs; TBT was 288–364 ms mobile and 0 ms desktop. INP and CrUX field data were unavailable. PageSpeed Insights API was skipped.
-- Playwright final verification is being rerun after correcting its decorative service-icon path exemption for the new optimized WebP directory.
+- Lighthouse lab audit against the Preview completed 6/6 runs. Latest recorded performance scores: Homepage 74 mobile / 96 desktop; Contact 75 / 98; Sports Nutrition 78 / 99. Mobile LCP ranged 2,982–3,068 ms; desktop LCP 700–978 ms. CLS was 0 on all six runs; TBT was 427–571 ms mobile and 0–1 ms desktop. INP and CrUX field data were unavailable. PageSpeed Insights API was skipped. Lighthouse lab scores vary between runs and are not field-data scores.
+- Final Playwright run: 73/73 passed. Static site integrity audit passed, and desktop/tablet/mobile visual-comparison screenshots were captured.
 - The detailed conversion table below is a source-by-source ledger; repeated rows can represent identical content reused by more than one source entry. The unique output-file count above is authoritative.
 
 | Asset | Before (bytes) | After (bytes) | Saving |
