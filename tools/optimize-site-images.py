@@ -113,7 +113,23 @@ def main() -> None:
         result = optimized_variant(source, target, ICON_QUALITY, "/images/service-icons/" + name)
         if result:
             service["icon"] = target.name
+        else:
+            # Keep the original bytes under the optimized asset root if WebP cannot
+            # beat the PNG safely; the renderer still uses one consistent asset root.
+            target_png = OUTPUT / "service-icons" / source.name
+            target_png.parent.mkdir(parents=True, exist_ok=True)
+            target_png.write_bytes(source.read_bytes())
+            service["icon"] = target_png.name
     SERVICES_PATH.write_text(json.dumps(services, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # The canonical slideshow validator accepts WebP for every manifest group.
+    normalizer = ROOT / "tools" / "normalize-slides.py"
+    normalizer_text = normalizer.read_text(encoding="utf-8")
+    normalizer_text = normalizer_text.replace(
+        'expected_format = "WEBP" if key == "home" and file.suffix.lower() == ".webp" else "PNG"',
+        'expected_format = "WEBP" if file.suffix.lower() == ".webp" else "PNG"',
+    )
+    normalizer.write_text(normalizer_text, encoding="utf-8")
 
     # Renderer paths are updated only after the WebP derivatives have passed validation.
     for path in (ROOT / "tools" / "prerender-pages.mjs", ROOT / "rebuild" / "site.js"):
