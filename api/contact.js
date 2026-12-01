@@ -6,6 +6,7 @@ const MAX_FIELDS = 20;
 const MAX_VALUE_LENGTH = 5000;
 
 function reply(res, status, body) {
+  res.setHeader('Cache-Control', 'no-store');
   res.status(status).json(body);
 }
 
@@ -19,10 +20,21 @@ module.exports = async function handler(req, res) {
     return reply(res, 405, { success: false, code: 'method_not_allowed' });
   }
 
-  const origin = req.headers.origin;
+  const headers = req.headers || {};
+  const origin = headers.origin;
   const allowedOrigin = process.env.CONTACT_ALLOWED_ORIGIN || 'https://www.niaznet.net';
-  if (origin && origin !== allowedOrigin && origin !== 'https://niaznet.net') {
+  if (!origin || (origin !== allowedOrigin && origin !== 'https://niaznet.net')) {
     return reply(res, 403, { success: false, code: 'origin_not_allowed' });
+  }
+
+  const contentType = String(headers['content-type'] || '');
+  if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+    return reply(res, 415, { success: false, code: 'unsupported_media_type' });
+  }
+
+  const rawBody = JSON.stringify(req.body && typeof req.body === 'object' ? req.body : {});
+  if (Buffer.byteLength(rawBody || '', 'utf8') > 131072) {
+    return reply(res, 413, { success: false, code: 'payload_too_large' });
   }
 
   const payload = req.body && typeof req.body === 'object' ? req.body : {};

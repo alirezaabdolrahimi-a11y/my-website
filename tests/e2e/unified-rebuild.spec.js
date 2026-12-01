@@ -1138,7 +1138,7 @@ test('contact API validates contact and partnership fields in all five languages
         setHeader() {},
         json(value) { body = value; return this; }
       };
-      await handler({ method: 'POST', headers: { origin: 'https://www.niaznet.net' }, body: { fields } }, response);
+      await handler({ method: 'POST', headers: { origin: 'https://www.niaznet.net', 'content-type': 'application/json' }, body: { fields } }, response);
       expect(status).toBe(503);
       expect(body.code).toBe('email_service_not_configured');
     }
@@ -1164,9 +1164,34 @@ test('contact API rejects unsupported methods and silently handles the honeypot'
   const method = await invoke({ method: 'GET', headers: {} });
   expect(method.status).toBe(405);
   expect(method.body.code).toBe('method_not_allowed');
+
+  const missingOrigin = await invoke({
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: { fields: {} }
+  });
+  expect(missingOrigin.status).toBe(403);
+  expect(missingOrigin.body.code).toBe('origin_not_allowed');
+
+  const wrongContentType = await invoke({
+    method: 'POST',
+    headers: { origin: 'https://www.niaznet.net', 'content-type': 'text/plain' },
+    body: { fields: {} }
+  });
+  expect(wrongContentType.status).toBe(415);
+  expect(wrongContentType.body.code).toBe('unsupported_media_type');
+
+  const oversized = await invoke({
+    method: 'POST',
+    headers: { origin: 'https://www.niaznet.net', 'content-type': 'application/json' },
+    body: { fields: { 'Full name': 'x'.repeat(140000) } }
+  });
+  expect(oversized.status).toBe(413);
+  expect(oversized.body.code).toBe('payload_too_large');
+
   const spam = await invoke({
     method: 'POST',
-    headers: { origin: 'https://www.niaznet.net' },
+    headers: { origin: 'https://www.niaznet.net', 'content-type': 'application/json' },
     body: { website_url: 'automated spam', fields: {} }
   });
   expect(spam.status).toBe(200);
