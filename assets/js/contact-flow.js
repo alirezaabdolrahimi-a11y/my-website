@@ -104,7 +104,7 @@
   }
   function outlookCtaUrl(link) {
     var lang = language();
-    var label = linkLabel(link).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    var label = linkLabel(link).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ı/g, 'i');
     var partner = /partner|partnership|partenariat|is orta|ortaklik|همکار|همکاری|partenaire|asociaci|colaboraci[oó]n|socio/i.test(label);
     var subjects = {
       en: { business: 'NIAZ NET Business Enquiry', partner: 'NIAZ NET Partnership Enquiry' },
