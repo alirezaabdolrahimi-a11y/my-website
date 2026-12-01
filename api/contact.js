@@ -4,6 +4,7 @@ const GRAPH_SCOPE = 'https://graph.microsoft.com/.default';
 const RECIPIENT = 'info@niaznet.net';
 const MAX_FIELDS = 20;
 const MAX_VALUE_LENGTH = 5000;
+const MAX_BODY_BYTES = 128 * 1024;
 
 function reply(res, status, body) {
   res.setHeader('Cache-Control', 'no-store');
@@ -28,12 +29,12 @@ module.exports = async function handler(req, res) {
   }
 
   const contentType = String(headers['content-type'] || '');
-  if (!/^application\\/json(?:\\s*;|$)/i.test(contentType)) {
+  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
     return reply(res, 415, { success: false, code: 'unsupported_media_type' });
   }
 
   const rawBody = JSON.stringify(req.body && typeof req.body === 'object' ? req.body : {});
-  if (Buffer.byteLength(rawBody || '', 'utf8') > 131072) {
+  if (Buffer.byteLength(rawBody || '', 'utf8') > MAX_BODY_BYTES) {
     return reply(res, 413, { success: false, code: 'payload_too_large' });
   }
 
