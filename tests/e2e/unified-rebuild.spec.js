@@ -964,7 +964,7 @@ test('all localized Contact and Partner detail-page CTAs reach the central form 
     ['/fr/become-our-partner.html', 'Démarrer une demande de partenariat', '/fr/', true]
   ];
   for (const [route, label, home, isPartner] of cases) {
-    await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+    await page.goto(route);
     await page.evaluate(() => {
       const key = 'niaznet-outlook-drafts';
       sessionStorage.removeItem(key);

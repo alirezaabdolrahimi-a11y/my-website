@@ -113,7 +113,7 @@
     return pageMap.has(candidate) ? candidate : langHome(lang);
   }
   function contactHubHref(lang) {
-    return linkTo(langHome(lang), '#niaz-contact-hub');
+    return window.NiazContactFlow.contactHubHref(lang);
   }
   function pageForAction(path, lang) {
     if (path === '/contact.html' || path === '/become-our-partner.html') return langHome(lang);
