@@ -105,6 +105,23 @@ jobs:
           })().catch((error) => { console.error(error); process.exit(1); });
           NODE
           node tools/run-lighthouse.mjs
+      - name: Run Lighthouse lab audit against the image-optimization Preview
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.ref == 'refs/heads/perf/optimize-all-site-images-2026-12-01' }}
+        env:
+          PAGESPEED_BASE_URL: https://niaz-net-tehran-n89otk3rw-niaznet.vercel.app
+        run: |
+          cd ..
+          export CHROME_PATH="$(node -e "console.log(require('./tests/node_modules/playwright').chromium.executablePath())")"
+          node tools/run-lighthouse.mjs
+      - name: Upload Preview Lighthouse results
+        if: always() && github.ref == 'refs/heads/perf/optimize-all-site-images-2026-12-01'
+        uses: actions/upload-artifact@v4
+        with:
+          name: niaznet-preview-lighthouse
+          path: artifacts/lighthouse/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload Lighthouse fallback results
         if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
         uses: actions/upload-artifact@v4
