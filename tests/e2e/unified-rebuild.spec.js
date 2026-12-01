@@ -926,6 +926,7 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
   ];
   for (const [route, hub, contactLabel, partnerLabel, navLabel] of cases) {
     await page.goto(route);
+    await page.evaluate(() => sessionStorage.removeItem('niaznet-outlook-drafts'));
     const contact = page.locator('.hero-actions a').filter({ hasText: contactLabel });
     const partner = page.locator('.hero-actions a').filter({ hasText: partnerLabel });
     await expect(contact).toHaveAttribute('href', hub);
@@ -937,7 +938,7 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
     await contact.click();
     await expect(page.locator('#niazContactHubForm')).toBeVisible();
     await partner.click();
-    const drafts = await page.evaluate(() => window.__openedOutlookDrafts);
+    const drafts = await page.evaluate(() => JSON.parse(sessionStorage.getItem('niaznet-outlook-drafts') || '[]'));
     expect(drafts).toHaveLength(2);
     expect(new URL(drafts[0]).searchParams.get('to')).toBe('info@niaznet.net');
     expect(new URL(drafts[0]).searchParams.get('subject')).toBeTruthy();
@@ -950,9 +951,11 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
 
 test('all localized Contact and Partner detail-page CTAs reach the central form and open the correct Outlook draft', async ({ page }) => {
   await page.addInitScript(() => {
-    window.__openedOutlookDrafts = [];
     window.open = function (url) {
-      window.__openedOutlookDrafts.push(String(url));
+      const key = 'niaznet-outlook-drafts';
+      const drafts = JSON.parse(sessionStorage.getItem(key) || '[]');
+      drafts.push(String(url));
+      sessionStorage.setItem(key, JSON.stringify(drafts));
       return null;
     };
   });
