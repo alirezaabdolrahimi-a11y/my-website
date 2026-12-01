@@ -462,9 +462,8 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const alternates = records.filter(other => other.path.split('/').pop() === pathName.split('/').pop() &&
     (other.path === '/' || other.path.endsWith('/' + pathName.split('/').pop())) && other.lang);
   const uniqueAlternates = [...new Map(alternates.map(other => [other.lang, other])).values()];
-  const hasXDefault = !pathName.endsWith('/cote-divoire-market.html') && uniqueAlternates.some(other => other.lang === 'en');
   const alternateTags = uniqueAlternates.map(other => '<link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '">').join('') +
-    (hasXDefault ? '<link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(uniqueAlternates.find(other => other.lang === 'en'), canonicalCounts)) + '">' : '');
+    (uniqueAlternates.some(other => other.lang === 'en') ? '<link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(uniqueAlternates.find(other => other.lang === 'en'), canonicalCounts)) + '">' : '');
   const isAboutPage = pathName.endsWith('/about.html');
   const isFcmPage = pathName.endsWith('/contract-manufacturing.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
@@ -522,9 +521,7 @@ function build() {
       const translations = sitemapRecords.filter(other => normalize(other.path).split('/').pop() === basename);
       const languageLinks = translations.map(other => '<xhtml:link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '"/>').join('');
       const englishTranslation = translations.find(other => other.lang === 'en');
-      const defaultLink = englishTranslation && !normalize(record.path).endsWith('/cote-divoire-market.html')
-        ? '<xhtml:link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(englishTranslation, canonicalCounts)) + '"/>'
-        : '';
+      const defaultLink = englishTranslation ? '<xhtml:link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(englishTranslation, canonicalCounts)) + '"/>' : '';
       return '<url><loc>' + escapeHtml(canonical) + '</loc>' + languageLinks + defaultLink + '</url>';
     }).join('') + '</urlset>';
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
