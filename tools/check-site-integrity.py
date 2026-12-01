@@ -33,7 +33,7 @@ class PageAudit(HTMLParser):
             self.styles.append(d.get("href", ""))
             if d.get("href"): self.refs.append(d["href"])
         if d.get("class"): self.classes.extend(d["class"].split())
-        if tag == "img":
+        if tag in {"img", "source"}:
             for key in ("src", "data-src"):
                 if d.get(key): self.image_sources.append(d[key])
             if d.get("srcset"):
@@ -100,6 +100,7 @@ for record in inventory_records:
 check(len(indexable_records) == 103, f"Expected 103 indexable inventory records; found {len(indexable_records)}")
 check(not any(record.get("forms") for record in inventory_records), "Per-page enquiry forms reintroduced; the site must use one central enquiry form")
 page_data = {}
+active_stylesheets = set()
 for page in pages:
     parser = PageAudit()
     try: parser.feed(page.read_text(encoding="utf-8"))
@@ -114,6 +115,10 @@ for page in pages:
             normalized = [urljoin("https://www.niaznet.net/"+rel,x) for x in values]
         duplicates = [x for x,n in Counter(normalized).items() if n > 1]
         check(not duplicates, f"Duplicate {label} in {rel}: {duplicates}")
+    for raw in parser.styles:
+        target = local_target(page, raw)
+        if target is not None and target.suffix.lower() == ".css":
+            active_stylesheets.add(target)
     for raw in parser.refs:
         target = local_target(page,raw)
         if target is not None: check(target.exists(),f"Missing local reference in {rel}: {raw}")
@@ -131,6 +136,23 @@ for page in pages:
     for fragment in parser.fragments:
         if fragment not in ("contact","home","niaz-contact-hub"):
             check(fragment in parser.ids,f"Broken same-page fragment in {rel}: #{fragment}")
+
+# Audit image URLs in every locally linked stylesheet. External and data URLs are
+# intentionally excluded; local raster images must use a modern web format.
+for stylesheet in sorted(active_stylesheets):
+    if not stylesheet.is_file():
+        continue
+    css = stylesheet.read_text(encoding="utf-8", errors="replace")
+    for match in re.finditer(r"url\(\s*(['"]?)(.*?)\1\s*\)", css, re.I):
+        raw = match.group(2).strip()
+        target = local_target(stylesheet, raw)
+        if target is None:
+            continue
+        if target.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff"}:
+            check(target.is_file(), f"Missing local CSS image in {stylesheet.relative_to(ROOT)}: {raw}")
+            check(False, f"Active local CSS image must use WebP/AVIF/SVG rather than a legacy raster format in {stylesheet.relative_to(ROOT)}: {raw}")
+        elif target.suffix.lower() in {".webp", ".avif", ".svg"}:
+            check(target.is_file(), f"Missing local CSS image in {stylesheet.relative_to(ROOT)}: {raw}")
 
 check(not (ROOT/"newsletter.js").exists(),"Obsolete newsletter.js file still exists")
 for page in pages:
