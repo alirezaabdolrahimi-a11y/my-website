@@ -1205,7 +1205,7 @@ test('contact API rejects unsupported methods and silently handles the honeypot'
       expect(html).not.toContain('hreflang="x-default"');
     }
     const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-    const entries = sitemap.match(/<url><loc>https:\/\/www\\.niaznet\\.net\/(?:tr\/)?cote-divoire-market\.html<\/loc>[\s\S]*?<\/url>/g) || [];
+    const entries = sitemap.split('<url>').slice(1).map(entry => '<url>' + entry.split('</url>')[0] + '</url>').filter(entry => entry.includes('cote-divoire-market.html'));
     expect(entries).toHaveLength(2);
     for (const entry of entries) expect(entry).not.toContain('hreflang="x-default"');
   });
