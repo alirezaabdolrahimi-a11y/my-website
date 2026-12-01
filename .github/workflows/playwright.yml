@@ -6,6 +6,7 @@ on:
       - main
       - qa/free-agent-followup-2026-11-27
       - rebuild/unified-site-2026-11-27
+      - perf/optimize-all-site-images-2026-12-01
   pull_request:
     branches:
       - main
