@@ -951,15 +951,6 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
 });
 
 test('all localized Contact and Partner detail-page CTAs reach the central form and open the correct Outlook draft', async ({ page }) => {
-  await page.addInitScript(() => {
-    window.open = function (url) {
-      const key = 'niaznet-outlook-drafts';
-      const drafts = JSON.parse(sessionStorage.getItem(key) || '[]');
-      drafts.push(String(url));
-      sessionStorage.setItem(key, JSON.stringify(drafts));
-      return null;
-    };
-  });
   const cases = [
     ['/contact.html', 'EMAIL OUR TEAM', '/'],
     ['/become-our-partner.html', 'START A PARTNERSHIP DISCUSSION', '/', true],
