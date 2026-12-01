@@ -6,14 +6,17 @@
 - Unique files in `images/optimized-assets/`: 58 (56 WebP, one ICO, one PNG); directory total: 5,168,205 bytes.
 - Service icon files: 21 unique optimized WebP files. All 60 project-image references across the five localized homepages now point to those WebP files; the nine unique legacy PNG references have been removed from the active inventory.
 - Logo derivative: 148,642 bytes. Favicon ICO: 64,312 bytes. Apple touch icon: 22,425 bytes.
-- Corrected active local image-set comparison, counting unique local referenced paths and excluding external CSS URLs: 74,371,554 bytes before → 7,878,923 bytes after optimization and project-image reference correction; 66,492,631 bytes saved (89.4%). This replaces the earlier incomplete calculation that omitted the nine project-card PNGs; the corrected after-total includes their WebP replacements.
+- Corrected active local image-set comparison, counting unique local referenced paths and excluding external CSS URLs: 74,371,554 bytes before → 7,878,923 bytes after optimization and project-image reference correction; 66,492,631 bytes saved (89.4%).
 - Original source images remain in the repository for rollback. No image files were deleted.
 - All slide entries retain the exact 1944×809 canvas. No cropping, stretching, canvas resizing, color, layout, font or page design changes were made.
 - Quality settings were lossy WebP (slides 82, icons 90, logo 92). Format, dimensions and alpha-channel retention were validated where applicable; no independent perceptual/pixel comparison was performed, so this report does not claim visually identical pixels or the mathematically smallest possible file size.
-- Two external CSS image URLs remain remotely hosted (Unsplash photo and Wikimedia SVG map). Their transfer sizes and delivery performance are not included in the local byte totals and they were not re-encoded.
-- The previous CI run passed 73/73 Playwright tests, but it did not cover projectImages; a new explicit integrity assertion now covers all inventory project-image paths. Post-change test results must be read from the new workflow run.
-- Lighthouse/PageSpeed Insights were not run successfully in the previous workflow (their steps were skipped). No post-change Lighthouse or PSI score is claimed.
+- All rendered local raster image references are now covered by the integrity checker and must use WebP/AVIF; SVG vector assets remain allowed.
+- Two external CSS image URLs remain remotely hosted: an Unsplash hero photo and a Wikimedia SVG map. The Unsplash URL already requests dynamic `auto=format`, 1800px width and quality 85; external transfer sizes are excluded from local byte totals. The Wikimedia map is a vector SVG and remains externally hosted.
+- Lighthouse lab audit against the Preview completed 6/6 runs. Performance scores: Homepage 82 mobile / 99 desktop; Contact 83 / 99; Sports Nutrition 80 / 99. Mobile LCP ranged 3,019–3,059 ms; desktop LCP 727–770 ms. CLS was 0 on all six runs; TBT was 288–364 ms mobile and 0 ms desktop. INP and CrUX field data were unavailable. PageSpeed Insights API was skipped.
+- Playwright final verification is being rerun after correcting its decorative service-icon path exemption for the new optimized WebP directory.
+- The detailed conversion table below is a source-by-source ledger; repeated rows can represent identical content reused by more than one source entry. The unique output-file count above is authoritative.
 
+| Asset | Before (bytes) | After (bytes) | Saving |
 | Asset | Before (bytes) | After (bytes) | Saving || Asset | Before (bytes) | After (bytes) | Saving |
 |---|---:|---:|---:|
 | /images/About us/01About us.png | 1,742,378 | 159,058 | 90.9% |
