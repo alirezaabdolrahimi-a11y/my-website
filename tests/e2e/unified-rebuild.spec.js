@@ -232,7 +232,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       ['/fr/', 'Ouvrir la navigation', 'Fermer la navigation']
     ];
     for (const [route, openLabel, closeLabel] of cases) {
-      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+      await page.goto(route);
       const toggle = page.locator('.nav-toggle');
       const nav = page.locator('.main-nav');
       await expect(toggle).toBeVisible();
@@ -976,7 +976,7 @@ test('all localized Contact and Partner detail-page CTAs reach the central form 
       };
     });
     const cta = page.locator('a').filter({ hasText: label }).first();
-    const hub = '?page=' + encodeURIComponent(home) + '#niaz-contact-hub';
+    const hub = home + '#niaz-contact-hub';
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute('data-contact-cta', 'true');
     await expect(cta).toHaveAttribute('href', hub);
