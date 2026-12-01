@@ -300,6 +300,6 @@ This is the single numbered master list. Every newly discovered issue must be ap
 
 162. [x] Restored the missing API sourcing detail blocks (commercial coordination, approach, enquiry requirements and regulatory disclaimer) from the reviewed experimental branch into `data/live-page-inventory.jsonl` for EN/TR/FA. Preserved the current 239-record `api-catalog.json` and unified API renderer. Added a multilingual Playwright assertion; CI pending.
 
-163. [~] Corrected the explicit Côte d’Ivoire hreflang exception in `tools/prerender-pages.mjs`: do not emit `x-default` for the Côte d’Ivoire market page in either prerendered HTML or sitemap. Added regression assertions for both outputs; CI pending.
+163. [~] Verified that the Côte d’Ivoire inventory contains only FR and TR versions (no EN), and the existing prerender/sitemap logic emits `x-default` only when an English alternate exists. The committed HTML/sitemap artifacts were stale and incorrectly contained `x-default`; regression tests now assert regenerated HTML and sitemap omit it. No redundant path-specific exception was retained. Awaiting build/Playwright validation.
 
 164. [~] Restored regression coverage for the Persian navigation (seven links and one Contact item), exact HTTP 301 Vercel redirects for the three legacy Persian FCM/CMO aliases, and the page-wide one-H1/no-skipped-heading/no-duplicate-heading outline. CI pending.
