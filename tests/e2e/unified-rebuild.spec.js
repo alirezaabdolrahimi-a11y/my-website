@@ -908,15 +908,7 @@ test('API catalogue category filters update the count and empty state', async ({
 });
 
 test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Outlook', async ({ page }) => {
-  await page.addInitScript(() => {
-    window.open = function (url) {
-      const key = 'niaznet-outlook-drafts';
-      const drafts = JSON.parse(sessionStorage.getItem(key) || '[]');
-      drafts.push(String(url));
-      sessionStorage.setItem(key, JSON.stringify(drafts));
-      return null;
-    };
-  });
+
   const cases = [
     ['/rebuild/?page=%2F', '?page=%2F#niaz-contact-hub', 'Contact Our Team', 'Become Our Partner', 'Get in Touch'],
     ['/rebuild/?page=%2Ftr%2F', '?page=%2Ftr%2F#niaz-contact-hub', 'Ekibimizle İletişime Geçin', 'İş Ortağımız Olun', 'Bize Ulaşın'],
@@ -926,7 +918,16 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
   ];
   for (const [route, hub, contactLabel, partnerLabel, navLabel] of cases) {
     await page.goto(route);
-    await page.evaluate(() => sessionStorage.removeItem('niaznet-outlook-drafts'));
+    await page.evaluate(() => {
+      const key = 'niaznet-outlook-drafts';
+      sessionStorage.removeItem(key);
+      window.open = function (url) {
+        const drafts = JSON.parse(sessionStorage.getItem(key) || '[]');
+        drafts.push(String(url));
+        sessionStorage.setItem(key, JSON.stringify(drafts));
+        return null;
+      };
+    });
     const contact = page.locator('.hero-actions a').filter({ hasText: contactLabel });
     const partner = page.locator('.hero-actions a').filter({ hasText: partnerLabel });
     await expect(contact).toHaveAttribute('href', hub);
@@ -973,12 +974,21 @@ test('all localized Contact and Partner detail-page CTAs reach the central form 
   ];
   for (const [route, label, home, isPartner] of cases) {
     await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+    await page.evaluate(() => {
+      const key = 'niaznet-outlook-drafts';
+      sessionStorage.removeItem(key);
+      window.open = function (url) {
+        const drafts = JSON.parse(sessionStorage.getItem(key) || '[]');
+        drafts.push(String(url));
+        sessionStorage.setItem(key, JSON.stringify(drafts));
+        return null;
+      };
+    });
     const cta = page.locator('a').filter({ hasText: label }).first();
     const hub = '?page=' + encodeURIComponent(home) + '#niaz-contact-hub';
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute('data-contact-cta', 'true');
     await expect(cta).toHaveAttribute('href', hub);
-    await page.evaluate(() => sessionStorage.removeItem('niaznet-outlook-drafts'));
     await cta.click();
     await expect(page.locator('#niazContactHubForm')).toBeVisible();
     const drafts = await page.evaluate(() => JSON.parse(sessionStorage.getItem('niaznet-outlook-drafts') || '[]'));
