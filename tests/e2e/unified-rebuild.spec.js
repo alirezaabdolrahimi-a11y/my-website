@@ -1206,71 +1206,71 @@ test('contact API rejects unsupported methods and silently handles the honeypot'
   });
   expect(spam.status).toBe(200);
   expect(spam.body.success).toBe(true);
-  test('Côte d’Ivoire pages omit x-default in prerendered HTML and sitemap', () => {
-    const root = path.resolve(__dirname, '../..');
-    for (const file of ['cote-divoire-market.html', 'tr/cote-divoire-market.html']) {
-      const html = fs.readFileSync(path.join(root, file), 'utf8');
-      expect(html).not.toContain('hreflang="x-default"');
-    }
-    const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-    const entries = sitemap.split('<url>').slice(1).map(entry => '<url>' + entry.split('</url>')[0] + '</url>').filter(entry => entry.includes('cote-divoire-market.html'));
-    expect(entries).toHaveLength(2);
-    for (const entry of entries) expect(entry).not.toContain('hreflang="x-default"');
-  });
+});
 
-  test('legacy Persian FCM/CMO aliases have exact permanent Vercel redirects', () => {
-    const root = path.resolve(__dirname, '../..');
-    const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-    const expected = [
-      { source: '/fa/fcm-cmo-fa-1.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 },
-      { source: '/fa/fcm-cmo-fa-2.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 },
-      { source: '/fa/fcm-cmo-fa-3.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 }
-    ];
-    expect(config.redirects.filter(rule => rule.source.startsWith('/fa/fcm-cmo-fa-'))).toEqual(expected);
-  });
+test('Côte d’Ivoire pages omit x-default in prerendered HTML and sitemap', () => {
+  const root = path.resolve(__dirname, '../..');
+  for (const file of ['cote-divoire-market.html', 'tr/cote-divoire-market.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    expect(html).not.toContain('hreflang="x-default"');
+  }
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const entries = sitemap.split('<url>').slice(1).map(entry => '<url>' + entry.split('</url>')[0] + '</url>').filter(entry => entry.includes('cote-divoire-market.html'));
+  expect(entries).toHaveLength(2);
+  for (const entry of entries) expect(entry).not.toContain('hreflang="x-default"');
+});
 
-  test('all pre-rendered pages have one H1, no skipped heading levels and no duplicate heading text', async ({ page }) => {
-    const siteRoot = path.resolve(__dirname, '../..');
-    const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
-      .trim().split(/\r?\n/).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
-    const failures = [];
+test('legacy Persian FCM/CMO aliases have exact permanent Vercel redirects', () => {
+  const root = path.resolve(__dirname, '../..');
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  const expected = [
+    { source: '/fa/fcm-cmo-fa-1.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 },
+    { source: '/fa/fcm-cmo-fa-2.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 },
+    { source: '/fa/fcm-cmo-fa-3.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 }
+  ];
+  expect(config.redirects.filter(rule => rule.source.startsWith('/fa/fcm-cmo-fa-'))).toEqual(expected);
+});
 
-    for (const record of records) {
-      const relativePath = record.path === '/'
-        ? 'index.html'
-        : record.path.endsWith('/')
-          ? record.path.slice(1) + 'index.html'
-          : record.path.slice(1);
-      const html = fs.readFileSync(path.join(siteRoot, relativePath), 'utf8');
-      const audit = await page.evaluate(source => {
-        const doc = new DOMParser().parseFromString(source, 'text/html');
-        const headings = [...doc.querySelectorAll('h1,h2,h3,h4')]
-          .map(node => ({ level: Number(node.tagName.slice(1)), text: node.textContent.replace(/\s+/g, ' ').trim() }))
-          .filter(item => item.text);
-        const h1Count = headings.filter(item => item.level === 1).length;
-        const skipped = [];
-        if (headings.length && headings[0].level !== 1) skipped.push('outline does not start with h1');
-        for (let i = 1; i < headings.length; i++) {
-          if (headings[i].level > headings[i - 1].level + 1) {
-            skipped.push('h' + headings[i - 1].level + ' to h' + headings[i].level + ': ' + headings[i].text);
-          }
+test('all pre-rendered pages have one H1, no skipped heading levels and no duplicate heading text', async ({ page }) => {
+  const siteRoot = path.resolve(__dirname, '../..');
+  const records = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
+    .trim().split(/\r?\n/).map(line => JSON.parse(line)).filter(record => !record.redirectTo);
+  const failures = [];
+
+  for (const record of records) {
+    const relativePath = record.path === '/'
+      ? 'index.html'
+      : record.path.endsWith('/')
+        ? record.path.slice(1) + 'index.html'
+        : record.path.slice(1);
+    const html = fs.readFileSync(path.join(siteRoot, relativePath), 'utf8');
+    const audit = await page.evaluate(source => {
+      const doc = new DOMParser().parseFromString(source, 'text/html');
+      const headings = [...doc.querySelectorAll('h1,h2,h3,h4')]
+        .map(node => ({ level: Number(node.tagName.slice(1)), text: node.textContent.replace(/\s+/g, ' ').trim() }))
+        .filter(item => item.text);
+      const h1Count = headings.filter(item => item.level === 1).length;
+      const skipped = [];
+      if (headings.length && headings[0].level !== 1) skipped.push('outline does not start with h1');
+      for (let i = 1; i < headings.length; i++) {
+        if (headings[i].level > headings[i - 1].level + 1) {
+          skipped.push('h' + headings[i - 1].level + ' to h' + headings[i].level + ': ' + headings[i].text);
         }
-        const seen = new Set();
-        const duplicates = [];
-        for (const item of headings) {
-          const key = item.text.toLowerCase();
-          if (seen.has(key)) duplicates.push(item.text);
-          else seen.add(key);
-        }
-        return { h1Count, skipped, duplicates };
-      }, html);
-
-      if (audit.h1Count !== 1 || audit.skipped.length || audit.duplicates.length) {
-        failures.push({ path: record.path, ...audit });
       }
+      const seen = new Set();
+      const duplicates = [];
+      for (const item of headings) {
+        const key = item.text.toLowerCase();
+        if (seen.has(key)) duplicates.push(item.text);
+        else seen.add(key);
+      }
+      return { h1Count, skipped, duplicates };
+    }, html);
+
+    if (audit.h1Count !== 1 || audit.skipped.length || audit.duplicates.length) {
+      failures.push({ path: record.path, ...audit });
     }
+  }
 
-    expect(failures).toEqual([]);
-  });
-
+  expect(failures).toEqual([]);
 });
