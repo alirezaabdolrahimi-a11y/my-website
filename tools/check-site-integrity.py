@@ -22,6 +22,7 @@ class PageAudit(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids, self.scripts, self.styles = [], [], []
         self.refs, self.fragments, self.classes = [], [], []
+        self.image_sources = []
         self.slide_sources = []
         self.stack, self.showcase_depth = [], 0
     def handle_starttag(self, tag, attrs):
@@ -32,6 +33,11 @@ class PageAudit(HTMLParser):
             self.styles.append(d.get("href", ""))
             if d.get("href"): self.refs.append(d["href"])
         if d.get("class"): self.classes.extend(d["class"].split())
+        if tag == "img":
+            for key in ("src", "data-src"):
+                if d.get(key): self.image_sources.append(d[key])
+            if d.get("srcset"):
+                self.image_sources.extend(candidate.strip().split()[0] for candidate in d["srcset"].split(",") if candidate.strip())
         for key in ("src","poster","data-src","action"):
             if d.get(key) and not (self.showcase_depth and key == "src"): self.refs.append(d[key])
         if tag == "a" and d.get("href"):
@@ -111,6 +117,12 @@ for page in pages:
     for raw in parser.refs:
         target = local_target(page,raw)
         if target is not None: check(target.exists(),f"Missing local reference in {rel}: {raw}")
+    for raw in parser.image_sources:
+        target = local_target(page, raw)
+        if target is not None:
+            check(target.exists(), f"Missing local image in {rel}: {raw}")
+            check(target.suffix.lower() in {".webp", ".avif", ".svg"},
+                  f"Active local image must use WebP/AVIF/SVG rather than a legacy raster format in {rel}: {raw}")
     # Static hero-showcase images are intentionally excluded from generic references
     # because they may be replaced by the shared slideshow controller; validate them separately.
     for raw in parser.slide_sources:
