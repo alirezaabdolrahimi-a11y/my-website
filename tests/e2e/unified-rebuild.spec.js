@@ -778,11 +778,19 @@ test('API catalogue category filters update the count and empty state', async ({
     }
   });
 
-  test('API catalogue and FCM downloads render once without duplicated static sections', async ({ page }) => {
-    await page.goto('/rebuild/?page=%2Fapi-supply.html');
-    await expect(page.locator('#api-catalogue')).toHaveCount(1);
-    await expect(page.locator('#api-catalogue h2')).toHaveCount(1);
-    await expect(page.locator('.content-panel h2').filter({ hasText: 'API Sourcing Coordination' })).toHaveCount(1);
+  test('API catalogue and detailed sourcing guidance render once in EN, TR and FA', async ({ page }) => {
+    const apiCases = [
+      ['/api-supply.html', 'API: commercial coordination', 'Information to include in an enquiry'],
+      ['/tr/api-supply.html', 'API: Ticari Koordinasyon', 'Talebinizde Bulunması Gereken Bilgiler'],
+      ['/fa/api-supply.html', 'API: هماهنگی تجاری', 'اطلاعات لازم برای ارسال درخواست']
+    ];
+    for (const [route, heading, enquiryHeading] of apiCases) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+      await expect(page.locator('#api-catalogue')).toHaveCount(1);
+      await expect(page.locator('#api-catalogue h2')).toHaveCount(1);
+      await expect(page.locator('h2').filter({ hasText: heading })).toHaveCount(1);
+      await expect(page.locator('h2').filter({ hasText: enquiryHeading })).toHaveCount(1);
+    }
     await page.goto('/rebuild/?page=%2Fcontract-manufacturing.html');
     await expect(page.locator('#fcm-downloads .download-card')).toHaveCount(3);
     await expect(page.locator('#fcm-downloads .download-card p')).toHaveCount(3);
