@@ -143,8 +143,8 @@ for stylesheet in sorted(active_stylesheets):
     if not stylesheet.is_file():
         continue
     css = stylesheet.read_text(encoding="utf-8", errors="replace")
-    for match in re.finditer(r"url\(\s*(['"]?)(.*?)\1\s*\)", css, re.I):
-        raw = match.group(2).strip()
+    for match in re.finditer(r"url\(\s*([^)]*)\)", css, re.I):
+        raw = match.group(1).strip().strip("'\"")
         target = local_target(stylesheet, raw)
         if target is None:
             continue
