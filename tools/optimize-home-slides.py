@@ -38,6 +38,8 @@ def main() -> None:
         if key in sources:
             raise SystemExit(f"Duplicate homepage source name after normalization: {source.name}")
         sources[key] = source
+    if len(sources) != EXPECTED_COUNT:
+        raise SystemExit(f"Expected {EXPECTED_COUNT} original homepage PNGs; found {len(sources)}.")
 
     changed = []
     skipped = []
