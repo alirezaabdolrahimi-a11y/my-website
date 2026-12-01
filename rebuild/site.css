@@ -41,12 +41,12 @@ html[dir=rtl] .language-select{padding:8px 14px 8px 34px;background-position:lef
 .services-grid>.service-card:not(.import-export-card):hover,.services-grid>.service-card:not(.import-export-card):focus-visible{transform:translateY(-2px);filter:brightness(1.05)}
 .services-grid>.service-card:not(.import-export-card) .service-icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;min-width:52px;min-height:52px;flex:0 0 52px;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .services-grid>.service-card:not(.import-export-card) .service-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px #0005)}
-.services-grid>.service-card:not(.import-export-card) h3{flex:0 1 auto;width:auto;max-width:calc(100% - 59px);min-width:0;margin:0;padding:0;color:#fff;font-size:11.5px;font-weight:750;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal}
+.services-grid>.service-card:not(.import-export-card) .service-card-title{flex:0 1 auto;width:auto;max-width:calc(100% - 59px);min-width:0;margin:0;padding:0;color:#fff;font-size:11.5px;font-weight:750;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal}
 .services-grid>.import-export-card{grid-column:1/-1;justify-self:center;align-self:center;display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;width:min(96%,800px);max-width:800px;min-height:70px;height:70px;margin:0 auto 15px;padding:10px 14px;gap:7px;border:3px solid var(--nn-gold-light);border-radius:999px;background:linear-gradient(180deg,#123d6a,var(--nn-navy) 55%,var(--nn-navy-deep));box-shadow:0 4px 0 #9c6c1b,0 8px 13px #02112544,inset 0 1px 0 #ffffff55;text-decoration:none;overflow:hidden}
 .services-grid>.import-export-card:before,.services-grid>.import-export-card:after{content:none;display:none}
 .services-grid>.import-export-card .service-icon{position:static;width:50px;height:50px;min-width:50px;min-height:50px;flex:0 0 50px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--nn-gold-light)}
 .services-grid>.import-export-card .service-icon img{width:100%;height:100%;object-fit:contain}
-.services-grid>.import-export-card h3{position:static;margin:0;padding:0;color:#fff;font-size:clamp(15px,1.5vw,20px);font-weight:850;letter-spacing:.035em;line-height:1.1;text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.services-grid>.import-export-card .service-card-title{position:static;margin:0;padding:0;color:#fff;font-size:clamp(15px,1.5vw,20px);font-weight:850;letter-spacing:.035em;line-height:1.1;text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.35)}
 .services-grid>.import-export-card:hover,.services-grid>.import-export-card:focus-visible{transform:translateY(-2px);filter:brightness(1.06)}
 .vip-services{box-sizing:border-box;padding:15px 10px 20px;border:1px solid var(--nn-gold);border-radius:16px;background:linear-gradient(160deg,#f9fbfd,#edf3f8);box-shadow:0 5px 12px rgba(4,22,44,.08)}
 .vip-services h2{margin:0 0 14px;color:#c58b20;font-size:13px;letter-spacing:.04em}
@@ -66,7 +66,7 @@ html[dir=rtl] .language-select{padding:8px 14px 8px 34px;background-position:lef
 .slideshow{position:relative;width:100%;aspect-ratio:1944/809;overflow:hidden;background:#041329;border:1px solid #37516f;box-shadow:var(--shadow)}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease}
 .slide.is-active{opacity:1;visibility:visible}
-.slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#041329}
+.slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#041329}.slide.image-missing img{color:var(--gold2)}
 .slide-dots{position:absolute;z-index:3;inset-inline:12px;bottom:10px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
 .slide-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#ffffff80;cursor:pointer}
 .slide-dot[aria-current=true]{background:var(--gold2);transform:scale(1.3)}
@@ -224,7 +224,7 @@ body{background:#fff;font-family:Inter,Arial,sans-serif}
 .whatsapp-float{position:fixed;right:5px;bottom:14px;z-index:20;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;padding:0;border:1px solid #c99a43;border-radius:50%;background:linear-gradient(135deg,#071b38 0%,#123b66 100%);color:#fff;text-decoration:none;font-size:0;box-shadow:0 2px 8px #071b3828;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
 .whatsapp-float:hover,.whatsapp-float:focus-visible{background:#123b66;border-color:#f0bf57;box-shadow:0 5px 16px #071b3840;transform:translateY(-1px)}
 .whatsapp-float svg{width:18px;height:18px;flex:0 0 18px;fill:#45d483}.whatsapp-float span{display:none}
-@media(max-width:760px){.btn,.nav-cta,.service-back-link,.footer-contact-link{min-height:40px;padding:9px 15px;font-size:11px}.whatsapp-float{right:4px;bottom:10px;width:34px;height:34px;min-height:34px}.whatsapp-float svg{width:17px;height:17px;flex-basis:17px}}
+@media(max-width:760px){.market-profile-grid{grid-template-columns:1fr}.btn,.nav-cta,.service-back-link,.footer-contact-link{min-height:40px;padding:9px 15px;font-size:11px}.whatsapp-float{right:4px;bottom:10px;width:34px;height:34px;min-height:34px}.whatsapp-float svg{width:17px;height:17px;flex-basis:17px}.whatsapp-float.whatsapp-float-hide-mobile{display:none}}
 @media(prefers-reduced-motion:reduce){.btn,.nav-cta,.service-back-link,.footer-contact-link,.whatsapp-float{transition:none}.btn:hover,.nav-cta:hover,.service-back-link:hover,.footer-contact-link:hover,.whatsapp-float:hover{transform:none}}
 
 body{background:#fff}
@@ -240,3 +240,10 @@ body{background:#fff}
 /* Keep outlined hero actions tactile without changing their dark premium treatment. */
 .btn.btn-outline{box-shadow:0 3px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.btn-outline:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+
+
+/* Keep secondary page links readable and prevent CTA overlap. */
+.useful-links-section .content-panel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.useful-links-section .content-panel>h2{flex:0 0 100%;margin-bottom:2px}
+.useful-links-section .content-panel>a{margin:0;max-width:100%}
+@media(max-width:640px){.useful-links-section .content-panel>a{flex:1 1 auto;justify-content:center}}

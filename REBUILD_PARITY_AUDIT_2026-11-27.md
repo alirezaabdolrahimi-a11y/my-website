@@ -1,58 +1,96 @@
 # NIAZ NET — Live / Unified Rebuild Parity Audit
 
-**Date:** 27 November 2026  
-**Work branch:** `rebuild/unified-site-2026-11-27`  
-**Production baseline:** `main` at `40cd774b7b7f275cf040fc06088ed9a638660d03`  
-**Current production deployment inspected:** `dpl_82iPrspC4hKHU7y2HizuFqShYRYg` (READY; no deployment action taken)
+**Updated:** 30 November 2026  
+**Working branch:** `work/niaznet-completion-2026-11-30`  
+**Production baseline in repository:** `main` at `451fd43158a4468a5a61a910e631efac8c53b863`  
+**Latest Production deployment observation retained from 27 November:** `dpl_82iPrspC4hKHU7y2HizuFqShYRYg` (READY; no deployment action taken)
 
 ## Scope and safety
 
-- Read-only inspection of the live Vercel deployment, current GitHub `main`, the shared slideshow manifest, API catalogue, and the 25 November local rebuild package.
-- No changes to `main`, Production, DNS, Vercel settings, billing, secrets, images, or installed integrations.
-- No PR, merge, or deployment created.
-- The only GitHub writes in this stage are on the approved isolated work branch: this report and appended master-audit findings #95–#101.
+This report now distinguishes repository/branch changes from verified Production behavior.
 
-## Current live site — verified facts
+- All remediation work described below is on the isolated working branch and its draft PR #67.
+- No push to `main`, PR merge, Production deployment, Vercel setting change, DNS change, billing action or secret modification has been performed.
+- Image and slideshow binaries have not been edited, moved, renamed or deleted.
+- The 27 November Production observations below have not been re-fetched in this update; they remain historical observations, not a claim about the current live response.
 
-- The live sitemap responds HTTP 200 and contains **69 URLs**.
-- The repository contains **76 image files**: 54 slideshow images, 21 service icons and one logo.
-- `images/slideshow-manifest.json` contains 54 assets across ten groups: Home 19, About 6, Sport 3, API 2, Infant 4, CBD 2, ALL 2, Cosmo 11, Pet 2 and Brand 3.
-- The homepage HTML contains 18 static slide nodes, while the manifest contains 19 Home entries and the shared `hero-slideshow.js` builds slides from that manifest. The final rendered count needs real-browser confirmation; the manifest is the source of truth, not a hard-coded README count.
-- The live API page responds HTTP 200 and contains **239 table rows**. The canonical `api-catalog.json` has 239 unique product names in seven categories. The live page has search, category filter, result count and empty-state controls.
-- The current live homepage exposes EN, TR, ES and FR routes. Persian About exists at `/fa/about.html`; `/fa/` currently returns HTTP 404. The language switcher code currently offers EN/FA/TR.
-- The current live Contact and Become Our Partner pages have mailto-based enquiry forms. These prepare an email draft; they do not submit to a server-side backend.
-- Contract Manufacturing links to the existing HTML/RTF downloads for solid, non-sterile and sterile manufacturing. The repository contains 15 HTML and 15 RTF documents across five languages (EN/FA/TR/ES/FR).
+## Current working-branch inventory
 
-## 25 November local rebuild package — verified facts
+- 106 page records: 103 indexable pages and 3 redirect aliases.
+- Language records: EN 32, FA 34, TR 33, ES 3 and FR 4.
+- Four localized contact/partner pages were added for ES/FR.
+- Three Persian legacy FCM/CMO aliases are configured as HTTP 301 redirects to the shared Persian Contract Manufacturing page.
+- SEO metadata has been merged for the 103 indexable records; the source inventory has unique titles up to 60 characters and descriptions up to 160 characters.
+- The sitemap has been regenerated to 103 indexable URL entries with language alternates and x-default where an English counterpart exists.
+- The prerender generator now emits Organization JSON-LD and homepage WebSite JSON-LD, preserves the homepage #home fragment, and checks sitemap count and structured data.
+- The same shared contact-flow module is loaded by the legacy shell and unified renderer. Contact/partner CTAs route to the corresponding localized form without opening Outlook prematurely. Forms expose a separate, explicit Outlook fallback and a website submission path.
+- A server-side Microsoft Graph endpoint exists, but actual delivery is not enabled until Microsoft Entra application permissions and Vercel environment variables are configured.
+- The Sports Nutrition content update is included in EN/TR/FA; four reserved brand-logo placeholders remain empty.
+- Static and hydrated service tile titles now use the same semantic styling hook. The target remains 18 primary tiles plus 3 separate VIP tiles.
+- The API catalogue source remains 239 unique records in 7 categories.
+- The shared slideshow manifest remains the source of truth: 54 assets across 10 groups, including 19 Home slides. No image binaries were changed.
+- The repository retains 30 FCM/CMO downloadable files (15 HTML and 15 RTF).
 
-- 102 HTML pages: 34 EN, 34 FA and 34 TR.
-- 93 standard pages plus nine standalone FCM/CMO form pages.
-- One shared CSS file and one shared JavaScript entry point.
-- Central data for 26 service labels and three VIP links.
-- 15 mailto forms; no server-side submission backend.
-- Its supplied static QA report records zero duplicate IDs, broken local references, broken anchors, inline scripts or inline handlers. These are structural checks, not proof of content completeness or browser behavior.
+## Contact forms and CTA behavior
 
-### Content and feature gaps found by direct inspection
+### Implemented on the working branch
 
-- 31 pages repeat the same generic paragraph (129 occurrences).
-- 30 pages repeat the same generic lead paragraph.
-- 75 service-page grids are empty.
-- 27 pages contain slideshow placeholder frames; 96 placeholder instructions say artwork must be uploaded later.
-- The rebuild package contains 40 image assets and does not use the repository's 54-image slideshow manifest.
-- The API page has an empty services grid, no API catalogue controls and no reference to the canonical catalogue. Its status file explicitly says the 239-record import is pending.
-- It has only EN/FA/TR page families and does not preserve the current ES/FR homepage routes.
-- It has nine standalone FCM/CMO forms but omits the current repository's 30 HTML/RTF downloadable documents.
+- A single shared browser-side contact flow is used instead of duplicated submit handlers.
+- Contact and partnership links route to the correct language-specific intake page.
+- Clicking a CTA only navigates to the relevant localized enquiry form. Outlook opens only if the visitor explicitly selects the Outlook fallback inside the form.
+- Each form has a website-send action and a prefilled Outlook fallback action.
+- The same submitted fields are passed to the website API and Outlook compose path.
+- The server endpoint validates fields, rejects unexpected origins, uses a honeypot, and returns explicit failure states instead of showing false success.
 
-## Verification performed
+### External dependency still open
 
-- Live page fetches returned HTTP 200 for the inspected EN/TR/ES/FR homepages, About, Projects, Contact, Become Our Partner, API Supply, Contract Manufacturing and representative service pages.
-- `node --check assets/js/site.js`: passed.
-- CSS parser: zero parse errors.
-- Static package inspection: 102 HTML pages; findings above reproduced by direct source counts.
-- Real-browser testing was **not** completed. Chromium in the available local runtime returned `ERR_BLOCKED_BY_ADMINISTRATOR` for `file://`, `data:` and localhost navigation. No visual or interactive pass is claimed.
+Real website-to-mailbox delivery requires:
+- Microsoft Entra application registration with Graph application Mail.Send permission and admin consent.
+- Vercel environment variables: MS_GRAPH_TENANT_ID, MS_GRAPH_CLIENT_ID and MS_GRAPH_CLIENT_SECRET; optional MS_GRAPH_SENDER.
+- A real end-to-end submission test confirming receipt at info@niaznet.net.
 
-## Integration decision
+No Vercel settings or secrets have been changed. Until that configuration is separately authorized and tested, the direct-send path must display an honest failure and the Outlook fallback remains available.
 
-The local rebuild is a useful shared-template/code starting point, but it is **not ready to replace the live site**. The next implementation must use its shared architecture while restoring verified live content and all existing features: the 239-record API catalogue, 54-image manifest, EN/FA/TR plus ES/FR homepage routes, all FCM/CMO downloads, project details, contact/partner routes, and complete page-specific content.
+## Browser and visual verification status
 
-Do not deploy or merge. Do not edit image binaries. Browser verification remains open under master checklist #101.
+Latest GitHub Actions Playwright run `46400127250` completed successfully with **74/74 tests passed** (the prior runs `46395982561` and `46395098653` also passed). It verifies:
+- All 103 indexable routes and the five-language Contact/Partner forms.
+- Contact/partner CTAs route to localized forms without opening Outlook; the separate Outlook fallback uses the same entered fields.
+- Persian-only duplicate navigation removal while EN/TR remain unchanged.
+- Mobile navigation open/close behavior and localized accessible labels in EN/FA/TR/ES/FR.
+- Sports Nutrition content, localization and four reserved brand placeholders.
+- SEO title/description uniqueness and length, sitemap/canonical/hreflang/x-default coverage, structured data and heading hierarchy.
+- Static and hydrated image alternative text across all 103 routes.
+- The three Persian FCM/CMO 301 redirects.
+- Static hero-showcase image references across all 103 indexable pages resolve to existing local image assets; the stale EN/TR Cosmoderma MASPORT hero paths were corrected to the canonical `/images/COSMO/` files.
+- API catalogue search, seven category filters, sorting, counts and empty state.
+- All ten slideshow families, slide order/dots, keyboard/touch operation, reduced-motion and missing-image fallback.
+- FCM/CMO form selection, localized fields, editable HTML downloads, print and required-field validation.
+
+The same run captures 14 representative routes at desktop (1440px), tablet (820px) and mobile (390px), and checks for horizontal overflow on the rebuild at every tested viewport. The latest visual artifact was manually inspected: homepage parity is pixel-identical at all three sizes; Contact/Partner controls, the FCM/CMO questionnaire plus its shared website-send/Outlook controls, and Sports Nutrition copy account for intentional content/height differences; hero slideshow imagery is rendered from the existing approved manifest without changing image files. The FCM/CMO mobile action buttons stack vertically and remain within the viewport. The 54 original slideshow PNGs remain unchanged and validate at 1944×809. The new static hero-image reference regression also passed in the latest run.
+
+**Visual parity is now split by scope:**
+- Homepage: complete. Live and rebuild full-page screenshots are pixel-identical at desktop, tablet and mobile.
+- Other pages: all 14 desktop pairs have been reviewed. The layouts remain closely aligned except for approved content/function additions: Contact/Partner pages have the new explicit website-send and Outlook-fallback controls; Contract Manufacturing now includes the interactive FCM/CMO questionnaire and download options; Sports Nutrition contains the approved SEO/content revision. These changes intentionally alter page height/content.
+- Tablet/mobile: screenshot evidence and overflow checks pass for all 14 routes; remaining detailed visual acceptance is still open for non-homepage pages, especially the long FCM/CMO questionnaire and updated Sports Nutrition content.
+
+Do not remove legacy source or release the rebuild until the remaining non-homepage visual acceptance and external email dependency are resolved or explicitly accepted.
+
+## Release decision
+
+The working branch is a consolidated remediation candidate, not a Production release. Keep PR #67 unmerged until all available CI/browser checks pass, the visual parity comparison is accepted, and the Microsoft Graph configuration dependency is resolved or explicitly accepted as a remaining external blocker.
+
+No merge, Production deployment, or legacy-source cleanup is authorized by this report.
+
+
+## 30 November follow-up — latest consolidated verification
+
+- Latest branch commit at the time of this check: `c0376db330fcb0595d208f41ef112df4705b7598`.
+- Latest Playwright run `46405683093`: **74/74 tests passed**. This includes the 103 indexable routes checked at desktop (1440px), tablet (820px) and mobile (390px) for horizontal overflow and the five-language Contact/Partner flows.
+- The previous all-route run exposed a horizontal-overflow regression on Persian Contact and Become Our Partner pages. The cause was the hidden honeypot input positioned at `left:-10000px`. The shared contact-flow module now clips the honeypot within a one-pixel visually-hidden treatment; the latest all-route viewport test passes.
+- Localized CTA destinations now resolve through fixed EN/FA/TR/ES/FR route choices. The CodeQL PR check reports no new alerts in changed code.
+- The latest 14-route visual artifact was captured at all three viewport sizes and manually inspected. Homepage and About remain pixel-identical to Production at all three sizes. Other sampled pages remain closely aligned; approved Contact/Partner controls, the FCM/CMO questionnaire and the Sports Nutrition content revision account for intentional content/height differences.
+- Vercel Preview deployment `dpl_HZTYbMdpwLJMAXVcqjDCC36RAVR1` is READY. Its build log confirms 103 indexable pages and 3 redirect aliases. This is a Preview only; Production and `main` remain untouched.
+- The 54 original slideshow PNG files remain unchanged and validate at 1944×809.
+
+**Still open:** route-by-route visual acceptance for unsampled page families; real Graph email receipt pending Microsoft Entra Mail.Send consent and the required Vercel environment variables; approved separate Vitacosmetic slide artwork not yet supplied; PageSpeed Insights/Core Web Vitals measurements; safe branch cleanup (no deletion is authorized).

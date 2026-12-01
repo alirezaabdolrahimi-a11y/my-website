@@ -2,7 +2,7 @@ name: NIAZ NET - Renovate Dependency Updates
 
 on:
   schedule:
-    - cron: '30 4 * * 1'
+    - cron: '30 2 * * 1'
   workflow_dispatch:
 
 permissions:

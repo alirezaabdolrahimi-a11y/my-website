@@ -32,7 +32,7 @@ def main():
             if not file.is_file():
                 raise FileNotFoundError(f"{key}: missing image {raw}")
             try:
-                expected_format = "WEBP" if key == "home" and file.suffix.lower() == ".webp" else "PNG"
+                expected_format = "WEBP" if file.suffix.lower() == ".webp" else "PNG"
                 with Image.open(file) as opened:
                     if opened.format != expected_format:
                         raise RuntimeError(f"{raw}: expected {expected_format}, got {opened.format}")

@@ -6,9 +6,23 @@ on:
       - main
       - qa/free-agent-followup-2026-11-27
       - rebuild/unified-site-2026-11-27
+      - perf/optimize-all-site-images-2026-12-01
   pull_request:
     branches:
       - main
+    paths:
+      - '*.html'
+      - '**/*.html'
+      - 'assets/**'
+      - 'api/**'
+      - 'data/**'
+      - 'images/**'
+      - 'rebuild/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'vercel.json'
+      - 'sitemap.xml'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +35,7 @@ concurrency:
 jobs:
   browser-smoke-tests:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: tests
@@ -37,17 +51,110 @@ jobs:
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock @playwright/test@1.56.1
       - name: Install Chromium
+        id: chromium
         run: npx playwright install --with-deps chromium
+      - name: Pre-render all localized routes
+        id: prerender
+        run: cd .. && node tools/prerender-pages.mjs
+      - name: Run static site integrity audit
+        run: cd .. && python3 tools/check-site-integrity.py
       - name: Run multilingual homepage smoke tests
         run: npm run test:e2e -- --config=playwright.config.js
+      - name: Run Google PageSpeed Insights (Production baseline)
+        id: pagespeed
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        continue-on-error: true
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: cd .. && node tools/run-pagespeed.mjs
+      - name: Run Lighthouse lab fallback when PSI quota is unavailable
+        if: ${{ !cancelled() && steps.pagespeed.outcome == 'failure' && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30' }}
+        continue-on-error: true
+        run: |
+          cd ..
+          export CHROME_PATH="$(node -e "console.log(require('./tests/node_modules/playwright').chromium.executablePath())")"
+          python3 -m http.server 4174 --bind 127.0.0.1 > "$RUNNER_TEMP/niaznet-static-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          SERVER_READY=0
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:4174/ >/dev/null; then SERVER_READY=1; break; fi
+            sleep 1
+          done
+          if [ "$SERVER_READY" -ne 1 ] || ! kill -0 "$SERVER_PID" 2>/dev/null; then
+            cat "$RUNNER_TEMP/niaznet-static-server.log"
+            exit 1
+          fi
+          export PAGESPEED_BASE_URL="http://127.0.0.1:4174"
+          node <<'NODE'
+          const { chromium } = require('./tests/node_modules/playwright');
+          (async () => {
+            const browser = await chromium.launch({
+              executablePath: process.env.CHROME_PATH,
+              headless: true,
+              args: ['--no-sandbox', '--disable-dev-shm-usage']
+            });
+            try {
+              const page = await browser.newPage();
+              const response = await page.goto('http://127.0.0.1:4174/', { waitUntil: 'domcontentloaded', timeout: 15000 });
+              if (!response || !response.ok()) throw new Error('Local Chrome smoke failed: HTTP ' + (response ? response.status() : 'no response'));
+              console.log('Local Chrome smoke passed: HTTP ' + response.status() + ' ' + page.url());
+            } finally {
+              await browser.close();
+            }
+          })().catch((error) => { console.error(error); process.exit(1); });
+          NODE
+          node tools/run-lighthouse.mjs
+      - name: Run Lighthouse lab audit against the image-optimization Preview
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.ref == 'refs/heads/perf/optimize-all-site-images-2026-12-01' }}
+        env:
+          PAGESPEED_BASE_URL: https://niaz-net-tehran-n08bghufy-niaznet.vercel.app
+        run: |
+          cd ..
+          export CHROME_PATH="$(node -e "console.log(require('./tests/node_modules/playwright').chromium.executablePath())")"
+          echo "Lighthouse target: $PAGESPEED_BASE_URL"
+          node tools/run-lighthouse.mjs
+      - name: Upload Preview Lighthouse results
+        if: always() && github.ref == 'refs/heads/perf/optimize-all-site-images-2026-12-01'
+        uses: actions/upload-artifact@v4
+        with:
+          name: niaznet-preview-lighthouse
+          path: artifacts/lighthouse/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Lighthouse fallback results
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        uses: actions/upload-artifact@v4
+        with:
+          name: niaznet-lighthouse-fallback
+          path: artifacts/lighthouse/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload PageSpeed Insights results
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'work/niaznet-completion-2026-11-30'
+        uses: actions/upload-artifact@v4
+        with:
+          name: niaznet-pagespeed-insights
+          path: artifacts/pagespeed/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload Playwright QA artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: niaznet-playwright-report
+          path: tests/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload visual comparison screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: niaznet-visual-parity
           path: |
-            tests/playwright-report/
             tests/test-results/**/rebuild-*.png
             tests/test-results/**/live-*.png
-          if-no-files-found: ignore
+          if-no-files-found: warn
           retention-days: 14

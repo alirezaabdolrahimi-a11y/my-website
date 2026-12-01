@@ -112,13 +112,15 @@
     if (lang === 'en') candidate = bare;
     return pageMap.has(candidate) ? candidate : langHome(lang);
   }
+  function contactHubHref(lang) {
+    return window.NiazContactFlow.contactHubHref(lang);
+  }
   function pageForAction(path, lang) {
-    const candidate = pageForLanguage(path, lang);
-    if ((path === '/contact.html' || path === '/become-our-partner.html') &&
-        candidate === langHome(lang) && pageMap.has(path)) return path;
-    return candidate;
+    if (path === '/contact.html' || path === '/become-our-partner.html') return langHome(lang);
+    return pageForLanguage(path, lang);
   }
   function navigationHref(path, lang) {
+    if (path === '/contact.html' || path === '/become-our-partner.html') return contactHubHref(lang);
     if (/^mailto:/i.test(path)) return path;
     if (path.startsWith('#')) return linkTo(langHome(lang), path);
     if (lang === 'es' || lang === 'fr') {
@@ -188,6 +190,8 @@
       img.dataset.src = src;
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
+      img.onerror = () => slide.classList.add('image-missing');
+      img.onload = () => slide.classList.remove('image-missing');
       slide.appendChild(img);
       wrap.appendChild(slide);
       slides.push(slide);
@@ -224,7 +228,10 @@
           }, 1200);
         };
         if (activeImage && activeImage.complete) queueNext();
-        else if (activeImage) activeImage.addEventListener('load', queueNext, { once: true });
+        else if (activeImage) {
+          activeImage.addEventListener('load', queueNext, { once: true });
+          activeImage.addEventListener('error', queueNext, { once: true });
+        }
       }
       slides.forEach((s, n) => {
         s.classList.toggle('is-active', n === active);
@@ -265,7 +272,7 @@
     brand.href = linkTo(langHome(lang));
     const logo = document.createElement('img');
     logo.className = 'brand-logo';
-    logo.src = '/images/niaz-net-logo.png';
+    logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
     logo.onerror = () => {
       logo.hidden = true;
@@ -274,10 +281,18 @@
     brand.appendChild(logo);
     inner.appendChild(brand);
 
+    const menuLabels = {
+      en: { open: 'Open navigation', close: 'Close navigation' },
+      fa: { open: 'باز کردن فهرست', close: 'بستن فهرست' },
+      tr: { open: 'Menüyü aç', close: 'Menüyü kapat' },
+      es: { open: 'Abrir navegación', close: 'Cerrar navegación' },
+      fr: { open: 'Ouvrir la navigation', close: 'Fermer la navigation' }
+    };
+    const menuCopy = menuLabels[lang] || menuLabels.en;
     const toggle = el('button', 'mobile-toggle nav-toggle', '☰');
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
+    toggle.setAttribute('aria-label', menuCopy.open);
     const nav = el('nav', 'nav-links main-nav');
     nav.id = 'main-nav';
     const items = [
@@ -288,7 +303,7 @@
       [t.projects, '/projects.html'],
       [t.news, '#news'],
       [t.contact, '/contact.html'],
-      [t.getInTouch, '/contact.html']
+      ...(lang === 'fa' ? [] : [[t.getInTouch, '/contact.html']])
     ];
     items.forEach(([label, path]) => {
       const a = el('a', label === t.getInTouch ? 'nav-cta' : '', label);
@@ -316,7 +331,7 @@
       const open = nav.classList.toggle('is-open');
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      toggle.setAttribute('aria-label', open ? menuCopy.close : menuCopy.open);
       toggle.textContent = open ? '×' : '☰';
     });
     inner.append(toggle, nav, select);
@@ -326,6 +341,8 @@
   function renderHero(record, path, lang) {
     const t = COPY[lang] || COPY.en;
     const hero = el('section', 'hero');
+    const pagePath = normalizePath(record.path || path || '/');
+    if (pagePath === '/' || /^\/(fa|tr|es|fr)\/$/.test(pagePath)) hero.id = 'home';
     const grid = el('div', 'container hero-inner hero-grid');
     const copy = el('div', 'hero-copy');
     copy.appendChild(el('div', 'eyebrow', t.tagline));
@@ -341,9 +358,9 @@
     copy.appendChild(el('p', 'hero-description', descriptionFor(record)));
     const actions = el('div', 'hero-actions');
     const contact = el('a', 'btn btn-gold-cta', t.contactCta);
-    contact.href = linkTo(pageForAction('/contact.html', lang));
+    contact.href = contactHubHref(lang);
     const partner = el('a', 'btn partner-hero-btn', t.partnerCta);
-    partner.href = linkTo(pageForAction('/become-our-partner.html', lang));
+    partner.href = contactHubHref(lang);
     actions.append(contact, partner);
     const serviceBack = renderServiceBackLink(path, lang);
     if (serviceBack) {
@@ -481,6 +498,12 @@
     let brandTitleIndex = -1;
     if (isSportsPage && tableIndex >= 0) {
       for (let i = tableIndex + 1; i < blocks.length; i++) if (blocks[i].type === 'h2') brandTitleIndex = i;
+    } else if (isInfantPage) {
+      brandTitleIndex = blocks.findIndex((block, index) =>
+        block.type === 'h2' &&
+        /selected brands|seçilmiş markalar|برندهای منتخب/i.test(block.text || '') &&
+        blocks[index + 1]?.type === 'p'
+      );
     }
     let skippedH1 = false, skippedP = false, list = [];
     const flushList = () => {
@@ -494,7 +517,7 @@
       if (block.type === 'h1' && !skippedH1) { skippedH1 = true; return; }
       if (block.type === 'p' && !skippedP) { skippedP = true; return; }
       if (isSportsPage && pricingTitleIndex >= 0 && index >= pricingTitleIndex && index <= tableIndex) return;
-      if (isSportsPage && brandTitleIndex >= 0 && index >= brandTitleIndex && index <= brandTitleIndex + 1) return;
+      if ((isSportsPage || isInfantPage) && brandTitleIndex >= 0 && index >= brandTitleIndex && index <= brandTitleIndex + 1) return;
       if (block.type === 'li') { list.push(block.text); return; }
       flushList();
       if (block.type === 'h2') panel.appendChild(el('h2', '', block.text));
@@ -530,18 +553,24 @@
       const brandSection = el('section', 'service-content niaz-brand-network');
       const brandPanel = el('div', 'panel');
       const sportsCopy = sportsPageCopy(lang);
-      const heading = isSportsPage ? sportsCopy.brandTitle : 'Selected Brands, Technology & Supply Experience';
+      const infantCopy = {
+        en: { label: 'BRAND / PROJECT ', pending: 'To be added' },
+        tr: { label: 'MARKA / PROJE ', pending: 'Eklenecek' },
+        fa: { label: 'برند / پروژه ', pending: 'پس از تأیید' }
+      };
+      const infantLabels = infantCopy[lang] || infantCopy.en;
+      const heading = isSportsPage ? sportsCopy.brandTitle : (blocks[brandTitleIndex]?.text || 'Selected Brands, Technology & Supply Experience');
       const intro = isSportsPage
         ? sportsCopy.brandIntro
-        : 'Four spaces are reserved for infant-nutrition brands or selected project references. Logos or approved references will be added after the brands and projects are confirmed.';
+        : (blocks[brandTitleIndex + 1]?.text || 'Four spaces are reserved for infant-nutrition brands or selected project references. Logos or approved references will be added after the brands and projects are confirmed.');
       brandPanel.appendChild(el('h2', '', heading));
       brandPanel.appendChild(el('p', '', intro));
       const brandGrid = el('div', 'sports-brand-grid' + (isInfantPage ? ' infant-brand-grid' : ''));
       brandGrid.setAttribute('aria-label', heading);
       for (let i = 1; i <= 4; i++) {
         const placeholder = el('div', 'sports-brand-placeholder');
-        const label = isSportsPage ? sportsCopy.brandLabel : 'BRAND / PROJECT ';
-        const pending = isSportsPage ? sportsCopy.pending : 'To be added';
+        const label = isSportsPage ? sportsCopy.brandLabel : infantLabels.label;
+        const pending = isSportsPage ? sportsCopy.pending : infantLabels.pending;
         placeholder.appendChild(el('span', '', label + String(i).padStart(2, '0') + '\n' + pending));
         brandGrid.appendChild(placeholder);
       }
@@ -555,8 +584,9 @@
   }
   function createServiceImage(service) {
     const image = document.createElement('img');
-    image.src = '/images/service-icons/' + service.icon;
+    image.src = '/images/optimized-assets/service-icons/' + service.icon;
     image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
     image.loading = 'lazy';
     image.decoding = 'async';
     return image;
@@ -575,8 +605,9 @@
       const card = el('a', 'service-card' + (isLead ? ' import-export-card' : ''));
       card.href = linkTo(routeForService(service.slug, lang));
       const icon = el('span', 'service-icon');
+      icon.setAttribute('aria-hidden', 'true');
       icon.appendChild(createServiceImage(service));
-      card.append(icon, el('h3', '', isLead ? t.importExportLabel : textFor(service, lang)));
+      card.append(icon, el('p', 'service-card-title', isLead ? t.importExportLabel : textFor(service, lang)));
       grid.appendChild(card);
     });
     layout.appendChild(grid);
@@ -830,7 +861,7 @@
     const actions = el('div', 'page-actions');
     (record.links || []).filter(item => /become-our-partner|contact\.html/.test(item.href || '')).forEach(item => {
       const rawPath = (item.href || '').split(/[?#]/)[0];
-      const href = item.href.startsWith('mailto:') ? item.href : linkTo(pageForLanguage(rawPath, lang));
+      const href = contactHubHref(lang);
       const button = el('a', 'btn' + (/contact\.html/.test(rawPath) ? ' btn-gold-cta' : ''), item.text || item.href);
       button.href = href;
       actions.appendChild(button);
@@ -971,9 +1002,9 @@
         group.paragraphs.forEach(paragraph => band.appendChild(el('p', '', paragraph)));
         const actions = el('div', 'home-cta-actions');
         const contact = el('a', 'btn', (COPY[lang] || COPY.en).contactCta);
-        contact.href = linkTo(pageForAction('/contact.html', lang));
+        contact.href = contactHubHref(lang);
         const partner = el('a', 'btn secondary', (COPY[lang] || COPY.en).partnerCta);
-        partner.href = linkTo(pageForAction('/become-our-partner.html', lang));
+        partner.href = contactHubHref(lang);
         actions.append(contact, partner);
         band.appendChild(actions);
         const details = record.contactDetails;
@@ -983,7 +1014,7 @@
           const items = [
             {label:t.email,value:details.email,href:'mailto:'+details.email},
             {label:t.office,value:details.phone,href:'tel:+982188322100'},
-            {label:t.whatsapp,value:details.whatsapp,href:'https://wa.me/905340143473'},
+            {label:t.whatsapp,value:details.whatsapp,href:contactHubHref(lang)},
             {label:t.addressLabel,value:details.address}
           ];
           items.forEach(item => {
@@ -1005,7 +1036,7 @@
         placeholder.appendChild(el('strong', '', (COPY[lang] || COPY.en).newsHeadline));
         group.paragraphs.forEach(paragraph => placeholder.appendChild(el('p', '', paragraph)));
         const contact = el('a', 'btn', (COPY[lang] || COPY.en).contactCta);
-        contact.href = linkTo(pageForAction('/contact.html', lang));
+        contact.href = contactHubHref(lang);
         placeholder.appendChild(contact);
         container.appendChild(placeholder);
       } else if (kind === 'network' && record.network) {
@@ -1167,6 +1198,11 @@
     select.addEventListener('change', updateDownloads);
     updateDownloads();
     panel.appendChild(grid);
+    if (['en','fa','tr'].includes(lang)) {
+      const formMount = el('div', 'service-content');
+      formMount.setAttribute('data-fcm-form-mount', 'true');
+      panel.appendChild(formMount);
+    }
     container.appendChild(panel);
     section.appendChild(container);
     return section;
@@ -1184,6 +1220,8 @@
     const form = document.createElement('form');
     form.className = 'form-grid';
     form.id = 'enquiry-form';
+    form.setAttribute('data-mailto-form', 'true');
+    form.setAttribute('data-mail-subject', 'NIAZ NET — ' + record.title);
     source.fields.forEach((field, index) => {
       const wrapper = el('div', 'form-field' + (field.tag === 'textarea' ? ' full' : ''));
       const labelText = field.label || field.name || 'Field';
@@ -1217,13 +1255,6 @@
     submit.type = 'submit';
     actions.appendChild(submit);
     form.appendChild(actions);
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const subject = 'NIAZ NET — ' + record.title;
-      const body = [...data.entries()].map(([key, value]) => key + ': ' + value).join('\n');
-      window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
     panel.appendChild(form);
     panel.appendChild(el('p', 'form-note', t.mailNote));
     container.appendChild(panel);
@@ -1242,8 +1273,12 @@
     });
     const seen = new Set();
     const filtered = candidates.filter(item => {
-      if (seen.has(item.href)) return false;
-      seen.add(item.href);
+      const key = JSON.stringify([
+        item.href || '',
+        String(item.text || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().toLowerCase()
+      ]);
+      if (seen.has(key)) return false;
+      seen.add(key);
       return true;
     });
     if (!filtered.length) return null;
@@ -1256,16 +1291,22 @@
     };
     const marketLinks = isAboutPage ? filtered.filter(isMarketLink) : [];
     const otherLinks = isAboutPage ? filtered.filter(item => !isMarketLink(item)) : filtered;
-    const section = el('section', isAboutPage ? 'section about-market-links' : 'section');
+    const section = el('section', isAboutPage ? 'section about-market-links' : 'section useful-links-section');
     const container = el('div', 'container');
     const panel = el('div', 'content-panel');
 
     const appendLink = (item, marketLink = false) => {
       const label = String(item.text || item.href).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
       const rawPath = (item.href || '').split(/[?#]/)[0];
-      const formAction = !marketLink && /(?:contact|discuss|partner|business enquiry|enquiry|request|talep|demande|solicitud|تماس|درخواست|همکاری|iletisim|is ortagimiz|equipo|partenaire|api bilgi)/i.test(label) && (String(item.href || '').startsWith('#enquiry-form') || /(?:contact|become-our-partner)\.html$/i.test(rawPath));
+      const formAction = !marketLink && (
+        /^#(?:niaz-contact-hub|contact|enquiry-form)(?:$|[?&])/i.test(String(item.href || '')) ||
+        /(?:contact|discuss|partner|business enquiry|enquiry|request|talep|demande|solicitud|تماس|درخواست|همکاری|iletisim|is ortagimiz|equipo|partenaire|api bilgi)/i.test(label) &&
+        /(?:contact|become-our-partner)\.html$/i.test(rawPath)
+      );
       const a = el('a', marketLink ? 'content-link about-market-link' : formAction ? 'btn btn-gold-cta' : 'content-link', item.text || item.href);
-      if (item.href.startsWith('#')) {
+      if (formAction) {
+        a.href = contactHubHref(lang);
+      } else if (item.href.startsWith('#')) {
         a.href = linkTo(record.path, item.href);
       } else if (item.href.startsWith('mailto:') || item.href.startsWith('tel:')) {
         a.href = item.href;
@@ -1322,7 +1363,7 @@
 
     const brand = el('div', 'footer-brand');
     const logo = document.createElement('img');
-    logo.src = '/images/niaz-net-logo.png';
+    logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
     logo.loading = 'lazy';
     brand.append(logo, el('p', '', t.copyright));
@@ -1358,11 +1399,11 @@
     const phone = el('a', '', phoneLabel);
     phone.href = 'tel:+982188322100';
     const whatsapp = el('a', '', '+90 534 014 3473');
-    whatsapp.href = 'https://wa.me/905340143473';
+    whatsapp.href = contactHubHref(lang);
     whatsapp.target = '_blank';
     whatsapp.rel = 'noopener noreferrer';
     const contactCta = el('a', 'footer-contact-link', t.contactCta);
-    contactCta.href = linkTo(pageForAction('/contact.html', lang));
+    contactCta.href = contactHubHref(lang);
     contact.append(email, phone, whatsapp, contactCta);
 
     grid.append(brand, quick, serviceColumn, contact);
@@ -1418,6 +1459,7 @@
   }
 
   function renderPage(path) {
+    delete app.dataset.rebuildRendered;
     const record = pageMap.get(path);
     if (!record) {
       app.replaceChildren(el('main', 'not-found', COPY.en.notFound));
@@ -1435,6 +1477,12 @@
       const pageStyle = document.createElement('link');
       pageStyle.rel = 'stylesheet';
       pageStyle.href = '/assets/css/sports-nutrition-page.css';
+      document.head.appendChild(pageStyle);
+    }
+    if (path.endsWith('/contract-manufacturing.html') && !document.head.querySelector('link[href="/assets/css/fcm-cmo-downloads.css"]')) {
+      const pageStyle = document.createElement('link');
+      pageStyle.rel = 'stylesheet';
+      pageStyle.href = '/assets/css/fcm-cmo-downloads.css';
       document.head.appendChild(pageStyle);
     }
     const home = path === '/' || path === '/tr/' || path === '/es/' || path === '/fr/' || path === '/fa/';
@@ -1482,6 +1530,9 @@
     app.appendChild(renderFooter(lang));
     const wa = el('a', 'whatsapp whatsapp-float', COPY[lang].whatsapp);
     wa.setAttribute('aria-label', COPY[lang].whatsapp);
+    if (/(?:contact|become-our-partner|contract-manufacturing)\.html$/i.test(path)) {
+      wa.classList.add('whatsapp-float-hide-mobile');
+    }
     const waSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     waSvg.setAttribute('viewBox', '0 0 24 24');
     waSvg.setAttribute('aria-hidden', 'true');
@@ -1490,10 +1541,19 @@
     waPath.setAttribute('d', 'M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.45 0 .08 5.37.08 11.98c0 2.11.55 4.17 1.6 5.98L0 24l6.2-1.63a11.9 11.9 0 0 0 5.86 1.53h.01c6.6 0 11.98-5.37 11.98-11.98 0-3.2-1.25-6.2-3.53-8.44ZM12.06 21.87h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.97.98-3.59-.23-.37a9.88 9.88 0 0 1-1.52-5.31c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.98 9.92Zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.35.2 1.86.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.13-.27-.2-.57-.35Z');
     waSvg.appendChild(waPath);
     wa.appendChild(waSvg);
-    wa.href = 'https://wa.me/905340143473';
+    wa.href = contactHubHref(lang);
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
     app.appendChild(wa);
+
+    if (path.endsWith('/contract-manufacturing.html') && ['en','fa','tr'].includes(lang) &&
+        !document.querySelector('script[data-fcm-cmo-forms]')) {
+      const formScript = document.createElement('script');
+      formScript.src = '/assets/js/fcm-cmo-forms.js';
+      formScript.dataset.fcmCmoForms = 'true';
+      document.body.appendChild(formScript);
+    }
+    app.dataset.rebuildRendered = 'true';
   }
 
 

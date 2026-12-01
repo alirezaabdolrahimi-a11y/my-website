@@ -187,18 +187,32 @@ const pages={
 'Current quality and regulatory documents, label information and remaining-shelf-life expectations.':'اسناد فعلی کیفیت و مقرراتی، اطلاعات برچسب و حداقل ماندگاری مورد انتظار.'
 },
 'sports-nutrition.html':{
-'Sports Nutrition & Supplement Sourcing':'تغذیه ورزشی و تأمین مکمل',
-'Explore international sports nutrition and supplement sourcing, brand representation, bulk product enquiries and distribution opportunities with NIAZ NET.':'فرصت‌های بین‌المللی تأمین محصولات تغذیه ورزشی و مکمل، نمایندگی برند، سفارش عمده و توزیع را با نیازنت بررسی کنید.',
-'Sports Nutrition & Supplements: commercial coordination':'تغذیه ورزشی و مکمل‌ها: هماهنگی تجاری',
-'We help businesses explore representation opportunities with international sports nutrition and supplement brands, while coordinating commercial discussions with brand owners and potential market partners.':'به کسب‌وکارها کمک می‌کنیم فرصت‌های نمایندگی برندهای بین‌المللی تغذیه ورزشی و مکمل را بررسی کنند و مذاکرات تجاری با صاحبان برند و شرکای بالقوه بازار را هماهنگ می‌کنیم.',
-'We also coordinate bulk sourcing opportunities for sports powders, vitamins, wellness supplements, and diet-related food products.':'همچنین فرصت‌های تأمین عمده پودرهای ورزشی، ویتامین‌ها، مکمل‌های سلامت و محصولات غذایی مرتبط با رژیم را هماهنگ می‌کنیم.',
-'Product specifications, quantities, supplier terms, and market requirements are reviewed for each opportunity.':'مشخصات محصول، مقدار، شرایط تأمین‌کننده و الزامات بازار برای هر فرصت به‌صورت جداگانه بررسی می‌شوند.',
-'We first distinguish whether the enquiry concerns established branded products, bulk nutrition ingredients or an own-brand project.':'ابتدا مشخص می‌کنیم درخواست مربوط به محصولات برندشده موجود، مواد اولیه تغذیه‌ای به‌صورت عمده یا پروژه تولید با برند اختصاصی است.',
-'This helps frame a realistic supplier conversation around product format, demand, channel and market requirements.':'این کار به شکل‌گیری گفت‌وگویی واقع‌بینانه با تأمین‌کننده درباره شکل محصول، تقاضا، کانال فروش و الزامات بازار کمک می‌کند.',
-'Product format, ingredients or portfolio and any relevant specifications.':'شکل محصول، ترکیبات یا سبد محصولات و مشخصات مرتبط.',
-'Target market, distribution channel and estimated demand or order size.':'بازار هدف، کانال توزیع و میزان تقاضا یا حجم سفارش برآوردی.',
-'Whether the request is for branded goods, bulk materials or private-label production.':'اینکه درخواست مربوط به کالای برندشده، مواد اولیه عمده یا تولید با برند اختصاصی است.'
+ 'Sports Nutrition, Whey Protein & Creapure® Supply':'تغذیه ورزشی، تأمین پروتئین وی و کراتین Creapure®',
+ 'Sports Nutrition & Supplement Sourcing':'تغذیه ورزشی و تأمین مکمل',
+ 'Access leading European and US sports nutrition brands, competitively priced bulk whey protein, genuine German Creapure® creatine for Iran, and international athlete partnership opportunities.':'دسترسی به برندهای پیشرو تغذیه ورزشی اروپا و آمریکا، تأمین عمده پروتئین وی با قیمت رقابتی، کراتین اصل Creapure® آلمان برای بازار ایران و فرصت‌های همکاری با ورزشکاران بین‌المللی.',
+ 'Access to Leading European & US Sports Nutrition Brands':'دسترسی به برندهای پیشرو تغذیه ورزشی اروپا و آمریکا',
+ "NIAZ NET facilitates access to established sports nutrition brands from Europe and the United States, coordinating portfolio enquiries, discussions with brand owners, representation opportunities and market-development conversations for qualified business partners. Brand availability, territory rights and any use of brand names or trademarks remain subject to the brand owner's authorization and agreed commercial terms.":'نیازنت دسترسی به برندهای معتبر تغذیه ورزشی اروپا و ایالات متحده را تسهیل می‌کند و درخواست‌های مربوط به سبد محصولات، مذاکرات با صاحبان برند، فرصت‌های نمایندگی و توسعه بازار را برای شرکای تجاری واجد شرایط هماهنگ می‌سازد. موجودی برندها، حقوق نمایندگی در هر قلمرو و هرگونه استفاده از نام یا نشان تجاری، منوط به مجوز صاحب برند و شرایط تجاری مورد توافق است.',
+ 'Bulk Whey Protein Supply at Competitive Prices':'تأمین عمده پروتئین وی با قیمت رقابتی',
+ 'We coordinate sourcing of high-quality whey protein powders, including whey protein concentrate (WPC), whey protein isolate (WPI) and selected blends. Our sourcing capability is designed to offer pricing below prevailing Middle Eastern market levels, subject to like-for-like specifications, protein content, formulation, packaging, order volume, logistics and current supplier quotations. Bulk options include 20 kg bags as shown in the product list above; final availability and commercial terms require supplier confirmation.':'تأمین پودرهای پروتئین وی باکیفیت، از جمله کنسانتره پروتئین وی (WPC)، ایزوله پروتئین وی (WPI) و ترکیبات منتخب را هماهنگ می‌کنیم. ظرفیت تأمین ما با هدف ارائه قیمت‌هایی پایین‌تر از سطح رایج بازار خاورمیانه طراحی شده است؛ البته مقایسه باید بر اساس مشخصات فنی، درصد پروتئین، فرمولاسیون، بسته‌بندی، حجم سفارش، لجستیک و استعلام‌های روز تأمین‌کننده انجام شود. گزینه‌های عمده شامل کیسه‌های ۲۰ کیلوگرمی مطابق فهرست محصولات بالاست و موجودی و شرایط نهایی باید از تأمین‌کننده تأیید شود.',
+ 'Authentic German Creapure® Creatine for the Iranian Market':'کراتین اصل Creapure® آلمان برای بازار ایران',
+ 'We facilitate wholesale and bulk supply enquiries for genuine German-made Creapure® creatine monohydrate, with branded and unbranded commercial options for the Iranian market, subject to applicable import requirements, trademark rules and supplier authorization. Proposals are structured around product authenticity, documentation, order volume and competitive commercial terms.':'درخواست‌های تأمین عمده و فروش عمده کراتین مونوهیدرات اصل Creapure® ساخت آلمان را برای بازار ایران، با گزینه‌های تجاری برنددار و بدون برند هماهنگ می‌کنیم. این همکاری‌ها تابع الزامات واردات، ضوابط استفاده از علامت تجاری و مجوز تأمین‌کننده هستند. پیشنهادهای تجاری بر اساس اصالت محصول، مستندات، حجم سفارش و شرایط رقابتی تنظیم می‌شوند.',
+ 'Manufacturer-published analysis from January 2019 compared 9 Creapure® samples with 20 conventional creatine monohydrate samples. Average DHT was not detectable in Creapure® samples, while conventional samples exceeded the cited EFSA reference level. Average DCD was approximately 19 mg/kg for Creapure® and 110 mg/kg for conventional samples—about 5.8 times higher in the tested conventional samples. The report is not hosted on this website; supporting scientific documentation can be provided by email upon request.':'در تحلیل ژانویه ۲۰۱۹ تولیدکننده، ۹ نمونه Creapure® با ۲۰ نمونه کراتین مونوهیدرات معمولی مقایسه شده‌اند. میانگین DHT در نمونه‌های Creapure® قابل تشخیص نبوده، درحالی‌که نمونه‌های معمولی از سطح مرجع EFSA ذکرشده در گزارش فراتر رفته‌اند. میانگین DCD برای Creapure® حدود ۱۹ میلی‌گرم بر کیلوگرم و برای نمونه‌های معمولی حدود ۱۱۰ میلی‌گرم بر کیلوگرم گزارش شده است؛ یعنی در نمونه‌های معمولی آزمایش‌شده حدود ۵٫۸ برابر بیشتر. گزارش در این وب‌سایت منتشر نمی‌شود؛ مستندات علمی پشتیبان در صورت درخواست از طریق ایمیل ارسال می‌شوند.',
+ 'Request Creapure® Scientific Documentation':'درخواست مستندات علمی Creapure®',
+ 'International Athlete Endorsements & Sports Marketing':'همکاری تبلیغاتی با ورزشکاران بین‌المللی و بازاریابی ورزشی',
+ 'We can facilitate introductions and commercial discussions for endorsement and promotional agreements with internationally recognized, top-tier athletes and sports personalities. Potential formats include brand ambassadorships, campaign appearances, digital promotions, sponsorships and product launches. Each arrangement depends on athlete or agency availability, territory, campaign scope, budget and signed agreements.':'می‌توانیم ارتباط و مذاکرات تجاری برای قراردادهای تأیید برند و تبلیغات با ورزشکاران سطح‌بالا و چهره‌های ورزشی شناخته‌شده بین‌المللی را تسهیل کنیم. این همکاری‌ها می‌توانند شامل سفیر برند، حضور در کمپین‌ها، تبلیغات دیجیتال، حمایت مالی و معرفی محصول باشند. هر توافق به دسترس‌پذیری ورزشکار یا آژانس، قلمرو فعالیت، دامنه کمپین، بودجه و قراردادهای امضاشده بستگی دارد.',
+ 'Sports Nutrition Products & Partnership Models':'گروه‌های محصولات تغذیه ورزشی و مدل‌های همکاری',
+ 'European and US sports nutrition brand sourcing and representation opportunities.':'تأمین برندهای تغذیه ورزشی اروپا و آمریکا و فرصت‌های نمایندگی آن‌ها.',
+ 'Bulk whey protein concentrate, whey protein isolate and selected protein blends.':'کنسانتره و ایزوله پروتئین وی به‌صورت عمده و ترکیبات منتخب پروتئینی.',
+ 'Genuine Creapure® creatine monohydrate for wholesale and bulk supply.':'کراتین مونوهیدرات اصل Creapure® برای فروش عمده و تأمین فله.',
+ 'Performance nutrition, amino acids, vitamins, minerals, hydration and recovery products.':'محصولات تغذیه عملکردی، آمینواسیدها، ویتامین‌ها، مواد معدنی، آبرسانی و ریکاوری.',
+ 'Brand distribution, commercial representation, bulk supply and private-label discussions where authorized.':'توزیع برند، نمایندگی تجاری، تأمین عمده و بررسی تولید با برند اختصاصی در صورت وجود مجوز.',
+ 'Prepare a Commercial Enquiry':'اطلاعات لازم برای درخواست تجاری',
+ 'Product type, preferred brand, specifications, packaging and documentation requirements.':'نوع محصول، برند موردنظر، مشخصات فنی، بسته‌بندی و مدارک موردنیاز.',
+ 'Target market, distribution channel, estimated quantity and delivery schedule.':'بازار هدف، کانال توزیع، مقدار برآوردی و برنامه تحویل.',
+ 'For athlete campaigns: target territory, campaign objective, preferred athlete profile, timing and budget range.':'برای کمپین ورزشی: قلمرو هدف، هدف کمپین، مشخصات ورزشکار موردنظر، زمان‌بندی و محدوده بودجه.',
+ 'Regulatory approvals, import eligibility, quality acceptance, licensing and transaction feasibility must be confirmed for each product and destination market by the responsible parties and qualified professionals. NIAZ NET coordinates commercial communication; it does not replace regulatory authorities, legal advisers or independent quality assessment.':'مجوزهای مقرراتی، امکان واردات، پذیرش کیفیت، مجوزهای لازم و امکان‌پذیری معامله باید برای هر محصول و بازار مقصد توسط طرف‌های مسئول و متخصصان واجد صلاحیت تأیید شوند. نیازنت ارتباطات تجاری را هماهنگ می‌کند و جایگزین مراجع مقرراتی، مشاوران حقوقی یا ارزیابی مستقل کیفیت نیست.'
 },
+
 'technology-transfer.html':{
 'Technology Transfer & Local Production':'انتقال فناوری و تولید داخلی',
 'Coordinate technology-transfer and local-production discussions, including technical information requests, manufacturing partners and preliminary project scope.':'گفت‌وگوهای انتقال فناوری و تولید داخلی، از جمله درخواست اطلاعات فنی، شناسایی شرکای تولیدی و تعیین دامنه اولیه پروژه را هماهنگ می‌کنیم.',
@@ -1956,7 +1970,8 @@ Object.assign(common, {
   "Solutions, syrups and drops, raw materials, storage, container and packaging specifications.": "محلول‌ها، شربت‌ها و قطره‌ها، مواد اولیه، شرایط نگهداری و مشخصات ظروف و بسته‌بندی.",
   "Sterile liquids (injectables)": "فرآورده‌های مایع استریل (تزریقی)",
   "Aseptic or terminal sterilization, ampoules and vials, storage, packaging and testing.": "استریلیزاسیون آسپتیک یا نهایی، آمپول و ویال، شرایط نگهداری، بسته‌بندی و آزمون‌ها.",
-  "Bulk Whey Protein – Product List & Pricing": "فهرست و قیمت محصولات پروتئین وی عمده",
+  "European and US sports nutrition brands, bulk whey protein below Middle East market prices, German Creapure® for Iran and athlete partnership opportunities.": "دسترسی به برندهای اروپا و آمریکا، تأمین عمده وی با قیمت پایین‌تر از بازار خاورمیانه، کراتین اصل Creapure® آلمان و همکاری با ورزشکاران بین‌المللی.",
+   "Bulk Whey Protein – Product List & Pricing": "فهرست و قیمت محصولات پروتئین وی عمده",
   "All products are supplied in bulk form and can be offered in 20 kg bags. Listed prices are per kilogram (kg).": "تمام محصولات به‌صورت عمده عرضه می‌شوند و امکان ارائه در کیسه‌های ۲۰ کیلوگرمی وجود دارد. قیمت‌های درج‌شده به‌ازای هر کیلوگرم (kg) هستند.",
   "Product Name": "نام محصول",
   "Price / kg": "قیمت / کیلوگرم",
@@ -1965,7 +1980,7 @@ Object.assign(common, {
   "We first distinguish whether the enquiry concerns established branded products, bulk nutrition ingredients or an own-brand project. This helps frame a realistic supplier conversation around product format, demand, channel and market requirements.": "ابتدا مشخص می‌کنیم درخواست مربوط به محصولات برنددار موجود، مواد اولیه تغذیه‌ای عمده یا پروژه‌ای با برند اختصاصی است. این تفکیک به شکل‌گیری گفت‌وگویی واقع‌بینانه با تأمین‌کننده درباره قالب محصول، تقاضا، کانال فروش و الزامات بازار کمک می‌کند.",
   "Sports Brand Experience & Portfolio": "تجربه و سبد همکاری با برندهای ورزشی",
   "Four spaces are reserved for selected sports brands and brand-partnership experience. Logos will be added after the preferred brands are confirmed.": "چهار جایگاه برای نمایش برندهای ورزشی منتخب و سوابق همکاری با برندها در نظر گرفته شده است. نشان‌های تجاری پس از تأیید برندهای موردنظر اضافه خواهند شد.",
-  "Sports Nutrition & Supplement Sourcing | NIAZ NET": "تأمین محصولات تغذیه ورزشی و مکمل | نیازنت",
+  "Sports Nutrition, Whey Protein & Creapure® Supply | NIAZ NET": "تغذیه ورزشی، پروتئین وی و کراتین Creapure® | نیازنت",
   "Selected Brands, Technology & Supply Experience": "برندها، فناوری و سوابق تأمین منتخب",
   "Four spaces are reserved for infant-nutrition brands or selected project references. Logos or approved references will be added after the brands and projects are confirmed.": "چهار جایگاه برای برندهای تغذیه نوزاد یا نمونه پروژه‌های منتخب در نظر گرفته شده است. نشان‌های تجاری یا سوابق تأییدشده پس از نهایی‌شدن برندها و پروژه‌ها درج خواهند شد.",
   "Infant Formula & Baby Nutrition Trade | NIAZ NET": "تجارت شیرخشک و محصولات تغذیه نوزاد | نیازنت",
@@ -2168,7 +2183,7 @@ const titleMap={
 "contract-manufacturing.html":"تولید قراردادی و هماهنگی تولید | نیازنت",
 "import-export.html":"خدمات واردات و صادرات بین‌المللی | نیازنت",
 "infant-formula.html":"شیرخشک و محصولات تغذیه نوزاد | نیازنت",
-"sports-nutrition.html":"تغذیه ورزشی و تأمین مکمل | نیازنت",
+"sports-nutrition.html":"تغذیه ورزشی، پروتئین وی و کراتین Creapure® | نیازنت",
 "technology-transfer.html":"انتقال فناوری و تولید داخلی | نیازنت",
 "market-entry.html":"راهبرد ورود به بازارهای بین‌المللی | نیازنت",
 "pharmaceutical-products.html":"تجارت محصولات نهایی دارویی | نیازنت",
@@ -2223,13 +2238,25 @@ if(file==='cosmoderma.html'&&params.get('lang')==='fa'){
   section.id='fa-cosmoderma-portfolio';
   section.className='fa-cosmoderma-portfolio';
   section.setAttribute('dir','rtl');
-  section.innerHTML='<h2>سبد محصولات تخصصی کازمودرما و زیبایی</h2>'+
-   '<h3>۱. سم بوتولینوم</h3><p>در کنار MASPORT، امکان بررسی درخواست‌های سازمانی برای ZABOTRIX و سایر محصولات مجاز سم بوتولینوم وجود دارد. نوع محصول، وضعیت ثبت، مدارک فنی، شرایط تأمین و صلاحیت خریدار باید برای هر بازار به‌صورت مستقل بررسی شود.</p>'+
-   '<h3>۲. فیلرهای پوستی و محصولات زیبایی</h3><p>سبد همکاری می‌تواند فیلرهای پوستی منتخب، از جمله محصولات تولیدکنندگان کره جنوبی و فرآورده‌های مبتنی بر اسید هیالورونیک را دربرگیرد. انتخاب محصول و مدل توزیع بر اساس مشخصات فنی، مستندات کیفیت و مجوزهای بازار مقصد انجام می‌شود.</p>'+
-   '<h3>۳. ویتاکازمتیک و مراقبت تخصصی پوست و مو</h3><p>این حوزه شامل فرآورده‌های ویتاکازمتیک (Vitacosmatic)، محصولات تقویتی و حمایتی، محصولات غیررنگی آرایشی و بهداشتی و راهکارهای مراقبت تخصصی پوست و مو است؛ از جمله محصولات مناسب مراقبت پیش و پس از کاشت مو و مراقبت از پوست سر.</p>'+
-   '<h3>۴. فناوری‌های نوین پوست و مو</h3><p>امکان بررسی و توسعه سبد محصولاتی که از فناوری ژن و نانوفناوری در فرمولاسیون یا سامانه‌های مراقبت پوست و مو بهره می‌برند نیز وجود دارد. هرگونه معرفی، ادعای عملکرد یا عرضه این محصولات منوط به مستندات علمی معتبر، ارزیابی ایمنی و مجوزهای قانونی مربوط است.</p>'+
-   '<h3>۵. توسعه بازار و همکاری تولیدی</h3><p>نیازنت می‌تواند در شناسایی تولیدکننده، ارزیابی سبد محصول، نمایندگی و توزیع، تأمین مواد اولیه، ثبت برند و محصول، تولید قراردادی و بررسی فرصت‌های تولید داخلی با شرکای واجد صلاحیت هماهنگی تجاری انجام دهد.</p>'+
-   '<p class="service-disclaimer">این اطلاعات برای معرفی حوزه‌های همکاری تجاری است و جایگزین توصیه پزشکی یا ارزیابی بالینی نیست. امکان واردات، ثبت، تبلیغ و عرضه هر محصول باید با توجه به قوانین و مجوزهای کشور مقصد تأیید شود.</p>';
+  [
+   ['h2','سبد محصولات تخصصی کازمودرما و زیبایی'],
+   ['h3','۱. سم بوتولینوم'],
+   ['p','در کنار MASPORT، امکان بررسی درخواست‌های سازمانی برای ZABOTRIX و سایر محصولات مجاز سم بوتولینوم وجود دارد. نوع محصول، وضعیت ثبت، مدارک فنی، شرایط تأمین و صلاحیت خریدار باید برای هر بازار به‌صورت مستقل بررسی شود.'],
+   ['h3','۲. فیلرهای پوستی و محصولات زیبایی'],
+   ['p','سبد همکاری می‌تواند فیلرهای پوستی منتخب، از جمله محصولات تولیدکنندگان کره جنوبی و فرآورده‌های مبتنی بر اسید هیالورونیک را دربرگیرد. انتخاب محصول و مدل توزیع بر اساس مشخصات فنی، مستندات کیفیت و مجوزهای بازار مقصد انجام می‌شود.'],
+   ['h3','۳. ویتاکازمتیک و مراقبت تخصصی پوست و مو'],
+   ['p','این حوزه شامل فرآورده‌های ویتاکازمتیک (Vitacosmatic)، محصولات تقویتی و حمایتی، محصولات غیررنگی آرایشی و بهداشتی و راهکارهای مراقبت تخصصی پوست و مو است؛ از جمله محصولات مناسب مراقبت پیش و پس از کاشت مو و مراقبت از پوست سر.'],
+   ['h3','۴. فناوری‌های نوین پوست و مو'],
+   ['p','امکان بررسی و توسعه سبد محصولاتی که از فناوری ژن و نانوفناوری در فرمولاسیون یا سامانه‌های مراقبت پوست و مو بهره می‌برند نیز وجود دارد. هرگونه معرفی، ادعای عملکرد یا عرضه این محصولات منوط به مستندات علمی معتبر، ارزیابی ایمنی و مجوزهای قانونی مربوط است.'],
+   ['h3','۵. توسعه بازار و همکاری تولیدی'],
+   ['p','نیازنت می‌تواند در شناسایی تولیدکننده، ارزیابی سبد محصول، نمایندگی و توزیع، تأمین مواد اولیه، ثبت برند و محصول، تولید قراردادی و بررسی فرصت‌های تولید داخلی با شرکای واجد صلاحیت هماهنگی تجاری انجام دهد.'],
+   ['p','این اطلاعات برای معرفی حوزه‌های همکاری تجاری است و جایگزین توصیه پزشکی یا ارزیابی بالینی نیست. امکان واردات، ثبت، تبلیغ و عرضه هر محصول باید با توجه به قوانین و مجوزهای کشور مقصد تأیید شود.','service-disclaimer']
+  ].forEach(([tag,text,className]) => {
+   const node=document.createElement(tag);
+   if(className)node.className=className;
+   node.textContent=text;
+   section.appendChild(node);
+  });
   const headings=article.querySelectorAll('h2');
   if(headings.length>2)article.insertBefore(section,headings[2]);else article.appendChild(section);
  }

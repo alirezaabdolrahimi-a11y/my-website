@@ -30,34 +30,17 @@
     document.body.appendChild(whatsappLink);
   }
 
-  document.querySelectorAll('form[data-mailto-form]').forEach(function (form) {
-    if (form.dataset.mailtoBound === 'true') return;
-    form.dataset.mailtoBound = 'true';
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      var lines = [];
-      new FormData(form).forEach(function (value, key) {
-        lines.push(key + ': ' + String(value));
-      });
-      var subject = form.getAttribute('data-mail-subject') || 'NIAZ NET Business Enquiry';
-      var body = lines.join('\n');
-      window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-  });
-
   // One shared contact destination and one single enquiry form across the site.
-  var currentLocale = (document.documentElement.lang || 'en').toLowerCase();
-  var localeMatch = (window.location.pathname || '/').match(/^\/(tr|es|fr|fa)(?:\/|$)/i);
-  var locale = localeMatch ? localeMatch[1].toLowerCase() : (currentLocale.slice(0,2) || 'en');
-  var queryLang = new URLSearchParams(window.location.search).get('lang');
-  if (!localeMatch && queryLang === 'fa') locale = 'fa';
-  var homePath = locale === 'tr' ? '/tr/index.html' : locale === 'es' ? '/es/index.html' : locale === 'fr' ? '/fr/index.html' : '/index.html';
-  var contactTarget = homePath + (locale === 'fa' ? '?lang=fa' : '') + '#niaz-contact-hub';
-  var isLocalizedHomepage = window.location.pathname === '/' || /\/index\.html$/i.test(window.location.pathname);
+  var params = new URLSearchParams(window.location.search);
+  var previewPage = params.get('page');
+  var requestedPath = previewPage || (/^\/rebuild\/?$/i.test(window.location.pathname) ? '/' : (window.location.pathname || '/'));
+  var localeMatch = requestedPath.match(/^\/(tr|es|fr|fa)(?:\/|$)/i);
+  var localeValue = localeMatch ? localeMatch[1] : (params.get('lang') || document.documentElement.lang || 'en');
+  var locale = String(localeValue).slice(0, 2).toLowerCase();
   // Contact visibility rules are defined by the homepage stylesheets.
 
-  // Remove only the legacy newsletter form; preserve contact and partnership enquiry forms.
+  // Remove only the obsolete newsletter form. The shared contact module owns the homepage form;
+  // the specialized FCM/CMO questionnaire remains intact.
   document.querySelectorAll('form#newsletterForm').forEach(function (form) { form.remove(); });
   document.querySelectorAll('.footer-col.newsletter').forEach(function (column) {
     var footerCopy = {
@@ -68,84 +51,22 @@
       fr: ['Contacter NIAZ NET','Pour toute demande commerciale ou opportunité de partenariat, contactez notre équipe.','CONTACTER NOTRE ÉQUIPE →']
     };
     var ft = footerCopy[locale] || footerCopy.en;
-    column.innerHTML = '<h3>' + ft[0] + '</h3><p>' + ft[1] + '</p><a class="footer-contact-link" href="' + contactTarget + '">' + ft[2] + '</a>';
+    column.innerHTML = '<h3>' + ft[0] + '</h3><p>' + ft[1] + '</p><a class="footer-contact-link" href="#niaz-contact-hub">' + ft[2] + '</a>';
   });
 
-  // Create the only form on the localized homepage.
-  var contactSection = document.getElementById('contact');
-  if (contactSection && !document.getElementById('niazContactHubForm')) {
-    var copy = {
-      en: ['Contact our team','Full name *','Company','Job title / Position','Phone / WhatsApp','Business email *','Request type','General business enquiry','Partnership / distribution','Product sourcing / API','FCM / CMO / contract manufacturing','Regulatory / registration','Other','Your request and relevant details *','SEND ENQUIRY BY EMAIL →','Your email application will open with the details addressed to info@niaznet.net. Review and press Send.'],
-      tr: ['Ekibimizle iletişime geçin','Ad Soyad *','Şirket','Görev / Pozisyon','Telefon / WhatsApp','İş e-postası *','Talep türü','Genel ticari talep','İş ortaklığı / distribütörlük','Ürün tedariki / API','FCM / CMO / fason üretim','Mevzuat / ruhsatlandırma','Diğer','Talebiniz ve ilgili ayrıntılar *','E-POSTA İLE TALEP GÖNDER →','E-posta uygulamanız info@niaznet.net adresine hazırlanmış bir taslak açacaktır. Kontrol edip Gönder’e basın.'],
-      fa: ['ارتباط با تیم ما','نام و نام خانوادگی *','شرکت','عنوان شغلی / سمت','تلفن / واتساپ','ایمیل کاری *','نوع درخواست','درخواست عمومی تجاری','همکاری / نمایندگی / توزیع','تأمین محصول / API','تولید قراردادی FCM / CMO','رگولاتوری / ثبت محصول','سایر','شرح درخواست و جزئیات *','ارسال درخواست از طریق ایمیل ←','ایمیل پیش‌نویس‌شده به info@niaznet.net باز می‌شود؛ اطلاعات را بررسی و ارسال کنید.'],
-      es: ['Contacte con nuestro equipo','Nombre completo *','Empresa','Cargo / Puesto','Teléfono / WhatsApp','Correo empresarial *','Tipo de solicitud','Consulta comercial general','Alianza / distribución','Abastecimiento de productos / API','FCM / CMO / fabricación por contrato','Regulación / registro','Otro','Su solicitud y detalles relevantes *','ENVIAR CONSULTA POR CORREO →','Se abrirá un borrador dirigido a info@niaznet.net. Revíselo y pulse Enviar.'],
-      fr: ['Contactez notre équipe','Nom complet *','Entreprise','Fonction / Poste','Téléphone / WhatsApp','E-mail professionnel *','Type de demande','Demande commerciale générale','Partenariat / distribution','Approvisionnement / API','FCM / CMO / fabrication sous contrat','Réglementation / enregistrement','Autre','Votre demande et les détails utiles *','ENVOYER PAR E-MAIL →','Un brouillon adressé à info@niaznet.net sera ouvert. Vérifiez-le puis envoyez-le.']
-    };
-    var t = copy[locale] || copy.en;
-    var section = document.createElement('section');
-    section.className = 'container section niaz-contact-hub';
-    section.id = 'niaz-contact-hub';
-    section.innerHTML = '<div class="page-panel"><h2>' + t[0] + '</h2><form id="niazContactHubForm" class="niaz-inquiry-form"><div class="niaz-form-grid">' +
-      '<label class="niaz-form-field">' + t[1] + '<input name="' + t[1].replace(' *','') + '" autocomplete="name" required></label>' +
-      '<label class="niaz-form-field">' + t[2] + '<input name="' + t[2] + '" autocomplete="organization"></label>' +
-      '<label class="niaz-form-field">' + t[3] + '<input name="' + t[3] + '"></label>' +
-      '<label class="niaz-form-field">' + t[4] + '<input name="' + t[4] + '" autocomplete="tel"></label>' +
-      '<label class="niaz-form-field">' + t[5] + '<input name="' + t[5].replace(' *','') + '" type="email" autocomplete="email" required></label>' +
-      '<label class="niaz-form-field">' + t[6] + '<select name="' + t[6] + '"><option>' + t[7] + '</option><option>' + t[8] + '</option><option>' + t[9] + '</option><option>' + t[10] + '</option><option>' + t[11] + '</option><option>' + t[12] + '</option></select></label>' +
-      '<label class="niaz-form-field wide">' + t[13] + '<textarea name="' + t[13].replace(' *','') + '" required></textarea></label></div><div class="niaz-form-actions"><button class="btn" type="submit">' + t[14] + '</button></div><p class="niaz-form-note">' + t[15] + '</p></form></div>';
-    contactSection.insertAdjacentElement('afterend', section);
-    if (isLocalizedHomepage) {
-      var showContactHub = window.location.hash.toLowerCase() === '#niaz-contact-hub';
-      contactSection.hidden = !showContactHub;
-      section.hidden = !showContactHub;
-      if (showContactHub) window.requestAnimationFrame(function () { section.scrollIntoView({ block: 'start' }); });
-    }
-    var centralForm = section.querySelector('#niazContactHubForm');
-    centralForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      if (!centralForm.reportValidity()) return;
-      var body = [];
-      new FormData(centralForm).forEach(function (value, key) { body.push(key + ': ' + String(value)); });
-      var subject = locale === 'fa' ? 'درخواست تجاری - نیازنت' : locale === 'tr' ? 'NIAZ NET Ticari Talep' : locale === 'es' ? 'Consulta comercial - NIAZ NET' : locale === 'fr' ? 'Demande commerciale - NIAZ NET' : 'NIAZ NET Business Enquiry';
-      window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.join('\n'));
-    });
+  // Shared contact-hub styling and behavior are loaded once for legacy pages.
+  if (!document.querySelector('link[data-contact-hub-styles]')) {
+    var contactHubStyles = document.createElement('link');
+    contactHubStyles.rel = 'stylesheet';
+    contactHubStyles.href = '/assets/css/contact-hub.css';
+    contactHubStyles.setAttribute('data-contact-hub-styles', 'true');
+    document.head.appendChild(contactHubStyles);
   }
 
-  function routeContactLinks(root) {
-    var scope = root || document;
-    var links = Array.prototype.slice.call(scope.querySelectorAll('a'));
-    if (scope.nodeType === 1 && scope.matches && scope.matches('a')) links.unshift(scope);
-    links.forEach(function (link) {
-      var label = (link.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      var href = (link.getAttribute('href') || '').toLowerCase();
-      var isContactAction = /^(become our partner|iş ortağımız olun|iş ortağımız ol|partner with us|partner with niaz net|start a partnership discussion|contact us|contact our team|contact details|contact|let’s discuss your brand|let's discuss your brand|discuss this service|discuss your requirements|discuss your infant-nutrition project|email our team|email your partnership enquiry|send enquiry by email|ekibimizle iletişime geçin|iletişim bilgileri|iletişim|iş ortağımız olun|ortaklık görüşmesi başlatın|ekibimize e-posta gönderin)$/.test(label);
-      var isContactDestination = /(?:contact\.html|become-our-partner\.html|mailto:.*(?:business|contact|partner|inquiry|enquiry|talep|iletişim))/i.test(href);
-      if (isContactAction || isContactDestination || href === '#contact') {
-        link.setAttribute('href', contactTarget);
-        link.removeAttribute('target');
-        link.removeAttribute('rel');
-      }
-    });
-  }
-  routeContactLinks(document);
-
-  // Reveal the homepage contact area only when a contact CTA is activated.
-  document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest ? event.target.closest('a') : null;
-    if (!link) return;
-    var href = (link.getAttribute('href') || '').toLowerCase();
-    if (href !== contactTarget.toLowerCase() || !isLocalizedHomepage) return;
-    if (contactSection) contactSection.hidden = false;
-    var contactHub = document.getElementById('niaz-contact-hub');
-    if (contactHub) contactHub.hidden = false;
-  }, true);
-
-  if (window.MutationObserver) {
-    var contactObserver = new MutationObserver(function (records) {
-      records.forEach(function (record) { record.addedNodes.forEach(function (node) { if (node.nodeType === 1) routeContactLinks(node); }); });
-    });
-    contactObserver.observe(document.body, { childList: true, subtree: true });
-  }
+  var contactFlowScript = document.createElement('script');
+  contactFlowScript.src = '/assets/js/contact-flow.js';
+  contactFlowScript.async = false;
+  document.head.appendChild(contactFlowScript);
 
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

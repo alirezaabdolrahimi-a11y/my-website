@@ -1,12 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {"enabled": true},
   "labels": ["dependencies"],
   "timezone": "Asia/Tehran",
   "schedule": ["before 7am on Monday"],
-  "prConcurrentLimit": 3,
-  "prHourlyLimit": 2,
+  "prConcurrentLimit": 1,
+  "prHourlyLimit": 1,
   "rangeStrategy": "pin",
   "packageRules": [
     {

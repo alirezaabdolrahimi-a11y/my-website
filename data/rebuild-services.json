@@ -6,7 +6,7 @@
     "tr": "İthalat ve İhracat",
     "es": "Importación y exportación",
     "fr": "Importation et exportation",
-    "icon": "import-export-globe.png"
+    "icon": "import-export-globe.webp"
   },
   {
     "slug": "brand-registration",
@@ -15,7 +15,7 @@
     "tr": "Marka Tescili",
     "es": "Registro de marcas",
     "fr": "Enregistrement de marques",
-    "icon": "brand.png"
+    "icon": "brand.webp"
   },
   {
     "slug": "api-supply",
@@ -24,7 +24,7 @@
     "tr": "API Tedariki",
     "es": "Suministro de API",
     "fr": "Approvisionnement en API",
-    "icon": "api.png"
+    "icon": "api.webp"
   },
   {
     "slug": "sports-nutrition",
@@ -33,7 +33,7 @@
     "tr": "Sporcu Beslenmesi",
     "es": "Nutrición deportiva",
     "fr": "Nutrition sportive",
-    "icon": "sports-nutrition.png"
+    "icon": "sports-nutrition.webp"
   },
   {
     "slug": "infant-formula",
@@ -42,7 +42,7 @@
     "tr": "Bebek Maması",
     "es": "Fórmula infantil",
     "fr": "Nutrition infantile",
-    "icon": "infant-formula.png"
+    "icon": "infant-formula.webp"
   },
   {
     "slug": "cbd-products",
@@ -51,7 +51,7 @@
     "tr": "CBD Ürünleri",
     "es": "Productos CBD sin THC",
     "fr": "Produits CBD sans THC",
-    "icon": "cbd.png"
+    "icon": "cbd.webp"
   },
   {
     "slug": "business-development",
@@ -60,7 +60,7 @@
     "tr": "İş Geliştirme",
     "es": "Desarrollo empresarial",
     "fr": "Développement commercial",
-    "icon": "business-development.png"
+    "icon": "business-development.webp"
   },
   {
     "slug": "pharmaceutical-products",
@@ -69,7 +69,7 @@
     "tr": "Farmasötik Ürünler",
     "es": "Productos farmacéuticos",
     "fr": "Produits pharmaceutiques",
-    "icon": "pharmaceutical-products.png"
+    "icon": "pharmaceutical-products.webp"
   },
   {
     "slug": "nutraceuticals",
@@ -78,7 +78,7 @@
     "tr": "Nütrasötikler",
     "es": "Nutracéuticos",
     "fr": "Nutraceutiques",
-    "icon": "nutraceuticals.png"
+    "icon": "nutraceuticals.webp"
   },
   {
     "slug": "pet-food",
@@ -87,7 +87,7 @@
     "tr": "Evcil Hayvan Maması",
     "es": "Alimentos para mascotas",
     "fr": "Aliments pour animaux",
-    "icon": "pet-food.png"
+    "icon": "pet-food.webp"
   },
   {
     "slug": "medical-devices",
@@ -96,7 +96,7 @@
     "tr": "Tıbbi Cihazlar",
     "es": "Dispositivos médicos",
     "fr": "Dispositifs médicaux",
-    "icon": "medical-devices.png"
+    "icon": "medical-devices.webp"
   },
   {
     "slug": "technology-transfer",
@@ -105,7 +105,7 @@
     "tr": "Teknoloji Transferi",
     "es": "Transferencia de tecnología",
     "fr": "Transfert de technologie",
-    "icon": "technology-transfer.png"
+    "icon": "technology-transfer.webp"
   },
   {
     "slug": "private-label",
@@ -114,7 +114,7 @@
     "tr": "Özel Markalı Üretim",
     "es": "Marca privada",
     "fr": "Marque de distributeur",
-    "icon": "private-label.png"
+    "icon": "private-label.webp"
   },
   {
     "slug": "contract-manufacturing",
@@ -123,7 +123,7 @@
     "tr": "Fason Üretim (FCM & CMO)",
     "es": "Fabricación por contrato (FCM y CMO)",
     "fr": "Fabrication à façon (FCM et CMO)",
-    "icon": "contract-manufacturing.png"
+    "icon": "contract-manufacturing.webp"
   },
   {
     "slug": "cosmoderma",
@@ -132,7 +132,7 @@
     "tr": "Kozmoderma",
     "es": "Cosmoderma",
     "fr": "Cosmoderma",
-    "icon": "cosmoderma.png"
+    "icon": "cosmoderma.webp"
   },
   {
     "slug": "regulatory-affairs",
@@ -141,7 +141,7 @@
     "tr": "Regülasyon İşleri",
     "es": "Asuntos regulatorios",
     "fr": "Affaires réglementaires",
-    "icon": "regulatory-affairs.png"
+    "icon": "regulatory-affairs.webp"
   },
   {
     "slug": "licensing-partnerships",
@@ -150,7 +150,7 @@
     "tr": "Lisanslama ve Ortaklıklar",
     "es": "Licencias y alianzas",
     "fr": "Licences et partenariats",
-    "icon": "licensing-partnerships.png"
+    "icon": "licensing-partnerships.webp"
   },
   {
     "slug": "supply-chain-solutions",
@@ -159,7 +159,7 @@
     "tr": "Tedarik Zinciri Çözümleri",
     "es": "Soluciones de cadena de suministro",
     "fr": "Solutions de chaîne d’approvisionnement",
-    "icon": "supply-chain-solutions.png"
+    "icon": "supply-chain-solutions.webp"
   },
   {
     "slug": "chamber-of-commerce",
@@ -168,7 +168,7 @@
     "tr": "Ticaret Odası",
     "es": "Cámara de comercio privada",
     "fr": "Chambre de commerce privée",
-    "icon": "chamber-of-commerce.png",
+    "icon": "chamber-of-commerce.webp",
     "vip": true
   },
   {
@@ -178,7 +178,7 @@
     "tr": "Münhasır Distribütörlük",
     "es": "Representación exclusiva",
     "fr": "Représentation exclusive",
-    "icon": "exclusive-agency.png",
+    "icon": "exclusive-agency.webp",
     "vip": true
   },
   {
@@ -188,7 +188,7 @@
     "tr": "Pazara Giriş",
     "es": "Entrada al mercado",
     "fr": "Entrée sur le marché",
-    "icon": "market-entry.png",
+    "icon": "market-entry.webp",
     "vip": true
   },
   {
@@ -198,7 +198,7 @@
     "tr": "Uluslararası İş Geliştirme",
     "es": "Desarrollo empresarial internacional",
     "fr": "Développement commercial international",
-    "icon": "business-development.png",
+    "icon": "business-development.webp",
     "showOnHomepage": false
   },
   {
@@ -208,7 +208,7 @@
     "tr": "Ürün Tescili",
     "es": "Registro de productos",
     "fr": "Enregistrement des produits",
-    "icon": "brand.png",
+    "icon": "brand.webp",
     "showOnHomepage": false
   },
   {
@@ -218,7 +218,7 @@
     "tr": "Uluslararası Pazarlar",
     "es": "Mercados internacionales",
     "fr": "Marchés internationaux",
-    "icon": "import-export-globe.png",
+    "icon": "import-export-globe.webp",
     "showOnHomepage": false
   },
   {
@@ -228,7 +228,7 @@
     "tr": "Kenya Pazarı",
     "es": "Mercado de Kenia",
     "fr": "Marché du Kenya",
-    "icon": "import-export-globe.png",
+    "icon": "import-export-globe.webp",
     "showOnHomepage": false
   },
   {
@@ -238,7 +238,7 @@
     "tr": "Güney Afrika Pazarı",
     "es": "Mercado de Sudáfrica",
     "fr": "Marché d’Afrique du Sud",
-    "icon": "import-export-globe.png",
+    "icon": "import-export-globe.webp",
     "showOnHomepage": false
   }
 ]
