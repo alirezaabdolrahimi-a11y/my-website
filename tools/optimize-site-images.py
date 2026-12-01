@@ -34,6 +34,7 @@ def save_webp(source: Path, target: Path, quality: int) -> tuple[int, int]:
         opened.load()
         alpha = has_alpha(opened)
         converted = opened.convert("RGBA" if alpha else "RGB")
+        requires_alpha = alpha and converted.getchannel("A").getextrema()[0] < 255
         options = {"format": "WEBP", "quality": quality, "method": 6, "exact": True}
         if alpha:
             options["alpha_quality"] = 100
@@ -45,7 +46,7 @@ def save_webp(source: Path, target: Path, quality: int) -> tuple[int, int]:
             check.load()
             if check.format != "WEBP" or check.size != opened.size:
                 raise RuntimeError(f"WebP validation failed: {target}")
-            if alpha and "A" not in check.getbands():
+            if requires_alpha and "A" not in check.getbands():
                 raise RuntimeError(f"Transparency was lost: {target}")
     return source.stat().st_size, target.stat().st_size
 
