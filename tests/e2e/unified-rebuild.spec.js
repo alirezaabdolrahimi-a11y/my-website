@@ -982,8 +982,8 @@ test('all localized Contact and Partner detail-page CTAs reach the central form 
     expect(draft.searchParams.get('to')).toBe('info@niaznet.net');
     const subject = draft.searchParams.get('subject') || '';
     expect(subject).toBeTruthy();
-    if (isPartner) expect(subject).toMatch(/partner|partenariat|ortak|همکاری|colaboracion|socio/i);
-    else expect(subject).not.toMatch(/partner|partenariat|ortak|همکاری|colaboracion|socio/i);
+    if (isPartner) expect(subject).toMatch(/partner|partenariat|ortak|همکاری|colaboraci[oó]n|socio/i);
+    else expect(subject).not.toMatch(/partner|partenariat|ortak|همکاری|colaboraci[oó]n|socio/i);
   }
 });
 
