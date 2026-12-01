@@ -84,7 +84,7 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
       .filter(image => !image.hasAttribute('alt') ||
         (!image.getAttribute('alt').trim() && image.getAttribute('aria-hidden') !== 'true' &&
           !image.closest('.service-icon,[aria-hidden="true"]') && image.getAttribute('role') !== 'presentation' &&
-          !/\/images\/service-icons\//i.test(image.getAttribute('src') || '')))
+          !/(?:^|\/)service-icons\//i.test(image.getAttribute('src') || '')))
       .map(image => ({ src: image.getAttribute('src') || image.currentSrc || '(missing src)', alt: image.getAttribute('alt'), ariaHidden: image.getAttribute('aria-hidden') })));
     const ctaIssues = await page.locator('a[data-contact-cta]').evaluateAll(links => links
       .map(link => {
@@ -109,9 +109,10 @@ test('all final-DOM images have alt text or an intentional decorative marker aft
 
 test('pre-rendered home and Sports hero slides prioritize the first image and lazy-load the rest', async ({ page }) => {
   const siteRoot = path.resolve(__dirname, '../..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteRoot, 'images/slideshow-manifest.json'), 'utf8'));
   const cases = [
-    { file: 'index.html', first: '/images/optimized-slides/00ALL.webp', count: 19 },
-    { file: 'sports-nutrition.html', first: '/images/Sport/01sports.png', count: 3 }
+    { file: 'index.html', first: manifest.home[0], count: 19 },
+    { file: 'sports-nutrition.html', first: manifest.sport[0], count: 3 }
   ];
   for (const item of cases) {
     const html = fs.readFileSync(path.join(siteRoot, item.file), 'utf8');

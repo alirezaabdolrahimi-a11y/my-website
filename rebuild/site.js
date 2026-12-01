@@ -272,7 +272,7 @@
     brand.href = linkTo(langHome(lang));
     const logo = document.createElement('img');
     logo.className = 'brand-logo';
-    logo.src = '/images/niaz-net-logo.png';
+    logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
     logo.onerror = () => {
       logo.hidden = true;
@@ -584,7 +584,7 @@
   }
   function createServiceImage(service) {
     const image = document.createElement('img');
-    image.src = '/images/service-icons/' + service.icon;
+    image.src = '/images/optimized-assets/service-icons/' + service.icon;
     image.alt = '';
     image.setAttribute('aria-hidden', 'true');
     image.loading = 'lazy';
@@ -1363,7 +1363,7 @@
 
     const brand = el('div', 'footer-brand');
     const logo = document.createElement('img');
-    logo.src = '/images/niaz-net-logo.png';
+    logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
     logo.loading = 'lazy';
     brand.append(logo, el('p', '', t.copyright));

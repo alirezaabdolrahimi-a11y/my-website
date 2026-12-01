@@ -92,7 +92,7 @@ function renderHeader(record) {
     ...(lang === 'fa' ? [] : [[names[7], contactHubPath(lang)]])
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
-    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="NIAZ NET"></a>' +
+    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/optimized-assets/niaz-net-logo.webp" alt="NIAZ NET"></a>' +
     '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation">☰</button>' +
     '<nav class="nav-links main-nav" id="main-nav">' + items.map((item, index) =>
       '<a' + (index === items.length - 1 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
@@ -158,13 +158,13 @@ function renderServices(lang) {
     const href = prefix + service.slug + '.html';
     const target = byPath.has(normalize(href)) ? href : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
     return '<a class="service-card' + (service.slug === 'import-export' ? ' import-export-card' : '') + '" href="' + attr(target) + '">' +
-      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="" aria-hidden="true" loading="lazy"></span><p class="service-card-title">' + escapeHtml(title) + '</p></a>';
+      '<span class="service-icon"><img src="/images/optimized-assets/service-icons/' + attr(service.icon) + '" alt="" aria-hidden="true" loading="lazy"></span><p class="service-card-title">' + escapeHtml(title) + '</p></a>';
   }).join('');
   const vipCards = vip.map(service => {
     const target = byPath.has(normalize(prefix + service.slug + '.html')) ? prefix + service.slug + '.html' : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
     const title = service[lang] || service.en || service.slug;
     return '<a class="vip-service-link" href="' + attr(target) + '">' +
-      '<img src="/images/service-icons/' + attr(service.icon) + '" alt="" aria-hidden="true" loading="lazy"><span class="vip-label">' +
+      '<img src="/images/optimized-assets/service-icons/' + attr(service.icon) + '" alt="" aria-hidden="true" loading="lazy"><span class="vip-label">' +
       escapeHtml(title) + '</span></a>';
   }).join('');
   return '<section class="container service-section" id="services" aria-label="' + attr(text.services) + '">' +
@@ -425,7 +425,7 @@ function renderFooter(record) {
   };
   const copy = footerCopy[lang] || footerCopy.en;
   return '<footer class="footer" id="site-footer"><div class="container"><div class="footer-grid">' +
-    '<div class="footer-brand"><img src="/images/niaz-net-logo.png" alt="NIAZ NET"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
+    '<div class="footer-brand"><img src="/images/optimized-assets/niaz-net-logo.webp" alt="NIAZ NET"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(copy.quick) + '</h3><a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml(copy.about) + '</a><a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml(copy.projects) + '</a><a href="' + attr(contactHubPath(lang)) + '">' + escapeHtml(copy.contact) + '</a></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(text.services) + '</h3>' + services.filter(item => !item.vip).slice(0, 5).map(item => '<a href="' + attr(localizedPath(lang, item.slug + '.html')) + '">' + escapeHtml(item[lang] || item.en || item.slug) + '</a>').join('') + '</div>' +
     '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="' + attr(contactHubPath(lang)) + '">+90 534 014 3473</a></div>' +
@@ -452,7 +452,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const description = pageDescription(record, descriptionCounts);
   if (record.redirectTo) {
     const target = normalize(record.redirectTo);
-    return '<!doctype html><html lang="' + attr(lang) + '"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><meta name="robots" content="noindex,follow">' +
+    return '<!doctype html><html lang="' + attr(lang) + '"><head><meta charset="utf-8"><link rel="icon" type="image/x-icon" href="/images/optimized-assets/favicon.ico"><link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png"><meta name="robots" content="noindex,follow">' +
       '<meta http-equiv="refresh" content="0;url=' + attr(target) + '"><link rel="canonical" href="' + attr(canonical) + '">' +
       '<title>Redirecting to NIAZ NET</title></head><body><p>This page has moved. <a href="' + attr(target) + '">Continue to the updated page</a>.</p></body></html>';
   }
@@ -471,20 +471,20 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredNodes = [
-    { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/niaz-net-logo.png', email: 'info@niaznet.net' }
+    { '@type': 'Organization', '@id': SITE + '#organization', name: 'NIAZ NET', url: SITE + '/', logo: SITE + '/images/optimized-assets/niaz-net-logo.webp', email: 'info@niaznet.net' }
   ];
   if (home) structuredNodes.push({
     '@type': 'WebSite', '@id': SITE + '#website', name: 'NIAZ NET', url: SITE + '/', publisher: { '@id': SITE + '#organization' }
   });
   const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': structuredNodes });
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
-    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">' +
+    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/x-icon" href="/images/optimized-assets/favicon.ico"><link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png">' +
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' +
     '<title>' + escapeHtml(title) + '</title><meta name="description" content="' + attr(description) + '">' +
     '<link rel="canonical" href="' + attr(canonical) + '">' + alternateTags +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="NIAZ NET">' +
     '<meta property="og:title" content="' + attr(title) + '"><meta property="og:description" content="' + attr(description) + '">' +
-    '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/niaz-net-logo.png">' +
+    '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/optimized-assets/niaz-net-logo.webp">' +
     '<script type="application/ld+json">' + structuredData + '</script>' +
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css"><link rel="stylesheet" href="/assets/css/contact-hub.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
