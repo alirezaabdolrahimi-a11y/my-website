@@ -17,7 +17,7 @@
 - The detailed conversion table below is a source-by-source ledger; repeated rows can represent identical content reused by more than one source entry. The unique output-file count above is authoritative.
 
 | Asset | Before (bytes) | After (bytes) | Saving |
-| Asset | Before (bytes) | After (bytes) | Saving || Asset | Before (bytes) | After (bytes) | Saving |
+| Asset | Before (bytes) | After (bytes) | Saving |
 |---|---:|---:|---:|
 | /images/About us/01About us.png | 1,742,378 | 159,058 | 90.9% |
 | /images/About us/02All.png | 1,739,063 | 130,394 | 92.5% |
