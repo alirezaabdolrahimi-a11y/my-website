@@ -997,6 +997,23 @@ test('all localized Contact and Partner detail-page CTAs reach the central form 
   }
 });
 
+test('mobile contact, partner and FCM pages keep the floating WhatsApp control clear of enquiry actions', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const routes = [
+    '/contact.html', '/become-our-partner.html',
+    '/tr/contact.html', '/tr/become-our-partner.html',
+    '/fa/contact.html', '/fa/become-our-partner.html',
+    '/es/contact.html', '/es/become-our-partner.html',
+    '/fr/contact.html', '/fr/become-our-partner.html',
+    '/contract-manufacturing.html', '/tr/contract-manufacturing.html', '/fa/contract-manufacturing.html'
+  ];
+  for (const route of routes) {
+    await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+    await expect(page.locator('.whatsapp-float')).toBeHidden();
+    await expect(page.locator('.footer-contact')).toContainText('+90 534 014 3473');
+  }
+});
+
 test('localized homepage contact form supports direct website sending and Outlook fallback', async ({ page }) => {
   await page.addInitScript(() => {
     window.__openedOutlookDraft = '';

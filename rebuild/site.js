@@ -1530,6 +1530,9 @@
     app.appendChild(renderFooter(lang));
     const wa = el('a', 'whatsapp whatsapp-float', COPY[lang].whatsapp);
     wa.setAttribute('aria-label', COPY[lang].whatsapp);
+    if (/(?:contact|become-our-partner|contract-manufacturing)\.html$/i.test(path)) {
+      wa.classList.add('whatsapp-float-hide-mobile');
+    }
     const waSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     waSvg.setAttribute('viewBox', '0 0 24 24');
     waSvg.setAttribute('aria-hidden', 'true');
