@@ -108,10 +108,11 @@ jobs:
       - name: Run Lighthouse lab audit against the image-optimization Preview
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' && steps.prerender.outcome == 'success' && github.ref == 'refs/heads/perf/optimize-all-site-images-2026-12-01' }}
         env:
-          PAGESPEED_BASE_URL: https://niaz-net-tehran-n89otk3rw-niaznet.vercel.app
+          PAGESPEED_BASE_URL: https://niaz-net-tehran-n08bghufy-niaznet.vercel.app
         run: |
           cd ..
           export CHROME_PATH="$(node -e "console.log(require('./tests/node_modules/playwright').chromium.executablePath())")"
+          echo "Lighthouse target: $PAGESPEED_BASE_URL"
           node tools/run-lighthouse.mjs
       - name: Upload Preview Lighthouse results
         if: always() && github.ref == 'refs/heads/perf/optimize-all-site-images-2026-12-01'
