@@ -615,13 +615,16 @@ test('API catalogue category filters update the count and empty state', async ({
 
   test('sports nutrition pricing, localization, slideshow and brand placeholders match the NIAZ NET design', async ({ page }) => {
     const cases = [
-      ['/rebuild/?page=%2Fsports-nutrition.html', 'Bulk whey protein product list and price per kilogram', '20 kg Bag Price', '€590.00'],
-      ['/rebuild/?page=%2Ftr%2Fsports-nutrition.html', 'Dökme whey protein ürün listesi ve kilogram fiyatları', '20 kg Çuval Fiyatı', '€590.00'],
-      ['/rebuild/?page=%2Ffa%2Fsports-nutrition.html', 'فهرست محصولات پروتئین وی فله و قیمت هر کیلوگرم', 'قیمت کیسه ۲۰ کیلوگرمی', '€590.00']
+      ['/rebuild/?page=%2Fsports-nutrition.html', 'Bulk whey protein product list and price per kilogram', '20 kg Bag Price', '€590.00', 'Bulk Whey Protein – Product List & Pricing', 'All products are supplied in bulk form and can be offered in 20 kg bags.', 'Prices are stated in EUR/kg.'],
+      ['/rebuild/?page=%2Ftr%2Fsports-nutrition.html', 'Dökme whey protein ürün listesi ve kilogram fiyatları', '20 kg Çuval Fiyatı', '€590.00', 'Dökme Whey Protein – Ürün Listesi ve Fiyatlandırma', 'Tüm ürünler dökme formda tedarik edilir ve 20 kg\'lık çuvallarda sunulabilir.', 'Fiyatlar EUR/kg cinsindendir.'],
+      ['/rebuild/?page=%2Ffa%2Fsports-nutrition.html', 'فهرست محصولات پروتئین وی فله و قیمت هر کیلوگرم', 'قیمت کیسه ۲۰ کیلوگرمی', '€590.00', 'پروتئین وی فله – فهرست محصولات و قیمت‌گذاری', 'تمام محصولات به‌صورت فله عرضه می‌شوند و امکان ارائه در کیسه‌های ۲۰ کیلوگرمی وجود دارد.', 'قیمت‌ها بر حسب یورو به‌ازای هر کیلوگرم']
     ];
-    for (const [url, caption, bagHeading, bagPrice] of cases) {
+    for (const [url, caption, bagHeading, bagPrice, sectionHeading, intro, priceNote] of cases) {
       await page.goto(url);
       await expect(page.locator('.bulk-whey-panel')).toHaveCount(1);
+      await expect(page.locator('.bulk-whey-panel')).toContainText(sectionHeading);
+      await expect(page.locator('.bulk-whey-panel')).toContainText(intro);
+      await expect(page.locator('.bulk-whey-panel')).toContainText(priceNote);
       await expect(page.locator('.bulk-whey-table')).toHaveCount(1);
       await expect(page.locator('.bulk-whey-table tbody tr')).toHaveCount(6);
       await expect(page.locator('.bulk-whey-table caption')).toHaveText(caption);
