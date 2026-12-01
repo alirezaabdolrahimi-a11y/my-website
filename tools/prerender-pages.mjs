@@ -440,12 +440,32 @@ function renderServiceBackLink(record) {
     attr(languageHome(lang) + '#services') + '">' + escapeHtml(labels[lang] || labels.en) + '</a></div>';
 }
 
-function pageHtml(record, canonical, titleCounts, descriptionCounts) {
+function structuredDataFor(home, canonical) {
+  const graph = [{
+    '@type': 'Organization',
+    name: 'NIAZ NET',
+    url: SITE + '/',
+    logo: SITE + '/images/niaz-net-logo.png',
+    email: 'info@niaznet.net'
+  }];
+  if (home) graph.push({
+    '@type': 'WebSite',
+    name: 'NIAZ NET',
+    url: canonical
+  });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+}
+
+function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCounts) {
   const lang = record.lang || 'en';
   const description = pageDescription(record, descriptionCounts);
   if (record.redirectTo) {
     const target = normalize(record.redirectTo);
-    return '<!doctype html><html lang="' + attr(lang) + '"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">' +
+    return '<!doctype html><html lang="' + attr(lang) + '"><head><meta charset="utf-8">' +
+      '<link rel="icon" type="image/x-icon" href="/images/optimized-assets/favicon.ico">' +
+      '<link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png">' +
+      '<script type="application/ld+json">' + structuredDataFor(false, canonical) + '</script>' +
+      '<meta name="robots" content="noindex,follow">' +
       '<meta http-equiv="refresh" content="0;url=' + attr(target) + '"><link rel="canonical" href="' + attr(canonical) + '">' +
       '<title>Redirecting to NIAZ NET</title></head><body><p>This page has moved. <a href="' + attr(target) + '">Continue to the updated page</a>.</p></body></html>';
   }
@@ -455,21 +475,29 @@ function pageHtml(record, canonical, titleCounts, descriptionCounts) {
   const title = titleCounts.get(baseTitle) > 1 ? baseTitle + ' — ' + pathName.split('/').filter(Boolean).pop().replace(/\.html$/, '').replace(/-/g, ' ') : baseTitle;
   const alternates = records.filter(other => other.path.split('/').pop() === pathName.split('/').pop() &&
     (other.path === '/' || other.path.endsWith('/' + pathName.split('/').pop())) && other.lang);
-  const alternateTags = [...new Map(alternates.map(other => [other.lang, other])).values()]
-    .map(other => '<link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(other.canonical || SITE + normalize(other.path)) + '">').join('');
+  const uniqueAlternates = [...new Map(alternates.map(other => [other.lang, other])).values()];
+  const alternateTags = uniqueAlternates.map(other =>
+    '<link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '">'
+  ).join('') + (uniqueAlternates.some(other => other.lang === 'en')
+    ? '<link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(uniqueAlternates.find(other => other.lang === 'en'), canonicalCounts)) + '">'
+    : '');
   const isAboutPage = pathName.endsWith('/about.html');
   const mainContent = home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
+  const structuredData = structuredDataFor(home, canonical);
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<link rel="icon" type="image/x-icon" href="/images/optimized-assets/favicon.ico">' +
+    '<link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png">'
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' +
     '<title>' + escapeHtml(title) + '</title><meta name="description" content="' + attr(description) + '">' +
     '<link rel="canonical" href="' + attr(canonical) + '">' + alternateTags +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="NIAZ NET">' +
     '<meta property="og:title" content="' + attr(title) + '"><meta property="og:description" content="' + attr(description) + '">' +
     '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/niaz-net-logo.png">' +
+    '<script type="application/ld+json">' + structuredData + '</script>' +
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
@@ -492,7 +520,7 @@ function build() {
     const file = outputPath(record.path);
     const canonical = canonicalFor(record, canonicalCounts);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, pageHtml(record, canonical, titleCounts, descriptionCounts), 'utf8');
+    fs.writeFileSync(file, pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCounts), 'utf8');
   }
   const sitemapRecords = records.filter(record => !record.redirectTo);
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>' +
@@ -501,9 +529,14 @@ function build() {
       const canonical = canonicalFor(record, canonicalCounts);
       const basename = normalize(record.path).split('/').pop();
       const translations = sitemapRecords.filter(other => normalize(other.path).split('/').pop() === basename);
-      return '<url><loc>' + escapeHtml(canonical) + '</loc>' + translations.map(other =>
+      const languageLinks = translations.map(other =>
         '<xhtml:link rel="alternate" hreflang="' + attr(other.lang) + '" href="' + attr(canonicalFor(other, canonicalCounts)) + '"/>'
-      ).join('') + '</url>';
+      ).join('');
+      const englishTranslation = translations.find(other => other.lang === 'en');
+      const defaultLink = englishTranslation
+        ? '<xhtml:link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(englishTranslation, canonicalCounts)) + '"/>'
+        : '';
+      return '<url><loc>' + escapeHtml(canonical) + '</loc>' + languageLinks + defaultLink + '</url>';
     }).join('') + '</urlset>';
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n', 'utf8');
@@ -521,6 +554,32 @@ function build() {
     const html = fs.readFileSync(outputPath(record.path), 'utf8');
     if (!/<h1\b/.test(html) || !/<meta name="description"/.test(html) || !/<link rel="canonical"/.test(html) || !/<a\s/.test(html)) {
       throw new Error('Pre-render validation failed for ' + record.path + ': missing heading, metadata or internal links.');
+    }
+  }
+  const sitemapOutput = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const sitemapUrlCount = (sitemapOutput.match(/<url><loc>/g) || []).length;
+  if (sitemapUrlCount !== indexable.length) throw new Error('SEO validation failed: sitemap URL count does not match indexable pages.');
+  for (const record of records) {
+    const html = fs.readFileSync(outputPath(record.path), 'utf8');
+    if (!html.includes('/images/optimized-assets/favicon.ico') || !html.includes('/images/optimized-assets/apple-touch-icon.png')) {
+      throw new Error('Missing favicon or Apple touch icon link: ' + record.path);
+    }
+    const imageTags = html.match(/<img\b[^>]*>/gi) || [];
+    if (imageTags.some(tag => !/\salt\s*=/.test(tag))) throw new Error('Generated image is missing an alt attribute: ' + record.path);
+    const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!jsonLdMatch) throw new Error('Missing JSON-LD structured data: ' + record.path);
+    let graph;
+    try { graph = JSON.parse(jsonLdMatch[1])['@graph'] || []; }
+    catch { throw new Error('Invalid JSON-LD structured data: ' + record.path); }
+    if (!graph.some(node => node['@type'] === 'Organization')) throw new Error('Missing Organization JSON-LD: ' + record.path);
+    const isHome = normalize(record.path) === '/' || /^\/(fa|tr|es|fr)\/$/.test(normalize(record.path));
+    if (graph.some(node => node['@type'] === 'WebSite') !== isHome) throw new Error('WebSite JSON-LD homepage mismatch: ' + record.path);
+    if (!record.redirectTo) {
+      const pageAlternates = records.filter(other => other.path.split('/').pop() === normalize(record.path).split('/').pop() &&
+        (other.path === '/' || other.path.endsWith('/' + normalize(record.path).split('/').pop())) && other.lang);
+      const hasEnglishAlternate = pageAlternates.some(other => other.lang === 'en');
+      const hasXDefault = /hreflang="x-default"/.test(html);
+      if (hasEnglishAlternate !== hasXDefault) throw new Error('x-default hreflang does not match English alternate: ' + record.path);
     }
   }
   console.log('Pre-rendered and validated ' + indexable.length + ' indexable pages plus ' + (records.length - indexable.length) + ' redirect aliases.');
