@@ -946,6 +946,47 @@ test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Out
   }
 });
 
+test('all localized Contact and Partner detail-page CTAs reach the central form and open the correct Outlook draft', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__openedOutlookDrafts = [];
+    window.open = function (url) {
+      window.__openedOutlookDrafts.push(String(url));
+      return null;
+    };
+  });
+  const cases = [
+    ['/contact.html', 'EMAIL OUR TEAM', '/'],
+    ['/become-our-partner.html', 'START A PARTNERSHIP DISCUSSION', '/', true],
+    ['/tr/contact.html', 'EKİBİMİZE E-POSTA GÖNDERİN', '/tr/'],
+    ['/tr/become-our-partner.html', 'ORTAKLIK TALEBİNİZİ E-POSTA İLE GÖNDERİN', '/tr/', true],
+    ['/fa/contact.html', 'ارسال ایمیل به تیم ما', '/fa/'],
+    ['/fa/become-our-partner.html', 'آغاز گفت‌وگوی همکاری', '/fa/', true],
+    ['/es/contact.html', 'Enviar una consulta', '/es/'],
+    ['/es/become-our-partner.html', 'Iniciar una solicitud de colaboración', '/es/', true],
+    ['/fr/contact.html', 'Envoyer une demande', '/fr/'],
+    ['/fr/become-our-partner.html', 'Démarrer une demande de partenariat', '/fr/', true]
+  ];
+  for (const [route, label, home, isPartner] of cases) {
+    await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+    const cta = page.locator('a').filter({ hasText: label }).first();
+    const hub = '?page=' + encodeURIComponent(home) + '#niaz-contact-hub';
+    await expect(cta).toBeVisible();
+    await expect(cta).toHaveAttribute('data-contact-cta', 'true');
+    await expect(cta).toHaveAttribute('href', hub);
+    await cta.click();
+    await expect(page.locator('#niazContactHubForm')).toBeVisible();
+    const drafts = await page.evaluate(() => window.__openedOutlookDrafts);
+    expect(drafts).toHaveLength(1);
+    const draft = new URL(drafts[0]);
+    expect(draft.hostname).toBe('outlook.office.com');
+    expect(draft.searchParams.get('to')).toBe('info@niaznet.net');
+    const subject = draft.searchParams.get('subject') || '';
+    expect(subject).toBeTruthy();
+    if (isPartner) expect(subject).toMatch(/partner|partenariat|ortak|همکاری|colaboracion|socio/i);
+    else expect(subject).not.toMatch(/partner|partenariat|ortak|همکاری|colaboracion|socio/i);
+  }
+});
+
 test('localized homepage contact form supports direct website sending and Outlook fallback', async ({ page }) => {
   await page.addInitScript(() => {
     window.__openedOutlookDraft = '';
