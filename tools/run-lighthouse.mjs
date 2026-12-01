@@ -76,7 +76,7 @@ fs.writeFileSync(path.join(outputDir, 'summary.json'), JSON.stringify(summary, n
 const markdown = [
   '# NIAZ NET Lighthouse fallback',
   '',
-  'Google PageSpeed Insights API quota was exhausted; these are local Lighthouse lab audits against the pre-rendered static build of the current PR branch. No CrUX field data is included.',
+  'Google PageSpeed Insights data was unavailable for this run; these are local Lighthouse lab audits against the pre-rendered static build of the current PR branch. No CrUX field data is included.',
   '',
   '| Page | Strategy | Performance | LCP (ms) | INP (ms) | CLS | FCP (ms) | TBT (ms) | Speed Index (ms) |',
   '|---|---:|---:|---:|---:|---:|---:|---:|---:|',
