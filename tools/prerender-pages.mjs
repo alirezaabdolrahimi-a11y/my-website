@@ -490,7 +490,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<link rel="icon" type="image/x-icon" href="/images/optimized-assets/favicon.ico">' +
-    '<link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png">'
+    '<link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png">' +
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' +
     '<title>' + escapeHtml(title) + '</title><meta name="description" content="' + attr(description) + '">' +
     '<link rel="canonical" href="' + attr(canonical) + '">' + alternateTags +
