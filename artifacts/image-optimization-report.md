@@ -1,15 +1,20 @@
 # NIAZ NET image optimization report
 
-- Slideshow manifest entries validated: 54
-- Unique non-home slide derivatives: 34
-- Optimized files/variants: 62
-- Newly optimized asset subset (non-homepage slides, logo, service icons and favicon): 70,019,802 bytes → 5,191,833 bytes; 64,827,969 bytes saved (92.6%). This subset excludes the 19 homepage WebP slides that were already optimized before this task.
-- **Complete active site image set (unique referenced files, including those 19 existing homepage WebP slides): 74,371,554 bytes → 7,878,923 bytes; 66,492,631 bytes saved (89.4%).**
-- The complete active-set comparison excludes retained, unreferenced original PNG backups. All original source files remain in the repository for rollback.
-- Original source images retained for rollback.
-- No cropping, stretching, canvas resizing, color, layout, font or page design changes.
+## Verified scope and corrected measurements
 
-| Asset | Before (bytes) | After (bytes) | Saving |
+- Slideshow manifest entries validated: 54 (19 existing homepage WebP slides retained; 35 non-homepage entries map to 34 unique WebP derivatives).
+- Unique files in `images/optimized-assets/`: 58 (56 WebP, one ICO, one PNG); directory total: 5,168,205 bytes.
+- Service icon files: 21 unique optimized WebP files. All 60 project-image references across the five localized homepages now point to those WebP files; the nine unique legacy PNG references have been removed from the active inventory.
+- Logo derivative: 148,642 bytes. Favicon ICO: 64,312 bytes. Apple touch icon: 22,425 bytes.
+- Corrected active local image-set comparison, counting unique local referenced paths and excluding external CSS URLs: 74,371,554 bytes before → 7,878,923 bytes after optimization and project-image reference correction; 66,492,631 bytes saved (89.4%). This replaces the earlier incomplete calculation that omitted the nine project-card PNGs; the corrected after-total includes their WebP replacements.
+- Original source images remain in the repository for rollback. No image files were deleted.
+- All slide entries retain the exact 1944×809 canvas. No cropping, stretching, canvas resizing, color, layout, font or page design changes were made.
+- Quality settings were lossy WebP (slides 82, icons 90, logo 92). Format, dimensions and alpha-channel retention were validated where applicable; no independent perceptual/pixel comparison was performed, so this report does not claim visually identical pixels or the mathematically smallest possible file size.
+- Two external CSS image URLs remain remotely hosted (Unsplash photo and Wikimedia SVG map). Their transfer sizes and delivery performance are not included in the local byte totals and they were not re-encoded.
+- The previous CI run passed 73/73 Playwright tests, but it did not cover projectImages; a new explicit integrity assertion now covers all inventory project-image paths. Post-change test results must be read from the new workflow run.
+- Lighthouse/PageSpeed Insights were not run successfully in the previous workflow (their steps were skipped). No post-change Lighthouse or PSI score is claimed.
+
+| Asset | Before (bytes) | After (bytes) | Saving || Asset | Before (bytes) | After (bytes) | Saving |
 |---|---:|---:|---:|
 | /images/About us/01About us.png | 1,742,378 | 159,058 | 90.9% |
 | /images/About us/02All.png | 1,739,063 | 130,394 | 92.5% |
