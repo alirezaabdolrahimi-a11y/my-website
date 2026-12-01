@@ -3,11 +3,11 @@ import path from 'node:path';
 
 const baseUrl = process.env.PAGESPEED_BASE_URL || 'https://www.niaznet.net';
 const apiKey = process.env.PAGESPEED_API_KEY || '';
-const pages = [
+const pages = apiKey ? [
   { key: 'home', label: 'Homepage', path: '/' },
   { key: 'contact', label: 'Contact', path: '/contact.html' },
   { key: 'sports-nutrition', label: 'Sports Nutrition', path: '/sports-nutrition.html' }
-];
+] : [];
 const strategies = ['mobile', 'desktop'];
 const outputDir = path.resolve('artifacts/pagespeed');
 fs.mkdirSync(outputDir, { recursive: true });
@@ -22,6 +22,14 @@ const fieldValue = (metrics, id, divisor = 1, places = 0) => {
 
 const results = [];
 const failures = [];
+if (!apiKey) {
+  failures.push({
+    page: 'All pages',
+    url: baseUrl,
+    strategy: 'mobile and desktop',
+    error: 'PAGESPEED_API_KEY is not configured; unauthenticated PSI requests are skipped to avoid exhausting the shared daily quota.'
+  });
+}
 
 for (const page of pages) {
   for (const strategy of strategies) {
