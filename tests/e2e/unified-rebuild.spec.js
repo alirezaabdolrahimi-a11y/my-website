@@ -569,6 +569,8 @@ test('API catalogue category filters update the count and empty state', async ({
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('.services-grid .service-card')).toHaveCount(18);
     await expect(page.locator('.vip-service-list .vip-service-link')).toHaveCount(3);
+    await expect(page.locator('.main-nav a')).toHaveCount(7);
+    await expect(page.locator('.main-nav a').filter({ hasText: 'تماس با ما' })).toHaveCount(1);
     await expect(page.locator('#partners .partner')).toHaveCount(11);
     for (const [route, heading] of [
       ['/fa/contact.html', 'برای موفقیت مشترک'],
@@ -1196,4 +1198,27 @@ test('contact API rejects unsupported methods and silently handles the honeypot'
   });
   expect(spam.status).toBe(200);
   expect(spam.body.success).toBe(true);
+  test('Côte d’Ivoire pages omit x-default in prerendered HTML and sitemap', () => {
+    const root = path.resolve(__dirname, '../..');
+    for (const file of ['cote-divoire-market.html', 'tr/cote-divoire-market.html']) {
+      const html = fs.readFileSync(path.join(root, file), 'utf8');
+      expect(html).not.toContain('hreflang="x-default"');
+    }
+    const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    const entries = sitemap.match(/<url><loc>https:\/\/www\\.niaznet\\.net\/(?:tr\/)?cote-divoire-market\.html<\/loc>[\s\S]*?<\/url>/g) || [];
+    expect(entries).toHaveLength(2);
+    for (const entry of entries) expect(entry).not.toContain('hreflang="x-default"');
+  });
+
+  test('legacy Persian FCM/CMO aliases have exact permanent Vercel redirects', () => {
+    const root = path.resolve(__dirname, '../..');
+    const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+    const expected = [
+      { source: '/fa/fcm-cmo-fa-1.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 },
+      { source: '/fa/fcm-cmo-fa-2.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 },
+      { source: '/fa/fcm-cmo-fa-3.html', destination: '/fa/contract-manufacturing.html', statusCode: 301 }
+    ];
+    expect(config.redirects.filter(rule => rule.source.startsWith('/fa/fcm-cmo-fa-'))).toEqual(expected);
+  });
+
 });
