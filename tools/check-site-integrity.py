@@ -79,6 +79,18 @@ pages = sorted(page for page in ROOT.rglob("*.html")
 check(len(pages) >= 84, f"Expected at least 84 site HTML pages; found {len(pages)}")
 inventory_records = [json.loads(line) for line in (ROOT/"data/live-page-inventory.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
 indexable_records = [record for record in inventory_records if not record.get("redirectTo")]
+# Project-card images are independent of the slideshow and service-icon renderer.
+# Validate every declared project image so legacy PNG references cannot escape the
+# shared image-optimization checks.
+for record in inventory_records:
+    for raw in record.get("projectImages", []):
+        target = ROOT / unquote(urlsplit(raw).path).lstrip("/")
+        check(raw.startswith("/images/optimized-assets/service-icons/") and raw.lower().endswith(".webp"),
+              f"Project image must use an optimized WebP service icon in {record.get('path')}: {raw}")
+        check(target.is_file(), f"Missing project image in {record.get('path')}: {raw}")
+        if target.is_file():
+            check(target.read_bytes()[:4] == b"RIFF" and target.read_bytes()[8:12] == b"WEBP",
+                  f"Project image is not a valid WebP asset in {record.get('path')}: {raw}")
 check(len(indexable_records) == 103, f"Expected 103 indexable inventory records; found {len(indexable_records)}")
 check(not any(record.get("forms") for record in inventory_records), "Per-page enquiry forms reintroduced; the site must use one central enquiry form")
 page_data = {}
