@@ -14,18 +14,27 @@ function generatedFile(record) {
       : record.path.slice(1));
 }
 
-test('generated HTML on every indexable page gives every image an alt attribute', async ({}, testInfo) => {
+test('generated HTML on every indexable page gives every image an alt attribute', () => {
   const missing = [];
   for (const record of inventory) {
     const html = fs.readFileSync(generatedFile(record), 'utf8');
     const tags = html.match(/<img\b[^>]*>/gi) || [];
     const absent = tags.filter(tag => !/\salt\s*=/.test(tag));
-    if (record.path === '/') {
-      console.log('English homepage generated <img> elements without alt:', JSON.stringify(absent));
-      await testInfo.attach('generated-home-en.html', { body: html, contentType: 'text/html' });
-    }
-    if (record.path === '/fa/') {
-      await testInfo.attach('generated-home-fa.html', { body: html, contentType: 'text/html' });
+    if (record.path === '/' || record.path === '/fa/') {
+      const language = record.path === '/' ? 'EN' : 'FA';
+      const title = html.match(/<title[^>]*>[\s\S]*?<\/title>/i)?.[0] || '(missing title)';
+      const canonical = html.match(/<link rel="canonical"[^>]*>/i)?.[0] || '(missing canonical)';
+      const hreflang = [...html.matchAll(/<link rel="alternate"[^>]*hreflang="[^"]+"[^>]*>/gi)].map(match => match[0]);
+      const structuredData = html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i)?.[0] || '(missing JSON-LD)';
+      const icons = [...html.matchAll(/<link[^>]+(?:rel="icon"|rel="apple-touch-icon")[^>]*>/gi)].map(match => match[0]);
+      console.log('GENERATED HTML ' + language + ' title:', title);
+      console.log('GENERATED HTML ' + language + ' canonical:', canonical);
+      console.log('GENERATED HTML ' + language + ' hreflang:', JSON.stringify(hreflang));
+      console.log('GENERATED HTML ' + language + ' JSON-LD:', structuredData);
+      console.log('GENERATED HTML ' + language + ' favicon links:', JSON.stringify(icons));
+      console.log('GENERATED HTML ' + language + ' image count:', tags.length,
+        'images without alt count:', absent.length,
+        'images without alt:', JSON.stringify(absent.map(tag => tag.match(/src="([^"]*)"/i)?.[1] || '(missing src)')));
     }
     if (absent.length) missing.push({ path: record.path, images: absent });
   }
