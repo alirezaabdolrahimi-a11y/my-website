@@ -9,6 +9,19 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - '*.html'
+      - '**/*.html'
+      - 'assets/**'
+      - 'api/**'
+      - 'data/**'
+      - 'images/**'
+      - 'rebuild/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'vercel.json'
+      - 'sitemap.xml'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
