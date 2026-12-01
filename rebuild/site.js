@@ -933,7 +933,7 @@
             if (imagePath) {
               const image = document.createElement('img');
               image.src = imagePath;
-              image.alt = '';
+              image.alt = typeof entry.title === 'string' && entry.title.trim() ? entry.title.trim() : '';
               image.loading = 'lazy';
               image.decoding = 'async';
               symbol.appendChild(image);
