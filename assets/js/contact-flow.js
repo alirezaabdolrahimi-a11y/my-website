@@ -373,9 +373,9 @@
       if (link.dataset.contactFlowClickBound === 'true') return;
       link.dataset.contactFlowClickBound = 'true';
       link.addEventListener('click', function (event) {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         window.open(outlookCtaUrl(link), '_blank', 'noopener,noreferrer');
-      });
+      }, true);
     });
   }
 
