@@ -909,9 +909,11 @@ test('API catalogue category filters update the count and empty state', async ({
 
 test('Contact, Partner and WhatsApp CTAs route to the localized hub and open Outlook', async ({ page }) => {
   await page.addInitScript(() => {
-    window.__openedOutlookDrafts = [];
     window.open = function (url) {
-      window.__openedOutlookDrafts.push(String(url));
+      const key = 'niaznet-outlook-drafts';
+      const drafts = JSON.parse(sessionStorage.getItem(key) || '[]');
+      drafts.push(String(url));
+      sessionStorage.setItem(key, JSON.stringify(drafts));
       return null;
     };
   });
@@ -973,9 +975,10 @@ test('all localized Contact and Partner detail-page CTAs reach the central form 
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute('data-contact-cta', 'true');
     await expect(cta).toHaveAttribute('href', hub);
+    await page.evaluate(() => sessionStorage.removeItem('niaznet-outlook-drafts'));
     await cta.click();
     await expect(page.locator('#niazContactHubForm')).toBeVisible();
-    const drafts = await page.evaluate(() => window.__openedOutlookDrafts);
+    const drafts = await page.evaluate(() => JSON.parse(sessionStorage.getItem('niaznet-outlook-drafts') || '[]'));
     expect(drafts).toHaveLength(1);
     const draft = new URL(drafts[0]);
     expect(draft.hostname).toBe('outlook.office.com');
