@@ -347,7 +347,7 @@
     var href = (link.getAttribute('href') || '').toLowerCase();
     if (!href || /#(?:partners|services|projects|about|news|home)(?:$|[?&])/i.test(href)) return false;
     var contactLabel = /contact|get in touch|enquir|inquir|discuss|request|email.{0,12}(our team|us)|send.{0,12}email|talep|iletişim|تماس|ایمیل|درخواست|consulta|demande|contactar|contacter|envoyer|e-posta|e-mail|correo/i.test(label);
-    var partnerLabel = /become.{0,24}partner|partner.{0,24}(enquir|inquir|with|discussion)|partnership.{0,24}(enquir|inquir|discussion)|start.{0,24}partnership|iş ortağ|ortak.{0,24}(olun|iş)|ortaklık.{0,24}(teklif|başvur|talep)|همکاری با ما|درخواست همکاری|conviértase.{0,20}socio|devenir partenaire/i.test(label);
+    var partnerLabel = /become.{0,24}partner|partner.{0,24}(enquir|inquir|with|discussion)|partnership.{0,24}(enquir|inquir|discussion)|start.{0,24}partnership|iş ortağ|ortak.{0,24}(olun|iş)|ortaklık.{0,24}(teklif|başvur|talep)|گفت‌وگوی همکاری|همکاری با ما|درخواست همکاری|partenariat|colaboraci[oó]n|solicitud.{0,24}(colaboraci[oó]n|socio)|conviértase.{0,20}socio|devenir partenaire/i.test(label);
     var whatsappLabel = /whatsapp|واتساپ/i.test(label) || /wa\.me|whatsapp\.com/i.test(href);
     return contactLabel || partnerLabel || whatsappLabel ||
       /(?:contact\.html|become-our-partner\.html|#contact|#enquiry-form|#niaz-contact-hub|mailto:.*(?:business|contact|partner|inquiry|enquiry|talep|iletişim))/i.test(href);
