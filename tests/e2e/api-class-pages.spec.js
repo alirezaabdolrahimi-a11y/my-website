@@ -41,8 +41,12 @@ function normalize(value) {
   return String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+
+function decodeHtml(value) {
+  return value.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 }
 
 function readGenerated(pagePath) {
@@ -60,10 +64,10 @@ test('the 25 English API class pages contain exactly 215 eligible products in th
   for (const page of data.classes) {
     const html = readGenerated(page.path);
     expect(page.products.length, page.className).toBe(page.expected);
-    expect(html).toContain('<h1>' + page.h1 + '</h1>');
-    expect(html).toContain('<p>' + page.intro + '</p>');
+    expect(html).toContain('<h1>' + escapeHtml(page.h1) + '</h1>');
+    expect(html).toContain('<p>' + escapeHtml(page.intro) + '</p>');
     for (const product of page.products) {
-      expect(html).toContain('<li id="' + product.anchor + '">' + product.name + '</li>');
+      expect(html).toContain('<li id="' + product.anchor + '">' + escapeHtml(product.name) + '</li>');
     }
   }
 });
@@ -71,8 +75,8 @@ test('the 25 English API class pages contain exactly 215 eligible products in th
 test('each class page has the supplied title, meta, canonical, English hreflang and x-default', () => {
   for (const page of data.classes) {
     const html = readGenerated(page.path);
-    expect(html).toContain('<title>' + page.title + '</title>');
-    expect(html).toContain('<meta name="description" content="' + page.description + '">');
+    expect(html).toContain('<title>' + escapeHtml(page.title) + '</title>');
+    expect(html).toContain('<meta name="description" content="' + escapeHtml(page.description) + '">');
     expect(html).toContain('<link rel="canonical" href="' + siteOrigin + page.path + '">');
     expect(html).toContain('<link rel="alternate" hreflang="en" href="' + siteOrigin + page.path + '">');
     expect(html).toContain('<link rel="alternate" hreflang="x-default" href="' + siteOrigin + page.path + '">');
@@ -99,10 +103,10 @@ test('the English API table links exactly the 215 class-page products and leaves
   const productLinks = linkTargets(html).filter(link => /^\/api-[^#]+\.html#/.test(link.href));
   expect(productLinks).toHaveLength(215);
   for (const [name, href] of expected) {
-    expect(productLinks.some(link => normalize(link.text) === name && link.href === href), name).toBe(true);
+    expect(productLinks.some(link => normalize(decodeHtml(link.text)) === name && link.href === href), name).toBe(true);
   }
   for (const name of heldBack) {
-    expect(productLinks.some(link => normalize(link.text) === normalize(name)), name).toBe(false);
+    expect(productLinks.some(link => normalize(decodeHtml(link.text)) === normalize(name)), name).toBe(false);
   }
   const apiRows = [...html.matchAll(/<tr><td>([\s\S]*?)<\/td><td>/g)].map(match => match[1]);
   expect(apiRows).toHaveLength(catalogue.length);
