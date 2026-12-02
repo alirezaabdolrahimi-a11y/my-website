@@ -5,13 +5,27 @@ const ROOT = process.cwd();
 const SITE = 'https://www.niaznet.net';
 const inventoryFile = path.join(ROOT, 'data/live-page-inventory.jsonl');
 const servicesFile = path.join(ROOT, 'data/rebuild-services.json');
+const apiClassPagesFile = path.join(ROOT, 'data/api-class-pages.json');
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 const attr = escapeHtml;
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
-const records = fs.readFileSync(inventoryFile, 'utf8').split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+const inventoryRecords = fs.readFileSync(inventoryFile, 'utf8').split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+const apiClassPages = readJson(apiClassPagesFile).classes;
+const records = inventoryRecords.concat(apiClassPages.map(page => ({
+  path: page.path,
+  lang: 'en',
+  title: page.title,
+  description: page.description,
+  canonical: SITE + page.path,
+  blocks: [{ type: 'h1', level: 1, text: page.h1 }, { type: 'p', text: page.intro }],
+  apiClassPage: page
+})));
+const apiProductLinks = new Map(apiClassPages.flatMap(page => page.products.map(product => [
+  product.name.toLowerCase(), { path: page.path, anchor: product.anchor }
+])));
 const slideManifest = readJson(path.join(ROOT, 'images/slideshow-manifest.json'));
 const services = readJson(servicesFile);
 const byPath = new Map(records.map(record => [normalize(record.path), record]));
@@ -163,10 +177,27 @@ function renderApiCatalogStatic(lang) {
   };
   const labels = headings[lang] || headings.en;
   const items = readJson(path.join(ROOT, 'api-catalog.json'));
+  const rows = items.map(item => {
+    const target = lang === 'en' ? apiProductLinks.get(String(item.name).toLowerCase()) : null;
+    const productName = target
+      ? '<a href="' + attr(target.path + '#' + target.anchor) + '">' + escapeHtml(item.name) + '</a>'
+      : escapeHtml(item.name);
+    return '<tr><td>' + productName + '</td><td>' + escapeHtml(item.category) + '</td></tr>';
+  }).join('');
   return '<section class="section white" id="api-catalogue"><div class="container"><div class="content-panel"><h2>' + escapeHtml(labels[0]) + '</h2>' +
     '<div class="table-wrap api-catalog-wrap"><table class="api-table"><thead><tr><th>' + escapeHtml(labels[1]) + '</th><th>' + escapeHtml(labels[2]) + '</th></tr></thead><tbody>' +
-    items.map(item => '<tr><td>' + escapeHtml(item.name) + '</td><td>' + escapeHtml(item.category) + '</td></tr>').join('') +
-    '</tbody></table></div></div></div></section>';
+    rows + '</tbody></table></div></div></div></section>';
+}
+function renderApiClassPage(record) {
+  const page = record.apiClassPage;
+  const products = page.products.map(product => '<li id="' + attr(product.anchor) + '">' + escapeHtml(product.name) + '</li>').join('');
+  return '<section class="section white api-class-page"><div class="container"><div class="content-panel">' +
+    '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> &gt; </span><a href="/api-supply.html">API Supply</a><span aria-hidden="true"> &gt; </span><span aria-current="page">' + escapeHtml(page.h1) + '</span></nav>' +
+    '<h1>' + escapeHtml(page.h1) + '</h1><p>' + escapeHtml(page.intro) + '</p>' +
+    '<ul class="api-class-product-list">' + products + '</ul>' +
+    '<div class="hero-actions"><a class="btn btn-gold-cta" href="/contact.html">' + escapeHtml(labels.en.contact) + '</a></div>' +
+    '<div class="hero-service-back"><a class="service-back-link" href="/api-supply.html">API Supply</a></div>' +
+    '</div></div></section>';
 }
 function renderDownloadsStatic(record) {
   if (!normalize(record.path).endsWith('/contract-manufacturing.html')) return '';
@@ -482,7 +513,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     ? '<link rel="alternate" hreflang="x-default" href="' + attr(canonicalFor(uniqueAlternates.find(other => other.lang === 'en'), canonicalCounts)) + '">'
     : '');
   const isAboutPage = pathName.endsWith('/about.html');
-  const mainContent = home ? renderServices(lang) + renderBlocks(record) :
+  const mainContent = record.apiClassPage ? renderApiClassPage(record) : home ? renderServices(lang) + renderBlocks(record) :
     isAboutPage ? renderAboutPage(record) :
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
@@ -501,12 +532,19 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
-    '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : renderHero(record)) + mainContent + renderFooter(record) +
+    '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : record.apiClassPage ? '' : renderHero(record)) + mainContent + renderFooter(record) +
     '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="WhatsApp">WhatsApp</a></div>' +
     '<noscript><nav aria-label="Essential pages"><a href="/">Home</a> · <a href="/about.html">About Us</a> · <a href="/projects.html">Projects</a> · <a href="/contact.html">Contact</a> · <a href="/become-our-partner.html">Become Our Partner</a></nav></noscript>' +
     '<script src="/rebuild/site.js" defer></script></body></html>';
 }
 function build() {
+  const totalClassProducts = apiClassPages.reduce((total, page) => total + page.products.length, 0);
+  if (apiClassPages.length !== 25 || totalClassProducts !== 215 || apiProductLinks.size !== 215) {
+    throw new Error('API class-page data must contain exactly 25 classes and 215 unique products.');
+  }
+  const catalogueNames = new Set(readJson(path.join(ROOT, 'api-catalog.json')).map(item => String(item.name).toLowerCase()));
+  const unmatchedProducts = [...apiProductLinks.keys()].filter(name => !catalogueNames.has(name));
+  if (unmatchedProducts.length) throw new Error('API class-page products missing from API catalogue: ' + unmatchedProducts.join(', '));
   const canonicalCounts = new Map(), titleCounts = new Map(), descriptionCounts = new Map();
   for (const record of records) {
     const canonical = record.canonical || SITE + normalize(record.path);

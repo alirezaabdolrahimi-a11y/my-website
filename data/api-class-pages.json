@@ -1,0 +1,1615 @@
+{
+  "classes": [
+    {
+      "className": "Antibiotics",
+      "expected": 13,
+      "path": "/api-antibiotics.html",
+      "title": "Antibiotic APIs Supplier | NIAZ NET",
+      "description": "Antibiotic APIs: Ampicillin Sodium Sterile and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antibiotic APIs Sourcing & Supply",
+      "intro": "Antibiotic APIs are active ingredients used in medicines against bacterial infections. This page lists penicillin, cephalosporin, fluoroquinolone and other antibacterial APIs, including sterile grades, for pharmaceutical manufacturers. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Ampicillin Sodium Sterile",
+          "anchor": "ampicillin-sodium-sterile",
+          "searchNames": [
+            "Ampicillin Sodium",
+            "Ampicillin"
+          ]
+        },
+        {
+          "name": "Cefoperazone Sodium Sterile",
+          "anchor": "cefoperazone-sodium-sterile",
+          "searchNames": [
+            "Cefoperazone Sodium",
+            "Cefoperazone"
+          ]
+        },
+        {
+          "name": "Cefotaxime Sodium Sterile",
+          "anchor": "cefotaxime-sodium-sterile",
+          "searchNames": [
+            "Cefotaxime Sodium",
+            "Cefotaxime"
+          ]
+        },
+        {
+          "name": "Ceftizoxime Sodium Sterile",
+          "anchor": "ceftizoxime-sodium-sterile",
+          "searchNames": [
+            "Ceftizoxime Sodium",
+            "Ceftizoxime"
+          ]
+        },
+        {
+          "name": "Flucloxacillin Sodium",
+          "anchor": "flucloxacillin-sodium",
+          "searchNames": [
+            "Flucloxacillin"
+          ]
+        },
+        {
+          "name": "Levofloxacin Hemihydrate/HCl",
+          "anchor": "levofloxacin-hemihydrate-hcl",
+          "searchNames": [
+            "Levofloxacin Hemihydrate/Hydrochloride",
+            "Levofloxacin"
+          ]
+        },
+        {
+          "name": "Linezolid",
+          "anchor": "linezolid",
+          "searchNames": []
+        },
+        {
+          "name": "Mezlocillin Sodium Sterile",
+          "anchor": "mezlocillin-sodium-sterile",
+          "searchNames": [
+            "Mezlocillin Sodium",
+            "Mezlocillin"
+          ]
+        },
+        {
+          "name": "Moxifloxacin HCL",
+          "anchor": "moxifloxacin-hcl",
+          "searchNames": [
+            "Moxifloxacin Hydrochloride",
+            "Moxifloxacin"
+          ]
+        },
+        {
+          "name": "Mupirocin",
+          "anchor": "mupirocin",
+          "searchNames": []
+        },
+        {
+          "name": "Ofloxacin",
+          "anchor": "ofloxacin",
+          "searchNames": []
+        },
+        {
+          "name": "Sparfloxacin",
+          "anchor": "sparfloxacin",
+          "searchNames": []
+        },
+        {
+          "name": "Trimethoprim",
+          "anchor": "trimethoprim",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Antifungals & Topical Anti-infectives",
+      "expected": 14,
+      "path": "/api-antifungals.html",
+      "title": "Antifungal APIs Supplier | NIAZ NET",
+      "description": "Antifungal APIs: Fenticonazole Nitrate, Fluconazole, Ketoconazole and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antifungal APIs Sourcing & Supply",
+      "intro": "Antifungal APIs are active ingredients used in medicines for fungal infections of the skin, nails and mucous membranes. The list also includes topical antiseptic and anti-infective ingredients such as povidone iodine and silver sulphadiazine. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Fenticonazole Nitrate",
+          "anchor": "fenticonazole-nitrate",
+          "searchNames": [
+            "Fenticonazole"
+          ]
+        },
+        {
+          "name": "Fluconazole",
+          "anchor": "fluconazole",
+          "searchNames": []
+        },
+        {
+          "name": "Ketoconazole",
+          "anchor": "ketoconazole",
+          "searchNames": []
+        },
+        {
+          "name": "Miconazole Base",
+          "anchor": "miconazole-base",
+          "searchNames": [
+            "Miconazole"
+          ]
+        },
+        {
+          "name": "Miconazole Nitrate",
+          "anchor": "miconazole-nitrate",
+          "searchNames": [
+            "Miconazole"
+          ]
+        },
+        {
+          "name": "Oxiconazole Nitrate",
+          "anchor": "oxiconazole-nitrate",
+          "searchNames": [
+            "Oxiconazole"
+          ]
+        },
+        {
+          "name": "Terconazole",
+          "anchor": "terconazole",
+          "searchNames": []
+        },
+        {
+          "name": "Tioconazole",
+          "anchor": "tioconazole",
+          "searchNames": []
+        },
+        {
+          "name": "Tolnaftate",
+          "anchor": "tolnaftate",
+          "searchNames": []
+        },
+        {
+          "name": "Undecylenic Acid",
+          "anchor": "undecylenic-acid",
+          "searchNames": []
+        },
+        {
+          "name": "Iodochlorhydroxyquinoline",
+          "anchor": "iodochlorhydroxyquinoline",
+          "searchNames": []
+        },
+        {
+          "name": "Povidone Iodine",
+          "anchor": "povidone-iodine",
+          "searchNames": []
+        },
+        {
+          "name": "Silver Sulphadiazine",
+          "anchor": "silver-sulphadiazine",
+          "searchNames": [
+            "Silver Sulfadiazine"
+          ]
+        },
+        {
+          "name": "Triclosan",
+          "anchor": "triclosan",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Antiparasitic & Anti-TB",
+      "expected": 10,
+      "path": "/api-antiparasitic-anti-tb.html",
+      "title": "Antiparasitic & Anti-TB APIs Supplier | NIAZ NET",
+      "description": "Antiparasitic & Anti-TB APIs: Metronidazole Benzoate, Niclosamide and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antiparasitic & Anti-TB APIs Sourcing & Supply",
+      "intro": "This group covers antiprotozoal and anthelmintic APIs, together with the anti-tuberculosis ingredients isoniazid, ethambutol and pyrazinamide, listed as raw materials for pharmaceutical manufacturers. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Metronidazole Benzoate",
+          "anchor": "metronidazole-benzoate",
+          "searchNames": [
+            "Metronidazole"
+          ]
+        },
+        {
+          "name": "Niclosamide",
+          "anchor": "niclosamide",
+          "searchNames": []
+        },
+        {
+          "name": "Nitazoxanide",
+          "anchor": "nitazoxanide",
+          "searchNames": []
+        },
+        {
+          "name": "Ornidazole",
+          "anchor": "ornidazole",
+          "searchNames": []
+        },
+        {
+          "name": "Pyrimethamine",
+          "anchor": "pyrimethamine",
+          "searchNames": []
+        },
+        {
+          "name": "Tinidazole",
+          "anchor": "tinidazole",
+          "searchNames": []
+        },
+        {
+          "name": "PIPERAZINE CITRATE",
+          "anchor": "piperazine-citrate",
+          "searchNames": [
+            "Piperazine"
+          ]
+        },
+        {
+          "name": "Ethambutol HCL",
+          "anchor": "ethambutol-hcl",
+          "searchNames": [
+            "Ethambutol Hydrochloride",
+            "Ethambutol"
+          ]
+        },
+        {
+          "name": "Isoniazid",
+          "anchor": "isoniazid",
+          "searchNames": []
+        },
+        {
+          "name": "Pyrazinamide",
+          "anchor": "pyrazinamide",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Antidepressants",
+      "expected": 8,
+      "path": "/api-antidepressants.html",
+      "title": "Antidepressant APIs Supplier | NIAZ NET",
+      "description": "Antidepressant APIs: Amitriptyline HCL, Fluoxetine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antidepressant APIs Sourcing & Supply",
+      "intro": "Antidepressant APIs are active ingredients used in medicines for depressive and anxiety disorders. The list includes tricyclic compounds and selective serotonin reuptake inhibitors such as amitriptyline, sertraline and fluoxetine, as well as venlafaxine and others. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Amitriptyline HCL",
+          "anchor": "amitriptyline-hcl",
+          "searchNames": [
+            "Amitriptyline Hydrochloride",
+            "Amitriptyline"
+          ]
+        },
+        {
+          "name": "Fluoxetine HCL",
+          "anchor": "fluoxetine-hcl",
+          "searchNames": [
+            "Fluoxetine Hydrochloride",
+            "Fluoxetine"
+          ]
+        },
+        {
+          "name": "Fluvoxamine Maleate",
+          "anchor": "fluvoxamine-maleate",
+          "searchNames": [
+            "Fluvoxamine"
+          ]
+        },
+        {
+          "name": "Imipramine HCl",
+          "anchor": "imipramine-hcl",
+          "searchNames": [
+            "Imipramine Hydrochloride",
+            "Imipramine"
+          ]
+        },
+        {
+          "name": "Melitracen HCl",
+          "anchor": "melitracen-hcl",
+          "searchNames": [
+            "Melitracen Hydrochloride",
+            "Melitracen"
+          ]
+        },
+        {
+          "name": "Nortriptyline HCL",
+          "anchor": "nortriptyline-hcl",
+          "searchNames": [
+            "Nortriptyline Hydrochloride",
+            "Nortriptyline"
+          ]
+        },
+        {
+          "name": "Sertraline HCL",
+          "anchor": "sertraline-hcl",
+          "searchNames": [
+            "Sertraline Hydrochloride",
+            "Sertraline"
+          ]
+        },
+        {
+          "name": "Venlafaxine HCL",
+          "anchor": "venlafaxine-hcl",
+          "searchNames": [
+            "Venlafaxine Hydrochloride",
+            "Venlafaxine"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Antipsychotics",
+      "expected": 12,
+      "path": "/api-antipsychotics.html",
+      "title": "Antipsychotic APIs Supplier | NIAZ NET",
+      "description": "Antipsychotic APIs: Fluphenazine HCL, Fluphenazine Decanoate and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antipsychotic APIs Sourcing & Supply",
+      "intro": "Antipsychotic APIs are active ingredients used in medicines for schizophrenia and related psychotic disorders. The list includes typical and atypical agents and long-acting decanoate esters such as haloperidol decanoate and fluphenazine decanoate. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Fluphenazine HCL",
+          "anchor": "fluphenazine-hcl",
+          "searchNames": [
+            "Fluphenazine Hydrochloride",
+            "Fluphenazine"
+          ]
+        },
+        {
+          "name": "Fluphenazine Decanoate",
+          "anchor": "fluphenazine-decanoate",
+          "searchNames": [
+            "Fluphenazine"
+          ]
+        },
+        {
+          "name": "Haloperidol Base",
+          "anchor": "haloperidol-base",
+          "searchNames": [
+            "Haloperidol"
+          ]
+        },
+        {
+          "name": "Haloperidol Decanoate",
+          "anchor": "haloperidol-decanoate",
+          "searchNames": [
+            "Haloperidol"
+          ]
+        },
+        {
+          "name": "Levomepromazine Maleate",
+          "anchor": "levomepromazine-maleate",
+          "searchNames": [
+            "Levomepromazine"
+          ]
+        },
+        {
+          "name": "Olanzapine",
+          "anchor": "olanzapine",
+          "searchNames": []
+        },
+        {
+          "name": "Paliperidone",
+          "anchor": "paliperidone",
+          "searchNames": []
+        },
+        {
+          "name": "Quetiapine Fumarate",
+          "anchor": "quetiapine-fumarate",
+          "searchNames": [
+            "Quetiapine"
+          ]
+        },
+        {
+          "name": "Risperidone",
+          "anchor": "risperidone",
+          "searchNames": []
+        },
+        {
+          "name": "Thioridazine HCL",
+          "anchor": "thioridazine-hcl",
+          "searchNames": [
+            "Thioridazine Hydrochloride",
+            "Thioridazine"
+          ]
+        },
+        {
+          "name": "Zuclopentixol Acetate",
+          "anchor": "zuclopentixol-acetate",
+          "searchNames": [
+            "Zuclopentixol"
+          ]
+        },
+        {
+          "name": "Zuclopentixol Decanoate",
+          "anchor": "zuclopentixol-decanoate",
+          "searchNames": [
+            "Zuclopentixol"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Anticonvulsants",
+      "expected": 9,
+      "path": "/api-anticonvulsants.html",
+      "title": "Anticonvulsant APIs Supplier | NIAZ NET",
+      "description": "Anticonvulsant APIs: Carbamazepine, Divalproex Sodium, Gabapentin and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Anticonvulsant APIs Sourcing & Supply",
+      "intro": "Anticonvulsant APIs are active ingredients used in medicines for epilepsy and related seizure disorders; some are also used for other neurological conditions. The list includes carbamazepine, valproate, lamotrigine, levetiracetam and topiramate. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Carbamazepine",
+          "anchor": "carbamazepine",
+          "searchNames": []
+        },
+        {
+          "name": "Divalproex Sodium",
+          "anchor": "divalproex-sodium",
+          "searchNames": [
+            "Divalproex"
+          ]
+        },
+        {
+          "name": "Gabapentin",
+          "anchor": "gabapentin",
+          "searchNames": []
+        },
+        {
+          "name": "Lamotrigine",
+          "anchor": "lamotrigine",
+          "searchNames": []
+        },
+        {
+          "name": "Levetiracetam",
+          "anchor": "levetiracetam",
+          "searchNames": []
+        },
+        {
+          "name": "Phenytoin Sodium",
+          "anchor": "phenytoin-sodium",
+          "searchNames": [
+            "Phenytoin"
+          ]
+        },
+        {
+          "name": "Sodium Valproate",
+          "anchor": "sodium-valproate",
+          "searchNames": []
+        },
+        {
+          "name": "Topiramate",
+          "anchor": "topiramate",
+          "searchNames": []
+        },
+        {
+          "name": "Valproic Acid",
+          "anchor": "valproic-acid",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Alzheimer's & Parkinson's",
+      "expected": 5,
+      "path": "/api-alzheimers-parkinsons.html",
+      "title": "Alzheimer's & Parkinson's APIs Supplier | NIAZ NET",
+      "description": "Alzheimer's & Parkinson's APIs: Donepezil HCL, Rivastigmine Tartrate and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Alzheimer's & Parkinson's APIs Sourcing & Supply",
+      "intro": "APIs for neurodegenerative conditions: cholinesterase inhibitors used in Alzheimer's disease, such as donepezil and rivastigmine, and agents used in Parkinson's disease, such as entacapone, selegiline and trihexyphenidyl. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Donepezil HCL",
+          "anchor": "donepezil-hcl",
+          "searchNames": [
+            "Donepezil Hydrochloride",
+            "Donepezil"
+          ]
+        },
+        {
+          "name": "Rivastigmine Tartrate",
+          "anchor": "rivastigmine-tartrate",
+          "searchNames": [
+            "Rivastigmine"
+          ]
+        },
+        {
+          "name": "Entacapone",
+          "anchor": "entacapone",
+          "searchNames": []
+        },
+        {
+          "name": "Selegiline HCL",
+          "anchor": "selegiline-hcl",
+          "searchNames": [
+            "Selegiline Hydrochloride",
+            "Selegiline"
+          ]
+        },
+        {
+          "name": "Trihexyphenidyl HCL (Benzhexol)",
+          "anchor": "trihexyphenidyl-hcl-benzhexol",
+          "searchNames": [
+            "Trihexyphenidyl Hydrochloride (Benzhexol)",
+            "Trihexyphenidyl HCL",
+            "Trihexyphenidyl"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "NSAIDs & Analgesics",
+      "expected": 6,
+      "path": "/api-nsaids-analgesics.html",
+      "title": "NSAID & Analgesic APIs Supplier | NIAZ NET",
+      "description": "NSAID & Analgesic APIs: Celecoxib, Etoricoxib, Ketoprofen and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "NSAID & Analgesic APIs Sourcing & Supply",
+      "intro": "Non-steroidal anti-inflammatory drug (NSAID) APIs used in medicines for pain and inflammation, including COX-2 inhibitors such as celecoxib and etoricoxib, and agents such as meloxicam, ketoprofen and mefenamic acid. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Celecoxib",
+          "anchor": "celecoxib",
+          "searchNames": []
+        },
+        {
+          "name": "Etoricoxib",
+          "anchor": "etoricoxib",
+          "searchNames": []
+        },
+        {
+          "name": "Ketoprofen",
+          "anchor": "ketoprofen",
+          "searchNames": []
+        },
+        {
+          "name": "Mefenamic Acid",
+          "anchor": "mefenamic-acid",
+          "searchNames": []
+        },
+        {
+          "name": "Meloxicam",
+          "anchor": "meloxicam",
+          "searchNames": []
+        },
+        {
+          "name": "Nimesulide",
+          "anchor": "nimesulide",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Muscle Relaxants",
+      "expected": 5,
+      "path": "/api-muscle-relaxants.html",
+      "title": "Muscle Relaxant APIs Supplier | NIAZ NET",
+      "description": "Muscle Relaxant APIs: Metaxalone, Methocarbamol, Thiocolchicoside and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Muscle Relaxant APIs Sourcing & Supply",
+      "intro": "APIs used in medicines that relieve muscle spasm and spasticity, including methocarbamol, tizanidine, thiocolchicoside, tolperisone and metaxalone. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Metaxalone",
+          "anchor": "metaxalone",
+          "searchNames": []
+        },
+        {
+          "name": "Methocarbamol",
+          "anchor": "methocarbamol",
+          "searchNames": []
+        },
+        {
+          "name": "Thiocolchicoside",
+          "anchor": "thiocolchicoside",
+          "searchNames": []
+        },
+        {
+          "name": "Tizanidine HCL",
+          "anchor": "tizanidine-hcl",
+          "searchNames": [
+            "Tizanidine Hydrochloride",
+            "Tizanidine"
+          ]
+        },
+        {
+          "name": "Tolperisone HCL",
+          "anchor": "tolperisone-hcl",
+          "searchNames": [
+            "Tolperisone Hydrochloride",
+            "Tolperisone"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Gout & Bone Health",
+      "expected": 5,
+      "path": "/api-gout-bone-health.html",
+      "title": "Gout & Bone Health APIs Supplier | NIAZ NET",
+      "description": "Gout & Bone Health APIs: Febuxostat, Probenecid, Pamidronate Sodium and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Gout & Bone Health APIs Sourcing & Supply",
+      "intro": "APIs for gout and bone-related conditions: febuxostat and probenecid for gout and raised uric acid, and bisphosphonates such as alendronate, risedronate and pamidronate used in osteoporosis and related bone disorders. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Febuxostat",
+          "anchor": "febuxostat",
+          "searchNames": []
+        },
+        {
+          "name": "Probenecid",
+          "anchor": "probenecid",
+          "searchNames": []
+        },
+        {
+          "name": "Pamidronate Sodium",
+          "anchor": "pamidronate-sodium",
+          "searchNames": [
+            "Pamidronate"
+          ]
+        },
+        {
+          "name": "Risedronate Sodium",
+          "anchor": "risedronate-sodium",
+          "searchNames": [
+            "Risedronate"
+          ]
+        },
+        {
+          "name": "Sodium Alendronate",
+          "anchor": "sodium-alendronate",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Statins & Antihypertensives",
+      "expected": 14,
+      "path": "/api-statins-antihypertensives.html",
+      "title": "Statin & Antihypertensive APIs Supplier | NIAZ NET",
+      "description": "Statin & Antihypertensive APIs: Atorvastatin Calcium and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Statin & Antihypertensive APIs Sourcing & Supply",
+      "intro": "Cardiovascular APIs for lipid lowering and blood pressure control: statins such as atorvastatin and rosuvastatin, fenofibrate, angiotensin receptor blockers (losartan, valsartan, telmisartan, olmesartan), beta blockers, calcium channel blockers and alpha blockers. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Atorvastatin Calcium",
+          "anchor": "atorvastatin-calcium",
+          "searchNames": [
+            "Atorvastatin"
+          ]
+        },
+        {
+          "name": "Rosuvastatin Calcium",
+          "anchor": "rosuvastatin-calcium",
+          "searchNames": [
+            "Rosuvastatin"
+          ]
+        },
+        {
+          "name": "Fenofibrate",
+          "anchor": "fenofibrate",
+          "searchNames": []
+        },
+        {
+          "name": "Losartan Potassium",
+          "anchor": "losartan-potassium",
+          "searchNames": [
+            "Losartan"
+          ]
+        },
+        {
+          "name": "Olmesartan Medoxomil",
+          "anchor": "olmesartan-medoxomil",
+          "searchNames": [
+            "Olmesartan"
+          ]
+        },
+        {
+          "name": "Telmisartan",
+          "anchor": "telmisartan",
+          "searchNames": []
+        },
+        {
+          "name": "Valsartan",
+          "anchor": "valsartan",
+          "searchNames": []
+        },
+        {
+          "name": "Lisinopril",
+          "anchor": "lisinopril",
+          "searchNames": []
+        },
+        {
+          "name": "Atenolol",
+          "anchor": "atenolol",
+          "searchNames": []
+        },
+        {
+          "name": "Nebivolol HCl",
+          "anchor": "nebivolol-hcl",
+          "searchNames": [
+            "Nebivolol Hydrochloride",
+            "Nebivolol"
+          ]
+        },
+        {
+          "name": "Propranolol HCl",
+          "anchor": "propranolol-hcl",
+          "searchNames": [
+            "Propranolol Hydrochloride",
+            "Propranolol"
+          ]
+        },
+        {
+          "name": "Nifedipine",
+          "anchor": "nifedipine",
+          "searchNames": []
+        },
+        {
+          "name": "Prazosin",
+          "anchor": "prazosin",
+          "searchNames": []
+        },
+        {
+          "name": "Terazosin HCL",
+          "anchor": "terazosin-hcl",
+          "searchNames": [
+            "Terazosin Hydrochloride",
+            "Terazosin"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Cardiovascular & Critical Care",
+      "expected": 9,
+      "path": "/api-cardiovascular-critical-care.html",
+      "title": "Cardiovascular & Critical Care APIs Supplier | NIAZ NET",
+      "description": "Cardiovascular & Critical Care APIs: Clopidogrel Bisulphate and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Cardiovascular & Critical Care APIs Sourcing & Supply",
+      "intro": "APIs for antiplatelet and anticoagulant therapy (clopidogrel, warfarin), angina (ranolazine, trimetazidine), vasodilators (papaverine, isoxsuprine), diuretics (furosemide) and critical-care agents such as dopamine and noradrenaline. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Clopidogrel Bisulphate",
+          "anchor": "clopidogrel-bisulphate",
+          "searchNames": [
+            "Clopidogrel Bisulfate",
+            "Clopidogrel"
+          ]
+        },
+        {
+          "name": "Warfarin Sodium",
+          "anchor": "warfarin-sodium",
+          "searchNames": [
+            "Warfarin"
+          ]
+        },
+        {
+          "name": "Ranolazine",
+          "anchor": "ranolazine",
+          "searchNames": []
+        },
+        {
+          "name": "Trimetazidine Dihydrochloride",
+          "anchor": "trimetazidine-dihydrochloride",
+          "searchNames": [
+            "Trimetazidine"
+          ]
+        },
+        {
+          "name": "Isoxsuprine HCL",
+          "anchor": "isoxsuprine-hcl",
+          "searchNames": [
+            "Isoxsuprine Hydrochloride",
+            "Isoxsuprine"
+          ]
+        },
+        {
+          "name": "Papaverine",
+          "anchor": "papaverine",
+          "searchNames": []
+        },
+        {
+          "name": "Dopamine HCL",
+          "anchor": "dopamine-hcl",
+          "searchNames": [
+            "Dopamine Hydrochloride",
+            "Dopamine"
+          ]
+        },
+        {
+          "name": "Noradrenaline Tartrate",
+          "anchor": "noradrenaline-tartrate",
+          "searchNames": [
+            "Noradrenaline"
+          ]
+        },
+        {
+          "name": "Furosemide",
+          "anchor": "furosemide",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Antidiabetics",
+      "expected": 4,
+      "path": "/api-antidiabetics.html",
+      "title": "Antidiabetic APIs Supplier | NIAZ NET",
+      "description": "Antidiabetic APIs: Glibenclamide, Glimepiride, Metformin HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antidiabetic APIs Sourcing & Supply",
+      "intro": "Oral antidiabetic APIs used in medicines for type 2 diabetes: metformin, the sulfonylureas glibenclamide and glimepiride, and the DPP-4 inhibitor sitagliptin. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Glibenclamide",
+          "anchor": "glibenclamide",
+          "searchNames": []
+        },
+        {
+          "name": "Glimepiride",
+          "anchor": "glimepiride",
+          "searchNames": []
+        },
+        {
+          "name": "Metformin HCL",
+          "anchor": "metformin-hcl",
+          "searchNames": [
+            "Metformin Hydrochloride",
+            "Metformin"
+          ]
+        },
+        {
+          "name": "Sitagliptin Phosphate",
+          "anchor": "sitagliptin-phosphate",
+          "searchNames": [
+            "Sitagliptin"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Acid Control (PPIs, H2 Blockers)",
+      "expected": 5,
+      "path": "/api-acid-control-ppi.html",
+      "title": "PPI & H2 Blocker APIs Supplier | NIAZ NET",
+      "description": "PPI & H2 Blocker APIs: Esomeprazole, Esomeprazole Sodium and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "PPI & H2 Blocker APIs Sourcing & Supply",
+      "intro": "APIs for acid-related gastrointestinal conditions: proton pump inhibitors such as esomeprazole and pantoprazole, and H2 receptor antagonists such as ranitidine and nizatidine. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Esomeprazole",
+          "anchor": "esomeprazole",
+          "searchNames": []
+        },
+        {
+          "name": "Esomeprazole Sodium",
+          "anchor": "esomeprazole-sodium",
+          "searchNames": [
+            "Esomeprazole"
+          ]
+        },
+        {
+          "name": "Pantoprazole",
+          "anchor": "pantoprazole",
+          "searchNames": []
+        },
+        {
+          "name": "Nizatidine",
+          "anchor": "nizatidine",
+          "searchNames": []
+        },
+        {
+          "name": "Ranitidine HCL",
+          "anchor": "ranitidine-hcl",
+          "searchNames": [
+            "Ranitidine Hydrochloride",
+            "Ranitidine"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Gastrointestinal",
+      "expected": 17,
+      "path": "/api-gastrointestinal.html",
+      "title": "Gastrointestinal APIs Supplier | NIAZ NET",
+      "description": "Gastrointestinal APIs: Bisacodyl, Domperidone (Powder/Maleate) and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Gastrointestinal APIs Sourcing & Supply",
+      "intro": "Gastrointestinal APIs including prokinetics (domperidone, itopride, mosapride, metoclopramide), the antiemetic ondansetron, laxatives, antispasmodics and anticholinergics, the antidiarrhoeal loperamide and mesalamine for inflammatory bowel disease. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Bisacodyl",
+          "anchor": "bisacodyl",
+          "searchNames": []
+        },
+        {
+          "name": "Domperidone (Powder/Maleate)",
+          "anchor": "domperidone-powder-maleate",
+          "searchNames": [
+            "Domperidone"
+          ]
+        },
+        {
+          "name": "Itopride HCL",
+          "anchor": "itopride-hcl",
+          "searchNames": [
+            "Itopride Hydrochloride",
+            "Itopride"
+          ]
+        },
+        {
+          "name": "Levosulpiride",
+          "anchor": "levosulpiride",
+          "searchNames": []
+        },
+        {
+          "name": "Loperamide",
+          "anchor": "loperamide",
+          "searchNames": []
+        },
+        {
+          "name": "Mebeverine HCL",
+          "anchor": "mebeverine-hcl",
+          "searchNames": [
+            "Mebeverine Hydrochloride",
+            "Mebeverine"
+          ]
+        },
+        {
+          "name": "Meclizine HCL",
+          "anchor": "meclizine-hcl",
+          "searchNames": [
+            "Meclizine Hydrochloride",
+            "Meclizine"
+          ]
+        },
+        {
+          "name": "Mesalamine",
+          "anchor": "mesalamine",
+          "searchNames": []
+        },
+        {
+          "name": "Metoclopramide HCL",
+          "anchor": "metoclopramide-hcl",
+          "searchNames": [
+            "Metoclopramide Hydrochloride",
+            "Metoclopramide"
+          ]
+        },
+        {
+          "name": "Mosapride Citrate",
+          "anchor": "mosapride-citrate",
+          "searchNames": [
+            "Mosapride"
+          ]
+        },
+        {
+          "name": "Ondansetron",
+          "anchor": "ondansetron",
+          "searchNames": []
+        },
+        {
+          "name": "Picosulphate Sodium",
+          "anchor": "picosulphate-sodium",
+          "searchNames": [
+            "Picosulfate Sodium",
+            "Picosulphate"
+          ]
+        },
+        {
+          "name": "Sodium Picosulphate",
+          "anchor": "sodium-picosulphate",
+          "searchNames": [
+            "Sodium Picosulfate"
+          ]
+        },
+        {
+          "name": "Prochlorperazine Maleate",
+          "anchor": "prochlorperazine-maleate",
+          "searchNames": [
+            "Prochlorperazine"
+          ]
+        },
+        {
+          "name": "Atropine Sulphate",
+          "anchor": "atropine-sulphate",
+          "searchNames": [
+            "Atropine Sulfate",
+            "Atropine"
+          ]
+        },
+        {
+          "name": "Glycopyrrolate",
+          "anchor": "glycopyrrolate",
+          "searchNames": []
+        },
+        {
+          "name": "Propantheline Bromide",
+          "anchor": "propantheline-bromide",
+          "searchNames": [
+            "Propantheline"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Respiratory & Cough-Cold",
+      "expected": 14,
+      "path": "/api-respiratory-cough-cold.html",
+      "title": "Respiratory & Cough-Cold APIs Supplier | NIAZ NET",
+      "description": "Respiratory & Cough-Cold APIs: Ambroxol HCL, Bromhexine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Respiratory & Cough-Cold APIs Sourcing & Supply",
+      "intro": "APIs for respiratory and cough-cold products: mucolytics and expectorants (ambroxol, bromhexine, guaifenesin), cough suppressants, bronchodilators (salbutamol, terbutaline, ipratropium), montelukast, sodium cromoglycate and nasal decongestants. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Ambroxol HCL",
+          "anchor": "ambroxol-hcl",
+          "searchNames": [
+            "Ambroxol Hydrochloride",
+            "Ambroxol"
+          ]
+        },
+        {
+          "name": "Bromhexine HCL",
+          "anchor": "bromhexine-hcl",
+          "searchNames": [
+            "Bromhexine Hydrochloride",
+            "Bromhexine"
+          ]
+        },
+        {
+          "name": "Dextromethorphan Hydrobromide",
+          "anchor": "dextromethorphan-hydrobromide",
+          "searchNames": [
+            "Dextromethorphan"
+          ]
+        },
+        {
+          "name": "Guaifenesin",
+          "anchor": "guaifenesin",
+          "searchNames": []
+        },
+        {
+          "name": "Levodropropizine",
+          "anchor": "levodropropizine",
+          "searchNames": []
+        },
+        {
+          "name": "Oxomemazine",
+          "anchor": "oxomemazine",
+          "searchNames": []
+        },
+        {
+          "name": "Ipratropium Bromide",
+          "anchor": "ipratropium-bromide",
+          "searchNames": [
+            "Ipratropium"
+          ]
+        },
+        {
+          "name": "Salbutamol Sulphate",
+          "anchor": "salbutamol-sulphate",
+          "searchNames": [
+            "Salbutamol Sulfate",
+            "Salbutamol"
+          ]
+        },
+        {
+          "name": "Terbutaline Sulphate",
+          "anchor": "terbutaline-sulphate",
+          "searchNames": [
+            "Terbutaline Sulfate",
+            "Terbutaline"
+          ]
+        },
+        {
+          "name": "Montelukast Sodium",
+          "anchor": "montelukast-sodium",
+          "searchNames": [
+            "Montelukast"
+          ]
+        },
+        {
+          "name": "Sodium Cromoglycate",
+          "anchor": "sodium-cromoglycate",
+          "searchNames": []
+        },
+        {
+          "name": "Oxymetazoline HCL",
+          "anchor": "oxymetazoline-hcl",
+          "searchNames": [
+            "Oxymetazoline Hydrochloride",
+            "Oxymetazoline"
+          ]
+        },
+        {
+          "name": "Naphazoline Nitrate",
+          "anchor": "naphazoline-nitrate",
+          "searchNames": [
+            "Naphazoline"
+          ]
+        },
+        {
+          "name": "PHENYLEPHRINE HCL",
+          "anchor": "phenylephrine-hcl",
+          "searchNames": [
+            "Phenylephrine"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Antihistamines",
+      "expected": 7,
+      "path": "/api-antihistamines.html",
+      "title": "Antihistamine APIs Supplier | NIAZ NET",
+      "description": "Antihistamine APIs: Cyproheptadine HCL, Fexofenadine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Antihistamine APIs Sourcing & Supply",
+      "intro": "Antihistamine APIs used in medicines for allergic conditions, including loratadine, fexofenadine, levocetirizine, cyproheptadine, promethazine, pyrilamine and triprolidine. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Cyproheptadine HCL",
+          "anchor": "cyproheptadine-hcl",
+          "searchNames": [
+            "Cyproheptadine Hydrochloride",
+            "Cyproheptadine"
+          ]
+        },
+        {
+          "name": "Fexofenadine HCL",
+          "anchor": "fexofenadine-hcl",
+          "searchNames": [
+            "Fexofenadine Hydrochloride",
+            "Fexofenadine"
+          ]
+        },
+        {
+          "name": "Levocetirizine HCL",
+          "anchor": "levocetirizine-hcl",
+          "searchNames": [
+            "Levocetirizine Hydrochloride",
+            "Levocetirizine"
+          ]
+        },
+        {
+          "name": "Loratadine",
+          "anchor": "loratadine",
+          "searchNames": []
+        },
+        {
+          "name": "Promethazine HCl",
+          "anchor": "promethazine-hcl",
+          "searchNames": [
+            "Promethazine Hydrochloride",
+            "Promethazine"
+          ]
+        },
+        {
+          "name": "Pyrilamine Maleate",
+          "anchor": "pyrilamine-maleate",
+          "searchNames": [
+            "Pyrilamine"
+          ]
+        },
+        {
+          "name": "Triprolidine HCl",
+          "anchor": "triprolidine-hcl",
+          "searchNames": [
+            "Triprolidine Hydrochloride",
+            "Triprolidine"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Corticosteroids, Oncology & Immunosuppressants",
+      "expected": 6,
+      "path": "/api-corticosteroids-oncology.html",
+      "title": "Corticosteroid & Oncology APIs Supplier | NIAZ NET",
+      "description": "Corticosteroid & Oncology APIs: Budesonide, Methylprednisolone and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Corticosteroid & Oncology APIs Sourcing & Supply",
+      "intro": "Corticosteroid APIs (budesonide, methylprednisolone, mometasone furoate) and APIs for oncology and immunology, including methotrexate, tamoxifen citrate and mycophenolate mofetil. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Budesonide",
+          "anchor": "budesonide",
+          "searchNames": []
+        },
+        {
+          "name": "Methylprednisolone",
+          "anchor": "methylprednisolone",
+          "searchNames": []
+        },
+        {
+          "name": "Mometasone Furoate",
+          "anchor": "mometasone-furoate",
+          "searchNames": [
+            "Mometasone"
+          ]
+        },
+        {
+          "name": "Methotrexate",
+          "anchor": "methotrexate",
+          "searchNames": []
+        },
+        {
+          "name": "Mycophenolate Mofetil",
+          "anchor": "mycophenolate-mofetil",
+          "searchNames": [
+            "Mycophenolate"
+          ]
+        },
+        {
+          "name": "Tamoxifen Citrate",
+          "anchor": "tamoxifen-citrate",
+          "searchNames": [
+            "Tamoxifen"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Urology & Obstetrics",
+      "expected": 5,
+      "path": "/api-urology-obstetrics.html",
+      "title": "Urology & Obstetric APIs Supplier | NIAZ NET",
+      "description": "Urology & Obstetric APIs: Oxybutynin HCL, Tolterodine Tartrate and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Urology & Obstetric APIs Sourcing & Supply",
+      "intro": "APIs for urological conditions such as overactive bladder (oxybutynin, tolterodine) and benign prostatic hyperplasia (tamsulosin, including pellets), and ritodrine for obstetric use. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Oxybutynin HCL",
+          "anchor": "oxybutynin-hcl",
+          "searchNames": [
+            "Oxybutynin Hydrochloride",
+            "Oxybutynin"
+          ]
+        },
+        {
+          "name": "Tolterodine Tartrate",
+          "anchor": "tolterodine-tartrate",
+          "searchNames": [
+            "Tolterodine"
+          ]
+        },
+        {
+          "name": "Tamsulosin HCL",
+          "anchor": "tamsulosin-hcl",
+          "searchNames": [
+            "Tamsulosin Hydrochloride",
+            "Tamsulosin"
+          ]
+        },
+        {
+          "name": "Tamsulosin HCl Pellets",
+          "anchor": "tamsulosin-hcl-pellets",
+          "searchNames": [
+            "Tamsulosin Hydrochloride Pellets",
+            "Tamsulosin"
+          ]
+        },
+        {
+          "name": "Ritodrine HCl",
+          "anchor": "ritodrine-hcl",
+          "searchNames": [
+            "Ritodrine Hydrochloride",
+            "Ritodrine"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Anesthetics, Ophthalmic & Antidotes",
+      "expected": 8,
+      "path": "/api-anesthetics-ophthalmic.html",
+      "title": "Anesthetic & Ophthalmic APIs Supplier | NIAZ NET",
+      "description": "Anesthetic & Ophthalmic APIs: Lidocaine, Tetracaine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Anesthetic & Ophthalmic APIs Sourcing & Supply",
+      "intro": "Local anaesthetic APIs (lidocaine, tetracaine), ophthalmic APIs (dorzolamide, timolol, tropicamide) and opioid antagonists used as antidotes (naloxone, naltrexone). Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Lidocaine",
+          "anchor": "lidocaine",
+          "searchNames": []
+        },
+        {
+          "name": "LIDOCAINE HCL / BASE",
+          "anchor": "lidocaine-hcl-base",
+          "searchNames": [
+            "Lidocaine Hcl /",
+            "Lidocaine"
+          ]
+        },
+        {
+          "name": "Tetracaine HCL",
+          "anchor": "tetracaine-hcl",
+          "searchNames": [
+            "Tetracaine Hydrochloride",
+            "Tetracaine"
+          ]
+        },
+        {
+          "name": "Dorzolamide HCL",
+          "anchor": "dorzolamide-hcl",
+          "searchNames": [
+            "Dorzolamide Hydrochloride",
+            "Dorzolamide"
+          ]
+        },
+        {
+          "name": "Timolol Maleate",
+          "anchor": "timolol-maleate",
+          "searchNames": [
+            "Timolol"
+          ]
+        },
+        {
+          "name": "Tropicamide",
+          "anchor": "tropicamide",
+          "searchNames": []
+        },
+        {
+          "name": "Naloxone HCl",
+          "anchor": "naloxone-hcl",
+          "searchNames": [
+            "Naloxone Hydrochloride",
+            "Naloxone"
+          ]
+        },
+        {
+          "name": "Naltrexone HCl",
+          "anchor": "naltrexone-hcl",
+          "searchNames": [
+            "Naltrexone Hydrochloride",
+            "Naltrexone"
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Dermatology",
+      "expected": 7,
+      "path": "/api-dermatology.html",
+      "title": "Dermatology APIs Supplier | NIAZ NET",
+      "description": "Dermatology APIs: Methoxsalen, Methyl Nicotinate, Minoxidil and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Dermatology APIs Sourcing & Supply",
+      "intro": "APIs for dermatological products, including minoxidil, tazarotene, selenium sulfide, methoxsalen, trioxsalen and methyl nicotinate. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Methoxsalen",
+          "anchor": "methoxsalen",
+          "searchNames": []
+        },
+        {
+          "name": "Methyl Nicotinate",
+          "anchor": "methyl-nicotinate",
+          "searchNames": []
+        },
+        {
+          "name": "Minoxidil",
+          "anchor": "minoxidil",
+          "searchNames": []
+        },
+        {
+          "name": "Minoxidil Sulphate",
+          "anchor": "minoxidil-sulphate",
+          "searchNames": [
+            "Minoxidil Sulfate",
+            "Minoxidil"
+          ]
+        },
+        {
+          "name": "Selenium Sulfide",
+          "anchor": "selenium-sulfide",
+          "searchNames": []
+        },
+        {
+          "name": "Tazarotene",
+          "anchor": "tazarotene",
+          "searchNames": []
+        },
+        {
+          "name": "Trioxsalen",
+          "anchor": "trioxsalen",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Vitamins, Minerals & Excipients",
+      "expected": 9,
+      "path": "/api-vitamins-minerals-excipients.html",
+      "title": "Vitamins, Minerals & Excipients Supplier | NIAZ NET",
+      "description": "Vitamins, Minerals & Excipients: Methyl Cobalamin, Niacinamide and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Vitamins, Minerals & Excipients Sourcing & Supply",
+      "intro": "Nutrient and formulation ingredients: methylcobalamin, niacinamide, iron sucrose, potassium iodide and sodium glycerophosphate, plus excipients such as sodium chloride and sodium alginate. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "Methyl Cobalamin",
+          "anchor": "methyl-cobalamin",
+          "searchNames": []
+        },
+        {
+          "name": "Niacinamide",
+          "anchor": "niacinamide",
+          "searchNames": []
+        },
+        {
+          "name": "Iron Sucrose",
+          "anchor": "iron-sucrose",
+          "searchNames": []
+        },
+        {
+          "name": "Potassium Iodide",
+          "anchor": "potassium-iodide",
+          "searchNames": []
+        },
+        {
+          "name": "POTASSIUM IODIDE / IODATE",
+          "anchor": "potassium-iodide-iodate",
+          "searchNames": []
+        },
+        {
+          "name": "Sodium Glycerophosphate",
+          "anchor": "sodium-glycerophosphate",
+          "searchNames": []
+        },
+        {
+          "name": "Sodium Hypophosphite",
+          "anchor": "sodium-hypophosphite",
+          "searchNames": []
+        },
+        {
+          "name": "Sodium Chloride",
+          "anchor": "sodium-chloride",
+          "searchNames": []
+        },
+        {
+          "name": "Sodium Alginate",
+          "anchor": "sodium-alginate",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Veterinary APIs",
+      "expected": 7,
+      "path": "/api-veterinary.html",
+      "title": "Veterinary APIs Supplier | NIAZ NET",
+      "description": "Veterinary APIs: Halquinol 40%, 60%, 80%, 98%, Oxyclozanide and more. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Veterinary APIs Sourcing & Supply",
+      "intro": "Active ingredients used in veterinary medicines, mainly anthelmintics and antiparasitics for livestock, such as closantel, oxyclozanide, rafoxanide, triclabendazole, oxfendazole and fenbendazole, together with the antimicrobial halquinol. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "HALQUINOL 40%, 60%, 80%, 98%",
+          "anchor": "halquinol-40-60-80-98",
+          "searchNames": []
+        },
+        {
+          "name": "OXYCLOZANIDE",
+          "anchor": "oxyclozanide",
+          "searchNames": []
+        },
+        {
+          "name": "RAFOXANIDE",
+          "anchor": "rafoxanide",
+          "searchNames": []
+        },
+        {
+          "name": "TRICLABENDAZOLE",
+          "anchor": "triclabendazole",
+          "searchNames": []
+        },
+        {
+          "name": "OXFENDAZOLE",
+          "anchor": "oxfendazole",
+          "searchNames": []
+        },
+        {
+          "name": "CLOSANTEL SODIUM / BASE",
+          "anchor": "closantel-sodium-base",
+          "searchNames": []
+        },
+        {
+          "name": "FENBENDAZOLE",
+          "anchor": "fenbendazole",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Pharmaceutical Intermediates",
+      "expected": 10,
+      "path": "/api-intermediates.html",
+      "title": "Pharmaceutical Intermediates Supplier | NIAZ NET",
+      "description": "Pharmaceutical Intermediates for pharmaceutical and chemical manufacturers. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Pharmaceutical Intermediates Sourcing & Supply",
+      "intro": "Pharmaceutical intermediates are chemical building blocks used in the synthesis of active pharmaceutical ingredients. This page lists piperazine derivatives and other intermediates for pharmaceutical and chemical manufacturers. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "1- ACETYL - 4- (4-HYDROXY PHENYL) PIPERAZINE",
+          "anchor": "1-acetyl-4-4-hydroxy-phenyl-piperazine",
+          "searchNames": []
+        },
+        {
+          "name": "CIS-TOSYLATE",
+          "anchor": "cis-tosylate",
+          "searchNames": []
+        },
+        {
+          "name": "4,4,4-TRIFLUORO-1(4-METHYL PHENYL PIPERAZINE BUTANE-1,3-DIONE",
+          "anchor": "4-4-4-trifluoro-1-4-methyl-phenyl-piperazine-butane-1-3-dione",
+          "searchNames": []
+        },
+        {
+          "name": "4-HYDRAZINO BENZENE SULPHONAMIDE",
+          "anchor": "4-hydrazino-benzene-sulphonamide",
+          "searchNames": []
+        },
+        {
+          "name": "N-METHYL LORATADINE",
+          "anchor": "n-methyl-loratadine",
+          "searchNames": []
+        },
+        {
+          "name": "4-CHLORO BENZHYDRYL PIPERAZINE",
+          "anchor": "4-chloro-benzhydryl-piperazine",
+          "searchNames": []
+        },
+        {
+          "name": "(R)-((4-CHLOROPHENYL)) PHENYLMETHYL) PIPERAZINE",
+          "anchor": "r-4-chlorophenyl-phenylmethyl-piperazine",
+          "searchNames": []
+        },
+        {
+          "name": "DIPHENYL ACETONITRILE",
+          "anchor": "diphenyl-acetonitrile",
+          "searchNames": []
+        },
+        {
+          "name": "2-AMINO-3,5-DIBROMO BENZALDEHYDE",
+          "anchor": "2-amino-3-5-dibromo-benzaldehyde",
+          "searchNames": []
+        },
+        {
+          "name": "1-AMINO 4-METHYL PIPERAZINE",
+          "anchor": "1-amino-4-methyl-piperazine",
+          "searchNames": []
+        }
+      ]
+    },
+    {
+      "className": "Specialty Chemicals & Catalysts",
+      "expected": 6,
+      "path": "/api-specialty-chemicals.html",
+      "title": "Specialty Chemicals & Catalysts Supplier | NIAZ NET",
+      "description": "Specialty Chemicals & Catalysts for pharmaceutical and chemical manufacturers. Browse the full list and send an enquiry for specifications and quotations.",
+      "h1": "Specialty Chemicals & Catalysts Sourcing & Supply",
+      "intro": "Specialty chemicals and catalysts for chemical synthesis, including quaternary ammonium and phosphonium salts used as phase-transfer catalysts, such as tetrabutylammonium bromide, iodide and hydroxide. Specifications, documents and quotations are provided on enquiry.",
+      "products": [
+        {
+          "name": "TETRA BUTYL AMMONIUM BROMIDE",
+          "anchor": "tetra-butyl-ammonium-bromide",
+          "searchNames": []
+        },
+        {
+          "name": "TETRA BUTYL AMMONIUM HYDROGEN SULPHATE",
+          "anchor": "tetra-butyl-ammonium-hydrogen-sulphate",
+          "searchNames": []
+        },
+        {
+          "name": "ETHYL TRIPHENYL PHOSPHONIUM BROMIDE",
+          "anchor": "ethyl-triphenyl-phosphonium-bromide",
+          "searchNames": []
+        },
+        {
+          "name": "PHENYL TRIMETHYL AMMONIUM CHLORIDE",
+          "anchor": "phenyl-trimethyl-ammonium-chloride",
+          "searchNames": []
+        },
+        {
+          "name": "TETRA BUTYL AMMONIUM IODIDE",
+          "anchor": "tetra-butyl-ammonium-iodide",
+          "searchNames": []
+        },
+        {
+          "name": "TETRA BUTYL AMMONIUM HYDROXIDE 25%, 40%, 50% SOL.",
+          "anchor": "tetra-butyl-ammonium-hydroxide-25-40-50-sol",
+          "searchNames": []
+        }
+      ]
+    }
+  ]
+}
