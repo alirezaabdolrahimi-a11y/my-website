@@ -124,6 +124,14 @@ test('the API catalogue has four categorized tables and one remaining table, wit
   const names = rows.map(match => decodeHtml(match[1]));
   expect(names).toHaveLength(239);
   expect(new Set(names.map(normalizeProduct)).size).toBe(239);
+  for (const rowMatch of html.matchAll(/<tr data-api-product="([^"]+)" data-api-category="([^"]+)">([\\s\\S]*?)<\\/tr>/g)) {
+    const item = catalogue.find(entry => normalizeProduct(entry.name) === normalizeProduct(decodeHtml(rowMatch[1])));
+    expect(item, rowMatch[1]).toBeDefined();
+    const group = apiGroups.groups.find(entry => entry.category === item.category) || apiGroups.general;
+    const cells = [...rowMatch[3].matchAll(/<td>([\\s\\S]*?)<\\/td>/g)]
+      .map(match => decodeHtml(match[1].replace(/<[^>]+>/g, '')).trim());
+    expect(cells).toEqual(group.columns.map(column => String(item[column.field] ?? '—')));
+  }
 
   for (const group of apiGroups.groups) {
     const section = html.match(new RegExp('<section class="api-catalog-group" data-api-group="' + group.id + '">([\\s\\S]*?)<\\/section>'));
