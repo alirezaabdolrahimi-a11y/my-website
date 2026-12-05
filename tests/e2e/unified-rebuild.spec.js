@@ -718,9 +718,10 @@ test('API catalogue shows ten product rows and scrolls the remaining products', 
   await expect(wrap).toHaveCSS('overflow-y', 'auto');
   const visibleRows = await wrap.evaluate((element) => {
     const bounds = element.getBoundingClientRect();
+    const headerHeight = element.querySelector('thead').getBoundingClientRect().height;
     return [...element.querySelectorAll('tbody tr')].filter((row) => {
       const rowBounds = row.getBoundingClientRect();
-      return rowBounds.top >= bounds.top + 39 && rowBounds.bottom <= bounds.bottom + 1;
+      return rowBounds.top >= bounds.top + headerHeight - 1 && rowBounds.bottom <= bounds.bottom + 1;
     }).length;
   });
   expect(visibleRows).toBe(10);
