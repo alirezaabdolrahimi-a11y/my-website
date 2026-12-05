@@ -6,6 +6,7 @@ const siteRoot = path.resolve(__dirname, '../..');
 const siteOrigin = 'https://www.niaznet.net';
 const data = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/api-class-pages.json'), 'utf8'));
 const catalogue = JSON.parse(fs.readFileSync(path.join(siteRoot, 'api-catalog.json'), 'utf8'));
+const apiGroups = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/api-catalog-groups.json'), 'utf8'));
 const heldBack = [
   "Alprazolam",
   "Chlordiazepoxide HCl",
@@ -39,6 +40,10 @@ function outputFile(pagePath) {
 
 function normalize(value) {
   return String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function normalizeProduct(value) {
+  return String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
 
 function escapeHtml(value) {
@@ -108,16 +113,54 @@ test('the English API table links exactly the 215 class-page products and leaves
   for (const name of heldBack) {
     expect(productLinks.some(link => normalize(decodeHtml(link.text)) === normalize(name)), name).toBe(false);
   }
-  const apiRows = [...html.matchAll(/<tr><td>([\s\S]*?)<\/td><td>/g)].map(match => match[1]);
+  const apiRows = [...html.matchAll(/<tr data-api-product="([^"]+)" data-api-category="([^"]+)">/g)];
   expect(apiRows).toHaveLength(catalogue.length);
   expect(productLinks).toHaveLength(215);
 });
 
-test('Persian and Turkish API tables remain unchanged and contain no class-page product links', () => {
+test('the API catalogue has four categorized tables and one remaining table, with no repeated products', () => {
+  const html = readGenerated('/api-supply.html');
+  const rows = [...html.matchAll(/<tr data-api-product="([^"]+)" data-api-category="([^"]+)">/g)];
+  const names = rows.map(match => decodeHtml(match[1]));
+  expect(names).toHaveLength(239);
+  expect(new Set(names.map(normalizeProduct)).size).toBe(239);
+
+  for (const group of apiGroups.groups) {
+    const section = html.match(new RegExp('<section class="api-catalog-group" data-api-group="' + group.id + '">([\\s\\S]*?)<\\/section>'));
+    expect(section, group.id).not.toBeNull();
+    const groupNames = [...section[1].matchAll(/data-api-product="([^"]+)"/g)]
+      .map(match => decodeHtml(match[1]));
+    const expectedNames = catalogue.filter(item => item.category === group.category).map(item => item.name);
+    expect(groupNames).toHaveLength(group.expectedCount);
+    expect(groupNames.map(normalizeProduct).sort()).toEqual(expectedNames.map(normalizeProduct).sort());
+    for (const column of group.columns) {
+      expect(section[1]).toContain('<th>' + escapeHtml(column.label.en) + '</th>');
+    }
+  }
+
+  const general = html.match(new RegExp('<section class="api-catalog-group" data-api-group="' + apiGroups.general.id + '">([\\s\\S]*?)<\\/section>'));
+  expect(general).not.toBeNull();
+  const generalRows = [...general[1].matchAll(/data-api-product="([^"]+)"/g)];
+  expect(generalRows).toHaveLength(apiGroups.general.expectedCount);
+  expect(apiGroups.general.expectedCount).toBe(201);
+
+  const veterinary = html.match(/<section class="api-catalog-group" data-api-group="veterinary-apis">([\\s\\S]*?)<\\/section>/);
+  expect(veterinary[1]).toContain('Niclosamide');
+  expect(html.match(/<section class="api-catalog-group" data-api-group="human-apis">([\\s\\S]*?)<\\/section>/)[1]).not.toContain('Niclosamide');
+});
+
+test('Persian and Turkish API catalogue tables include all products without English class-page links', () => {
   for (const lang of ['fa', 'tr']) {
     const html = readGenerated('/' + lang + '/api-supply.html');
+    expect([...html.matchAll(/<tr data-api-product="([^"]+)" data-api-category="([^"]+)">/g)]).toHaveLength(catalogue.length);
     expect(linkTargets(html).filter(link => /^\/api-[^#]+\.html#/.test(link.href))).toHaveLength(0);
   }
+});
+
+test('Pharmaceutical Products remains reserved for finished products', () => {
+  const html = readGenerated('/pharmaceutical-products.html');
+  expect(html).toContain('<h1>Pharmaceutical Finished Products</h1>');
+  expect(html).not.toContain('data-api-group=');
 });
 
 test('all 25 pages are included in the generated sitemap, for 124 indexable URLs total', () => {
