@@ -133,6 +133,13 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
+  test('API service page does not label breadcrumbs and duplicate CTAs as useful links', async ({ page }) => {
+    await page.goto('/rebuild/?page=%2Fapi-supply.html');
+    await expect(page.locator('h2').filter({ hasText: /^Useful links$/ })).toHaveCount(0);
+    await expect(page.locator('.hero-actions a').filter({ hasText: 'Contact Our Team' })).toBeVisible();
+    await expect(page.locator('.hero-actions a').filter({ hasText: 'Become Our Partner' })).toBeVisible();
+  });
+
   test('API catalogue preserves all 239 records and supports search and sorting', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
     await expect(page.locator('.api-count')).toContainText('273 / 273');
