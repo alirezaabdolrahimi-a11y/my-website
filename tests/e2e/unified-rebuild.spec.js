@@ -156,7 +156,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await sort.selectOption('category');
     for (const group of groupSelectors) {
       const rows = await page.locator('[data-api-group="' + group + '"] .api-table tbody tr').evaluateAll(items =>
-        items.map(row => [row.cells[1]?.textContent || '', row.cells[0].textContent])
+        items.map(row => [row.dataset.apiCategory || '', row.cells[0].textContent])
       );
       expect(rows).toEqual([...rows].sort((a, b) =>
         a[0].localeCompare(b[0]) || a[1].localeCompare(b[1])
