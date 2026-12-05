@@ -12,7 +12,10 @@
   {
     "name": "Ambroxol HCL",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP / BP / EP",
+    "casNo": "23828-92-4",
+    "therapeuticCategory": "EXPECTORANT"
   },
   {
     "name": "Ampicillin Sodium Sterile",
@@ -42,7 +45,10 @@
   {
     "name": "Bromhexine HCL",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP / EP",
+    "casNo": "611-75-6",
+    "therapeuticCategory": "MUCOLYTIC AGENT"
   },
   {
     "name": "Budesonide",
@@ -162,7 +168,10 @@
   {
     "name": "Etoricoxib",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "IH",
+    "casNo": "202409-33-4",
+    "therapeuticCategory": "NSAIDs"
   },
   {
     "name": "Febuxostat",
@@ -217,7 +226,10 @@
   {
     "name": "Furosemide",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP",
+    "casNo": "54-31-9",
+    "therapeuticCategory": null
   },
   {
     "name": "Gabapentin",
@@ -242,7 +254,10 @@
   {
     "name": "Guaifenesin",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP / BP / EP",
+    "casNo": "93-14-1",
+    "therapeuticCategory": "EXPECTORANT"
   },
   {
     "name": "Haloperidol Base",
@@ -422,7 +437,10 @@
   {
     "name": "Methocarbamol",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP",
+    "casNo": "532-03-6",
+    "therapeuticCategory": "RELAXANT"
   },
   {
     "name": "Methoxsalen",
@@ -561,8 +579,11 @@
   },
   {
     "name": "Niclosamide",
-    "category": "Human APIs",
-    "note": ""
+    "category": "Veterinary APIs",
+    "note": "",
+    "pharmacopeia": "BP",
+    "casNo": "50-65-7",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "Nifedipine",
@@ -682,7 +703,10 @@
   {
     "name": "Povidone Iodine",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP / USP",
+    "casNo": "25655-41-8",
+    "therapeuticCategory": "ANTISEPTIC"
   },
   {
     "name": "Prazosin",
@@ -1047,151 +1071,218 @@
   {
     "name": "LIDOCAINE HCL / BASE",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP / USP",
+    "casNo": "73-78-9",
+    "therapeuticCategory": "LOCAL ANESTHETIC"
   },
   {
     "name": "SILDENAFIL CITRATE / BASE",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP/ EP",
+    "casNo": "171599-83-0",
+    "therapeuticCategory": "ERECTILE DYSFUNCTION"
   },
   {
     "name": "PIPERAZINE CITRATE",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP / USP",
+    "casNo": "144-29-6",
+    "therapeuticCategory": "ANTHELMINTIC AGENT"
   },
   {
     "name": "POTASSIUM IODIDE / IODATE",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP / USP",
+    "casNo": null,
+    "therapeuticCategory": null
   },
   {
     "name": "PHENYLEPHRINE HCL",
     "category": "Human APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP / USP",
+    "casNo": "61-76-7",
+    "therapeuticCategory": "DECONGESTANT"
   },
   {
     "name": "ROXARSONE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP",
+    "casNo": "121-19-7",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "HALQUINOL 40%, 60%, 80%, 98%",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP",
+    "casNo": "8067-69-4",
+    "therapeuticCategory": "ANTIMICROBIAL"
   },
   {
     "name": "OXYCLOZANIDE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP",
+    "casNo": "2277-92-1",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "RAFOXANIDE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP",
+    "casNo": "22662-39-1",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "TRICLABENDAZOLE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP /EP",
+    "casNo": "68786-66-3",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "OXFENDAZOLE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP/BP /EP",
+    "casNo": "53716-50-0",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "CLOSANTEL SODIUM / BASE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "BP",
+    "casNo": "61438-64-0",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "FENBENDAZOLE",
     "category": "Veterinary APIs",
-    "note": ""
+    "note": "",
+    "pharmacopeia": "USP/BP /EP",
+    "casNo": "4310-67-9",
+    "therapeuticCategory": "ANTHELMINTIC"
   },
   {
     "name": "1- ACETYL - 4- (4-HYDROXY PHENYL) PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "67914-60-7",
+    "relatedApi": "KETOCONAZOLE"
   },
   {
     "name": "CIS-TOSYLATE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "134071-44-6",
+    "relatedApi": "KETOCONAZOLE"
   },
   {
     "name": "4,4,4-TRIFLUORO-1(4-METHYL PHENYL PIPERAZINE BUTANE-1,3-DIONE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "720-94-5",
+    "relatedApi": "CELECOXIB"
   },
   {
     "name": "4-HYDRAZINO BENZENE SULPHONAMIDE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "4392-54-5",
+    "relatedApi": "CELECOXIB"
   },
   {
     "name": "N-METHYL LORATADINE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "38092-26-3",
+    "relatedApi": "LORATADINE"
   },
   {
     "name": "4-CHLORO BENZHYDRYL PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "303-26-4",
+    "relatedApi": "CETRIZINE DI HCL"
   },
   {
     "name": "(R)-((4-CHLOROPHENYL)) PHENYLMETHYL) PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "300543-56-0 (130018-88-1)",
+    "relatedApi": "LEVOCETRIZINE DI HCL"
   },
   {
     "name": "DIPHENYL ACETONITRILE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "86-29-3",
+    "relatedApi": "LOPERAMIDE"
   },
   {
     "name": "2-AMINO-3,5-DIBROMO BENZALDEHYDE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "50910-55-9",
+    "relatedApi": "AMBROXOL HCL"
   },
   {
     "name": "1-AMINO 4-METHYL PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "6928-85-4",
+    "relatedApi": null
   },
   {
     "name": "R-(-)-3-(CARBAMOYLMETHYL)-5-METHYLHEXANOIC ACID (RCMH)",
     "category": "Pharmaceutical Intermediates",
-    "note": ""
+    "note": "",
+    "casNo": "181289-33-8",
+    "relatedApi": "PREGABALIN"
   },
   {
     "name": "TETRA BUTYL AMMONIUM BROMIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": ""
+    "note": "",
+    "casNo": "1643-19-2"
   },
   {
     "name": "TETRA BUTYL AMMONIUM HYDROGEN SULPHATE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": ""
+    "note": "",
+    "casNo": "32503-27-8"
   },
   {
     "name": "ETHYL TRIPHENYL PHOSPHONIUM BROMIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": ""
+    "note": "",
+    "casNo": "1530-32-1"
   },
   {
     "name": "PHENYL TRIMETHYL AMMONIUM CHLORIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": ""
+    "note": "",
+    "casNo": "138-24-9"
   },
   {
     "name": "TETRA BUTYL AMMONIUM IODIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": ""
+    "note": "",
+    "casNo": "311-28-4"
   },
   {
     "name": "TETRA BUTYL AMMONIUM HYDROXIDE 25%, 40%, 50% SOL.",
     "category": "Specialty Chemicals & Catalysts",
-    "note": ""
+    "note": "",
+    "casNo": "2052-49-5"
   }
 ]
