@@ -1064,6 +1064,7 @@
     panel.appendChild(tools);
     const count = el('p', 'api-count');
     const empty = el('div', 'empty-state', t.empty);
+    panel.appendChild(count);
     const groupedCategories = new Set(apiGroupConfig.groups.map(group => group.category));
     const definitions = apiGroupConfig.groups.concat(apiGroupConfig.general);
     const tableGroups = definitions.map(group => {
@@ -1084,7 +1085,7 @@
       panel.appendChild(groupSection);
       return { group, groupSection, tbody, grouped: group.id !== apiGroupConfig.general.id, groupedCategories };
     });
-    panel.append(count, empty, el('p', 'form-note', t.apiNote));
+    panel.append(empty, el('p', 'form-note', t.apiNote));
     tools.addEventListener('input', updateApiResults);
     tools.addEventListener('change', updateApiResults);
     function updateApiResults() {
