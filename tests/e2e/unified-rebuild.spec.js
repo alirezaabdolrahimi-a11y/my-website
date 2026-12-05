@@ -727,8 +727,16 @@ test('API catalogue shows ten product rows and scrolls the remaining products', 
   expect(visibleRows).toBe(10);
   expect(await wrap.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
   await wrap.evaluate((element) => { element.scrollTop = element.scrollHeight - element.clientHeight; });
-  await expect(wrap.locator('tbody tr').last()).toBeInViewport();
-  await expect(wrap.locator('thead th').first()).toBeInViewport();
+  await expect.poll(() => wrap.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const row = element.querySelector('tbody tr:last-child').getBoundingClientRect();
+    return row.top >= bounds.top && row.bottom <= bounds.bottom;
+  })).toBe(true);
+  await expect.poll(() => wrap.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const header = element.querySelector('thead th').getBoundingClientRect();
+    return header.top >= bounds.top - 1 && header.bottom <= bounds.bottom;
+  })).toBe(true);
 });
 
 });
