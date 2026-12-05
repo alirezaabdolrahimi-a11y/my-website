@@ -742,4 +742,35 @@ test('API catalogue shows ten product rows and scrolls the remaining products', 
   })).toBe(true);
 });
 
+
+test('Partners navigation opens a dedicated localized partner directory, separate from Projects', async ({ page }) => {
+  const cases = [
+    ['/', 'Partners', '/partners.html', 'Global Partners'],
+    ['/tr/', 'İş Ortakları', '/tr/partners.html', 'Küresel İş Ortakları'],
+    ['/fa/', 'شرکای ما', '/fa/partners.html', 'شرکای جهانی'],
+    ['/es/', 'Socios', '/es/partners.html', 'Socios Globales'],
+    ['/fr/', 'Partenaires', '/fr/partners.html', 'Partenaires Mondiaux']
+  ];
+  for (const [home, label, route, heading] of cases) {
+    await page.goto(home);
+    const link = page.locator('.main-nav a').filter({ hasText: new RegExp('^' + label + '$') });
+    await expect(link).toHaveAttribute('href', route);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(route.replace(/\//g, '\\/') + '$'));
+    await expect(page.locator('.hero h1')).toHaveText(heading);
+    await expect(page.locator('.partner-strip .partner')).toHaveCount(11);
+    await expect(page.locator('h1')).not.toHaveText('Projects');
+  }
+});
+
+test('Projects page places each project-detail link beside its matching category, not in Useful links', async ({ page }) => {
+  await page.goto('/projects.html');
+  const links = page.locator('.project-detail-link');
+  await expect(links).toHaveCount(12);
+  await expect(page.locator('h2').filter({ hasText: /^Useful links$/ })).toHaveCount(0);
+  await expect(links.nth(0)).toHaveAttribute('href', /project-details\.html\?project=sports-nutrition-brands$/);
+  await expect(links.nth(11)).toHaveAttribute('href', /project-details\.html\?project=cmo-pilot-africa$/);
+  await expect(links.nth(0).locator('xpath=preceding-sibling::*[1]')).toContainText('Commercial agreements with sports-nutrition supplement brands.');
+});
+
 });
