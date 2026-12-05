@@ -108,7 +108,7 @@
     let candidate = bare;
     if (lang === 'tr') candidate = bare === '/' ? '/tr/' : '/tr' + bare;
     if (lang === 'fa') { candidate = bare === '/' ? '/fa/' : '/fa' + bare; if (pageMap.has(candidate)) return candidate; return pageMap.has(bare) ? bare : langHome(lang); }
-    if (lang === 'es' || lang === 'fr') candidate = langHome(lang);
+    if (lang === 'es' || lang === 'fr') candidate = bare === '/partners.html' ? '/' + lang + bare : langHome(lang);
     if (lang === 'en') candidate = bare;
     return pageMap.has(candidate) ? candidate : langHome(lang);
   }
@@ -284,7 +284,7 @@
       [t.home, langHome(lang)],
       [t.about, '/about.html'],
       [t.navServices, '#services'],
-      [t.partners, '#partners'],
+      [t.partners, '/partners.html'],
       [t.projects, '/projects.html'],
       [t.news, '#news'],
       [t.contact, '/contact.html'],
@@ -482,6 +482,11 @@
     if (isSportsPage && tableIndex >= 0) {
       for (let i = tableIndex + 1; i < blocks.length; i++) if (blocks[i].type === 'h2') brandTitleIndex = i;
     }
+    const isProjectsPage = pagePath.endsWith('/projects.html');
+    const projectDetailLinks = isProjectsPage
+      ? (record.links || []).filter(item => /(?:^|\/)project-details\.html\?project=/i.test(item.href || ''))
+      : [];
+    let projectHeadingIndex = 0, currentProjectLink = null;
     let skippedH1 = false, skippedP = false, list = [];
     const flushList = () => {
       if (!list.length) return;
@@ -497,9 +502,29 @@
       if (isSportsPage && brandTitleIndex >= 0 && index >= brandTitleIndex && index <= brandTitleIndex + 1) return;
       if (block.type === 'li') { list.push(block.text); return; }
       flushList();
-      if (block.type === 'h2') panel.appendChild(el('h2', '', block.text));
+      if (block.type === 'h2') {
+        panel.appendChild(el('h2', '', block.text));
+        if (isProjectsPage) {
+          projectHeadingIndex += 1;
+          currentProjectLink = projectHeadingIndex > 1 && projectHeadingIndex <= projectDetailLinks.length + 1
+            ? projectDetailLinks[projectHeadingIndex - 2]
+            : null;
+        }
+      }
       else if (block.type === 'h3') panel.appendChild(el('h3', '', block.text));
-      else if (block.type === 'p') panel.appendChild(el('p', '', block.text));
+      else if (block.type === 'p') {
+        panel.appendChild(el('p', '', block.text));
+        if (currentProjectLink) {
+          const rawHref = currentProjectLink.href;
+          const rawPath = rawHref.split(/[?#]/)[0];
+          const query = rawHref.includes('?') ? rawHref.slice(rawHref.indexOf('?')) : '';
+          const target = linkTo(rawPath);
+          const link = el('a', 'content-link project-detail-link', currentProjectLink.text || 'VIEW PROJECT DETAILS');
+          link.href = target + (query ? (target.includes('?') ? '&' : '') + query.slice(1) : '');
+          panel.appendChild(link);
+          currentProjectLink = null;
+        }
+      }
       else if (block.type === 'blockquote') panel.appendChild(el('blockquote', '', block.text));
       else if (block.type === 'marketCards' && Array.isArray(block.items)) {
         const grid = el('div', 'market-profile-grid');
@@ -523,6 +548,16 @@
     flushList();
     if (isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0) {
       container.appendChild(renderSportsPricing(record, lang, pricingTitleIndex, tableIndex));
+    }
+    if (Array.isArray(record.partners) && record.partners.length) {
+      const strip = el('div', 'partner-strip');
+      record.partners.forEach(partner => {
+        const card = el('div', 'partner');
+        if (partner.mark) card.appendChild(el('span', partner.tone || '', partner.mark));
+        card.appendChild(document.createTextNode((partner.mark ? ' ' : '') + partner.name));
+        strip.appendChild(card);
+      });
+      panel.appendChild(strip);
     }
     container.appendChild(panel);
 
@@ -1236,11 +1271,13 @@
       const href = item.href || '';
       const label = String(item.text || '').replace(/[→←]/g, '').trim().toLowerCase();
       const isDownload = href.includes('/downloads/') || href.startsWith('downloads/');
+      const isProjectDetailLink = record.path.endsWith('/projects.html') &&
+        /(?:^|\/)project-details\.html\?project=/i.test(href);
       const isNavigationLink = label === 'home' || label === 'our services' ||
         /(?:^|\/)index\.html#(?:home|services)$/.test(href);
       const isRepeatedCta = /^(contact our team|request api information|become our partner)$/.test(label);
       if (isDownload && record.path.endsWith('/contract-manufacturing.html')) return false;
-      if (isNavigationLink || isRepeatedCta) return false;
+      if (isNavigationLink || isRepeatedCta || isProjectDetailLink) return false;
       return href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') ||
         href.startsWith('http://') || href.startsWith('https://') ||
         isDownload || href.includes('.html');
@@ -1337,7 +1374,7 @@
     [
       [t.about, '/about.html'],
       [t.navServices, '#services'],
-      [t.partners, '#partners'],
+      [t.partners, '/partners.html'],
       [t.projects, '/projects.html'],
       [t.news, '#news']
     ].forEach(([label, path]) => {
