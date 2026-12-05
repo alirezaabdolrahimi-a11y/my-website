@@ -88,7 +88,7 @@ function renderHeader(record) {
     [names[0], languageHome(lang)],
     [names[1], localizedPath(lang, 'about.html')],
     [names[2], languageHome(lang) + '#services'],
-    [names[3], languageHome(lang) + '#partners'],
+    [names[3], localizedPath(lang, 'partners.html')],
     [names[4], localizedPath(lang, 'projects.html')],
     [names[5], languageHome(lang) + '#news'],
     [names[6], localizedPath(lang, 'contact.html')],
@@ -348,6 +348,11 @@ function renderBlocks(record) {
   if (tableIndex > 0) for (let i = 0; i < tableIndex; i++) if (blocks[i].type === 'h2') pricingTitleIndex = i;
   let brandTitleIndex = -1;
   if (isSportsPage && tableIndex >= 0) for (let i = tableIndex + 1; i < blocks.length; i++) if (blocks[i].type === 'h2') brandTitleIndex = i;
+  const isProjectsPage = normalize(record.path).endsWith('/projects.html');
+  const projectDetailLinks = isProjectsPage
+    ? (record.links || []).filter(item => /(?:^|\/)project-details\.html\?project=/i.test(item.href || ''))
+    : [];
+  let projectHeadingIndex = 0, currentProjectLink = null;
   let skippedH1 = false, skippedP = false, list = [], body = '';
   const flush = () => {
     if (list.length) { body += '<ul>' + list.map(value => '<li>' + escapeHtml(value) + '</li>').join('') + '</ul>'; list = []; }
@@ -360,16 +365,40 @@ function renderBlocks(record) {
     if (isSportsPage && brandTitleIndex >= 0 && i >= brandTitleIndex && i <= brandTitleIndex + 1) continue;
     if (block.type === 'li') { list.push(block.text); continue; }
     flush();
-    if (block.type === 'h2') body += '<h2>' + escapeHtml(block.text) + '</h2>';
+    if (block.type === 'h2') {
+      body += '<h2>' + escapeHtml(block.text) + '</h2>';
+      if (isProjectsPage) {
+        projectHeadingIndex += 1;
+        currentProjectLink = projectHeadingIndex > 1 && projectHeadingIndex <= projectDetailLinks.length + 1
+          ? projectDetailLinks[projectHeadingIndex - 2]
+          : null;
+      }
+    }
     else if (block.type === 'h3') body += '<h3>' + escapeHtml(block.text) + '</h3>';
-    else if (block.type === 'p') body += '<p>' + escapeHtml(block.text) + '</p>';
+    else if (block.type === 'p') {
+      body += '<p>' + escapeHtml(block.text) + '</p>';
+      if (currentProjectLink) {
+        const raw = currentProjectLink.href;
+        const rawPath = raw.split(/[?#]/)[0];
+        const suffix = raw.slice(rawPath.length);
+        const href = resolvePageLink(record, rawPath) + suffix;
+        body += '<a class="content-link project-detail-link" href="' + attr(href) + '">' +
+          escapeHtml(currentProjectLink.text || 'VIEW PROJECT DETAILS') + '</a>';
+        currentProjectLink = null;
+      }
+    }
     else if (block.type === 'blockquote') body += '<blockquote>' + escapeHtml(block.text) + '</blockquote>';
     else if (block.type === 'marketCards') body += renderMarketCards(block, record);
     else if (block.type === 'table' && record.tables?.[block.index]) body += renderTable(record.tables[block.index], lang);
   }
   flush();
-  if (record.partners?.length) body += '<h2>' + escapeHtml((labels[lang] || labels.en).partners || 'Global Partners') + '</h2><div class="partner-strip">' +
-    record.partners.map(partner => '<div class="partner">' + (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') + escapeHtml(partner.name) + '</div>').join('') + '</div>';
+  const partnerEntries = Array.isArray(record.partners)
+    ? record.partners
+    : record.partnersFrom ? byPath.get(normalize(record.partnersFrom))?.partners || [] : [];
+  if (partnerEntries.length) body += (record.partnersFrom ? '' : '<h2>' + escapeHtml((labels[lang] || labels.en).partners || 'Global Partners') + '</h2>') +
+    '<div class="partner-strip">' + partnerEntries.map(partner => '<div class="partner">' +
+    (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') +
+    escapeHtml(partner.name) + '</div>').join('') + '</div>';
   if (record.network?.locations?.length) body += '<h3>' + escapeHtml(record.network.locations.map(point => point.name).join(' · ')) + '</h3>' + (record.network.caption ? '<p>' + escapeHtml(record.network.caption) + '</p>' : '');
   if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => '<img src="' + attr(src) + '" alt="" loading="lazy">').join('') + '</div>';
   const pricing = isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0 ? renderSportsPricing(record, lang, pricingTitleIndex, tableIndex) : '';
@@ -406,7 +435,15 @@ function renderForm(record) {
     '<div class="form-field full"><button class="btn" type="submit">Send an Enquiry</button></div></form></div></div></section>';
 }
 function renderLinks(record) {
-  const links = (record.links || []).filter(item => item.href && (item.href.startsWith('/') || item.href.startsWith('#') || item.href.startsWith('mailto:') || item.href.startsWith('tel:') || item.href.includes('.html')));
+  const links = (record.links || []).filter(item => {
+    const href = item.href || '';
+    const isProjectsPage = record.path.endsWith('/projects.html');
+    const isProjectDetailLink = isProjectsPage &&
+      /(?:^|\/)project-details\.html\?project=/i.test(href);
+    const isProjectCta = isProjectsPage &&
+      /(?:contact|become-our-partner)\.html$/i.test(href.split(/[?#]/)[0]);
+    return !isProjectDetailLink && !isProjectCta && href && (href.startsWith('/') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.includes('.html'));
+  });
   if (!links.length) return '';
   const isAboutPage = record.path.endsWith('/about.html');
   const isMarketLink = item => {
