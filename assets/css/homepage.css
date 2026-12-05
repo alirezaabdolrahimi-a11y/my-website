@@ -407,3 +407,37 @@ body[data-content-lang="fa"] select{ direction: rtl; text-align: right; }
 .niaz-mail-fallback{font-size:12px;color:#08254a;text-decoration:underline;text-underline-offset:3px}
 #contact[hidden],.niaz-contact-hub[hidden]{display:none}
 @media(max-width:760px){.niaz-form-grid{grid-template-columns:1fr}.niaz-form-field.wide{grid-column:auto}.niaz-contact-details-grid{grid-template-columns:1fr}}
+
+
+/* Keep the API catalogue compact: ten product rows visible, remaining rows scroll inside the table. */
+.api-catalog-wrap{
+  max-height:440px;
+  overflow-y:auto;
+  overflow-x:auto;
+}
+.api-catalog-wrap .api-table{
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+.api-catalog-wrap .api-table thead th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  box-sizing:border-box;
+  height:40px;
+  line-height:24px;
+  padding:8px 10px;
+}
+.api-catalog-wrap .api-table tbody tr,
+.api-catalog-wrap .api-table tbody td{
+  height:40px;
+}
+.api-catalog-wrap .api-table tbody td{
+  box-sizing:border-box;
+  padding:8px 10px;
+  line-height:24px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
