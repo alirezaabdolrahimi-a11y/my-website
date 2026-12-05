@@ -168,48 +168,25 @@ function renderServices(lang) {
     '</div></section>';
 }
 function renderApiCatalogStatic(lang) {
-  const items = readJson(path.join(ROOT, 'api-catalog.json'));
-  const config = readJson(path.join(ROOT, 'data/api-catalog-groups.json'));
-  const groupedCategories = new Set(config.groups.map(group => group.category));
-  const groups = config.groups.map(group => ({
-    ...group,
-    items: items.filter(item => item.category === group.category)
-  }));
-  groups.push({
-    ...config.general,
-    items: items.filter(item => !groupedCategories.has(item.category))
-  });
-  const tables = groups.map(group => {
-    const title = group.title[lang] || group.title.en;
-    const headers = group.columns.map(column =>
-      '<th>' + escapeHtml(column.label[lang] || column.label.en) + '</th>'
-    ).join('');
-    const rows = group.items.map(item => {
-      const cells = group.columns.map(column => {
-        if (column.field === 'name') {
-          const target = lang === 'en' ? apiProductLinks.get(String(item.name).toLowerCase()) : null;
-          const value = target
-            ? '<a href="' + attr(target.path + '#' + target.anchor) + '">' + escapeHtml(item.name) + '</a>'
-            : escapeHtml(item.name);
-          return '<td>' + value + '</td>';
-        }
-        return '<td>' + escapeHtml(item[column.field] ?? '—') + '</td>';
-      }).join('');
-      return '<tr data-api-product="' + attr(item.name) + '" data-api-category="' + attr(item.category) + '">' + cells + '</tr>';
-    }).join('');
-    return '<section class="api-catalog-group" data-api-group="' + attr(group.id) + '"><h3>' + escapeHtml(title) + '</h3>' +
-      '<div class="table-wrap api-catalog-wrap"><table class="api-table" aria-label="' + attr(title) + '">' +
-      '<thead><tr>' + headers + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>';
-  }).join('');
-  const pageTitles = {
-    en:'API & Pharmaceutical Raw Materials Catalogue',
-    fa:'فهرست مواد اولیه دارویی و مواد مؤثره',
-    tr:'API ve Farmasötik Hammaddeler Kataloğu',
-    es:'Catálogo de API y materias primas farmacéuticas',
-    fr:'Catalogue des API et matières premières pharmaceutiques'
+  const headings = {
+    en:['API & Pharmaceutical Raw Materials Catalogue','Product / Material','Category'],
+    fa:['فهرست مواد اولیه دارویی و مواد مؤثره','محصول / ماده','دسته‌بندی'],
+    tr:['API ve Farmasötik Hammaddeler Kataloğu','Ürün / Hammadde','Kategori'],
+    es:['Catálogo de API y materias primas farmacéuticas','Producto / Material','Categoría'],
+    fr:['Catalogue des API et matières premières pharmaceutiques','Produit / Matière','Catégorie']
   };
-  return '<section class="section white" id="api-catalogue"><div class="container"><div class="content-panel"><h2>' +
-    escapeHtml(pageTitles[lang] || pageTitles.en) + '</h2>' + tables + '</div></div></section>';
+  const labels = headings[lang] || headings.en;
+  const items = readJson(path.join(ROOT, 'api-catalog.json'));
+  const rows = items.map(item => {
+    const target = lang === 'en' ? apiProductLinks.get(String(item.name).toLowerCase()) : null;
+    const productName = target
+      ? '<a href="' + attr(target.path + '#' + target.anchor) + '">' + escapeHtml(item.name) + '</a>'
+      : escapeHtml(item.name);
+    return '<tr><td>' + productName + '</td><td>' + escapeHtml(item.category) + '</td></tr>';
+  }).join('');
+  return '<section class="section white" id="api-catalogue"><div class="container"><div class="content-panel"><h2>' + escapeHtml(labels[0]) + '</h2>' +
+    '<div class="table-wrap api-catalog-wrap"><table class="api-table"><thead><tr><th>' + escapeHtml(labels[1]) + '</th><th>' + escapeHtml(labels[2]) + '</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div></div></div></section>';
 }
 function renderApiClassPage(record) {
   const page = record.apiClassPage;
@@ -565,22 +542,7 @@ function build() {
   if (apiClassPages.length !== 25 || totalClassProducts !== 215 || apiProductLinks.size !== 215) {
     throw new Error('API class-page data must contain exactly 25 classes and 215 unique products.');
   }
-  const catalogueItems = readJson(path.join(ROOT, 'api-catalog.json'));
-  const catalogueNames = new Set(catalogueItems.map(item => String(item.name).toLowerCase()));
-  const normalizedNames = catalogueItems.map(item => String(item.name).toLowerCase().replace(/[^a-z0-9]+/g, ''));
-  if (new Set(normalizedNames).size !== catalogueItems.length) {
-    throw new Error('API catalogue contains duplicate product names after normalization.');
-  }
-  const apiGroups = readJson(path.join(ROOT, 'data/api-catalog-groups.json'));
-  for (const group of apiGroups.groups) {
-    const count = catalogueItems.filter(item => item.category === group.category).length;
-    if (count !== group.expectedCount) throw new Error('API catalogue group count mismatch for ' + group.id + ': ' + count);
-  }
-  const groupedCategories = new Set(apiGroups.groups.map(group => group.category));
-  const generalCount = catalogueItems.filter(item => !groupedCategories.has(item.category)).length;
-  if (generalCount !== apiGroups.general.expectedCount) {
-    throw new Error('General API catalogue count mismatch: ' + generalCount);
-  }
+  const catalogueNames = new Set(readJson(path.join(ROOT, 'api-catalog.json')).map(item => String(item.name).toLowerCase()));
   const unmatchedProducts = [...apiProductLinks.keys()].filter(name => !catalogueNames.has(name));
   if (unmatchedProducts.length) throw new Error('API class-page products missing from API catalogue: ' + unmatchedProducts.join(', '));
   const canonicalCounts = new Map(), titleCounts = new Map(), descriptionCounts = new Map();
