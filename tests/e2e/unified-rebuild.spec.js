@@ -142,19 +142,26 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await search.fill('Atropine Sulphate');
     await expect(page.locator('.api-table tbody tr')).toHaveCount(1);
     await search.fill('');
+    const groupSelectors = ['human-apis', 'veterinary-apis', 'pharmaceutical-intermediates', 'phase-transfer-catalysts', 'other-api-materials'];
     await sort.selectOption('name-asc');
-    let names = await page.locator('.api-table tbody tr td:first-child').allTextContents();
-    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    for (const group of groupSelectors) {
+      const names = await page.locator('[data-api-group="' + group + '"] .api-table tbody tr td:first-child').allTextContents();
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    }
     await sort.selectOption('name-desc');
-    names = await page.locator('.api-table tbody tr td:first-child').allTextContents();
-    expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
+    for (const group of groupSelectors) {
+      const names = await page.locator('[data-api-group="' + group + '"] .api-table tbody tr td:first-child').allTextContents();
+      expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
+    }
     await sort.selectOption('category');
-    const rows = await page.locator('.api-table tbody tr').evaluateAll(items =>
-      items.map(row => [row.cells[1].textContent, row.cells[0].textContent])
-    );
-    expect(rows).toEqual([...rows].sort((a, b) =>
-      a[0].localeCompare(b[0]) || a[1].localeCompare(b[1])
-    ));
+    for (const group of groupSelectors) {
+      const rows = await page.locator('[data-api-group="' + group + '"] .api-table tbody tr').evaluateAll(items =>
+        items.map(row => [row.cells[1]?.textContent || '', row.cells[0].textContent])
+      );
+      expect(rows).toEqual([...rows].sort((a, b) =>
+        a[0].localeCompare(b[0]) || a[1].localeCompare(b[1])
+      ));
+    }
   });
 
 
@@ -194,9 +201,9 @@ test.describe('NIAZ NET unified rebuild preview', () => {
 
   test('API catalogue keeps all records inside a 20-row-height scroll window', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
-    const wrap = page.locator('.api-catalog-wrap');
+    const wrap = page.locator('[data-api-group="other-api-materials"] .api-catalog-wrap');
     await expect(wrap).toBeVisible();
-    const rowCount = await page.locator('.api-table tbody tr').count();
+    const rowCount = await page.locator('[data-api-group="other-api-materials"] .api-table tbody tr').count();
     expect(rowCount).toBeGreaterThan(20);
     const dimensions = await wrap.evaluate(element => ({
       maxHeight: getComputedStyle(element).maxHeight,
@@ -297,7 +304,8 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
     await expect(page.locator('.api-tools input[type="search"]')).toBeVisible();
     await expect(page.locator('.api-tools select')).toHaveCount(2);
-    await expect(page.locator('.table-wrap')).toBeVisible();
+    await expect(page.locator('.api-catalog-group .table-wrap').first()).toBeVisible();
+    await expect(page.locator('.api-catalog-group')).toHaveCount(5);
   });
   test('root homepage uses the unified 19-slide manifest', async ({ page }) => {
     await page.goto('/');
