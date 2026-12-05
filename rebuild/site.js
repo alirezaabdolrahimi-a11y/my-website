@@ -5,6 +5,7 @@
     pages: '/data/live-page-inventory.jsonl',
     slides: '/images/slideshow-manifest.json',
     api: '/api-catalog.json',
+    apiGroups: '/data/api-catalog-groups.json',
     services: '/data/rebuild-services.json'
   };
   const app = document.getElementById('app');
@@ -15,6 +16,7 @@
   let pageMap = new Map();
   let manifest = {};
   let apiItems = [];
+  let apiGroupConfig = null;
   let services = [];
 
   const COPY = {
@@ -1038,8 +1040,10 @@
     const all = el('option', '', t.allCategories);
     all.value = '';
     category.appendChild(all);
-    [...new Set(apiItems.map(x => x.category))].sort().forEach(value => {
-      const o = el('option', '', value); o.value = value; category.appendChild(o);
+    [...new Set(apiItems.map(item => item.category))].sort().forEach(value => {
+      const option = el('option', '', value);
+      option.value = value;
+      category.appendChild(option);
     });
     const sort = document.createElement('select');
     sort.className = 'field';
@@ -1059,40 +1063,61 @@
     tools.append(search, category, sort);
     panel.appendChild(tools);
     const count = el('p', 'api-count');
-    const wrap = el('div', 'table-wrap api-catalog-wrap');
-    const table = el('table', 'api-table');
-    const thead = document.createElement('thead');
-    const tr = document.createElement('tr');
-    const productHeading = {fa:'محصول / ماده',tr:'Ürün / Hammadde',es:'Producto / Material',fr:'Produit / Matière'}[lang] || 'Product / Material';
-    const categoryHeading = {fa:'دسته‌بندی',tr:'Kategori',es:'Categoría',fr:'Catégorie'}[lang] || 'Category';
-    tr.append(el('th', '', productHeading), el('th', '', categoryHeading));
-    thead.appendChild(tr);
-    const tbody = document.createElement('tbody');
-    table.append(thead, tbody);
-    wrap.appendChild(table);
     const empty = el('div', 'empty-state', t.empty);
-    panel.append(count, wrap, empty, el('p', 'form-note', t.apiNote));
+    const groupedCategories = new Set(apiGroupConfig.groups.map(group => group.category));
+    const definitions = apiGroupConfig.groups.concat(apiGroupConfig.general);
+    const tableGroups = definitions.map(group => {
+      const groupSection = el('section', 'api-catalog-group');
+      groupSection.dataset.apiGroup = group.id;
+      groupSection.appendChild(el('h3', '', group.title[lang] || group.title.en));
+      const wrap = el('div', 'table-wrap api-catalog-wrap');
+      const table = el('table', 'api-table');
+      table.setAttribute('aria-label', group.title[lang] || group.title.en);
+      const thead = document.createElement('thead');
+      const headerRow = document.createElement('tr');
+      group.columns.forEach(column => headerRow.appendChild(el('th', '', column.label[lang] || column.label.en)));
+      thead.appendChild(headerRow);
+      const tbody = document.createElement('tbody');
+      table.append(thead, tbody);
+      wrap.appendChild(table);
+      groupSection.appendChild(wrap);
+      panel.appendChild(groupSection);
+      return { group, groupSection, tbody, grouped: group.id !== apiGroupConfig.general.id, groupedCategories };
+    });
+    panel.append(count, empty, el('p', 'form-note', t.apiNote));
     tools.addEventListener('input', updateApiResults);
     tools.addEventListener('change', updateApiResults);
     function updateApiResults() {
-      const q = search.value.trim().toLocaleLowerCase();
-      const cat = category.value;
-      const filtered = apiItems.filter(item =>
-        (!cat || item.category === cat) &&
-        (!q || (item.name + ' ' + item.category).toLocaleLowerCase().includes(q))
-      );
-      if (sort.value === 'name-asc') filtered.sort((a,b) => a.name.localeCompare(b.name));
-      else if (sort.value === 'name-desc') filtered.sort((a,b) => b.name.localeCompare(a.name));
-      else if (sort.value === 'category') filtered.sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
-      tbody.replaceChildren();
-      filtered.forEach(item => {
-        const row = document.createElement('tr');
-        row.append(el('td', '', item.name), el('td', '', item.category));
-        tbody.appendChild(row);
+      const query = search.value.trim().toLocaleLowerCase();
+      const selectedCategory = category.value;
+      let shown = 0;
+      tableGroups.forEach(({ group, groupSection, tbody, grouped, groupedCategories }) => {
+        let groupItems = grouped
+          ? apiItems.filter(item => item.category === group.category)
+          : apiItems.filter(item => !groupedCategories.has(item.category));
+        groupItems = groupItems.filter(item =>
+          (!selectedCategory || item.category === selectedCategory) &&
+          (!query || Object.values(item).join(' ').toLocaleLowerCase().includes(query))
+        );
+        if (sort.value === 'name-asc') groupItems.sort((a,b) => a.name.localeCompare(b.name));
+        else if (sort.value === 'name-desc') groupItems.sort((a,b) => b.name.localeCompare(a.name));
+        else if (sort.value === 'category') groupItems.sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+        tbody.replaceChildren();
+        groupItems.forEach(item => {
+          const row = document.createElement('tr');
+          row.dataset.apiProduct = item.name;
+          row.dataset.apiCategory = item.category;
+          group.columns.forEach(column => {
+            const value = item[column.field] ?? '—';
+            row.appendChild(el('td', '', value));
+          });
+          tbody.appendChild(row);
+        });
+        groupSection.hidden = groupItems.length === 0;
+        shown += groupItems.length;
       });
-      count.textContent = filtered.length + ' / ' + apiItems.length + ' ' + t.results;
-      empty.style.display = filtered.length ? 'none' : 'block';
-      wrap.style.display = filtered.length ? 'block' : 'none';
+      count.textContent = shown + ' / ' + apiItems.length + ' ' + t.results;
+      empty.style.display = shown ? 'none' : 'block';
     }
     updateApiResults();
     container.appendChild(panel);
@@ -1501,13 +1526,16 @@
   async function init() {
     try {
       const apiPage = requestedPath === '/api-supply.html' || requestedPath.endsWith('/api-supply.html');
-      const [pageText, slideData, apiData, serviceData] = await Promise.all([
+      const [pageText, slideData, apiData, apiGroupData, serviceData] = await Promise.all([
         fetch(DATA.pages).then(r => { if (!r.ok) throw new Error('page inventory ' + r.status); return r.text(); }),
         slideGroup(requestedPath)
           ? fetch(DATA.slides).then(r => { if (!r.ok) throw new Error('slideshow manifest ' + r.status); return r.json(); })
           : Promise.resolve(null),
         apiPage
           ? fetch(DATA.api).then(r => { if (!r.ok) throw new Error('API catalogue ' + r.status); return r.json(); })
+          : Promise.resolve(null),
+        apiPage
+          ? fetch(DATA.apiGroups).then(r => { if (!r.ok) throw new Error('API table groups ' + r.status); return r.json(); })
           : Promise.resolve(null),
         fetch(DATA.services).then(r => { if (!r.ok) throw new Error('service catalogue ' + r.status); return r.json(); })
       ]);
@@ -1522,6 +1550,7 @@
         });
       }
       apiItems = Array.isArray(apiData) ? apiData : [];
+      apiGroupConfig = apiGroupData || { groups: [], general: { id: 'other-api-materials', columns: [] } };
       services = Array.isArray(serviceData) ? serviceData : [];
       renderPage(renderPath);
     } catch (error) {
