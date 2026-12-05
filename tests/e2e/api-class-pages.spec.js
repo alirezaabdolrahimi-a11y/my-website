@@ -124,7 +124,7 @@ test('the API catalogue has four categorized tables and one remaining table, wit
   const names = rows.map(match => decodeHtml(match[1]));
   expect(names).toHaveLength(239);
   expect(new Set(names.map(normalizeProduct)).size).toBe(239);
-  for (const rowMatch of html.matchAll(/<tr data-api-product="([^"]+)" data-api-category="([^"]+)">([\\s\\S]*?)<\\/tr>/g)) {
+  for (const rowMatch of html.matchAll(/<tr data-api-product="([^"]+)" data-api-category="([^"]+)">([\s\S]*?)<\/tr>/g)) {
     const item = catalogue.find(entry => normalizeProduct(entry.name) === normalizeProduct(decodeHtml(rowMatch[1])));
     expect(item, rowMatch[1]).toBeDefined();
     const group = apiGroups.groups.find(entry => entry.category === item.category) || apiGroups.general;
@@ -152,7 +152,7 @@ test('the API catalogue has four categorized tables and one remaining table, wit
   expect(generalRows).toHaveLength(apiGroups.general.expectedCount);
   expect(apiGroups.general.expectedCount).toBe(201);
 
-  const veterinary = html.match(/<section class="api-catalog-group" data-api-group="veterinary-apis">([\\s\\S]*?)<\\/section>/);
+  const veterinary = html.match(/<section class="api-catalog-group" data-api-group="veterinary-apis">([\s\S]*?)<\/section>/);
   expect(veterinary[1]).toContain('Niclosamide');
   expect(html.match(/<section class="api-catalog-group" data-api-group="human-apis">([\\s\\S]*?)<\\/section>/)[1]).not.toContain('Niclosamide');
 });
