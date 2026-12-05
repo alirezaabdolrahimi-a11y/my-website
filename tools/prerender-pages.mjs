@@ -395,8 +395,10 @@ function renderBlocks(record) {
   const partnerEntries = Array.isArray(record.partners)
     ? record.partners
     : record.partnersFrom ? byPath.get(normalize(record.partnersFrom))?.partners || [] : [];
-  if (partnerEntries.length) body += '<h2>' + escapeHtml((labels[lang] || labels.en).partners || 'Global Partners') + '</h2><div class="partner-strip">' +
-    partnerEntries.map(partner => '<div class="partner">' + (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') + escapeHtml(partner.name) + '</div>').join('') + '</div>';
+  if (partnerEntries.length) body += (record.partnersFrom ? '' : '<h2>' + escapeHtml((labels[lang] || labels.en).partners || 'Global Partners') + '</h2>') +
+    '<div class="partner-strip">' + partnerEntries.map(partner => '<div class="partner">' +
+    (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') +
+    escapeHtml(partner.name) + '</div>').join('') + '</div>';
   if (record.network?.locations?.length) body += '<h3>' + escapeHtml(record.network.locations.map(point => point.name).join(' · ')) + '</h3>' + (record.network.caption ? '<p>' + escapeHtml(record.network.caption) + '</p>' : '');
   if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => '<img src="' + attr(src) + '" alt="" loading="lazy">').join('') + '</div>';
   const pricing = isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0 ? renderSportsPricing(record, lang, pricingTitleIndex, tableIndex) : '';
