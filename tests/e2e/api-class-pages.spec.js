@@ -128,7 +128,7 @@ test('the API catalogue has four categorized tables and one remaining table, wit
     const item = catalogue.find(entry => normalizeProduct(entry.name) === normalizeProduct(decodeHtml(rowMatch[1])));
     expect(item, rowMatch[1]).toBeDefined();
     const group = apiGroups.groups.find(entry => entry.category === item.category) || apiGroups.general;
-    const cells = [...rowMatch[3].matchAll(/<td>([\\s\\S]*?)<\\/td>/g)]
+    const cells = [...rowMatch[3].matchAll(/<td>([\s\S]*?)<\/td>/g)]
       .map(match => decodeHtml(match[1].replace(/<[^>]+>/g, '')).trim());
     expect(cells).toEqual(group.columns.map(column => String(item[column.field] ?? '—')));
   }
