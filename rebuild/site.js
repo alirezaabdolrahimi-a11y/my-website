@@ -520,7 +520,7 @@
           const query = rawHref.includes('?') ? rawHref.slice(rawHref.indexOf('?')) : '';
           const target = linkTo(rawPath);
           const link = el('a', 'content-link project-detail-link', currentProjectLink.text || 'VIEW PROJECT DETAILS');
-          link.href = target + (query ? (target.includes('?') ? '&' : '') + query.slice(1) : '');
+          link.href = target + (query ? (target.includes('?') ? '&' : '?') + query.slice(1) : '');
           panel.appendChild(link);
           currentProjectLink = null;
         }
