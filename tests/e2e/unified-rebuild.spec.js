@@ -710,4 +710,24 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     expect(hoverGradient).toContain('linear-gradient');
   });
 
+test('API catalogue shows ten product rows and scrolls the remaining products', async ({ page }) => {
+  await page.goto('/api-supply.html');
+  const wrap = page.locator('.api-catalog-wrap');
+  await expect(wrap).toBeVisible();
+  await expect(wrap.locator('tbody tr')).toHaveCount(273);
+  await expect(wrap).toHaveCSS('overflow-y', 'auto');
+  const visibleRows = await wrap.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    return [...element.querySelectorAll('tbody tr')].filter((row) => {
+      const rowBounds = row.getBoundingClientRect();
+      return rowBounds.top >= bounds.top + 39 && rowBounds.bottom <= bounds.bottom + 1;
+    }).length;
+  });
+  expect(visibleRows).toBe(10);
+  expect(await wrap.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await wrap.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+  await expect(wrap.locator('tbody tr').last()).toBeInViewport();
+  await expect(wrap.locator('thead th').first()).toBeInViewport();
+});
+
 });
