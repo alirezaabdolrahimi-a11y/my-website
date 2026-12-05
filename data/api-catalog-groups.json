@@ -1,0 +1,223 @@
+{
+  "groups": [
+    {
+      "id": "human-apis",
+      "category": "Human APIs",
+      "expectedCount": 12,
+      "title": {
+        "en": "Human APIs",
+        "fa": "مواد مؤثره دارویی انسانی",
+        "tr": "API'leri İnsan İlaçları",
+        "es": "API humanas",
+        "fr": "API humaines"
+      },
+      "columns": [
+        {
+          "field": "name",
+          "label": {
+            "en": "Product",
+            "fa": "محصول",
+            "tr": "Ürün",
+            "es": "Producto",
+            "fr": "Produit"
+          }
+        },
+        {
+          "field": "pharmacopeia",
+          "label": {
+            "en": "Pharmacopeia",
+            "fa": "فارماکوپه",
+            "tr": "Farmakope",
+            "es": "Farmacopea",
+            "fr": "Pharmacopée"
+          }
+        },
+        {
+          "field": "casNo",
+          "label": {
+            "en": "CAS No.",
+            "fa": "شماره CAS",
+            "tr": "CAS No.",
+            "es": "N.º CAS",
+            "fr": "N° CAS"
+          }
+        },
+        {
+          "field": "therapeuticCategory",
+          "label": {
+            "en": "Therapeutic Category",
+            "fa": "گروه درمانی",
+            "tr": "Terapötik Kategori",
+            "es": "Categoría terapéutica",
+            "fr": "Catégorie thérapeutique"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veterinary-apis",
+      "category": "Veterinary APIs",
+      "expectedCount": 9,
+      "title": {
+        "en": "Veterinary APIs",
+        "fa": "مواد مؤثره دارویی دامپزشکی",
+        "tr": "Veteriner API'leri",
+        "es": "API veterinarias",
+        "fr": "API vétérinaires"
+      },
+      "columns": [
+        {
+          "field": "name",
+          "label": {
+            "en": "Product",
+            "fa": "محصول",
+            "tr": "Ürün",
+            "es": "Producto",
+            "fr": "Produit"
+          }
+        },
+        {
+          "field": "pharmacopeia",
+          "label": {
+            "en": "Pharmacopeia",
+            "fa": "فارماکوپه",
+            "tr": "Farmakope",
+            "es": "Farmacopea",
+            "fr": "Pharmacopée"
+          }
+        },
+        {
+          "field": "casNo",
+          "label": {
+            "en": "CAS No.",
+            "fa": "شماره CAS",
+            "tr": "CAS No.",
+            "es": "N.º CAS",
+            "fr": "N° CAS"
+          }
+        },
+        {
+          "field": "therapeuticCategory",
+          "label": {
+            "en": "Therapeutic Category",
+            "fa": "گروه درمانی",
+            "tr": "Terapötik Kategori",
+            "es": "Categoría terapéutica",
+            "fr": "Catégorie thérapeutique"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pharmaceutical-intermediates",
+      "category": "Pharmaceutical Intermediates",
+      "expectedCount": 11,
+      "title": {
+        "en": "Pharmaceutical Intermediates",
+        "fa": "مواد حدواسط دارویی",
+        "tr": "Farmasötik Ara Ürünler",
+        "es": "Intermedios farmacéuticos",
+        "fr": "Intermédiaires pharmaceutiques"
+      },
+      "columns": [
+        {
+          "field": "name",
+          "label": {
+            "en": "Product",
+            "fa": "محصول",
+            "tr": "Ürün",
+            "es": "Producto",
+            "fr": "Produit"
+          }
+        },
+        {
+          "field": "casNo",
+          "label": {
+            "en": "CAS No.",
+            "fa": "شماره CAS",
+            "tr": "CAS No.",
+            "es": "N.º CAS",
+            "fr": "N° CAS"
+          }
+        },
+        {
+          "field": "relatedApi",
+          "label": {
+            "en": "Related API",
+            "fa": "API مرتبط",
+            "tr": "İlgili API",
+            "es": "API relacionado",
+            "fr": "API associé"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-transfer-catalysts",
+      "category": "Specialty Chemicals & Catalysts",
+      "expectedCount": 6,
+      "title": {
+        "en": "Phase Transfer Catalysts",
+        "fa": "کاتالیست‌های انتقال فاز",
+        "tr": "Faz Transfer Katalizörleri",
+        "es": "Catalizadores de transferencia de fase",
+        "fr": "Catalyseurs de transfert de phase"
+      },
+      "columns": [
+        {
+          "field": "name",
+          "label": {
+            "en": "Product",
+            "fa": "محصول",
+            "tr": "Ürün",
+            "es": "Producto",
+            "fr": "Produit"
+          }
+        },
+        {
+          "field": "casNo",
+          "label": {
+            "en": "CAS No.",
+            "fa": "شماره CAS",
+            "tr": "CAS No.",
+            "es": "N.º CAS",
+            "fr": "N° CAS"
+          }
+        }
+      ]
+    }
+  ],
+  "general": {
+    "id": "other-api-materials",
+    "expectedCount": 201,
+    "title": {
+      "en": "Other APIs & Pharmaceutical Raw Materials",
+      "fa": "سایر APIها و مواد اولیه دارویی",
+      "tr": "Diğer API'ler ve Farmasötik Hammaddeler",
+      "es": "Otros API y materias primas farmacéuticas",
+      "fr": "Autres API et matières premières pharmaceutiques"
+    },
+    "columns": [
+      {
+        "field": "name",
+        "label": {
+          "en": "Product / Material",
+          "fa": "محصول / ماده",
+          "tr": "Ürün / Hammadde",
+          "es": "Producto / Material",
+          "fr": "Produit / Matière"
+        }
+      },
+      {
+        "field": "category",
+        "label": {
+          "en": "Category",
+          "fa": "دسته‌بندی",
+          "tr": "Kategori",
+          "es": "Categoría",
+          "fr": "Catégorie"
+        }
+      }
+    ]
+  }
+}
