@@ -192,18 +192,18 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('a').filter({ hasText: 'START A PARTNERSHIP DISCUSSION' })).toHaveAttribute('href', /#enquiry-form/);
   });
 
-  test('API catalogue keeps all records inside a 20-row-height scroll window', async ({ page }) => {
+  test('API catalogue keeps all records inside a ten-row-height scroll window', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
     const wrap = page.locator('.api-catalog-wrap');
     await expect(wrap).toBeVisible();
     const rowCount = await page.locator('.api-table tbody tr').count();
-    expect(rowCount).toBeGreaterThan(20);
+    expect(rowCount).toBe(273);
     const dimensions = await wrap.evaluate(element => ({
       maxHeight: getComputedStyle(element).maxHeight,
       clientHeight: element.clientHeight,
       scrollHeight: element.scrollHeight
     }));
-    expect(dimensions.maxHeight).toBe('900px');
+    expect(dimensions.maxHeight).toBe('482px');
     expect(dimensions.scrollHeight).toBeGreaterThan(dimensions.clientHeight);
   });
 
@@ -726,7 +726,7 @@ test('API catalogue shows ten product rows and scrolls the remaining products', 
   });
   expect(visibleRows).toBe(10);
   expect(await wrap.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
-  await wrap.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+  await wrap.evaluate((element) => { element.scrollTop = element.scrollHeight - element.clientHeight; });
   await expect(wrap.locator('tbody tr').last()).toBeInViewport();
   await expect(wrap.locator('thead th').first()).toBeInViewport();
 });
