@@ -549,9 +549,12 @@
     if (isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0) {
       container.appendChild(renderSportsPricing(record, lang, pricingTitleIndex, tableIndex));
     }
-    if (Array.isArray(record.partners) && record.partners.length) {
+    const partnerEntries = Array.isArray(record.partners)
+      ? record.partners
+      : record.partnersFrom ? pageMap.get(normalizePath(record.partnersFrom))?.partners || [] : [];
+    if (partnerEntries.length) {
       const strip = el('div', 'partner-strip');
-      record.partners.forEach(partner => {
+      partnerEntries.forEach(partner => {
         const card = el('div', 'partner');
         if (partner.mark) card.appendChild(el('span', partner.tone || '', partner.mark));
         card.appendChild(document.createTextNode((partner.mark ? ' ' : '') + partner.name));
