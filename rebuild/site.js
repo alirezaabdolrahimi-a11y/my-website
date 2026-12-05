@@ -1271,13 +1271,16 @@
       const href = item.href || '';
       const label = String(item.text || '').replace(/[→←]/g, '').trim().toLowerCase();
       const isDownload = href.includes('/downloads/') || href.startsWith('downloads/');
-      const isProjectDetailLink = record.path.endsWith('/projects.html') &&
+      const isProjectsPage = record.path.endsWith('/projects.html');
+      const isProjectDetailLink = isProjectsPage &&
         /(?:^|\/)project-details\.html\?project=/i.test(href);
+      const isProjectCta = isProjectsPage &&
+        /(?:contact|become-our-partner)\.html$/i.test(href.split(/[?#]/)[0]);
       const isNavigationLink = label === 'home' || label === 'our services' ||
         /(?:^|\/)index\.html#(?:home|services)$/.test(href);
       const isRepeatedCta = /^(contact our team|request api information|become our partner)$/.test(label);
       if (isDownload && record.path.endsWith('/contract-manufacturing.html')) return false;
-      if (isNavigationLink || isRepeatedCta || isProjectDetailLink) return false;
+      if (isNavigationLink || isRepeatedCta || isProjectDetailLink || isProjectCta) return false;
       return href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') ||
         href.startsWith('http://') || href.startsWith('https://') ||
         isDownload || href.includes('.html');
