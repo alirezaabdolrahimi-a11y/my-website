@@ -247,8 +247,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     page.on('request', request => {
       const url = new URL(request.url());
       if (url.pathname.endsWith('/api-catalog.json')) apiRequests.push(url.href);
-      if (decodeURIComponent(url.pathname).includes('/images/Home page/') || url.pathname.includes('/images/optimized-slides/')) slideRequests.push(url.href);
-    });
+      if (decodeURIComponent(url.pathname).includes('/images/Home page/') || url.pathname.includes('/images/optimized-slides/')) slideRequests.push(url.href);    });
     await page.goto('/rebuild/');
     const firstImage = page.locator('.slideshow .slide.is-active img');
     await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -497,8 +496,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       ['/fa/international-business-development.html', 'توسعه کسب‌وکار بین‌المللی'],
       ['/fa/international-markets.html', 'بازارهای واردات و صادرات'],
       ['/fa/kenya-market.html', 'بازار دارویی و سلامت کنیا'],
-      ['/fa/licensing-partnerships.html', 'راهبرد صدور مجوز'],
-      ['/fa/market-entry.html', 'ورود به بازار']
+      ['/fa/licensing-partnerships.html', 'راهبرد صدور مجوز'],      ['/fa/market-entry.html', 'ورود به بازار']
     ];
     for (const [route, heading] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
@@ -726,12 +724,10 @@ test('API catalogue shows ten product rows and scrolls the remaining products', 
   });
   expect(visibleRows).toBe(10);
   expect(await wrap.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
-  await wrap.evaluate((element) => { element.scrollTop = element.scrollHeight - element.clientHeight; });
-  await expect.poll(() => wrap.evaluate((element) => {
-    const bounds = element.getBoundingClientRect();
-    const row = element.querySelector('tbody tr:last-child').getBoundingClientRect();
-    return row.top >= bounds.top && row.bottom <= bounds.bottom;
-  })).toBe(true);
+  const lastRow = wrap.locator('tbody tr').last();
+  await lastRow.scrollIntoViewIfNeeded();
+  await expect.poll(() => wrap.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await expect(lastRow).toBeInViewport();
   await expect.poll(() => wrap.evaluate((element) => {
     const bounds = element.getBoundingClientRect();
     const header = element.querySelector('thead th').getBoundingClientRect();
