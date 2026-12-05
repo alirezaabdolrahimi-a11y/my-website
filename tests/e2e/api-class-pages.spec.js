@@ -154,7 +154,7 @@ test('the API catalogue has four categorized tables and one remaining table, wit
 
   const veterinary = html.match(/<section class="api-catalog-group" data-api-group="veterinary-apis">([\s\S]*?)<\/section>/);
   expect(veterinary[1]).toContain('Niclosamide');
-  expect(html.match(/<section class="api-catalog-group" data-api-group="human-apis">([\\s\\S]*?)<\\/section>/)[1]).not.toContain('Niclosamide');
+  expect(html.match(/<section class="api-catalog-group" data-api-group="human-apis">([\s\S]*?)<\/section>/)[1]).not.toContain('Niclosamide');
 });
 
 test('Persian and Turkish API catalogue tables include all products without English class-page links', () => {
