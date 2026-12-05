@@ -432,9 +432,12 @@ function renderForm(record) {
 function renderLinks(record) {
   const links = (record.links || []).filter(item => {
     const href = item.href || '';
-    const isProjectDetailLink = record.path.endsWith('/projects.html') &&
+    const isProjectsPage = record.path.endsWith('/projects.html');
+    const isProjectDetailLink = isProjectsPage &&
       /(?:^|\/)project-details\.html\?project=/i.test(href);
-    return !isProjectDetailLink && href && (href.startsWith('/') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.includes('.html'));
+    const isProjectCta = isProjectsPage &&
+      /(?:contact|become-our-partner)\.html$/i.test(href.split(/[?#]/)[0]);
+    return !isProjectDetailLink && !isProjectCta && href && (href.startsWith('/') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.includes('.html'));
   });
   if (!links.length) return '';
   const isAboutPage = record.path.endsWith('/about.html');
