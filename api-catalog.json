@@ -12,10 +12,7 @@
   {
     "name": "Ambroxol HCL",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "USP / BP / EP",
-    "casNo": "23828-92-4",
-    "therapeuticCategory": "EXPECTORANT"
+    "note": ""
   },
   {
     "name": "Ampicillin Sodium Sterile",
@@ -45,10 +42,7 @@
   {
     "name": "Bromhexine HCL",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "BP / EP",
-    "casNo": "611-75-6",
-    "therapeuticCategory": "MUCOLYTIC AGENT"
+    "note": ""
   },
   {
     "name": "Budesonide",
@@ -168,10 +162,7 @@
   {
     "name": "Etoricoxib",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "IH",
-    "casNo": "202409-33-4",
-    "therapeuticCategory": "NSAIDs"
+    "note": ""
   },
   {
     "name": "Febuxostat",
@@ -226,10 +217,7 @@
   {
     "name": "Furosemide",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "USP",
-    "casNo": "54-31-9",
-    "therapeuticCategory": null
+    "note": ""
   },
   {
     "name": "Gabapentin",
@@ -254,10 +242,7 @@
   {
     "name": "Guaifenesin",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "USP / BP / EP",
-    "casNo": "93-14-1",
-    "therapeuticCategory": "EXPECTORANT"
+    "note": ""
   },
   {
     "name": "Haloperidol Base",
@@ -437,10 +422,7 @@
   {
     "name": "Methocarbamol",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "USP",
-    "casNo": "532-03-6",
-    "therapeuticCategory": "RELAXANT"
+    "note": ""
   },
   {
     "name": "Methoxsalen",
@@ -579,11 +561,8 @@
   },
   {
     "name": "Niclosamide",
-    "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "BP",
-    "casNo": "50-65-7",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "category": "Human APIs",
+    "note": ""
   },
   {
     "name": "Nifedipine",
@@ -703,10 +682,7 @@
   {
     "name": "Povidone Iodine",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "BP / USP",
-    "casNo": "25655-41-8",
-    "therapeuticCategory": "ANTISEPTIC"
+    "note": ""
   },
   {
     "name": "Prazosin",
@@ -1071,218 +1047,321 @@
   {
     "name": "LIDOCAINE HCL / BASE",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "BP / USP",
-    "casNo": "73-78-9",
-    "therapeuticCategory": "LOCAL ANESTHETIC"
+    "note": ""
   },
   {
     "name": "SILDENAFIL CITRATE / BASE",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "USP/ EP",
-    "casNo": "171599-83-0",
-    "therapeuticCategory": "ERECTILE DYSFUNCTION"
+    "note": ""
   },
   {
     "name": "PIPERAZINE CITRATE",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "BP / USP",
-    "casNo": "144-29-6",
-    "therapeuticCategory": "ANTHELMINTIC AGENT"
+    "note": ""
   },
   {
     "name": "POTASSIUM IODIDE / IODATE",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "BP / USP",
-    "casNo": null,
-    "therapeuticCategory": null
+    "note": ""
   },
   {
     "name": "PHENYLEPHRINE HCL",
     "category": "Human APIs",
-    "note": "",
-    "pharmacopeia": "BP / USP",
-    "casNo": "61-76-7",
-    "therapeuticCategory": "DECONGESTANT"
+    "note": ""
   },
   {
     "name": "ROXARSONE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "USP",
-    "casNo": "121-19-7",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "HALQUINOL 40%, 60%, 80%, 98%",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "BP",
-    "casNo": "8067-69-4",
-    "therapeuticCategory": "ANTIMICROBIAL"
+    "note": ""
   },
   {
     "name": "OXYCLOZANIDE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "BP",
-    "casNo": "2277-92-1",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "RAFOXANIDE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "BP",
-    "casNo": "22662-39-1",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "TRICLABENDAZOLE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "BP /EP",
-    "casNo": "68786-66-3",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "OXFENDAZOLE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "USP/BP /EP",
-    "casNo": "53716-50-0",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "CLOSANTEL SODIUM / BASE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "BP",
-    "casNo": "61438-64-0",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "FENBENDAZOLE",
     "category": "Veterinary APIs",
-    "note": "",
-    "pharmacopeia": "USP/BP /EP",
-    "casNo": "4310-67-9",
-    "therapeuticCategory": "ANTHELMINTIC"
+    "note": ""
   },
   {
     "name": "1- ACETYL - 4- (4-HYDROXY PHENYL) PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "67914-60-7",
-    "relatedApi": "KETOCONAZOLE"
+    "note": ""
   },
   {
     "name": "CIS-TOSYLATE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "134071-44-6",
-    "relatedApi": "KETOCONAZOLE"
+    "note": ""
   },
   {
     "name": "4,4,4-TRIFLUORO-1(4-METHYL PHENYL PIPERAZINE BUTANE-1,3-DIONE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "720-94-5",
-    "relatedApi": "CELECOXIB"
+    "note": ""
   },
   {
     "name": "4-HYDRAZINO BENZENE SULPHONAMIDE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "4392-54-5",
-    "relatedApi": "CELECOXIB"
+    "note": ""
   },
   {
     "name": "N-METHYL LORATADINE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "38092-26-3",
-    "relatedApi": "LORATADINE"
+    "note": ""
   },
   {
     "name": "4-CHLORO BENZHYDRYL PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "303-26-4",
-    "relatedApi": "CETRIZINE DI HCL"
+    "note": ""
   },
   {
     "name": "(R)-((4-CHLOROPHENYL)) PHENYLMETHYL) PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "300543-56-0 (130018-88-1)",
-    "relatedApi": "LEVOCETRIZINE DI HCL"
+    "note": ""
   },
   {
     "name": "DIPHENYL ACETONITRILE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "86-29-3",
-    "relatedApi": "LOPERAMIDE"
+    "note": ""
   },
   {
     "name": "2-AMINO-3,5-DIBROMO BENZALDEHYDE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "50910-55-9",
-    "relatedApi": "AMBROXOL HCL"
+    "note": ""
   },
   {
     "name": "1-AMINO 4-METHYL PIPERAZINE",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "6928-85-4",
-    "relatedApi": null
+    "note": ""
   },
   {
     "name": "R-(-)-3-(CARBAMOYLMETHYL)-5-METHYLHEXANOIC ACID (RCMH)",
     "category": "Pharmaceutical Intermediates",
-    "note": "",
-    "casNo": "181289-33-8",
-    "relatedApi": "PREGABALIN"
+    "note": ""
   },
   {
     "name": "TETRA BUTYL AMMONIUM BROMIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": "",
-    "casNo": "1643-19-2"
+    "note": ""
   },
   {
     "name": "TETRA BUTYL AMMONIUM HYDROGEN SULPHATE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": "",
-    "casNo": "32503-27-8"
+    "note": ""
   },
   {
     "name": "ETHYL TRIPHENYL PHOSPHONIUM BROMIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": "",
-    "casNo": "1530-32-1"
+    "note": ""
   },
   {
     "name": "PHENYL TRIMETHYL AMMONIUM CHLORIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": "",
-    "casNo": "138-24-9"
+    "note": ""
   },
   {
     "name": "TETRA BUTYL AMMONIUM IODIDE",
     "category": "Specialty Chemicals & Catalysts",
-    "note": "",
-    "casNo": "311-28-4"
+    "note": ""
   },
   {
     "name": "TETRA BUTYL AMMONIUM HYDROXIDE 25%, 40%, 50% SOL.",
     "category": "Specialty Chemicals & Catalysts",
-    "note": "",
-    "casNo": "2052-49-5"
+    "note": ""
+  },
+  {
+    "name": "Cinnarizine",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Clobenzorex Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Clomipramine",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Cyclobenzaprine Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Diazepam",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Esclicarbazepine Acetate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Fenpiverinium Bromide",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Fenproporex Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Flupentixol Decanoate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Flupentixol Dihydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Homatropine Hydrobromide",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Homatropine Methylbromide",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Lisdexamphetamine Dimesylate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Mexiletine Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Nefopam Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Oxcarbazepine Acetate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Pitofenone Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Pargeverine Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Pramoxine Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Tiemonium Methylsulfate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Valethamate Bromide",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Vonoprazan Fumarate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Tandospirone Citrate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Avizafone Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Cisatracurium Besylate",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Clotiazepam",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Dyclonine Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Etifoxine Hydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Meclizine Dihydrochloride",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Nimetazepam",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Nitrazepam",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Rimegepant",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Opicapone",
+    "category": "API",
+    "note": ""
+  },
+  {
+    "name": "Cariprazine",
+    "category": "API",
+    "note": ""
   }
 ]
