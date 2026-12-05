@@ -156,9 +156,12 @@ test('Persian and Turkish API tables remain unchanged and contain no class-page 
   }
 });
 
-test('all 25 pages are included in the generated sitemap, for 124 indexable URLs total', () => {
+test('all 25 API class pages are included and sitemap count matches the live inventory', () => {
   const sitemap = fs.readFileSync(path.join(siteRoot, 'sitemap.xml'), 'utf8');
-  expect((sitemap.match(/<url><loc>/g) || [])).toHaveLength(124);
+  const inventory = fs.readFileSync(path.join(siteRoot, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+  const expectedIndexableCount = inventory.filter(page => !page.redirectTo).length + data.classes.length;
+  expect((sitemap.match(/<url><loc>/g) || [])).toHaveLength(expectedIndexableCount);
   for (const page of data.classes) expect(sitemap).toContain('<loc>' + siteOrigin + page.path + '</loc>');
 });
 
