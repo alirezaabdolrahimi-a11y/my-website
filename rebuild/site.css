@@ -89,8 +89,6 @@ html[dir=rtl] .language-select{padding:8px 14px 8px 34px;background-position:lef
 .api-count{color:var(--muted);font-size:13px;margin:10px 0}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:4px}
 .api-catalog-wrap{max-height:900px;overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
-.api-catalog-group{margin-top:24px}
-.api-catalog-group h3{margin:0 0 10px;padding-inline-start:10px;border-inline-start:3px solid var(--gold);color:var(--navy);font-size:16px;line-height:1.4}
 .api-catalog-wrap .api-table th{z-index:2}
 .api-table{width:100%;border-collapse:collapse;background:#fff;min-width:560px}
 .api-table th,.api-table td{padding:11px 14px;text-align:start;border-bottom:1px solid #e8edf2;font-size:13px}
