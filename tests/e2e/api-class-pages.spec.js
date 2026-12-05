@@ -32,6 +32,42 @@ const heldBack = [
   "Tadalafil",
   "Xalindrone"
 ];
+const flowchemProducts = [
+  "Cinnarizine",
+  "Clobenzorex Hydrochloride",
+  "Clomipramine",
+  "Cyclobenzaprine Hydrochloride",
+  "Diazepam",
+  "Esclicarbazepine Acetate",
+  "Fenpiverinium Bromide",
+  "Fenproporex Hydrochloride",
+  "Flupentixol Decanoate",
+  "Flupentixol Dihydrochloride",
+  "Homatropine Hydrobromide",
+  "Homatropine Methylbromide",
+  "Lisdexamphetamine Dimesylate",
+  "Mexiletine Hydrochloride",
+  "Nefopam Hydrochloride",
+  "Oxcarbazepine Acetate",
+  "Pitofenone Hydrochloride",
+  "Pargeverine Hydrochloride",
+  "Pramoxine Hydrochloride",
+  "Tiemonium Methylsulfate",
+  "Valethamate Bromide",
+  "Vonoprazan Fumarate",
+  "Tandospirone Citrate",
+  "Avizafone Hydrochloride",
+  "Cisatracurium Besylate",
+  "Clotiazepam",
+  "Dyclonine Hydrochloride",
+  "Etifoxine Hydrochloride",
+  "Meclizine Dihydrochloride",
+  "Nimetazepam",
+  "Nitrazepam",
+  "Rimegepant",
+  "Opicapone",
+  "Cariprazine"
+];
 
 function outputFile(pagePath) {
   return path.join(siteRoot, pagePath.replace(/^\//, ''));
@@ -124,4 +160,25 @@ test('all 25 pages are included in the generated sitemap, for 124 indexable URLs
   const sitemap = fs.readFileSync(path.join(siteRoot, 'sitemap.xml'), 'utf8');
   expect((sitemap.match(/<url><loc>/g) || [])).toHaveLength(124);
   for (const page of data.classes) expect(sitemap).toContain('<loc>' + siteOrigin + page.path + '</loc>');
+});
+
+
+test('Flowchem Pharma products are merged into the existing API catalogue without duplicates or schema changes', () => {
+  const names = catalogue.map(item => normalize(item.name));
+  expect(new Set(names).size).toBe(catalogue.length);
+  expect(catalogue).toHaveLength(273);
+
+  for (const name of flowchemProducts) {
+    const matches = catalogue.filter(item => normalize(item.name) === normalize(name));
+    expect(matches, name).toHaveLength(1);
+    expect(matches[0].category, name).toBe('API');
+    expect(Object.keys(matches[0]).sort(), name).toEqual(['category', 'name', 'note']);
+  }
+
+  const html = readGenerated('/api-supply.html');
+  const header = html.match(/<thead><tr>([\s\S]*?)<\/tr><\/thead>/);
+  expect(header).not.toBeNull();
+  expect([...header[1].matchAll(/<th\b/g)]).toHaveLength(2);
+  const rows = [...html.matchAll(/<tr><td>[\s\S]*?<\/td><td>[\s\S]*?<\/td><\/tr>/g)];
+  expect(rows).toHaveLength(273);
 });

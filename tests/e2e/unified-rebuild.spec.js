@@ -135,7 +135,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
 
   test('API catalogue preserves all 239 records and supports search and sorting', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
-    await expect(page.locator('.api-count')).toContainText('239 / 239');
+    await expect(page.locator('.api-count')).toContainText('273 / 273');
     await expect(page.locator('.api-tools select').first().locator('option')).toHaveCount(8);
     const search = page.locator('.api-tools input[type="search"]');
     const sort = page.locator('.api-tools select').nth(1);
@@ -436,7 +436,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
 
   test('Persian API catalogue and translated service pages are present', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Ffa%2Fapi-supply.html');
-    await expect(page.locator('.api-count')).toContainText('239 / 239');
+    await expect(page.locator('.api-count')).toContainText('273 / 273');
     await page.goto('/rebuild/?page=%2Ffa%2Fsports-nutrition.html');
     await expect(page.locator('.bulk-whey-panel')).toHaveCount(1);
     await expect(page.locator('.product-price-table')).toHaveCount(1);
