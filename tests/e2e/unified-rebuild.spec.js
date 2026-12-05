@@ -755,8 +755,9 @@ test('Partners navigation opens a dedicated localized partner directory, separat
     await page.goto(home);
     const link = page.locator('.main-nav a').filter({ hasText: new RegExp('^' + label + '$') });
     await expect(link).toHaveAttribute('href', route);
+    const expectedUrl = new URL(route, page.url()).toString();
     await link.click();
-    await expect(page).toHaveURL(new RegExp(route.replace(/\//g, '\\/') + '$'));
+    await expect(page).toHaveURL(expectedUrl);
     await expect(page.locator('.hero h1')).toHaveText(heading);
     await expect(page.locator('.partner-strip .partner')).toHaveCount(11);
     await expect(page.locator('h1')).not.toHaveText('Projects');
