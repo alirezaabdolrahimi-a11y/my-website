@@ -176,9 +176,9 @@ test('Flowchem Pharma products are merged into the existing API catalogue withou
   }
 
   const html = readGenerated('/api-supply.html');
-  const header = html.match(/<thead><tr>([\s\\S]*?)<\/tr><\/thead>/);
+  const header = html.match(/<thead><tr>([\s\S]*?)<\/tr><\/thead>/);
   expect(header).not.toBeNull();
   expect([...header[1].matchAll(/<th\b/g)]).toHaveLength(2);
-  const rows = [...html.matchAll(/<tr><td>[\s\\S]*?<\/td><td>[\s\\S]*?<\/td><\/tr>/g)];
+  const rows = [...html.matchAll(/<tr><td>[\s\S]*?<\/td><td>[\s\S]*?<\/td><\/tr>/g)];
   expect(rows).toHaveLength(273);
 });
