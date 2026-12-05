@@ -192,18 +192,18 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('a').filter({ hasText: 'START A PARTNERSHIP DISCUSSION' })).toHaveAttribute('href', /#enquiry-form/);
   });
 
-  test('API catalogue keeps all records inside a 20-row-height scroll window', async ({ page }) => {
+  test('API catalogue keeps all records inside a ten-row-height scroll window', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
     const wrap = page.locator('.api-catalog-wrap');
     await expect(wrap).toBeVisible();
     const rowCount = await page.locator('.api-table tbody tr').count();
-    expect(rowCount).toBeGreaterThan(20);
+    expect(rowCount).toBe(273);
     const dimensions = await wrap.evaluate(element => ({
       maxHeight: getComputedStyle(element).maxHeight,
       clientHeight: element.clientHeight,
       scrollHeight: element.scrollHeight
     }));
-    expect(dimensions.maxHeight).toBe('900px');
+    expect(dimensions.maxHeight).toBe('482px');
     expect(dimensions.scrollHeight).toBeGreaterThan(dimensions.clientHeight);
   });
 
@@ -247,8 +247,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     page.on('request', request => {
       const url = new URL(request.url());
       if (url.pathname.endsWith('/api-catalog.json')) apiRequests.push(url.href);
-      if (decodeURIComponent(url.pathname).includes('/images/Home page/') || url.pathname.includes('/images/optimized-slides/')) slideRequests.push(url.href);
-    });
+      if (decodeURIComponent(url.pathname).includes('/images/Home page/') || url.pathname.includes('/images/optimized-slides/')) slideRequests.push(url.href);    });
     await page.goto('/rebuild/');
     const firstImage = page.locator('.slideshow .slide.is-active img');
     await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -497,8 +496,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       ['/fa/international-business-development.html', 'توسعه کسب‌وکار بین‌المللی'],
       ['/fa/international-markets.html', 'بازارهای واردات و صادرات'],
       ['/fa/kenya-market.html', 'بازار دارویی و سلامت کنیا'],
-      ['/fa/licensing-partnerships.html', 'راهبرد صدور مجوز'],
-      ['/fa/market-entry.html', 'ورود به بازار']
+      ['/fa/licensing-partnerships.html', 'راهبرد صدور مجوز'],      ['/fa/market-entry.html', 'ورود به بازار']
     ];
     for (const [route, heading] of cases) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
@@ -709,5 +707,32 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     const hoverGradient = await getInTouch.evaluate(el => getComputedStyle(el).backgroundImage);
     expect(hoverGradient).toContain('linear-gradient');
   });
+
+test('API catalogue shows ten product rows and scrolls the remaining products', async ({ page }) => {
+  await page.goto('/api-supply.html');
+  const wrap = page.locator('.api-catalog-wrap');
+  await expect(wrap).toBeVisible();
+  await expect(wrap.locator('tbody tr')).toHaveCount(273);
+  await expect(wrap).toHaveCSS('overflow-y', 'auto');
+  const visibleRows = await wrap.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const headerHeight = element.querySelector('thead').getBoundingClientRect().height;
+    return [...element.querySelectorAll('tbody tr')].filter((row) => {
+      const rowBounds = row.getBoundingClientRect();
+      return rowBounds.top >= bounds.top + headerHeight - 1 && rowBounds.bottom <= bounds.bottom + 1;
+    }).length;
+  });
+  expect(visibleRows).toBe(10);
+  expect(await wrap.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  const lastRow = wrap.locator('tbody tr').last();
+  await lastRow.scrollIntoViewIfNeeded();
+  await expect.poll(() => wrap.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  await expect(lastRow).toBeInViewport();
+  await expect.poll(() => wrap.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const header = element.querySelector('thead th').getBoundingClientRect();
+    return header.top >= bounds.top - 1 && header.bottom <= bounds.bottom;
+  })).toBe(true);
+});
 
 });
