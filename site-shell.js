@@ -134,7 +134,21 @@
     var link = event.target && event.target.closest ? event.target.closest('a') : null;
     if (!link) return;
     var href = (link.getAttribute('href') || '').toLowerCase();
-    if (href !== contactTarget.toLowerCase() || !isLocalizedHomepage) return;
+    if (href !== contactTarget.toLowerCase()) return;
+
+    var outlookSubjects = {
+      en: 'NIAZ NET Business Enquiry',
+      tr: 'NIAZ NET Ticari Talep',
+      fa: 'درخواست تجاری - نیازنت',
+      es: 'Consulta comercial - NIAZ NET',
+      fr: 'Demande commerciale - NIAZ NET'
+    };
+    var outlookUrl = 'https://outlook.office.com/mail/deeplink/compose?to=' +
+      encodeURIComponent('info@niaznet.net') + '&subject=' +
+      encodeURIComponent(outlookSubjects[locale] || outlookSubjects.en);
+    window.open(outlookUrl, '_blank', 'noopener,noreferrer');
+
+    if (!isLocalizedHomepage) return;
     if (contactSection) contactSection.hidden = false;
     var contactHub = document.getElementById('niaz-contact-hub');
     if (contactHub) contactHub.hidden = false;
