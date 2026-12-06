@@ -296,3 +296,67 @@ Baseline main commit: cc96bcb7447a2535d2fe763ecf3acf19002c0ef1
 
 ### Completion rule
 The objective is the highest achievable correctness, security and quality with the least necessary time, compute, tokens, code, changes and user intervention. Efficiency never overrides accuracy, verification, security, accessibility, approved design, or the owner's release boundaries.
+
+### Recovered historical checklists from the Library
+Recovered on 2026-12-06 from `NIAZNET_Consolidated_Checklists_1_2_3_and_Agent_Governance.docx` and the archived 24 November master register. These are historical source material, not proof of present-day status.
+
+163. [x] Recover the historical checklist structure: original checklists 1 and 2 had already been merged by owner instruction and are one combined checklist; there is no separate active checklist #2. Checklist #3 is the slideshow/image standard. The historic 38-item issue register, agent-governance rules, agent-scope notes and eight-step change protocol are also part of the recovered source set.
+164. [x] Preserve the full legacy checklist-1 requirements in this master standard: inspect the master reference, decisions, history and recorded defects before action; avoid duplicate, useless, incorrect or unused code; avoid unnecessary branches, files, parallel paths and accumulating temporary fixes; if an approach fails twice, diagnose and redesign rather than repeat; inspect existing functions before adding code; assess effects across pages, locales, shared files, CSS, JavaScript, routes and forms; review each stage and rerun prior checks; record every new defect; mark fixed only after a reproducible regression test; prefer simple, unified, maintainable and documented solutions; keep changes traceable and reversible; never remove data, content, functionality or history without documented reason and the required approval.
+165. [x] Preserve the full legacy checklist-1 design requirements: retain the approved NIAZ NET navy/gold identity, layout, typography, icons and page structure; do not change reference dimensions or visual elements without explicit approval; do not translate, edit, crop, stretch, resize, move or rename approved visual assets without approval; keep service-page design consistent with the homepage and other service pages; preserve EN/FA/TR structure with correct RTL/LTR direction; check visible text plus title, alt, metadata and dynamic content when localizing; verify buttons, links, forms, CTAs, menus and Home navigation; assess every consumer of a shared file; test desktop, tablet and mobile; use only verified real commercial/technical content and never fabricate facts.
+166. [x] Preserve checklist-3 slideshow requirements alongside `SLIDESHOW_STANDARD.md`: measure actual image dimensions; use the approved 1944×809 canvas/aspect ratio; preserve complete artwork without crop/stretch/distortion; keep the shared frame consistent across Home/About/service pages; derive slide count from actual approved files and the manifest, not hard-coded counts; verify manifest paths/order, locale pairing and intentional language-specific artwork; verify file existence and actual browser loading; test desktop/tablet/mobile, navigation controls, dots, touch/keyboard and JavaScript behavior; do not treat HTTP 200 or Vercel READY as visual/interactive proof; never modify approved image files without explicit approval.
+167. [x] Preserve agent-governance requirements: no unapproved file/image or data changes; do not invent or delete API records; inspect cross-page and cross-locale impact; run repeatable regression tests; never push directly to main or deploy Production without explicit authorization; inspect history before proposing changes; keep outputs reviewable, documented, file-scoped and reversible; agents must not bypass one another's permissions; do not install integrations, actions, scripts or grant new access without approval; state scope, files, risks, tests and rollback; label uncertain items as requiring verification.
+168. [x] Preserve the eight-step change protocol in its current authorized form: (1) read the current master, applicable standards, decisions, history and permissions; (2) define observed versus expected behavior, affected pages/locales, files and acceptance criteria; (3) select the smallest stable fix and assess side effects/rollback; (4) implement only on the approved working branch and within scope; (5) run relevant syntax, route, asset, form, locale, responsive and real-browser checks; (6) obtain an independent diff/test review where available; (7) record changed files, reason, actual results, open items and rollback; (8) stop at explicit authorization boundaries for main, merge, Production, settings, secrets, permissions and costs.
+169. [x] Reconcile the historical Library document with the repository inventory: the Library contains a seven-page DOCX consolidating checklists 1/2/3 and governance, plus several older November audit-register versions and stage reports. These are retained as historical evidence; this master file is the sole current numbered issue register. The earlier repository-tree inventory in #149 referred only to files on `main`, not the user's Library.
+170. [ ] Re-verify the 38 historical issues against the current main/approved PR state before carrying forward any old status. The 24 November status labels are archival only and must not be copied as current status. Use the cross-reference below to avoid duplicate work and preserve any item that lacks current evidence.
+171. [ ] Read-only audit the current GitHub Actions workflows for unintended push-to-main/Production-deploy paths and verify the image-path trigger coverage (legacy issues #24 and #26). Do not change workflows as part of this audit without separate scope approval.
+172. [ ] Read-only audit current JavaScript test coverage and GitHub Actions Node runtime warnings (legacy issues #25 and #27). Distinguish stale historical warnings from current failures; do not change workflows without separate approval.
+173. [ ] Reconcile the current branch inventory with the historical ten-branch finding (legacy issue #28). Identify unique commits and file-level differences; do not delete any branch.
+174. [ ] Reconcile the exact current-main source snapshot with historical backup manifests and ZIPs (legacy issue #36). Do not describe an offline ZIP as a full GitHub mirror unless file/commit equivalence is proven.
+175. [ ] Reassess the newsletter/email backend requirement (legacy issue #38) against the current PR #67 external dependency notes. Do not request Graph permissions, add secrets/environment variables, configure a provider, or change Vercel settings without explicit approval.
+
+#### Cross-reference: historical 38-item issue register (24 November 2026)
+All statuses below are historical and unverified on the current commit. The referenced current master items are pointers for re-verification, not claims that the old issue is fixed.
+
+| Legacy # | Historical issue | Current master pointer / disposition |
+|---:|---|---|
+| 1 | Forms removed unexpectedly by `site-shell.js` | #19–#23, #46–#48, #128; re-verify current form families |
+| 2 | Contact/partner/service CTAs route to a generic form | #23, #47–#48, #107, #113 |
+| 3 | Contact section appears without CTA activation | #23, #47–#48, #113 |
+| 4 | English field names submitted from FA/TR forms | #20, #46–#49, #128 |
+| 5 | Turkish Contact/Partner form layout or placement | #47–#50, #128 |
+| 6 | Invalid Turkish Home links / partner-page markup | #48–#52, #106–#107 |
+| 7 | English, broken or untranslated Turkish email subjects | #46–#50 |
+| 8 | Turkish Contact About link / office information | #13, #48–#50 |
+| 9 | Malformed Turkish structured SEO phrase | #49, #52, #105 |
+| 10 | Incorrect CBD icon path on project pages | #59 |
+| 11 | EN/TR Cosmoderma slide-count mismatch | #31–#38, #65, #80–#82 |
+| 12 | MASPORT path/asset standardization | #32, #65–#66, #80–#82 |
+| 13 | Slideshow normalizer scope too broad | #65, #69 |
+| 14 | Full-DOM rescanning in Persian translation runtime | #20 |
+| 15 | Duplicate/conflicting Persian dictionary definitions | #75 |
+| 16 | Dynamic project-details content not translated | #20, #49, #87 |
+| 17 | Persian alt/title/Open Graph/Twitter metadata not translated | #49, #87, #105 |
+| 18 | Accessibility labels/descriptions remain English | #20, #49, #87 |
+| 19 | 725 duplicate CSS rules across 14 CSS files | #24–#28, #133–#134; historical count requires fresh measurement |
+| 20 | CSS injected by site-shell.js and other JavaScript files | #19–#21 |
+| 21 | Unnecessary newsletter.js loading on pages without the form | #16–#17 |
+| 22 | MutationObserver misses new anchors or href changes | #19, #48 |
+| 23 | Slideshow README/standard/controller documentation mismatch | #90, #92, #94, #97, #130 |
+| 24 | Workflow may commit/push to main or deploy unexpectedly | #136, #145, #171 |
+| 25 | Incomplete JavaScript test coverage (historical 2/11) | #54, #64, #69, #108, #172 |
+| 26 | Workflow trigger misses direct image changes | #64–#66, #94, #171 |
+| 27 | Node 20 deprecation warning in GitHub Actions | #172 |
+| 28 | Ten additional unreviewed branches | #173 |
+| 29 | newsletter.js loaded on 50 pages while the shell removes its form | #16–#17; same historical family as #21 |
+| 30 | Turkish contact About link points to a missing fragment | #13, #48–#50 |
+| 31 | API catalogue row-count mismatch (239/240) | #39–#42, #86, #88, #96 |
+| 32 | MASPORT dimensions differ (1952×806 vs 1944×809) | #32, #65, #80–#82 |
+| 33 | Performance Nutrition slide 09 reported missing | #30, #77, #79 |
+| 34 | Eight of ten newsletter forms lacked a handler | #16–#17, #48 |
+| 35 | Turkish Contact/Partner pages lacked inquiry-form markers | #48–#50, #128 |
+| 36 | Offline snapshot (12 HTML/62 files) differed from full-repository audit (84 HTML/215 files) | #1–#6, #73–#74, #82, #129, #174 |
+| 37 | Broken dynamic Turkish service-page contact CTA href | #48–#52, #107 |
+| 38 | Newsletter not connected to a real subscriber backend | #175; PR #67 external dependency notes |
+
+### Historical agent-team scope note
+The 27 November Library document proposed a free/open-source, local-only agent team with coordinator, architect, developer, independent reviewer, security reviewer, browser tester, content/SEO reviewer and final auditor roles. This is retained as historical planning context, not an active instruction to install local software: follow the owner's latest preference for a no-local-install, free/open-source cloud-first approach where available. Never promise always-on free hosted inference or incur costs without approval.
