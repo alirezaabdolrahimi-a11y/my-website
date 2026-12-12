@@ -77,6 +77,7 @@ for (const scenario of scenarios) {
         route.fulfill({ status: 200, contentType: 'text/html', body: '<title>Outlook compose test</title>' })
       );
       await page.goto(scenario.path);
+      await expect(page.locator('#main-nav a.contact-cta')).toHaveCount(scenario.locale === 'fa' ? 1 : 2);
 
       const outlookPagePromise = context.waitForEvent('page');
       await page.locator(selector).first().click();
