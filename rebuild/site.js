@@ -118,6 +118,9 @@
         candidate === langHome(lang) && pageMap.has(path)) return path;
     return candidate;
   }
+  function contactFormHref(lang) {
+    return linkTo(pageForAction('/contact.html', lang), '#enquiry-form');
+  }
   function navigationHref(path, lang) {
     if (/^mailto:/i.test(path)) return path;
     if (path.startsWith('#')) return linkTo(langHome(lang), path);
@@ -291,8 +294,9 @@
       [t.getInTouch, '/contact.html']
     ];
     items.forEach(([label, path]) => {
-      const a = el('a', label === t.getInTouch ? 'nav-cta' : '', label);
-      a.href = navigationHref(path, lang);
+      const isContactAction = path === '/contact.html' || path === '/become-our-partner.html';
+      const a = el('a', [label === t.getInTouch ? 'nav-cta' : '', isContactAction ? 'contact-cta' : ''].filter(Boolean).join(' '), label);
+      a.href = isContactAction ? contactFormHref(lang) : navigationHref(path, lang);
       const sectionAnchor = path.startsWith('#') ||
         ((lang === 'es' || lang === 'fr') && (path === '/about.html' || path === '/projects.html'));
       if (!sectionAnchor && !path.startsWith('mailto:') && normalizePath(path) === currentPath) {
@@ -340,10 +344,10 @@
     copy.appendChild(heading);
     copy.appendChild(el('p', 'hero-description', descriptionFor(record)));
     const actions = el('div', 'hero-actions');
-    const contact = el('a', 'btn btn-gold-cta', t.contactCta);
-    contact.href = linkTo(pageForAction('/contact.html', lang));
-    const partner = el('a', 'btn partner-hero-btn', t.partnerCta);
-    partner.href = linkTo(pageForAction('/become-our-partner.html', lang));
+    const contact = el('a', 'btn btn-gold-cta contact-cta', t.contactCta);
+    contact.href = contactFormHref(lang);
+    const partner = el('a', 'btn partner-hero-btn contact-cta', t.partnerCta);
+    partner.href = contactFormHref(lang);
     actions.append(contact, partner);
     const serviceBack = renderServiceBackLink(path, lang);
     if (serviceBack) {
@@ -1008,10 +1012,10 @@
         const band = el('div', 'home-cta');
         group.paragraphs.forEach(paragraph => band.appendChild(el('p', '', paragraph)));
         const actions = el('div', 'home-cta-actions');
-        const contact = el('a', 'btn', (COPY[lang] || COPY.en).contactCta);
-        contact.href = linkTo(pageForAction('/contact.html', lang));
-        const partner = el('a', 'btn secondary', (COPY[lang] || COPY.en).partnerCta);
-        partner.href = linkTo(pageForAction('/become-our-partner.html', lang));
+        const contact = el('a', 'btn contact-cta', (COPY[lang] || COPY.en).contactCta);
+        contact.href = contactFormHref(lang);
+        const partner = el('a', 'btn secondary contact-cta', (COPY[lang] || COPY.en).partnerCta);
+        partner.href = contactFormHref(lang);
         actions.append(contact, partner);
         band.appendChild(actions);
         const details = record.contactDetails;
@@ -1042,8 +1046,8 @@
         const placeholder = el('div', 'news-placeholder');
         placeholder.appendChild(el('strong', '', (COPY[lang] || COPY.en).newsHeadline));
         group.paragraphs.forEach(paragraph => placeholder.appendChild(el('p', '', paragraph)));
-        const contact = el('a', 'btn', (COPY[lang] || COPY.en).contactCta);
-        contact.href = linkTo(pageForAction('/contact.html', lang));
+        const contact = el('a', 'btn contact-cta', (COPY[lang] || COPY.en).contactCta);
+        contact.href = contactFormHref(lang);
         placeholder.appendChild(contact);
         container.appendChild(placeholder);
       } else if (kind === 'network' && record.network) {
@@ -1312,8 +1316,10 @@
       const label = String(item.text || item.href).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
       const rawPath = (item.href || '').split(/[?#]/)[0];
       const formAction = !marketLink && /(?:contact|discuss|partner|business enquiry|enquiry|request|talep|demande|solicitud|تماس|درخواست|همکاری|iletisim|is ortagimiz|equipo|partenaire|api bilgi)/i.test(label) && (String(item.href || '').startsWith('#enquiry-form') || /(?:contact|become-our-partner)\.html$/i.test(rawPath));
-      const a = el('a', marketLink ? 'content-link about-market-link' : formAction ? 'btn btn-gold-cta' : 'content-link', item.text || item.href);
-      if (item.href.startsWith('#')) {
+      const a = el('a', [marketLink ? 'content-link about-market-link' : formAction ? 'btn btn-gold-cta' : 'content-link', formAction ? 'contact-cta' : ''].filter(Boolean).join(' '), item.text || item.href);
+      if (formAction) {
+        a.href = contactFormHref(lang);
+      } else if (item.href.startsWith('#')) {
         a.href = linkTo(record.path, item.href);
       } else if (item.href.startsWith('mailto:') || item.href.startsWith('tel:')) {
         a.href = item.href;
@@ -1409,8 +1415,8 @@
     whatsapp.href = 'https://wa.me/905340143473';
     whatsapp.target = '_blank';
     whatsapp.rel = 'noopener noreferrer';
-    const contactCta = el('a', 'footer-contact-link', t.contactCta);
-    contactCta.href = linkTo(pageForAction('/contact.html', lang));
+    const contactCta = el('a', 'footer-contact-link contact-cta', t.contactCta);
+    contactCta.href = contactFormHref(lang);
     contact.append(email, phone, whatsapp, contactCta);
 
     grid.append(brand, quick, serviceColumn, contact);
@@ -1524,7 +1530,12 @@
     }
     if (path.endsWith('/contract-manufacturing.html')) app.appendChild(renderDownloads(lang, record));
     const form = renderForm(record, lang);
-    if (form) app.appendChild(form);
+    if (form) {
+      app.appendChild(form);
+      if (window.location.hash.toLowerCase() === '#enquiry-form') {
+        window.requestAnimationFrame(() => form.scrollIntoView({ block: 'start' }));
+      }
+    }
     const links = renderUsefulLinks(record, lang);
     if (links && !home && !isAboutPage) app.appendChild(links);
     app.appendChild(renderFooter(lang));
@@ -1544,7 +1555,23 @@
     app.appendChild(wa);
   }
 
-
+  // Open Outlook synchronously from the CTA click; let the original link navigation continue.
+  document.addEventListener('click', event => {
+    const link = event.target && event.target.closest ? event.target.closest('a.contact-cta') : null;
+    if (!link) return;
+    const locale = (document.documentElement.lang || 'en').toLowerCase();
+    const subjects = {
+      en: 'NIAZ NET Business Enquiry',
+      tr: 'NIAZ NET Ticari Talep',
+      fa: 'درخواست تجاری - نیازنت',
+      es: 'Consulta comercial - NIAZ NET',
+      fr: 'Demande commerciale - NIAZ NET'
+    };
+    const composeUrl = 'https://outlook.office.com/mail/deeplink/compose?to=' +
+      encodeURIComponent('info@niaznet.net') + '&subject=' +
+      encodeURIComponent(subjects[locale] || subjects.en);
+    window.open(composeUrl, '_blank', 'noopener,noreferrer');
+  });
 
   async function init() {
     try {
