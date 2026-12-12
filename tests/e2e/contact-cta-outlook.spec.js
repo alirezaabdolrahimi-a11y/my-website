@@ -23,7 +23,7 @@ for (const path of ['/', '/api-supply.html']) {
       const composeUrl = new URL(outlookPage.url());
       expect(composeUrl.searchParams.get('to')).toBe('info@niaznet.net');
 
-      await expect(page).toHaveURL(/page=%2Fcontact\.html#enquiry-form$/);
+      await expect(page).toHaveURL(/\/contact\.html#enquiry-form$/);
       const form = page.locator('form#enquiry-form');
       await expect(form).toBeVisible();
       await expect(form).toBeInViewport();
