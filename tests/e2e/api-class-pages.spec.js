@@ -167,8 +167,13 @@ test('the English API table links exactly the 241 class-page products and leaves
   expect(apiRows).toHaveLength(273);
   const unlinkedRows = apiRows.filter(row => !/<a\s+href="\/api-[^#]+\.html#/.test(row));
   expect(unlinkedRows).toHaveLength(32);
+  const unlinkedRowNames = unlinkedRows.map(row => {
+    const firstCell = row.match(/<td>([\s\S]*?)<\/td>/);
+    return normalize(decodeHtml((firstCell?.[1] || '').replace(/<[^>]*>/g, ' ')));
+  });
+  expect(new Set(unlinkedRowNames).size).toBe(32);
   for (const name of heldBack) {
-    expect(unlinkedRows.some(row => normalize(decodeHtml(row.replace(/<[^>]*>/g, ' '))).includes(normalize(name))), name).toBe(true);
+    expect(unlinkedRowNames.filter(rowName => rowName === normalize(name)), name).toHaveLength(1);
   }
   expect(productLinks).toHaveLength(241);
 });
