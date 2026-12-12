@@ -30,7 +30,15 @@ const heldBack = [
   "Sildenafil Citrate",
   "SILDENAFIL CITRATE / BASE",
   "Tadalafil",
-  "Xalindrone"
+  "Xalindrone",
+  "Clobenzorex Hydrochloride",
+  "Diazepam",
+  "Fenproporex Hydrochloride",
+  "Lisdexamphetamine Dimesylate",
+  "Avizafone Hydrochloride",
+  "Clotiazepam",
+  "Nimetazepam",
+  "Nitrazepam"
 ];
 const flowchemProducts = [
   "Cinnarizine",
@@ -94,9 +102,9 @@ function linkTargets(html) {
     .map(match => ({ href: match[1], text: match[2] }));
 }
 
-test('the 25 English API class pages contain exactly 215 eligible products in the supplied class counts', () => {
+test('the 25 English API class pages contain exactly 241 eligible products in the supplied class counts', () => {
   expect(data.classes).toHaveLength(25);
-  expect(data.classes.reduce((sum, page) => sum + page.products.length, 0)).toBe(215);
+  expect(data.classes.reduce((sum, page) => sum + page.products.length, 0)).toBe(241);
   for (const page of data.classes) {
     const html = readGenerated(page.path);
     expect(page.products.length, page.className).toBe(page.expected);
@@ -104,6 +112,17 @@ test('the 25 English API class pages contain exactly 215 eligible products in th
     expect(html).toContain('<p>' + escapeHtml(page.intro) + '</p>');
     for (const product of page.products) {
       expect(html).toContain('<li id="' + product.anchor + '">' + escapeHtml(product.name) + '</li>');
+    }
+  }
+});
+
+test('all 241 product anchors are globally unique and each product is placed exactly once', () => {
+  const anchors = data.classes.flatMap(page => page.products.map(product => product.anchor));
+  expect(new Set(anchors).size).toBe(241);
+  for (const page of data.classes) {
+    const html = readGenerated(page.path);
+    for (const product of page.products) {
+      expect(html.split('id="' + product.anchor + '"').length - 1, page.path + '#' + product.anchor).toBe(1);
     }
   }
 });
@@ -122,7 +141,7 @@ test('each class page has the supplied title, meta, canonical, English hreflang 
   }
 });
 
-test('class-page product names and IDs contain no held-back product names', () => {
+test('class-page HTML, metadata, anchors, links and JSON-LD contain no held-back product names', () => {
   const held = heldBack.map(normalize);
   for (const page of data.classes) {
     const html = readGenerated(page.path).toLowerCase();
@@ -132,21 +151,31 @@ test('class-page product names and IDs contain no held-back product names', () =
   }
 });
 
-test('the English API table links exactly the 215 class-page products and leaves held-back items unlinked', () => {
+test('the English API table links exactly the 241 class-page products and leaves held-back items unlinked', () => {
   const html = readGenerated('/api-supply.html');
   const expected = new Map(data.classes.flatMap(page =>
     page.products.map(product => [normalize(product.name), page.path + '#' + product.anchor])));
   const productLinks = linkTargets(html).filter(link => /^\/api-[^#]+\.html#/.test(link.href));
-  expect(productLinks).toHaveLength(215);
+  expect(productLinks).toHaveLength(241);
   for (const [name, href] of expected) {
     expect(productLinks.some(link => normalize(decodeHtml(link.text)) === name && link.href === href), name).toBe(true);
   }
   for (const name of heldBack) {
     expect(productLinks.some(link => normalize(decodeHtml(link.text)) === normalize(name)), name).toBe(false);
   }
-  const apiRows = [...html.matchAll(/<tr><td>([\s\S]*?)<\/td><td>/g)].map(match => match[1]);
-  expect(apiRows).toHaveLength(catalogue.length);
-  expect(productLinks).toHaveLength(215);
+  const apiRows = [...html.matchAll(/<tr><td>[\s\S]*?<\/tr>/g)].map(match => match[0]);
+  expect(apiRows).toHaveLength(273);
+  const unlinkedRows = apiRows.filter(row => !/<a\s+href="\/api-[^#]+\.html#/.test(row));
+  expect(unlinkedRows).toHaveLength(32);
+  const unlinkedRowNames = unlinkedRows.map(row => {
+    const firstCell = row.match(/<td>([\s\S]*?)<\/td>/);
+    return normalize(decodeHtml((firstCell?.[1] || '').replace(/<[^>]*>/g, ' ')));
+  });
+  expect(new Set(unlinkedRowNames).size).toBe(32);
+  for (const name of heldBack) {
+    expect(unlinkedRowNames.filter(rowName => rowName === normalize(name)), name).toHaveLength(1);
+  }
+  expect(productLinks).toHaveLength(241);
 });
 
 test('Persian and Turkish API tables remain unchanged and contain no class-page product links', () => {

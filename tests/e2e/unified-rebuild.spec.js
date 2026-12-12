@@ -183,11 +183,11 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('service and company CTAs lead to the relevant enquiry forms', async ({ page }) => {
+  test('contact and partner CTAs lead to the shared enquiry form', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fapi-supply.html');
-    await expect(page.locator('.hero-actions a').filter({ hasText: 'Contact Our Team' })).toHaveAttribute('href', /contact\.html/);
-    await expect(page.locator('.hero-actions a').filter({ hasText: 'Become Our Partner' })).toHaveAttribute('href', /become-our-partner\.html/);
-    await expect(page.locator('.main-nav a').filter({ hasText: 'Get in Touch' })).toHaveAttribute('href', /contact\.html/);
+    await expect(page.locator('.hero-actions a').filter({ hasText: 'Contact Our Team' })).toHaveAttribute('href', /contact\.html#enquiry-form/);
+    await expect(page.locator('.hero-actions a').filter({ hasText: 'Become Our Partner' })).toHaveAttribute('href', /contact\.html#enquiry-form/);
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Get in Touch' })).toHaveAttribute('href', /contact\.html#enquiry-form/);
     await expect(page.locator('.hero-actions .btn-gold-cta')).toHaveCSS('border-radius', '999px');
     await page.goto('/rebuild/?page=%2Fcontact.html');
     await expect(page.locator('form.form-grid')).toBeVisible();
@@ -356,7 +356,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await page.goto('/rebuild/?page=%2Fes%2F');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Quiénes somos' })).toHaveAttribute('href', '?page=%2Fes%2F#about');
     await expect(page.locator('.main-nav a').filter({ hasText: 'Proyectos' })).toHaveAttribute('href', '?page=%2Fes%2F#projects');
-    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '?page=%2Fcontact.html');
+    await expect(page.locator('.main-nav a').filter({ hasText: 'Contacto' })).toHaveAttribute('href', '?page=%2Fcontact.html#enquiry-form');
   });
 
   test('homepage retains partner strip, network map, project icons and contact details', async ({ page }) => {
