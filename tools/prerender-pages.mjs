@@ -576,8 +576,8 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
 }
 function build() {
   const totalClassProducts = apiClassPages.reduce((total, page) => total + page.products.length, 0);
-  if (apiClassPages.length !== 25 || totalClassProducts !== 215 || apiProductLinks.size !== 215) {
-    throw new Error('API class-page data must contain exactly 25 classes and 215 unique products.');
+  if (apiClassPages.length !== 25 || totalClassProducts !== 241 || apiProductLinks.size !== 241) {
+    throw new Error('API class-page data must contain exactly 25 classes and 241 unique products.');
   }
   const catalogueNames = new Set(readJson(path.join(ROOT, 'api-catalog.json')).map(item => String(item.name).toLowerCase()));
   const unmatchedProducts = [...apiProductLinks.keys()].filter(name => !catalogueNames.has(name));

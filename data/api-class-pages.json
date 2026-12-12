@@ -260,12 +260,12 @@
     },
     {
       "className": "Antidepressants",
-      "expected": 8,
+      "expected": 11,
       "path": "/api-antidepressants.html",
       "title": "Antidepressant APIs Supplier | NIAZ NET",
       "description": "Antidepressant APIs: Amitriptyline HCL, Fluoxetine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
       "h1": "Antidepressant APIs Sourcing & Supply",
-      "intro": "Antidepressant APIs are active ingredients used in medicines for depressive and anxiety disorders. The list includes tricyclic compounds and selective serotonin reuptake inhibitors such as amitriptyline, sertraline and fluoxetine, as well as venlafaxine and others. Specifications, documents and quotations are provided on enquiry.",
+      "intro": "Antidepressant and anxiolytic APIs used in medicines for depressive and anxiety disorders. The list includes tricyclic compounds and selective serotonin reuptake inhibitors such as amitriptyline, clomipramine, sertraline and fluoxetine, as well as venlafaxine, tandospirone and etifoxine. Specifications, documents and quotations are provided on enquiry.",
       "products": [
         {
           "name": "Amitriptyline HCL",
@@ -329,12 +329,31 @@
             "Venlafaxine Hydrochloride",
             "Venlafaxine"
           ]
+        },
+        {
+          "name": "Clomipramine",
+          "anchor": "clomipramine",
+          "searchNames": []
+        },
+        {
+          "name": "Tandospirone Citrate",
+          "anchor": "tandospirone-citrate",
+          "searchNames": [
+            "Tandospirone"
+          ]
+        },
+        {
+          "name": "Etifoxine Hydrochloride",
+          "anchor": "etifoxine-hydrochloride",
+          "searchNames": [
+            "Etifoxine"
+          ]
         }
       ]
     },
     {
       "className": "Antipsychotics",
-      "expected": 12,
+      "expected": 15,
       "path": "/api-antipsychotics.html",
       "title": "Antipsychotic APIs Supplier | NIAZ NET",
       "description": "Antipsychotic APIs: Fluphenazine HCL, Fluphenazine Decanoate and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -420,12 +439,31 @@
           "searchNames": [
             "Zuclopentixol"
           ]
+        },
+        {
+          "name": "Flupentixol Decanoate",
+          "anchor": "flupentixol-decanoate",
+          "searchNames": [
+            "Flupentixol"
+          ]
+        },
+        {
+          "name": "Flupentixol Dihydrochloride",
+          "anchor": "flupentixol-dihydrochloride",
+          "searchNames": [
+            "Flupentixol"
+          ]
+        },
+        {
+          "name": "Cariprazine",
+          "anchor": "cariprazine",
+          "searchNames": []
         }
       ]
     },
     {
       "className": "Anticonvulsants",
-      "expected": 9,
+      "expected": 11,
       "path": "/api-anticonvulsants.html",
       "title": "Anticonvulsant APIs Supplier | NIAZ NET",
       "description": "Anticonvulsant APIs: Carbamazepine, Divalproex Sodium, Gabapentin and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -480,17 +518,32 @@
           "name": "Valproic Acid",
           "anchor": "valproic-acid",
           "searchNames": []
+        },
+        {
+          "name": "Esclicarbazepine Acetate",
+          "anchor": "esclicarbazepine-acetate",
+          "searchNames": [
+            "Eslicarbazepine Acetate",
+            "Eslicarbazepine"
+          ]
+        },
+        {
+          "name": "Oxcarbazepine Acetate",
+          "anchor": "oxcarbazepine-acetate",
+          "searchNames": [
+            "Oxcarbazepine"
+          ]
         }
       ]
     },
     {
       "className": "Alzheimer's & Parkinson's",
-      "expected": 5,
+      "expected": 6,
       "path": "/api-alzheimers-parkinsons.html",
       "title": "Alzheimer's & Parkinson's APIs Supplier | NIAZ NET",
       "description": "Alzheimer's & Parkinson's APIs: Donepezil HCL, Rivastigmine Tartrate and more. Browse the full list and send an enquiry for specifications and quotations.",
       "h1": "Alzheimer's & Parkinson's APIs Sourcing & Supply",
-      "intro": "APIs for neurodegenerative conditions: cholinesterase inhibitors used in Alzheimer's disease, such as donepezil and rivastigmine, and agents used in Parkinson's disease, such as entacapone, selegiline and trihexyphenidyl. Specifications, documents and quotations are provided on enquiry.",
+      "intro": "APIs for neurodegenerative conditions: cholinesterase inhibitors used in Alzheimer's disease, such as donepezil and rivastigmine, and agents used in Parkinson's disease, such as entacapone, opicapone, selegiline and trihexyphenidyl. Specifications, documents and quotations are provided on enquiry.",
       "products": [
         {
           "name": "Donepezil HCL",
@@ -528,17 +581,22 @@
             "Trihexyphenidyl HCL",
             "Trihexyphenidyl"
           ]
+        },
+        {
+          "name": "Opicapone",
+          "anchor": "opicapone",
+          "searchNames": []
         }
       ]
     },
     {
       "className": "NSAIDs & Analgesics",
-      "expected": 6,
+      "expected": 8,
       "path": "/api-nsaids-analgesics.html",
       "title": "NSAID & Analgesic APIs Supplier | NIAZ NET",
       "description": "NSAID & Analgesic APIs: Celecoxib, Etoricoxib, Ketoprofen and more. Browse the full list and send an enquiry for specifications and quotations.",
       "h1": "NSAID & Analgesic APIs Sourcing & Supply",
-      "intro": "Non-steroidal anti-inflammatory drug (NSAID) APIs used in medicines for pain and inflammation, including COX-2 inhibitors such as celecoxib and etoricoxib, and agents such as meloxicam, ketoprofen and mefenamic acid. Specifications, documents and quotations are provided on enquiry.",
+      "intro": "Non-steroidal anti-inflammatory drug (NSAID) and analgesic APIs used in medicines for pain and inflammation, including COX-2 inhibitors such as celecoxib and etoricoxib, agents such as meloxicam, ketoprofen and mefenamic acid, the analgesic nefopam and the migraine treatment rimegepant. Specifications, documents and quotations are provided on enquiry.",
       "products": [
         {
           "name": "Celecoxib",
@@ -569,12 +627,24 @@
           "name": "Nimesulide",
           "anchor": "nimesulide",
           "searchNames": []
+        },
+        {
+          "name": "Nefopam Hydrochloride",
+          "anchor": "nefopam-hydrochloride",
+          "searchNames": [
+            "Nefopam"
+          ]
+        },
+        {
+          "name": "Rimegepant",
+          "anchor": "rimegepant",
+          "searchNames": []
         }
       ]
     },
     {
       "className": "Muscle Relaxants",
-      "expected": 5,
+      "expected": 6,
       "path": "/api-muscle-relaxants.html",
       "title": "Muscle Relaxant APIs Supplier | NIAZ NET",
       "description": "Muscle Relaxant APIs: Metaxalone, Methocarbamol, Thiocolchicoside and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -610,6 +680,13 @@
           "searchNames": [
             "Tolperisone Hydrochloride",
             "Tolperisone"
+          ]
+        },
+        {
+          "name": "Cyclobenzaprine Hydrochloride",
+          "anchor": "cyclobenzaprine-hydrochloride",
+          "searchNames": [
+            "Cyclobenzaprine"
           ]
         }
       ]
@@ -754,7 +831,7 @@
     },
     {
       "className": "Cardiovascular & Critical Care",
-      "expected": 9,
+      "expected": 10,
       "path": "/api-cardiovascular-critical-care.html",
       "title": "Cardiovascular & Critical Care APIs Supplier | NIAZ NET",
       "description": "Cardiovascular & Critical Care APIs: Clopidogrel Bisulphate and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -820,6 +897,13 @@
           "name": "Furosemide",
           "anchor": "furosemide",
           "searchNames": []
+        },
+        {
+          "name": "Mexiletine Hydrochloride",
+          "anchor": "mexiletine-hydrochloride",
+          "searchNames": [
+            "Mexiletine"
+          ]
         }
       ]
     },
@@ -861,7 +945,7 @@
     },
     {
       "className": "Acid Control (PPIs, H2 Blockers)",
-      "expected": 5,
+      "expected": 6,
       "path": "/api-acid-control-ppi.html",
       "title": "PPI & H2 Blocker APIs Supplier | NIAZ NET",
       "description": "PPI & H2 Blocker APIs: Esomeprazole, Esomeprazole Sodium and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -897,12 +981,19 @@
             "Ranitidine Hydrochloride",
             "Ranitidine"
           ]
+        },
+        {
+          "name": "Vonoprazan Fumarate",
+          "anchor": "vonoprazan-fumarate",
+          "searchNames": [
+            "Vonoprazan"
+          ]
         }
       ]
     },
     {
       "className": "Gastrointestinal",
-      "expected": 17,
+      "expected": 23,
       "path": "/api-gastrointestinal.html",
       "title": "Gastrointestinal APIs Supplier | NIAZ NET",
       "description": "Gastrointestinal APIs: Bisacodyl, Domperidone (Powder/Maleate) and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -1021,6 +1112,49 @@
           "searchNames": [
             "Propantheline"
           ]
+        },
+        {
+          "name": "Fenpiverinium Bromide",
+          "anchor": "fenpiverinium-bromide",
+          "searchNames": [
+            "Fenpiverinium"
+          ]
+        },
+        {
+          "name": "Homatropine Methylbromide",
+          "anchor": "homatropine-methylbromide",
+          "searchNames": [
+            "Homatropine"
+          ]
+        },
+        {
+          "name": "Pitofenone Hydrochloride",
+          "anchor": "pitofenone-hydrochloride",
+          "searchNames": [
+            "Pitofenone"
+          ]
+        },
+        {
+          "name": "Pargeverine Hydrochloride",
+          "anchor": "pargeverine-hydrochloride",
+          "searchNames": [
+            "Pargeverine"
+          ]
+        },
+        {
+          "name": "Tiemonium Methylsulfate",
+          "anchor": "tiemonium-methylsulfate",
+          "searchNames": [
+            "Tiemonium",
+            "Tiemonium Methylsulphate"
+          ]
+        },
+        {
+          "name": "Meclizine Dihydrochloride",
+          "anchor": "meclizine-dihydrochloride",
+          "searchNames": [
+            "Meclizine"
+          ]
         }
       ]
     },
@@ -1132,7 +1266,7 @@
     },
     {
       "className": "Antihistamines",
-      "expected": 7,
+      "expected": 8,
       "path": "/api-antihistamines.html",
       "title": "Antihistamine APIs Supplier | NIAZ NET",
       "description": "Antihistamine APIs: Cyproheptadine HCL, Fexofenadine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -1190,6 +1324,11 @@
             "Triprolidine Hydrochloride",
             "Triprolidine"
           ]
+        },
+        {
+          "name": "Cinnarizine",
+          "anchor": "cinnarizine",
+          "searchNames": []
         }
       ]
     },
@@ -1242,7 +1381,7 @@
     },
     {
       "className": "Urology & Obstetrics",
-      "expected": 5,
+      "expected": 6,
       "path": "/api-urology-obstetrics.html",
       "title": "Urology & Obstetric APIs Supplier | NIAZ NET",
       "description": "Urology & Obstetric APIs: Oxybutynin HCL, Tolterodine Tartrate and more. Browse the full list and send an enquiry for specifications and quotations.",
@@ -1287,17 +1426,24 @@
             "Ritodrine Hydrochloride",
             "Ritodrine"
           ]
+        },
+        {
+          "name": "Valethamate Bromide",
+          "anchor": "valethamate-bromide",
+          "searchNames": [
+            "Valethamate"
+          ]
         }
       ]
     },
     {
       "className": "Anesthetics, Ophthalmic & Antidotes",
-      "expected": 8,
+      "expected": 12,
       "path": "/api-anesthetics-ophthalmic.html",
       "title": "Anesthetic & Ophthalmic APIs Supplier | NIAZ NET",
       "description": "Anesthetic & Ophthalmic APIs: Lidocaine, Tetracaine HCL and more. Browse the full list and send an enquiry for specifications and quotations.",
       "h1": "Anesthetic & Ophthalmic APIs Sourcing & Supply",
-      "intro": "Local anaesthetic APIs (lidocaine, tetracaine), ophthalmic APIs (dorzolamide, timolol, tropicamide) and opioid antagonists used as antidotes (naloxone, naltrexone). Specifications, documents and quotations are provided on enquiry.",
+      "intro": "Local anaesthetic APIs (lidocaine, tetracaine, pramoxine, dyclonine), the neuromuscular blocker cisatracurium used in anaesthesia, ophthalmic APIs (dorzolamide, timolol, tropicamide, homatropine) and opioid antagonists used as antidotes (naloxone, naltrexone). Specifications, documents and quotations are provided on enquiry.",
       "products": [
         {
           "name": "Lidocaine",
@@ -1354,6 +1500,34 @@
           "searchNames": [
             "Naltrexone Hydrochloride",
             "Naltrexone"
+          ]
+        },
+        {
+          "name": "Homatropine Hydrobromide",
+          "anchor": "homatropine-hydrobromide",
+          "searchNames": [
+            "Homatropine"
+          ]
+        },
+        {
+          "name": "Pramoxine Hydrochloride",
+          "anchor": "pramoxine-hydrochloride",
+          "searchNames": [
+            "Pramoxine"
+          ]
+        },
+        {
+          "name": "Cisatracurium Besylate",
+          "anchor": "cisatracurium-besylate",
+          "searchNames": [
+            "Cisatracurium"
+          ]
+        },
+        {
+          "name": "Dyclonine Hydrochloride",
+          "anchor": "dyclonine-hydrochloride",
+          "searchNames": [
+            "Dyclonine"
           ]
         }
       ]
