@@ -358,5 +358,7 @@ All statuses below are historical and unverified on the current commit. The refe
 | 37 | Broken dynamic Turkish service-page contact CTA href | #48–#52, #107 |
 | 38 | Newsletter not connected to a real subscriber backend | #175; PR #67 external dependency notes |
 
+176. [ ] Reconcile the canonical API integrity audit with the current catalogue: main has 273 unique API records, 241 of which are linked to the 25 API class pages and 32 intentionally remain unlinked, while tools/check-site-integrity.py still hard-codes 239 at lines 92, 96, 104, 202 and 282. The current E2E API tests expect 273 catalogue rows and 241 class-page links. Update the integrity script and its regression checks in a separate code PR; do not change the catalogue data or invent/remove records.
+
 ### Historical agent-team scope note
 The 27 November Library document proposed a free/open-source, local-only agent team with coordinator, architect, developer, independent reviewer, security reviewer, browser tester, content/SEO reviewer and final auditor roles. This is retained as historical planning context, not an active instruction to install local software: follow the owner's latest preference for a no-local-install, free/open-source cloud-first approach where available. Never promise always-on free hosted inference or incur costs without approval.
