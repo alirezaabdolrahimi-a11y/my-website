@@ -636,8 +636,8 @@
         list.appendChild(link);
       });
       panel.appendChild(list);
-      const arrow = el('a', 'vip-arrow', '→');
-      arrow.href = linkTo(langHome(lang), '#contact');
+      const arrow = el('a', 'vip-arrow contact-cta', '→');
+      arrow.href = contactFormHref(lang);
       arrow.setAttribute('aria-label', t.contactCta);
       panel.appendChild(arrow);
       layout.appendChild(panel);
@@ -872,8 +872,9 @@
     const actions = el('div', 'page-actions');
     (record.links || []).filter(item => /become-our-partner|contact\.html/.test(item.href || '')).forEach(item => {
       const rawPath = (item.href || '').split(/[?#]/)[0];
-      const href = item.href.startsWith('mailto:') ? item.href : linkTo(pageForLanguage(rawPath, lang));
-      const button = el('a', 'btn' + (/contact\.html/.test(rawPath) ? ' btn-gold-cta' : ''), item.text || item.href);
+      const isContactAction = /(?:contact|become-our-partner)\.html$/i.test(rawPath);
+      const href = isContactAction ? contactFormHref(lang) : item.href.startsWith('mailto:') ? item.href : linkTo(pageForLanguage(rawPath, lang));
+      const button = el('a', 'btn' + (/contact\.html/.test(rawPath) ? ' btn-gold-cta' : '') + (isContactAction ? ' contact-cta' : ''), item.text || item.href);
       button.href = href;
       actions.appendChild(button);
     });
