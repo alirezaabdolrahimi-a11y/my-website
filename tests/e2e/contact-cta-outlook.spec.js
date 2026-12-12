@@ -16,7 +16,7 @@ for (const path of ['/', '/api-supply.html']) {
       await page.goto(path);
 
       const outlookPagePromise = context.waitForEvent('page');
-      await page.locator(selector).click();
+      await page.locator(selector).first().click();
       const outlookPage = await outlookPagePromise;
 
       await expect(outlookPage).toHaveURL(/https:\/\/outlook\.office\.com\/mail\/deeplink\/compose\?/);
