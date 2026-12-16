@@ -100,13 +100,13 @@ const scenarios = [
       'بازار هدف',
       'پیشنهاد همکاری'
     ],
-    requiredCount: 4,
+    requiredCount: 5,
     selectOptions: 5
   }
 ];
 
 for (const scenario of scenarios) {
-  test(\`\${scenario.name}: renders localized fields and validates browser input\`, async ({ page }) => {
+  test(scenario.name + ': renders localized fields and validates browser input', async ({ page }) => {
     await page.goto(scenario.url);
 
     await expect(page.locator('html')).toHaveAttribute('lang', scenario.locale);
