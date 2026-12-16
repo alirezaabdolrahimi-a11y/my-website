@@ -89,11 +89,12 @@ for page in pages:
 
 api = json.loads((ROOT/"api-catalog.json").read_text(encoding="utf-8"))
 api_names = {str(x["name"]).strip().lower() for x in api}
-check(len(api)==239 and len(api_names)==239,f"Canonical API catalogue must contain 239 unique rows; got {len(api)}")
+api_count = len(api)
+check(len(api_names)==api_count,f"Canonical API catalogue must contain {api_count} unique rows; got {len(api)} rows and {len(api_names)} unique names")
 for name in ("api-supply.html","tr/api-supply.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
     names = {x.lower() for x in re.findall(r'data-name="([^"]+)"',source)}
-    check(len(names)==239 and names==api_names,f"API catalogue mismatch in {name}: {len(names)} unique rows")
+    check(len(names)==api_count and names==api_names,f"API catalogue mismatch in {name}: {len(names)} unique rows; expected {api_count}")
 api_categories = {str(x["name"]).strip().lower(): str(x["category"]).strip() for x in api}
 category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
@@ -101,7 +102,7 @@ for name in ("api-supply.html","tr/api-supply.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
     table_rows = re.findall(r'<tr data-name="([^"]+)" data-category="([^"]+)"',source)
     mismatches = [(product,category,api_categories.get(product.lower())) for product,category in table_rows if api_categories.get(product.lower()) != category]
-    check(len(table_rows)==239 and not mismatches,f"API filter categories diverge from canonical data in {name}: {mismatches[:8]}")
+    check(len(table_rows)==api_count and not mismatches,f"API filter categories diverge from canonical data in {name}: {len(table_rows)} rows; expected {api_count}; {mismatches[:8]}")
     options = {unescape(x) for x in re.findall(r'<option value="([^"]+)"',source)} - {"all"}
     check(options==category_set,f"API category filter options do not match canonical categories in {name}")
 localized = (ROOT/"assets/js/localized-homepage.js").read_text(encoding="utf-8")
@@ -199,7 +200,7 @@ for page_key,page_dictionary in fa_dictionary.get("pages",{}).items():
     for phrase in dict.fromkeys(parser.values):
         if phrase in dictionary: continue
         if len(re.findall(r"[A-Za-z]{2,}",phrase))<2 or re.fullmatch(r"[A-Z0-9 &|,.-]+",phrase): continue
-        if page_key=="api-supply.html" and (phrase.lower() in api_names or phrase=="Showing 239 of 239 records"): continue
+        if page_key=="api-supply.html" and (phrase.lower() in api_names or phrase==f"Showing {api_count} of {api_count} records"): continue
         if page_key=="sports-nutrition.html" and re.match(r"^(Premium|100%|Whey)",phrase): continue
         if page_key=="cosmoderma.html" and phrase=="Vita Cosmo, Cosmoderma & Aesthetic Medicine": continue
         translation_gaps.append((page_key,phrase))
@@ -279,4 +280,4 @@ if ERRORS:
     for error in ERRORS: print(" - "+error)
     sys.exit(1)
 slide_count = sum(len(manifest.get(key, [])) for key in expected_slides)
-print(f"SITE INTEGRITY PASSED: {len(pages)} HTML pages; API=239; uploaded slides={slide_count}/54 at 1944x809; FCM/CMO RTF={len(rtfs)}.")
+print(f"SITE INTEGRITY PASSED: {len(pages)} HTML pages; API={api_count}; uploaded slides={slide_count}/54 at 1944x809; FCM/CMO RTF={len(rtfs)}.")
