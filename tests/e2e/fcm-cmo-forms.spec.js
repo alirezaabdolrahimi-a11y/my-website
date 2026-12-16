@@ -46,8 +46,8 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
         await download.saveAs(outputPath);
         const document = await fs.readFile(outputPath, 'utf8');
         expect(document).toContain('<html lang="' + locale.code + '"');
-        expect(document).toMatch(/@media\\s+print/i);
-        expect(document).not.toMatch(/<(form|input|textarea|select)\\b/i);
+        expect(document.includes('@media print')).toBe(true);
+        expect(['<form', '<input', '<textarea', '<select'].some(tag => document.toLowerCase().includes(tag))).toBe(false);
       }
     }
   });
@@ -81,11 +81,11 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     await expect(language).toBeVisible();
 
     await language.selectOption('fa');
-    await expect(page).toHaveURL(/\\/contract-manufacturing\\.html\\?lang=fa$/);
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/contract-manufacturing.html?lang=fa');
     await expect(page.locator('#fcm-cmo-forms h2')).toHaveText('فرم‌های درخواست تولید قراردادی');
 
     await language.selectOption('tr');
-    await expect(page).toHaveURL(/\\/tr\\/contract-manufacturing\\.html$/);
+    await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/tr/contract-manufacturing.html');
     await expect(page.locator('#fcm-cmo-forms h2')).toHaveText('Fason Üretim Talep Formları');
   });
 
@@ -110,7 +110,7 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     await form.locator('button[type="submit"]').click();
 
     const mailto = await page.evaluate(() => window.__niaznetCapturedMailto);
-    expect(mailto).toMatch(/^mailto:info@niaznet\\.net\\?/);
+    expect(mailto.startsWith('mailto:info@niaznet.net?')).toBe(true);
     const query = new URL(mailto).searchParams;
     expect(query.get('subject')).toContain('FCM & CMO Enquiry');
     expect(query.get('body')).toContain('Company name: NIAZNET_TEST_COMPANY');
@@ -136,6 +136,6 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     const outputPath = testInfo.outputPath('solid-editable.html');
     await download.saveAs(outputPath);
     const document = await fs.readFile(outputPath, 'utf8');
-    expect(document).toMatch(/<(form|input|textarea|select)\\b/i);
+    expect(['<form', '<input', '<textarea', '<select'].some(tag => document.toLowerCase().includes(tag))).toBe(true);
   });
 });
