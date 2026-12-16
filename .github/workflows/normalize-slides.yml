@@ -14,6 +14,7 @@ on:
       - 'assets/js/**/*.js'
       - 'assets/css/**/*.css'
       - 'api-catalog.json'
+      - 'images/**'
       - 'NIAZNET_MASTER_TECHNICAL_AUDIT_2026-11-22.md'
       - '.github/workflows/normalize-slides.yml'
   workflow_dispatch:
