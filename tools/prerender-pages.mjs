@@ -44,6 +44,13 @@ const labels = {
   es:{tagline:'Conectando mercados en todo el mundo',services:'Nuestros servicios',vip:'SERVICIOS VIP',importExportLabel:'IMPORTACIÓN / EXPORTACIÓN',contact:'Contactar con nuestro equipo',partner:'Conviértase en socio',useful:'Enlaces útiles',marketPages:'Perfiles de mercado',address:'Oficina de Teherán',email:'Correo',whatsapp:'WhatsApp'},
   fr:{tagline:'Connecter les marchés du monde entier',services:'Nos services',vip:'SERVICES VIP',importExportLabel:'IMPORT / EXPORT',contact:'Contacter notre équipe',partner:'Devenir partenaire',useful:'Liens utiles',marketPages:'Profils de marché',address:'Bureau de Téhéran',email:'E-mail',whatsapp:'WhatsApp'}
 };
+const accessibilityLabels = {
+  en:{openNavigation:'Open navigation',closeNavigation:'Close navigation',language:'Language',slideshow:'slideshow',slideshowNavigation:'Slideshow navigation',showSlide:'Show slide',breadcrumb:'Breadcrumb',essentialPages:'Essential pages'},
+  fa:{openNavigation:'باز کردن منو',closeNavigation:'بستن منو',language:'زبان',slideshow:'اسلایدشو',slideshowNavigation:'کنترل اسلایدها',showSlide:'نمایش اسلاید',breadcrumb:'مسیر راهنما',essentialPages:'صفحات اصلی'},
+  tr:{openNavigation:'Menüyü aç',closeNavigation:'Menüyü kapat',language:'Dil',slideshow:'slayt gösterisi',slideshowNavigation:'Slayt gösterisi denetimleri',showSlide:'Slaytı göster',breadcrumb:'İçerik yolu',essentialPages:'Temel sayfalar'},
+  es:{openNavigation:'Abrir navegación',closeNavigation:'Cerrar navegación',language:'Idioma',slideshow:'presentación de diapositivas',slideshowNavigation:'Controles de diapositivas',showSlide:'Mostrar diapositiva',breadcrumb:'Ruta de navegación',essentialPages:'Páginas esenciales'},
+  fr:{openNavigation:'Ouvrir la navigation',closeNavigation:'Fermer la navigation',language:'Langue',slideshow:'diaporama',slideshowNavigation:'Commandes du diaporama',showSlide:'Afficher la diapositive',breadcrumb:'Fil d’Ariane',essentialPages:'Pages essentielles'}
+};
 function normalize(value) {
   let result = String(value || '/').replace(/\/+/g, '/');
   if (!result.startsWith('/')) result = '/' + result;
@@ -83,6 +90,7 @@ function canonicalFor(record, canonicalCounts) {
 function renderHeader(record) {
   const lang = record.lang || 'en';
   const names = navLabels[lang] || navLabels.en;
+  const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const prefix = languagePrefix(lang);
   const items = [
     [names[0], languageHome(lang)],
@@ -96,11 +104,11 @@ function renderHeader(record) {
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
     '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="NIAZ NET"></a>' +
-    '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation">☰</button>' +
+    '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="' + attr(a11y.openNavigation) + '">☰</button>' +
     '<nav class="nav-links main-nav" id="main-nav">' + items.map((item, index) =>
       '<a' + (index === 7 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
     ).join('') + '</nav>' +
-    '<select class="language-select lang" aria-label="Language">' +
+    '<select class="language-select lang" aria-label="' + attr(a11y.language) + '">' +
     Object.entries(languageNames).map(([code, name]) => '<option value="' + code + '"' + (code === lang ? ' selected' : '') + '>' + name + '</option>').join('') +
     '</select></div></header>';
 }
@@ -109,13 +117,14 @@ function renderHero(record) {
   const description = firstBlock(record, 'p') || pageDescription(record);
   const lang = record.lang || 'en';
   const text = labels[lang] || labels.en;
+  const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const sportSlides = normalize(record.path).endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
   const showcase = sportSlides.length
-    ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
+    ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' ' + a11y.slideshow) + '">' +
       sportSlides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
         '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" decoding="async"></div>').join('') +
-      '<div class="slide-dots showcase-dots" role="group" aria-label="Slideshow navigation">' +
-      sportSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
+      '<div class="slide-dots showcase-dots" role="group" aria-label="' + attr(a11y.slideshowNavigation) + '">' +
+      sportSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="' + attr(a11y.showSlide + ' ' + (index + 1)) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
     : '';
   const actions = '<div class="hero-actions"><a class="btn btn-gold-cta" href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml(text.contact) + '</a>' +
@@ -130,16 +139,17 @@ function renderHero(record) {
 }
 function renderAboutHero(record) {
   const lang = record.lang || 'en';
+  const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const heading = firstBlock(record, 'h1') || record.title;
   const description = firstBlock(record, 'p') || pageDescription(record);
   const eyebrow = lang === 'fa' ? 'درباره نیاز نت' : lang === 'tr' ? 'NIAZ NET HAKKINDA' : 'ABOUT NIAZ NET';
   const slides = (slideManifest.about || []).filter(src => lang === 'fa' || !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
   const showcase = slides.length
-    ? '<div class="slideshow hero-showcase about-hero-showcase" role="group" aria-label="' + attr(heading + ' slideshow') + '">' +
+    ? '<div class="slideshow hero-showcase about-hero-showcase" role="group" aria-label="' + attr(heading + ' ' + a11y.slideshow) + '">' +
       slides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
         '<img src="' + attr(src) + '" alt="' + attr(heading + ' — ' + (index + 1)) + '" decoding="async"></div>').join('') +
-      '<div class="slide-dots showcase-dots" role="group" aria-label="Slideshow navigation">' +
-      slides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="Show slide ' + (index + 1) + '" aria-current="' + (index === 0) + '"></button>').join('') +
+      '<div class="slide-dots showcase-dots" role="group" aria-label="' + attr(a11y.slideshowNavigation) + '">' +
+      slides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="' + attr(a11y.showSlide + ' ' + (index + 1)) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
     : '';
   return '<section class="about-hero"><div class="container about-hero-inner"><div class="about-hero-copy">' +
@@ -189,10 +199,12 @@ function renderApiCatalogStatic(lang) {
     rows + '</tbody></table></div></div></div></section>';
 }
 function renderApiClassPage(record) {
+  const lang = record.lang || 'en';
+  const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const page = record.apiClassPage;
   const products = page.products.map(product => '<li id="' + attr(product.anchor) + '">' + escapeHtml(product.name) + '</li>').join('');
   return '<section class="section white api-class-page"><div class="container"><div class="content-panel">' +
-    '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> &gt; </span><a href="/api-supply.html">API Supply</a><span aria-hidden="true"> &gt; </span><span aria-current="page">' + escapeHtml(page.h1) + '</span></nav>' +
+    '<nav class="breadcrumbs" aria-label="' + attr(a11y.breadcrumb) + '"><a href="/">Home</a><span aria-hidden="true"> &gt; </span><a href="/api-supply.html">API Supply</a><span aria-hidden="true"> &gt; </span><span aria-current="page">' + escapeHtml(page.h1) + '</span></nav>' +
     '<h1>' + escapeHtml(page.h1) + '</h1><p>' + escapeHtml(page.intro) + '</p>' +
     '<ul class="api-class-product-list">' + products + '</ul>' +
     '<div class="hero-actions"><a class="btn btn-gold-cta" href="/contact.html">' + escapeHtml(labels.en.contact) + '</a></div>' +
@@ -526,6 +538,7 @@ function structuredDataFor(home, canonical) {
 
 function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCounts) {
   const lang = record.lang || 'en';
+  const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const description = pageDescription(record, descriptionCounts);
   if (record.redirectTo) {
     const target = normalize(record.redirectTo);
@@ -570,8 +583,8 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : record.apiClassPage ? '' : renderHero(record)) + mainContent + renderFooter(record) +
-    '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="WhatsApp">WhatsApp</a></div>' +
-    '<noscript><nav aria-label="Essential pages"><a href="/">Home</a> · <a href="/about.html">About Us</a> · <a href="/projects.html">Projects</a> · <a href="/contact.html">Contact</a> · <a href="/become-our-partner.html">Become Our Partner</a></nav></noscript>' +
+    '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="' + attr(labels[lang].whatsapp) + '">WhatsApp</a></div>' +
+    '<noscript><nav aria-label="' + attr(a11y.essentialPages) + '"><a href="' + attr(languageHome(lang)) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[0]) + '</a> · <a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[1]) + '</a> · <a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[4]) + '</a> · <a href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[6]) + '</a> · <a href="' + attr(localizedPath(lang, 'become-our-partner.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[7]) + '</a></nav></noscript>' +
     '<script src="/rebuild/site.js" defer></script></body></html>';
 }
 function build() {
