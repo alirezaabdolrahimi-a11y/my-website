@@ -1539,7 +1539,17 @@
       if (path.endsWith('/api-supply.html') || path === '/api-supply.html') app.appendChild(renderApiCatalog(lang));
       app.appendChild(isAboutPage ? renderAboutPage(record, lang) : renderBlocks(record, lang));
     }
-    if (path.endsWith('/contract-manufacturing.html')) app.appendChild(renderDownloads(lang, record));
+    if (path.endsWith('/contract-manufacturing.html')) {
+      app.appendChild(renderDownloads(lang, record));
+      const fcmMount = el('div', '');
+      fcmMount.id = 'fcm-cmo-forms-mount';
+      app.appendChild(fcmMount);
+      const fcmScript = document.createElement('script');
+      fcmScript.src = '/assets/js/fcm-cmo-forms.js';
+      fcmScript.async = false;
+      fcmScript.dataset.fcmCmoFormsLoader = 'true';
+      document.body.appendChild(fcmScript);
+    }
     const form = renderForm(record, lang);
     if (form) {
       app.appendChild(form);
