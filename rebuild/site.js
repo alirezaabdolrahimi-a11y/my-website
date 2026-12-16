@@ -85,6 +85,14 @@
     }
   };
 
+  const ACCESSIBILITY_COPY = {
+    en:{openNavigation:'Open navigation',closeNavigation:'Close navigation',language:'Language',slideshow:'slideshow',slideshowNavigation:'Slideshow navigation',showSlide:'Show slide'},
+    fa:{openNavigation:'باز کردن منو',closeNavigation:'بستن منو',language:'زبان',slideshow:'اسلایدشو',slideshowNavigation:'کنترل اسلایدها',showSlide:'نمایش اسلاید'},
+    tr:{openNavigation:'Menüyü aç',closeNavigation:'Menüyü kapat',language:'Dil',slideshow:'slayt gösterisi',slideshowNavigation:'Slayt gösterisi denetimleri',showSlide:'Slaytı göster'},
+    es:{openNavigation:'Abrir navegación',closeNavigation:'Cerrar navegación',language:'Idioma',slideshow:'presentación de diapositivas',slideshowNavigation:'Controles de diapositivas',showSlide:'Mostrar diapositiva'},
+    fr:{openNavigation:'Ouvrir la navigation',closeNavigation:'Fermer la navigation',language:'Langue',slideshow:'diaporama',slideshowNavigation:'Commandes du diaporama',showSlide:'Afficher la diapositive'}
+  };
+
   function normalizePath(path) {
     if (!path || path === '/index.html') return '/';
     if (!path.startsWith('/')) path = '/' + path;
@@ -174,16 +182,17 @@
     return exact[slug] || '';
   }
   function slideMarkup(group, lang, label) {
+    const a11y = ACCESSIBILITY_COPY[lang] || ACCESSIBILITY_COPY.en;
     let list = Array.isArray(manifest[group]) ? manifest[group].slice() : [];
     if (lang !== 'fa') list = list.filter(src => !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
     if (!list.length) return null;
     const wrap = el('div', 'slideshow hero-showcase');
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', label + ' slideshow');
+    wrap.setAttribute('aria-label', label + ' ' + a11y.slideshow);
     const slides = [];
     const dots = el('div', 'slide-dots showcase-dots');
     dots.setAttribute('role', 'group');
-    dots.setAttribute('aria-label', 'Slideshow navigation');
+    dots.setAttribute('aria-label', a11y.slideshowNavigation);
     list.forEach((src, index) => {
       const slide = el('div', 'slide showcase-image' + (index === 0 ? ' is-active active' : ''));
       slide.setAttribute('aria-hidden', String(index !== 0));
@@ -196,7 +205,7 @@
       slides.push(slide);
       const dot = el('button', 'slide-dot showcase-dot');
       dot.type = 'button';
-      dot.setAttribute('aria-label', 'Show slide ' + (index + 1));
+      dot.setAttribute('aria-label', a11y.showSlide + ' ' + (index + 1));
       dot.setAttribute('aria-current', String(index === 0));
       dot.addEventListener('click', () => { show(index); restart(); });
       dots.appendChild(dot);
@@ -262,6 +271,7 @@
   }
   function renderHeader(lang, currentPath) {
     const t = COPY[lang] || COPY.en;
+    const a11y = ACCESSIBILITY_COPY[lang] || ACCESSIBILITY_COPY.en;
     const header = el('header', 'site-header');
     const inner = el('div', 'container nav header-inner');
     const brand = el('a', 'brand');
@@ -280,7 +290,7 @@
     const toggle = el('button', 'mobile-toggle nav-toggle', '☰');
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
+    toggle.setAttribute('aria-label', a11y.openNavigation);
     const nav = el('nav', 'nav-links main-nav');
     nav.id = 'main-nav';
     const items = [
@@ -306,7 +316,7 @@
     });
 
     const select = el('select', 'language-select lang');
-    select.setAttribute('aria-label', 'Language');
+    select.setAttribute('aria-label', a11y.language);
     [['en','EN'],['fa','FA'],['tr','TR'],['es','ES'],['fr','FR']].forEach(([value,label]) => {
       const option = el('option', '', label);
       option.value = value;
@@ -320,7 +330,7 @@
       const open = nav.classList.toggle('is-open');
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      toggle.setAttribute('aria-label', open ? a11y.closeNavigation : a11y.openNavigation);
       toggle.textContent = open ? '×' : '☰';
     });
     inner.append(toggle, nav, select);
