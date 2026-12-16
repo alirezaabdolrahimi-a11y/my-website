@@ -600,8 +600,30 @@ test.describe('NIAZ NET unified rebuild preview', () => {
           await expect(page.locator('h1').first()).toBeVisible();
         }
         await page.evaluate(() => document.fonts.ready);
-        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-        expect(pageWidth, pageName + ' has no horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(width);
+        const overflow = await page.evaluate(() => {
+          const viewportWidth = document.documentElement.clientWidth;
+          const elements = [...document.querySelectorAll('body *')].map(element => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tag: element.tagName.toLowerCase(),
+              id: element.id,
+              className: typeof element.className === 'string' ? element.className : '',
+              right: Math.round(rect.right * 100) / 100,
+              width: Math.round(rect.width * 100) / 100
+            };
+          }).filter(element => element.right > viewportWidth + 0.5)
+            .sort((a, b) => b.right - a.right)
+            .slice(0, 12);
+          return {
+            documentWidth: document.documentElement.scrollWidth,
+            viewportWidth,
+            overflowingElements: elements
+          };
+        });
+        expect(
+          overflow.documentWidth,
+          pageName + ' horizontal overflow at ' + width + 'px: ' + JSON.stringify(overflow)
+        ).toBeLessThanOrEqual(width);
         await page.screenshot({
           path: testInfo.outputPath('rebuild-' + pageName + '-' + label + '.png'),
           fullPage: true
