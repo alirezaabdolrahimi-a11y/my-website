@@ -1,0 +1,1 @@
+Temporary, harmless marker used only to verify the images/** push-path trigger in normalize-slides.yml.
