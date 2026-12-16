@@ -582,36 +582,50 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       ['tablet', 820, 1180],
       ['mobile', 390, 844]
     ];
-    for (const [label, width, height] of viewports) {
-      await page.setViewportSize({ width, height });
-      await page.goto('/rebuild/?page=%2F');
-      await expect(page.locator('.site-header')).toBeVisible();
-      await expect(page.locator('.hero')).toBeVisible();
-      await expect(page.locator('.services-layout')).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
-      const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-      expect(pageWidth).toBeLessThanOrEqual(width);
-      await page.screenshot({ path: testInfo.outputPath('rebuild-' + label + '.png'), fullPage: true });
-      try {
-        const response = await page.goto('https://www.niaznet.net/', {
-          waitUntil: 'domcontentloaded',
-          timeout: 45000
+    const pages = [
+      ['homepage', '/', '/rebuild/?page=%2F'],
+      ['about', '/about.html', '/rebuild/?page=%2Fabout.html'],
+      ['import-export', '/import-export.html', '/rebuild/?page=%2Fimport-export.html']
+    ];
+
+    for (const [pageName, livePath, rebuildUrl] of pages) {
+      for (const [label, width, height] of viewports) {
+        await page.setViewportSize({ width, height });
+        await page.goto(rebuildUrl);
+        await expect(page.locator('.site-header')).toBeVisible();
+        await expect(page.locator('body')).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(pageWidth, pageName + ' has no horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(width);
+        await page.screenshot({
+          path: testInfo.outputPath('rebuild-' + pageName + '-' + label + '.png'),
+          fullPage: true
         });
-        if (!response || !response.ok()) {
+
+        try {
+          const response = await page.goto('https://www.niaznet.net' + livePath, {
+            waitUntil: 'domcontentloaded',
+            timeout: 45000
+          });
+          if (!response || !response.ok()) {
+            testInfo.annotations.push({
+              type: 'live-reference',
+              description: pageName + ' returned ' + (response ? response.status() : 'no response') + ' at ' + label
+            });
+            continue;
+          }
+          await page.locator('body').waitFor({ state: 'visible' });
+          await page.evaluate(() => document.fonts.ready);
+          await page.screenshot({
+            path: testInfo.outputPath('live-' + pageName + '-' + label + '.png'),
+            fullPage: true
+          });
+        } catch (error) {
           testInfo.annotations.push({
             type: 'live-reference',
-            description: 'Live homepage returned ' + (response ? response.status() : 'no response')
+            description: pageName + ' screenshot unavailable at ' + label + ': ' + String(error).slice(0, 240)
           });
-          continue;
         }
-        await page.locator('body').waitFor({ state: 'visible' });
-        await page.screenshot({ path: testInfo.outputPath('live-' + label + '.png'), fullPage: true });
-      } catch (error) {
-        testInfo.annotations.push({
-          type: 'live-reference',
-          description: 'Live homepage screenshot unavailable: ' + String(error).slice(0, 240)
-        });
-        break;
       }
     }
   });
