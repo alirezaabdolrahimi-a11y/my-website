@@ -192,3 +192,21 @@ test('the fr+tr-only cote-divoire-market group has no x-default', () => {
   expect(languages).toEqual(['fr', 'tr']);
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
+
+test('Turkish business-development SEO titles are distinct and remain fully localized', () => {
+  const expectedTitles = new Map([
+    ['/tr/business-development.html', 'Uluslararası Ticari İş Geliştirme | NIAZ NET'],
+    ['/tr/international-business-development.html', 'Uluslararası İş Geliştirme ve Sınır Ötesi Büyüme | NIAZ NET']
+  ]);
+  const turkishPages = indexable.filter(record => record.lang === 'tr');
+  const turkishTitles = turkishPages.map(record => record.title);
+  expect(new Set(turkishTitles).size, 'Turkish SEO titles must be unique').toBe(turkishTitles.length);
+
+  for (const [pagePath, expectedTitle] of expectedTitles) {
+    const record = inventory.find(page => page.path === pagePath);
+    expect(record?.title, pagePath + ' inventory title').toBe(expectedTitle);
+    const html = fs.readFileSync(generatedFile(record), 'utf8');
+    const generatedTitle = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] ?? null;
+    expect(generatedTitle, pagePath + ' generated title').toBe(expectedTitle);
+  }
+});
