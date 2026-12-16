@@ -84,14 +84,14 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     await language.selectOption('fa');
     await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/contract-manufacturing.html?lang=fa');
     await expect(page.locator('#fcm-cmo-forms h2')).toHaveText('فرم‌های درخواست تولید قراردادی');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('#fcm-cmo-forms')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('#fcm-cmo-forms')).toHaveAttribute('dir', 'rtl');
 
     await language.selectOption('tr');
     await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/tr/contract-manufacturing.html');
     await expect(page.locator('#fcm-cmo-forms h2')).toHaveText('Fason Üretim Talep Formları');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('#fcm-cmo-forms')).toHaveAttribute('lang', 'tr');
+    await expect(page.locator('#fcm-cmo-forms')).toHaveAttribute('dir', 'ltr');
   });
 
   test('submits the online FCM/CMO form to a complete info@niaznet.net mailto draft', async ({ page }) => {
