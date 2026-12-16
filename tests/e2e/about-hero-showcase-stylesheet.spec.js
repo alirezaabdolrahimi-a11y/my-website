@@ -13,7 +13,7 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
     '/tr/about.html'
   ]);
 
-  for (const language of ['en', 'tr']) {
+  for (const language of ['en', 'fa', 'tr']) {
     const record = aboutPages.find(item => item.lang === language);
     const file = path.join(root, record.path.slice(1));
     const afterHtml = fs.readFileSync(file, 'utf8');
