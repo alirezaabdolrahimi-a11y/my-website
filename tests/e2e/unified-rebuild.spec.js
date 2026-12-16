@@ -825,4 +825,32 @@ test('Projects page places each project-detail link beside its matching category
   await expect(links.nth(0).locator('xpath=preceding-sibling::*[1]')).toContainText('Commercial agreements with sports-nutrition supplement brands.');
 });
 
+
+  test('EN and TR Cosmoderma slideshows render all 11 manifest images in identical order', async ({ page }) => {
+    const root = path.resolve(__dirname, '../..');
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'images/slideshow-manifest.json'), 'utf8'));
+    const expectedSources = manifest.cosmo;
+    expect(expectedSources).toHaveLength(11);
+
+    for (const [route, language] of [['/cosmoderma.html', 'en'], ['/tr/cosmoderma.html', 'tr']]) {
+      await page.goto(route);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+
+      const showcase = page.locator('.hero-showcase');
+      await expect(showcase).toBeVisible();
+      await expect(showcase.locator('.showcase-image')).toHaveCount(11);
+
+      const renderedSources = await showcase.locator('.showcase-image img').evaluateAll(images =>
+        images.map(image => image.getAttribute('src') || image.dataset.src)
+      );
+      expect(renderedSources).toEqual(expectedSources);
+      await expect(showcase.locator('.showcase-dots .showcase-dot')).toHaveCount(11);
+
+      const firstImage = showcase.locator('.showcase-image.active img');
+      await expect.poll(() => firstImage.evaluate(image =>
+        image.complete && image.naturalWidth > 0
+      )).toBe(true);
+    }
+  });
+
 });
