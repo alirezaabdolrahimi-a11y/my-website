@@ -56,6 +56,13 @@ html[dir=rtl] .language-select{padding:8px 14px 8px 34px;background-position:lef
 .vip-service-link .vip-label{display:block;flex:1;min-width:0;margin:0;color:#ffdc82;font-size:11px;font-weight:700;line-height:1.2;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vip-service-link:hover,.vip-service-link:focus-visible{transform:translateY(-2px);filter:brightness(1.05);border-color:var(--nn-gold-light)}
 @media(max-width:1050px){.services-layout{grid-template-columns:minmax(0,1fr) 230px;gap:12px}}
+.market-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 8px}
+.market-profile-card{display:flex;flex-direction:column;align-items:flex-start;min-height:220px;padding:22px;border:1px solid #e7dfd0;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fbf8f1 100%);color:var(--ink);text-decoration:none;box-shadow:0 7px 18px rgba(5,24,51,.07),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.market-profile-card:hover{transform:translateY(-3px);border-color:rgba(201,154,67,.62);box-shadow:0 11px 24px rgba(5,24,51,.11),inset 0 1px 0 rgba(255,255,255,.95)}
+.market-profile-region{color:#9a702c;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.market-profile-card h3{margin:10px 0 8px;color:var(--navy);font-size:18px;line-height:1.3}
+.market-profile-card p{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.75}
+.market-profile-cta{margin-top:auto;color:#8a621f;font-size:11px;font-weight:800;letter-spacing:.02em}
 @media(max-width:760px){.services-layout{grid-template-columns:1fr;margin-top:-22px}.services-grid{grid-template-columns:repeat(auto-fit,6cm);justify-content:center;padding:12px 8px}.vip-services{margin:0 12px 14px;padding:15px 12px}.vip-service-list{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.services-grid>.service-card,.services-grid>.import-export-card,.vip-service-link{transition:none}}
 .hero-actions .btn-outline{background:transparent;color:#fff;border-color:#e2b65f;box-shadow:none}
@@ -211,13 +218,6 @@ body{background:#fff;font-family:Inter,Arial,sans-serif}
 .service-back-link{margin:0}
 .hero-service-back{display:flex;justify-content:center;width:100%;max-width:none;margin-top:14px}
 .hero-service-back .service-back-link{min-height:38px;padding:8px 18px;font-size:11px}
-.market-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 8px}
-.market-profile-card{display:flex;flex-direction:column;align-items:flex-start;min-height:220px;padding:22px;border:1px solid #e7dfd0;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fbf8f1 100%);color:var(--ink);text-decoration:none;box-shadow:0 7px 18px rgba(5,24,51,.07),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.market-profile-card:hover{transform:translateY(-3px);border-color:rgba(201,154,67,.62);box-shadow:0 11px 24px rgba(5,24,51,.11),inset 0 1px 0 rgba(255,255,255,.95)}
-.market-profile-region{color:#9a702c;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.market-profile-card h3{margin:10px 0 8px;color:var(--navy);font-size:18px;line-height:1.3}
-.market-profile-card p{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.75}
-.market-profile-cta{margin-top:auto;color:#8a621f;font-size:11px;font-weight:800;letter-spacing:.02em}
 .btn:hover,.nav-cta:hover,.service-back-link:hover,.footer-contact-link:hover{filter:brightness(1.07) saturate(1.08);transform:translateY(-2px);box-shadow:0 6px 0 #80520f,0 11px 20px rgba(5,24,51,.24),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -2px 4px rgba(111,67,0,.22)}
 .btn.btn-outline{border:1px solid rgba(226,182,95,.9);background:rgba(4,20,42,.48);color:#fff;box-shadow:none}
 .btn:focus-visible,.nav-cta:focus-visible,.service-back-link:focus-visible,.footer-contact-link:focus-visible{outline:2px solid #fff0b0;outline-offset:3px}
