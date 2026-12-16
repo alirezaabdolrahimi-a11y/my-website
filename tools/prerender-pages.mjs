@@ -581,6 +581,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '<script type="application/ld+json">' + structuredData + '</script>' +
     '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
+    (isAboutPage ? '<link rel="stylesheet" href="/assets/css/hero-showcase.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : record.apiClassPage ? '' : renderHero(record)) + mainContent + renderFooter(record) +
     '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="' + attr(labels[lang].whatsapp) + '">WhatsApp</a></div>' +
