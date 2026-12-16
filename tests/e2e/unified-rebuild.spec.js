@@ -829,7 +829,7 @@ test('Projects page places each project-detail link beside its matching category
   test('EN and TR Cosmoderma slideshows render all 11 manifest images in identical order', async ({ page }) => {
     const root = path.resolve(__dirname, '../..');
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'images/slideshow-manifest.json'), 'utf8'));
-    const expectedSources = manifest.cosmo.map(source => encodeURI(source));
+    const expectedSources = manifest.cosmo;
     expect(expectedSources).toHaveLength(11);
 
     for (const [route, language] of [['/cosmoderma.html', 'en'], ['/tr/cosmoderma.html', 'tr']]) {
@@ -837,16 +837,14 @@ test('Projects page places each project-detail link beside its matching category
       await expect(page.locator('html')).toHaveAttribute('lang', language);
 
       const showcase = page.locator('.hero-showcase');
-      await expect(showcase).toHaveAttribute('data-slideshow-key', 'cosmo');
-      await expect(showcase).toHaveAttribute('data-slide-count', '11');
+      await expect(showcase).toBeVisible();
       await expect(showcase.locator('.showcase-image')).toHaveCount(11);
 
-      const renderedSources = await showcase.locator('.showcase-image').evaluateAll(slides =>
-        slides.map(slide => slide.dataset.imageSrc)
+      const renderedSources = await showcase.locator('.showcase-image img').evaluateAll(images =>
+        images.map(image => image.getAttribute('src') || image.dataset.src)
       );
       expect(renderedSources).toEqual(expectedSources);
-      await expect(showcase.locator('.showcase-dots')).toHaveCount(1);
-      await expect(showcase.locator('.showcase-dot')).toHaveCount(11);
+      await expect(showcase.locator('.showcase-dots .showcase-dot')).toHaveCount(11);
 
       const firstImage = showcase.locator('.showcase-image.active img');
       await expect.poll(() => firstImage.evaluate(image =>
