@@ -853,4 +853,45 @@ test('Projects page places each project-detail link beside its matching category
     }
   });
 
+
+  test('EN and TR Cosmoderma slideshows advance on a horizontal touch swipe', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    for (const route of ['/cosmoderma.html', '/tr/cosmoderma.html']) {
+      await page.goto(route);
+      const showcase = page.locator('.hero-showcase');
+      const slides = showcase.locator('.showcase-image');
+      await expect(slides.nth(0)).toHaveClass(/active/);
+
+      await showcase.evaluate(root => {
+        const point = (clientX, clientY) => ({ clientX, clientY });
+        const start = new Event('touchstart', { bubbles: true });
+        Object.defineProperty(start, 'touches', { value: [point(220, 100)] });
+        root.dispatchEvent(start);
+
+        const end = new Event('touchend', { bubbles: true });
+        Object.defineProperty(end, 'touches', { value: [] });
+        Object.defineProperty(end, 'changedTouches', { value: [point(120, 100)] });
+        root.dispatchEvent(end);
+      });
+
+      await expect(slides.nth(1)).toHaveClass(/active/);
+      await expect(showcase.locator('.showcase-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+    }
+  });
+
+  test('Cosmoderma slideshow marks a failed image without breaking the remaining slides', async ({ page }) => {
+    await page.route('**/images/COSMO/01Masport.png', route =>
+      route.fulfill({ status: 404, contentType: 'image/png', body: '' })
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/cosmoderma.html');
+
+    const showcase = page.locator('.hero-showcase');
+    const firstSlide = showcase.locator('.showcase-image').first();
+    await expect(firstSlide).toHaveClass(/image-missing/);
+    await expect(showcase.locator('.showcase-image')).toHaveCount(11);
+    await expect(showcase.locator('.showcase-dot')).toHaveCount(11);
+  });
+
 });
