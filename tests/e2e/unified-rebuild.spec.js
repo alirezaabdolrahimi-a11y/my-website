@@ -604,11 +604,21 @@ test.describe('NIAZ NET unified rebuild preview', () => {
           const viewportWidth = document.documentElement.clientWidth;
           const elements = [...document.querySelectorAll('body *')].map(element => {
             const rect = element.getBoundingClientRect();
+            const parent = element.parentElement;
+            const grandparent = parent?.parentElement;
+            const style = window.getComputedStyle(element);
             return {
               tag: element.tagName.toLowerCase(),
+              text: element.textContent?.trim().replace(/\\s+/g, ' ').slice(0, 100) || '',
               id: element.id,
               className: typeof element.className === 'string' ? element.className : '',
+              parent: parent ? parent.tagName.toLowerCase() + (parent.id ? '#' + parent.id : '') + (typeof parent.className === 'string' && parent.className ? '.' + parent.className.trim().replace(/\\s+/g, '.') : '') : '',
+              grandparent: grandparent ? grandparent.tagName.toLowerCase() + (grandparent.id ? '#' + grandparent.id : '') + (typeof grandparent.className === 'string' && grandparent.className ? '.' + grandparent.className.trim().replace(/\\s+/g, '.') : '') : '',
+              position: style.position,
+              display: style.display,
+              transform: style.transform,
               right: Math.round(rect.right * 100) / 100,
+              left: Math.round(rect.left * 100) / 100,
               width: Math.round(rect.width * 100) / 100
             };
           }).filter(element => element.right > viewportWidth + 0.5)
