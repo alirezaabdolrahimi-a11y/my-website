@@ -16,17 +16,26 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
   for (const language of ['en', 'tr']) {
     const record = aboutPages.find(item => item.lang === language);
     const file = path.join(root, record.path.slice(1));
-    const html = fs.readFileSync(file, 'utf8')
-      .replace('<head>', '<head><base href="http://127.0.0.1:4173/">');
+    const afterHtml = fs.readFileSync(file, 'utf8');
+    const stylesheetLink = '<link rel="stylesheet" href="/assets/css/hero-showcase.css">';
+    expect(afterHtml, record.path).toContain(stylesheetLink);
+    const beforeHtml = afterHtml.replace(stylesheetLink, '');
 
     for (const width of [1440, 768, 390]) {
       await page.setViewportSize({ width, height: 1000 });
-      await page.setContent(html, { waitUntil: 'networkidle' });
-      await expect(page.locator('.about-hero-showcase')).toBeVisible();
-      await page.screenshot({
-        path: testInfo.outputPath('rebuild-about-' + language + '-' + width + '.png'),
-        fullPage: true
-      });
+      for (const [state, source] of [['before', beforeHtml], ['after', afterHtml]]) {
+        const staticHtml = source
+          .replace('<head>', '<head><base href="http://127.0.0.1:4173/">')
+          .replace(/<script\b[^>]*src=["']\/rebuild\/site\.js["'][^>]*><\/script>/i, '');
+        await page.setContent(staticHtml, { waitUntil: 'domcontentloaded' });
+        await expect(page.locator('.about-hero-showcase')).toBeVisible();
+        const heroBounds = await page.locator('.about-hero').boundingBox();
+        console.log('ABOUT_HERO_BOUNDS ' + language + ' ' + width + ' ' + state + ' ' + JSON.stringify(heroBounds));
+        await page.screenshot({
+          path: testInfo.outputPath('rebuild-about-' + state + '-' + language + '-' + width + '.png'),
+          fullPage: true
+        });
+      }
     }
   }
 
