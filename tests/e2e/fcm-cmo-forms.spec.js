@@ -31,23 +31,25 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     }
   });
 
-  test('downloads all 15 localized HTML questionnaires and verifies they are printable standalone documents', async ({ page }, testInfo) => {
+  test('opens all 15 localized HTML questionnaires and verifies they are printable standalone documents', async ({ page }) => {
     await page.goto('/contract-manufacturing.html');
     const section = page.locator('#fcm-downloads');
-    const language = section.locator('select[aria-label="Document language"]');
 
     for (const locale of languages) {
-      await language.selectOption(locale.code);
       for (const type of types) {
-        const downloadPromise = page.waitForEvent('download');
-        await section.locator('#download-' + type + ' a[href$=".html"]').click();
-        const download = await downloadPromise;
-        const outputPath = testInfo.outputPath(type + '-' + locale.code + '.html');
-        await download.saveAs(outputPath);
-        const document = await fs.readFile(outputPath, 'utf8');
+        await section.locator('select[aria-label="Document language"]').selectOption(locale.code);
+        const link = section.locator('#download-' + type + ' a[href$=".html"]');
+        const href = await link.getAttribute('href');
+        await Promise.all([
+          page.waitForURL(url => url.pathname === href),
+          link.click()
+        ]);
+        const document = await page.content();
         expect(document).toContain('<html lang="' + locale.code + '"');
-        expect(document.includes('@media print')).toBe(true);
-        expect(['<form', '<input', '<textarea', '<select'].some(tag => document.toLowerCase().includes(tag))).toBe(false);
+        expect(document).toContain('@media print');
+        expect(/<(form|input|textarea|select)\\b/i.test(document)).toBe(false);
+        await page.goBack();
+        await expect(page.locator('#fcm-downloads')).toBeVisible();
       }
     }
   });
@@ -128,14 +130,15 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     expect(await page.evaluate(() => window.__fcmPrintCalled)).toBe(true);
   });
 
-  test('downloads editable HTML with actual form controls, not only a static printable questionnaire', async ({ page }, testInfo) => {
+  test('provides editable HTML with actual form controls, not only a static printable questionnaire', async ({ page }) => {
     await page.goto('/contract-manufacturing.html');
-    const downloadPromise = page.waitForEvent('download');
-    await page.locator('#download-solid a[href$=".html"]').click();
-    const download = await downloadPromise;
-    const outputPath = testInfo.outputPath('solid-editable.html');
-    await download.saveAs(outputPath);
-    const document = await fs.readFile(outputPath, 'utf8');
-    expect(['<form', '<input', '<textarea', '<select'].some(tag => document.toLowerCase().includes(tag))).toBe(true);
+    const link = page.locator('#download-solid a[href$=".html"]');
+    const href = await link.getAttribute('href');
+    await Promise.all([
+      page.waitForURL(url => url.pathname === href),
+      link.click()
+    ]);
+    const document = await page.content();
+    expect(/<(form|input|textarea|select)\\b/i.test(document)).toBe(true);
   });
 });
