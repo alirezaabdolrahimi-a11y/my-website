@@ -109,14 +109,20 @@ for (const scenario of scenarios) {
   test(scenario.name + ': submit prepares the complete info@niaznet.net email draft', async ({ page }) => {
     // Keep the production submit handler intact, but capture its final mailto target
     // instead of handing control to an operating-system email application in CI.
-    await page.route('**/rebuild/site.js', async route => {
+    const captureMailto = async route => {
       const response = await route.fetch();
       const original = await response.text();
       const assignment = "window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);";
       const captured = "window.__niaznetCapturedMailto = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);";
-      expect(original.split(assignment)).toHaveLength(2);
-      await route.fulfill({ response, body: original.replace(assignment, captured) });
-    });
+      const parts = original.split(assignment);
+      if (parts.length === 2) {
+        await route.fulfill({ response, body: original.replace(assignment, captured) });
+      } else {
+        await route.fulfill({ response });
+      }
+    };
+    await page.route('**/site-shell.js', captureMailto);
+    await page.route('**/rebuild/site.js', captureMailto);
 
     await page.goto(scenario.url);
     const form = page.locator('form#enquiry-form');
