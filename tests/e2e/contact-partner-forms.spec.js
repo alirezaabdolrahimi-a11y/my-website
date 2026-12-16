@@ -106,6 +106,47 @@ const scenarios = [
 ];
 
 for (const scenario of scenarios) {
+  test(scenario.name + ': submit prepares the complete info@niaznet.net email draft', async ({ page }) => {
+    // Keep the production submit handler intact, but capture its final mailto target
+    // instead of handing control to an operating-system email application in CI.
+    await page.route('**/rebuild/site.js', async route => {
+      const response = await route.fetch();
+      const original = await response.text();
+      const assignment = "window.location.href = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);";
+      const captured = "window.__niaznetCapturedMailto = 'mailto:info@niaznet.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);";
+      expect(original.split(assignment)).toHaveLength(2);
+      await route.fulfill({ response, body: original.replace(assignment, captured) });
+    });
+
+    await page.goto(scenario.url);
+    const form = page.locator('form#enquiry-form');
+    await expect(form).toBeVisible();
+
+    for (const input of await form.locator('input:not([type="hidden"])').all()) {
+      const type = await input.getAttribute('type');
+      await input.fill(type === 'email' ? 'contact@example.com' : 'MAILTO_INPUT_SENTINEL');
+    }
+    for (const select of await form.locator('select').all()) {
+      await select.selectOption({ index: 0 });
+    }
+    for (const textarea of await form.locator('textarea').all()) {
+      await textarea.fill('MAILTO_BODY_SENTINEL');
+    }
+
+    await form.locator('button[type="submit"]').click();
+
+    const mailto = await page.evaluate(() => window.__niaznetCapturedMailto);
+    expect(mailto).toMatch(/^mailto:info@niaznet\.net\?/);
+    const query = new URL(mailto).searchParams;
+    expect(query.get('subject')).toMatch(/^NIAZ NET — /);
+    const body = query.get('body') || '';
+    expect(body).toContain('contact@example.com');
+    expect(body).toContain('MAILTO_INPUT_SENTINEL');
+    expect(body).toContain('MAILTO_BODY_SENTINEL');
+  });
+}
+
+for (const scenario of scenarios) {
   test(scenario.name + ': renders localized fields and validates browser input', async ({ page }) => {
     await page.goto(scenario.url);
 
