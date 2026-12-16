@@ -160,9 +160,9 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
       expect(document).toContain('This offline form does not submit information automatically');
       expect(document).toContain('@media print');
       for (const field of item.fields) expect(document).toContain(field);
-      expect(/<(input|textarea)\\b/i.test(document)).toBe(true);
-      expect(/<button\\b/i.test(document)).toBe(false);
-      expect(/<(input|textarea|select)\\b[^>]*\\srequired(?:\\s|=|>)/i.test(document)).toBe(false);
+      expect(/<(input|textarea)\b/i.test(document)).toBe(true);
+      expect(/<button\b/i.test(document)).toBe(false);
+      expect(/<(input|textarea|select)\b[^>]*\srequired(?:\s|=|>)/i.test(document)).toBe(false);
     }
-  });;
+  });
 });
