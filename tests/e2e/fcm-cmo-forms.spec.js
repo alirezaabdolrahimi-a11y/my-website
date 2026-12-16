@@ -98,8 +98,8 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     await page.route('**/assets/js/fcm-cmo-forms.js', async route => {
       const response = await route.fetch();
       const original = await response.text();
-      const assignment = "window.location.href='mailto:info@niaznet.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)";
-      const captured = "window.__niaznetCapturedMailto='mailto:info@niaznet.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)";
+      const assignment = "window.location.href='mailto:info@niaznet.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.join(";
+      const captured = "window.__niaznetCapturedMailto='mailto:info@niaznet.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.join(";
       expect(original.split(assignment)).toHaveLength(2);
       await route.fulfill({ response, body: original.replace(assignment, captured) });
     });
@@ -150,6 +150,7 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     expect(document).toContain('name="product"');
     expect(/<(input|textarea)\b/i.test(document)).toBe(true);
     expect(/<button\b/i.test(document)).toBe(false);
-    expect(/\srequired(?:\s|=|>)/i.test(document)).toBe(false);
+    expect(document).toContain('@media print');
+    expect(/<(input|textarea|select)\b[^>]*\srequired(?:\s|=|>)/i.test(document)).toBe(false);
   });
 });
