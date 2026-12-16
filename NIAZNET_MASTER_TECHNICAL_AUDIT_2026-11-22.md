@@ -4,7 +4,7 @@ Repository: alirezaabdolrahimi-a11y/my-website
 Working branch: fix/sitewide-rebuild-2026-11-21
 Backup baseline commit: 3ac6b2823158e8fd4ad605f28f867cd1e3796bd3
 Latest repair commit: b89f6d8ba0cfe8edcbc9e9615a5c56e64d128b95
-Production/main: untouched; no merge or production deployment without separate approval.
+Main/Production: PR #83 merged on 2026-12-16 as `f20d1ec934a673fe21054596fe1c9cb120c19660`; Vercel automatically created a Production deployment for that commit and reports `READY`. No manual deployment or Vercel settings change was made. Any further merge or deployment requires separate authorization.
 
 ## Operating rule
 This is the single numbered master list. Every newly discovered issue must be appended with a number. Never discard, silently defer or mark an issue complete because work moved to another item. After each repair batch, rerun the earlier checks. Mark complete only with evidence.
@@ -336,7 +336,7 @@ All statuses below are historical and unverified on the current commit. The refe
 | 15 | Duplicate/conflicting Persian dictionary definitions | #75 |
 | 16 | Dynamic project-details content not translated | #20, #49, #87 |
 | 17 | Persian alt/title/Open Graph/Twitter metadata not translated | #49, #87, #105 |
-| 18 | Accessibility labels/descriptions remain English | #20, #49, #87 |
+| 18 | Accessibility labels/descriptions remain English | #20, #49, #87, #177 (PR #83 covers the remaining audited labels; the broader historical scope is not fully re-verified) |
 | 19 | 725 duplicate CSS rules across 14 CSS files | #24–#28, #133–#134; historical count requires fresh measurement |
 | 20 | CSS injected by site-shell.js and other JavaScript files | #19–#21 |
 | 21 | Unnecessary newsletter.js loading on pages without the form | #16–#17 |
@@ -359,6 +359,8 @@ All statuses below are historical and unverified on the current commit. The refe
 | 38 | Newsletter not connected to a real subscriber backend | #175; PR #67 external dependency notes |
 
 176. [x] Fixed in PR #81 and merged to main on 2026-12-16 as `17624fffcc175677c6c8908c9d0a5d2671fca1b7`. `tools/check-site-integrity.py` now derives the canonical API row count from `api-catalog.json`; `tests/e2e/api-class-pages.spec.js` derives total, linked and held-back expectations from the catalogue and class-page data. The PR changed exactly these two files and did not alter catalogue records or page content. All 8 commit checks passed; the main push Playwright run passed 89/89 tests.
+
+177. [x] Localized the remaining audited accessibility labels in PR #83, merged to `main` on 2026-12-16 as `f20d1ec934a673fe21054596fe1c9cb120c19660`. The PR changed exactly `tools/prerender-pages.mjs`, `rebuild/site.js` and `tests/e2e/accessibility-labels.spec.js`; no generated output or visual assets were changed. All five PR checks passed, including Playwright 92/92. Vercel's automatic Production deployment for this commit is `READY`. This records the verified scope of PR #83 only; it does not claim that every historical accessibility concern is closed or that full visual/browser regression is complete.
 
 ### Historical agent-team scope note
 The 27 November Library document proposed a free/open-source, local-only agent team with coordinator, architect, developer, independent reviewer, security reviewer, browser tester, content/SEO reviewer and final auditor roles. This is retained as historical planning context, not an active instruction to install local software: follow the owner's latest preference for a no-local-install, free/open-source cloud-first approach where available. Never promise always-on free hosted inference or incur costs without approval.
