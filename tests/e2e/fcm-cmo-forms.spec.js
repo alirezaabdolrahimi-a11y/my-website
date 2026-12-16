@@ -129,28 +129,40 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
       window.print = () => { window.__fcmPrintCalled = true; };
     });
     await page.goto('/contract-manufacturing.html');
+    const printCss = await page.locator('style[data-fcm-cmo-forms]').textContent();
+    expect(printCss).toContain('@media print');
+    expect(printCss).toContain('#fcm-cmo-forms *{visibility:visible!important}');
     await page.locator('#fcmPrint').click();
     expect(await page.evaluate(() => window.__fcmPrintCalled)).toBe(true);
   });
 
-  test('downloads an editable HTML form containing real controls for offline completion', async ({ page }) => {
+  test('downloads editable HTML forms with real controls for all three product categories', async ({ page }) => {
     await page.goto('/contract-manufacturing.html');
     await expect(page.locator('#fcmForm')).toBeVisible();
-    const downloadPromise = page.waitForEvent('download');
-    await page.locator('#fcmDownload').click();
-    const download = await downloadPromise;
-    expect(download.suggestedFilename()).toMatch(/^FCM-CMO-Solid-en\.html$/);
 
-    const stream = await download.createReadStream();
-    let document = '';
-    for await (const chunk of stream) document += chunk.toString();
-    expect(document).toContain('<html lang="en"');
-    expect(document).toContain('This offline form does not submit information automatically');
-    expect(document).toContain('name="company"');
-    expect(document).toContain('name="product"');
-    expect(/<(input|textarea)\b/i.test(document)).toBe(true);
-    expect(/<button\b/i.test(document)).toBe(false);
-    expect(document).toContain('@media print');
-    expect(/<(input|textarea|select)\b[^>]*\srequired(?:\s|=|>)/i.test(document)).toBe(false);
-  });
+    const cases = [
+      { type: 'solid', filename: 'FCM-CMO-Solid-en.html', fields: ['name="company"', 'name="product"', 'name="capsule"'] },
+      { type: 'liquid', filename: 'FCM-CMO-Non-Sterile-Liquids-en.html', fields: ['name="packVolume"', 'name="closure"'] },
+      { type: 'sterile', filename: 'FCM-CMO-Sterile-Liquids-en.html', fields: ['name="autoclave"', 'name="ampvol"'] }
+    ];
+
+    for (const item of cases) {
+      await page.locator('#fcmType').selectOption(item.type);
+      const downloadPromise = page.waitForEvent('download');
+      await page.locator('#fcmDownload').click();
+      const download = await downloadPromise;
+      expect(download.suggestedFilename()).toBe(item.filename);
+
+      const stream = await download.createReadStream();
+      let document = '';
+      for await (const chunk of stream) document += chunk.toString();
+      expect(document).toContain('<html lang="en"');
+      expect(document).toContain('This offline form does not submit information automatically');
+      expect(document).toContain('@media print');
+      for (const field of item.fields) expect(document).toContain(field);
+      expect(/<(input|textarea)\\b/i.test(document)).toBe(true);
+      expect(/<button\\b/i.test(document)).toBe(false);
+      expect(/<(input|textarea|select)\\b[^>]*\\srequired(?:\\s|=|>)/i.test(document)).toBe(false);
+    }
+  });;
 });
