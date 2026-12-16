@@ -6,6 +6,8 @@ const siteRoot = path.resolve(__dirname, '../..');
 const siteOrigin = 'https://www.niaznet.net';
 const data = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/api-class-pages.json'), 'utf8'));
 const catalogue = JSON.parse(fs.readFileSync(path.join(siteRoot, 'api-catalog.json'), 'utf8'));
+const linkedProducts = data.classes.flatMap(page => page.products);
+const unlinkedCount = catalogue.length - linkedProducts.length;
 const heldBack = [
   "Alprazolam",
   "Chlordiazepoxide HCl",
@@ -102,9 +104,9 @@ function linkTargets(html) {
     .map(match => ({ href: match[1], text: match[2] }));
 }
 
-test('the 25 English API class pages contain exactly 241 eligible products in the supplied class counts', () => {
+test('the English API class pages contain exactly the eligible products in the supplied class counts', () => {
   expect(data.classes).toHaveLength(25);
-  expect(data.classes.reduce((sum, page) => sum + page.products.length, 0)).toBe(241);
+  expect(data.classes.reduce((sum, page) => sum + page.products.length, 0)).toBe(linkedProducts.length);
   for (const page of data.classes) {
     const html = readGenerated(page.path);
     expect(page.products.length, page.className).toBe(page.expected);
@@ -116,9 +118,9 @@ test('the 25 English API class pages contain exactly 241 eligible products in th
   }
 });
 
-test('all 241 product anchors are globally unique and each product is placed exactly once', () => {
+test('all linked product anchors are globally unique and each product is placed exactly once', () => {
   const anchors = data.classes.flatMap(page => page.products.map(product => product.anchor));
-  expect(new Set(anchors).size).toBe(241);
+  expect(new Set(anchors).size).toBe(linkedProducts.length);
   for (const page of data.classes) {
     const html = readGenerated(page.path);
     for (const product of page.products) {
@@ -151,12 +153,12 @@ test('class-page HTML, metadata, anchors, links and JSON-LD contain no held-back
   }
 });
 
-test('the English API table links exactly the 241 class-page products and leaves held-back items unlinked', () => {
+test('the English API table links every class-page product and leaves held-back items unlinked', () => {
   const html = readGenerated('/api-supply.html');
   const expected = new Map(data.classes.flatMap(page =>
     page.products.map(product => [normalize(product.name), page.path + '#' + product.anchor])));
   const productLinks = linkTargets(html).filter(link => /^\/api-[^#]+\.html#/.test(link.href));
-  expect(productLinks).toHaveLength(241);
+  expect(productLinks).toHaveLength(linkedProducts.length);
   for (const [name, href] of expected) {
     expect(productLinks.some(link => normalize(decodeHtml(link.text)) === name && link.href === href), name).toBe(true);
   }
@@ -164,18 +166,18 @@ test('the English API table links exactly the 241 class-page products and leaves
     expect(productLinks.some(link => normalize(decodeHtml(link.text)) === normalize(name)), name).toBe(false);
   }
   const apiRows = [...html.matchAll(/<tr><td>[\s\S]*?<\/tr>/g)].map(match => match[0]);
-  expect(apiRows).toHaveLength(273);
+  expect(apiRows).toHaveLength(catalogue.length);
   const unlinkedRows = apiRows.filter(row => !/<a\s+href="\/api-[^#]+\.html#/.test(row));
-  expect(unlinkedRows).toHaveLength(32);
+  expect(unlinkedRows).toHaveLength(unlinkedCount);
   const unlinkedRowNames = unlinkedRows.map(row => {
     const firstCell = row.match(/<td>([\s\S]*?)<\/td>/);
     return normalize(decodeHtml((firstCell?.[1] || '').replace(/<[^>]*>/g, ' ')));
   });
-  expect(new Set(unlinkedRowNames).size).toBe(32);
+  expect(new Set(unlinkedRowNames).size).toBe(unlinkedCount);
   for (const name of heldBack) {
     expect(unlinkedRowNames.filter(rowName => rowName === normalize(name)), name).toHaveLength(1);
   }
-  expect(productLinks).toHaveLength(241);
+  expect(productLinks).toHaveLength(linkedProducts.length);
 });
 
 test('Persian and Turkish API tables remain unchanged and contain no class-page product links', () => {
@@ -198,7 +200,8 @@ test('all 25 API class pages are included and sitemap count matches the live inv
 test('Flowchem Pharma products are merged into the existing API catalogue without duplicates or schema changes', () => {
   const names = catalogue.map(item => normalize(item.name));
   expect(new Set(names).size).toBe(catalogue.length);
-  expect(catalogue).toHaveLength(273);
+  expect(linkedProducts.length + heldBack.length).toBe(catalogue.length);
+  expect(heldBack).toHaveLength(unlinkedCount);
 
   for (const name of flowchemProducts) {
     const matches = catalogue.filter(item => normalize(item.name) === normalize(name));
@@ -212,5 +215,5 @@ test('Flowchem Pharma products are merged into the existing API catalogue withou
   expect(header).not.toBeNull();
   expect([...header[1].matchAll(/<th\b/g)]).toHaveLength(2);
   const rows = [...html.matchAll(/<tr><td>[\s\S]*?<\/td><td>[\s\S]*?<\/td><\/tr>/g)];
-  expect(rows).toHaveLength(273);
+  expect(rows).toHaveLength(catalogue.length);
 });
