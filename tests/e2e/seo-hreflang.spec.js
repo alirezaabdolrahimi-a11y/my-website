@@ -206,7 +206,7 @@ test('Turkish business-development SEO titles are distinct and remain fully loca
     const record = inventory.find(page => page.path === pagePath);
     expect(record?.title, pagePath + ' inventory title').toBe(expectedTitle);
     const html = fs.readFileSync(generatedFile(record), 'utf8');
-    const generatedTitle = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] ?? null;
+    const generatedTitle = html.match(/<title>(.*?)<\/title>/i)?.[1] ?? null;
     expect(generatedTitle, pagePath + ' generated title').toBe(expectedTitle);
   }
 });
