@@ -53,7 +53,7 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     }
   });
 
-  test('exposes the online form and dynamic fields for solid, non-sterile liquid and sterile products', async ({ page }) => {
+  test('exposes the online form and category-specific dynamic fields', async ({ page }) => {
     await page.goto('/contract-manufacturing.html');
     const form = page.locator('#fcmForm');
     await expect(form).toBeVisible();
@@ -61,7 +61,7 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     const fields = page.locator('#fcmFields');
 
     await type.selectOption('solid');
-    await expect(fields.locator('[name="granulation"]')).toHaveCount(1);
+    await expect(fields.locator('[name="granulation"]')).toHaveCount(2);
     await expect(fields.locator('[name="capsule"]')).toHaveCount(1);
 
     await type.selectOption('liquid');
@@ -76,7 +76,7 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     await expect(fields.locator('[name="ampvol"]')).toHaveCount(1);
   });
 
-  test('provides an EN/FA/TR online-form language switch', async ({ page }) => {
+  test('provides an EN/FA/TR online-form language switch with correct document direction', async ({ page }) => {
     await page.goto('/contract-manufacturing.html');
     const language = page.locator('#fcmLang');
     await expect(language).toBeVisible();
@@ -84,10 +84,14 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     await language.selectOption('fa');
     await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/contract-manufacturing.html?lang=fa');
     await expect(page.locator('#fcm-cmo-forms h2')).toHaveText('فرم‌های درخواست تولید قراردادی');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 
     await language.selectOption('tr');
     await expect.poll(() => new URL(page.url()).pathname + new URL(page.url()).search).toBe('/tr/contract-manufacturing.html');
     await expect(page.locator('#fcm-cmo-forms h2')).toHaveText('Fason Üretim Talep Formları');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   });
 
   test('submits the online FCM/CMO form to a complete info@niaznet.net mailto draft', async ({ page }) => {
@@ -129,15 +133,23 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
     expect(await page.evaluate(() => window.__fcmPrintCalled)).toBe(true);
   });
 
-  test('provides editable HTML with actual form controls, not only a static printable questionnaire', async ({ page }) => {
+  test('downloads an editable HTML form containing real controls for offline completion', async ({ page }) => {
     await page.goto('/contract-manufacturing.html');
-    const link = page.locator('#download-solid a[href$=".html"]');
-    const href = await link.getAttribute('href');
-    await Promise.all([
-      page.waitForURL(url => url.pathname === href),
-      link.click()
-    ]);
-    const document = await page.content();
-    expect(/<(form|input|textarea|select)\b/i.test(document)).toBe(true);
+    await expect(page.locator('#fcmForm')).toBeVisible();
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#fcmDownload').click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^FCM-CMO-Solid-en\.html$/);
+
+    const stream = await download.createReadStream();
+    let document = '';
+    for await (const chunk of stream) document += chunk.toString();
+    expect(document).toContain('<html lang="en"');
+    expect(document).toContain('This offline form does not submit information automatically');
+    expect(document).toContain('name="company"');
+    expect(document).toContain('name="product"');
+    expect(/<(input|textarea)\b/i.test(document)).toBe(true);
+    expect(/<button\b/i.test(document)).toBe(false);
+    expect(/\srequired(?:\s|=|>)/i.test(document)).toBe(false);
   });
 });
