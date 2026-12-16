@@ -860,6 +860,7 @@ test('Projects page places each project-detail link beside its matching category
     for (const route of ['/cosmoderma.html', '/tr/cosmoderma.html']) {
       await page.goto(route);
       const showcase = page.locator('.hero-showcase');
+      await expect(showcase).toHaveAttribute('data-slideshow-ready', 'true');
       const slides = showcase.locator('.showcase-image');
       await expect(slides.nth(0)).toHaveClass(/active/);
 
@@ -888,6 +889,7 @@ test('Projects page places each project-detail link beside its matching category
     await page.goto('/cosmoderma.html');
 
     const showcase = page.locator('.hero-showcase');
+    await expect(showcase).toHaveAttribute('data-slideshow-ready', 'true');
     const firstSlide = showcase.locator('.showcase-image').first();
     await expect(firstSlide).toHaveClass(/image-missing/);
     await expect(showcase.locator('.showcase-image')).toHaveCount(11);
