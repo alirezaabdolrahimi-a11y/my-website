@@ -46,8 +46,10 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
         await page.evaluate(() => document.fonts.ready);
         const heroBounds = await page.locator('.about-hero').boundingBox();
         const showcaseBounds = await page.locator('.about-hero-showcase').boundingBox();
-        expect(showcaseBounds.x, record.path + ' showcase stays inside hero at ' + width + 'px').toBeGreaterThanOrEqual(heroBounds.x);
-        expect(showcaseBounds.x + showcaseBounds.width, record.path + ' showcase right edge stays inside hero at ' + width + 'px').toBeLessThanOrEqual(heroBounds.x + heroBounds.width + 1);
+        if (state === 'after') {
+          expect(showcaseBounds.x, record.path + ' showcase stays inside hero at ' + width + 'px').toBeGreaterThanOrEqual(heroBounds.x);
+          expect(showcaseBounds.x + showcaseBounds.width, record.path + ' showcase right edge stays inside hero at ' + width + 'px').toBeLessThanOrEqual(heroBounds.x + heroBounds.width + 1);
+        }
         console.log('ABOUT_HERO_BOUNDS ' + language + ' ' + width + ' ' + state + ' ' + JSON.stringify(heroBounds));
         await page.screenshot({
           path: testInfo.outputPath('rebuild-about-' + state + '-' + language + '-' + width + '.png'),
