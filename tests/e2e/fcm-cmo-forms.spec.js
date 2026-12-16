@@ -1,5 +1,4 @@
 const { test, expect } = require('@playwright/test');
-const fs = require('node:fs/promises');
 
 const languages = [
   { code: 'en', solid: 'Solid dosage forms', nonsterile: 'Non-sterile liquids', sterile: 'Sterile liquids (injectables)' },
@@ -47,7 +46,7 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
         const document = await page.content();
         expect(document).toContain('<html lang="' + locale.code + '"');
         expect(document).toContain('@media print');
-        expect(/<(form|input|textarea|select)\\b/i.test(document)).toBe(false);
+        expect(/<(form|input|textarea|select)\b/i.test(document)).toBe(false);
         await page.goBack();
         await expect(page.locator('#fcm-downloads')).toBeVisible();
       }
@@ -139,6 +138,6 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
       link.click()
     ]);
     const document = await page.content();
-    expect(/<(form|input|textarea|select)\\b/i.test(document)).toBe(true);
+    expect(/<(form|input|textarea|select)\b/i.test(document)).toBe(true);
   });
 });
