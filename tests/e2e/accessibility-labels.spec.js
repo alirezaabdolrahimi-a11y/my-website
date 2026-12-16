@@ -43,6 +43,7 @@ test('pre-rendered slideshow labels and slide controls are localized in EN, TR a
 });
 
 test('runtime navigation and slideshow labels remain localized after JavaScript renders the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   for (const locale of locales) {
     await page.goto('/rebuild/?page=' + encodeURIComponent(locale.route));
     await expect(page.locator('html')).toHaveAttribute('lang', locale.lang);
