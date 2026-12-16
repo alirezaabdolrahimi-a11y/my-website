@@ -29,11 +29,27 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
           .replace(/<script\b[^>]*src=["']\/rebuild\/site\.js["'][^>]*><\/script>/i, '');
         await page.setContent(staticHtml, { waitUntil: 'domcontentloaded' });
         await expect(page.locator('.about-hero-showcase')).toBeVisible();
+        await page.waitForFunction(() => Array.from(document.styleSheets)
+          .some(sheet => sheet.href && sheet.href.endsWith('/assets/css/about-page.css')));
+        if (state === 'after') {
+          await page.waitForFunction(() => Array.from(document.styleSheets)
+            .some(sheet => sheet.href && sheet.href.endsWith('/assets/css/hero-showcase.css')));
+        }
+        await page.locator('img[loading="lazy"]').evaluateAll(images => images.forEach(image => {
+          image.loading = 'eager';
+        }));
+        await page.waitForFunction(() => Array.from(document.images).every(image => image.complete));
+        await page.waitForFunction(() => {
+          const image = document.querySelector('.about-hero-showcase .showcase-image.active img');
+          return image && image.complete && image.naturalWidth > 0;
+        });
+        await page.evaluate(() => document.fonts.ready);
         const heroBounds = await page.locator('.about-hero').boundingBox();
         console.log('ABOUT_HERO_BOUNDS ' + language + ' ' + width + ' ' + state + ' ' + JSON.stringify(heroBounds));
         await page.screenshot({
           path: testInfo.outputPath('rebuild-about-' + state + '-' + language + '-' + width + '.png'),
-          fullPage: true
+          fullPage: true,
+          animations: 'disabled'
         });
       }
     }
