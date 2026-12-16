@@ -593,7 +593,12 @@ test.describe('NIAZ NET unified rebuild preview', () => {
         await page.setViewportSize({ width, height });
         await page.goto(rebuildUrl);
         await expect(page.locator('.site-header')).toBeVisible();
-        await expect(page.locator('body')).toBeVisible();
+        if (pageName === 'homepage') {
+          await expect(page.locator('.hero')).toBeVisible();
+          await expect(page.locator('.services-layout')).toBeVisible();
+        } else {
+          await expect(page.locator('h1').first()).toBeVisible();
+        }
         await page.evaluate(() => document.fonts.ready);
         const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
         expect(pageWidth, pageName + ' has no horizontal overflow at ' + width + 'px').toBeLessThanOrEqual(width);
