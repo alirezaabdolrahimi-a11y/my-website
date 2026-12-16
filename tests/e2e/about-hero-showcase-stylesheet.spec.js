@@ -22,6 +22,8 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
     const beforeHtml = afterHtml.replace(stylesheetLink, '');
 
     for (const width of [1440, 768, 390]) {
+      let beforeHeroBounds;
+      let beforeBelowHeroLayout;
       await page.setViewportSize({ width, height: 1000 });
       for (const [state, source] of [['before', beforeHtml], ['after', afterHtml]]) {
         const staticHtml = source
@@ -46,11 +48,33 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
         await page.evaluate(() => document.fonts.ready);
         const heroBounds = await page.locator('.about-hero').boundingBox();
         const showcaseBounds = await page.locator('.about-hero-showcase').boundingBox();
-        if (state === 'after') {
-          expect(showcaseBounds.x, record.path + ' showcase stays inside hero at ' + width + 'px').toBeGreaterThanOrEqual(heroBounds.x);
+        const belowHeroLayout = await page.locator('.about-hero').evaluate(hero => {
+          const siblings = Array.from(hero.parentElement.children);
+          return siblings.slice(siblings.indexOf(hero) + 1).map(element => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tagName: element.tagName,
+              className: typeof element.className === 'string' ? element.className : '',
+              top: Math.round(rect.top + window.scrollY),
+              height: Math.round(rect.height)
+            };
+          });
+        });
+        if (state === 'before') {
+          beforeHeroBounds = heroBounds;
+          beforeBelowHeroLayout = belowHeroLayout;
+        } else {
+          expect(showcaseBounds, record.path + ' showcase exists at ' + width + 'px').not.toBeNull();
+          expect(showcaseBounds.width, record.path + ' showcase has width at ' + width + 'px').toBeGreaterThan(0);
+          expect(showcaseBounds.height, record.path + ' showcase has height at ' + width + 'px').toBeGreaterThan(0);
+          expect(showcaseBounds.x, record.path + ' showcase left edge stays inside hero at ' + width + 'px').toBeGreaterThanOrEqual(heroBounds.x);
           expect(showcaseBounds.x + showcaseBounds.width, record.path + ' showcase right edge stays inside hero at ' + width + 'px').toBeLessThanOrEqual(heroBounds.x + heroBounds.width + 1);
+          expect(showcaseBounds.y, record.path + ' showcase top stays inside hero at ' + width + 'px').toBeGreaterThanOrEqual(heroBounds.y);
+          expect(showcaseBounds.y + showcaseBounds.height, record.path + ' showcase bottom stays inside hero at ' + width + 'px').toBeLessThanOrEqual(heroBounds.y + heroBounds.height + 1);
+          expect(heroBounds.height, record.path + ' hero height is unchanged at ' + width + 'px').toBeCloseTo(beforeHeroBounds.height, 1);
+          expect(belowHeroLayout, record.path + ' all sections below hero remain unchanged at ' + width + 'px').toEqual(beforeBelowHeroLayout);
         }
-        console.log('ABOUT_HERO_BOUNDS ' + language + ' ' + width + ' ' + state + ' ' + JSON.stringify(heroBounds));
+        console.log('ABOUT_HERO_BOUNDS ' + language + ' ' + width + ' ' + state + ' ' + JSON.stringify({heroBounds,showcaseBounds,belowHeroLayout}));
         await page.screenshot({
           path: testInfo.outputPath('rebuild-about-' + state + '-' + language + '-' + width + '.png'),
           fullPage: true,
