@@ -876,24 +876,20 @@ test('Projects page places each project-detail link beside its matching category
       });
 
       await expect(slides.nth(1)).toHaveClass(/active/);
-      await expect(showcase.locator('.showcase-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+      await expect(showcase.locator('.showcase-dot').nth(1)).toHaveAttribute('aria-current', 'true');
     }
   });
 
   test('Cosmoderma slideshow marks a failed image without breaking the remaining slides', async ({ page }) => {
-    await page.route('**/*', route => {
-      const pathname = new URL(route.request().url()).pathname.toLowerCase();
-      if (pathname.endsWith('/01masport.png')) {
-        return route.fulfill({ status: 404, contentType: 'image/png', body: '' });
-      }
-      return route.continue();
-    });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/cosmoderma.html');
 
     const showcase = page.locator('.hero-showcase');
     await expect(showcase.locator('.showcase-dots .showcase-dot')).toHaveCount(11);
     const firstSlide = showcase.locator('.showcase-image').first();
+    const firstImage = firstSlide.locator('img');
+    await expect(firstImage).toHaveCount(1);
+    await firstImage.evaluate(image => image.dispatchEvent(new Event('error')));
     await expect(firstSlide).toHaveClass(/image-missing/);
     await expect(showcase.locator('.showcase-image')).toHaveCount(11);
     await expect(showcase.locator('.showcase-dot')).toHaveCount(11);
