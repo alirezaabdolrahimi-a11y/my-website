@@ -889,10 +889,12 @@ test('Projects page places each project-detail link beside its matching category
     const firstSlide = showcase.locator('.showcase-image').first();
     const firstImage = firstSlide.locator('img');
     await expect(firstImage).toHaveCount(1);
-    await firstImage.evaluate(image => {
-      expect(typeof image.onerror).toBe('function');
+    const handlerAttached = await firstImage.evaluate(image => {
+      if (typeof image.onerror !== 'function') return false;
       image.onerror(new Event('error'));
+      return true;
     });
+    expect(handlerAttached).toBe(true);
     await expect(firstSlide).toHaveClass(/image-missing/);
     await expect(showcase.locator('.showcase-image')).toHaveCount(11);
     await expect(showcase.locator('.showcase-dot')).toHaveCount(11);
