@@ -220,6 +220,7 @@
       delete img.dataset.src;
       img.loading = 'eager';
       img.fetchPriority = priority ? 'high' : 'low';
+      img.onerror = () => slides[i].classList.add('image-missing');
       img.src = src;
     }
     function show(i) {

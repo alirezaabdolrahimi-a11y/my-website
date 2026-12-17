@@ -853,4 +853,51 @@ test('Projects page places each project-detail link beside its matching category
     }
   });
 
+
+  test('EN and TR Cosmoderma slideshows advance on a horizontal touch swipe', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    for (const route of ['/cosmoderma.html', '/tr/cosmoderma.html']) {
+      await page.goto(route);
+      const showcase = page.locator('.hero-showcase');
+      await expect(showcase.locator('.showcase-dots .showcase-dot')).toHaveCount(11);
+      const slides = showcase.locator('.showcase-image');
+      await expect(slides.nth(0)).toHaveClass(/active/);
+
+      await showcase.evaluate(root => {
+        const startTouch = new Touch({ identifier: 1, target: root, clientX: 220, clientY: 100 });
+        root.dispatchEvent(new TouchEvent('touchstart', {
+          bubbles: true, touches: [startTouch], targetTouches: [startTouch], changedTouches: [startTouch]
+        }));
+        const endTouch = new Touch({ identifier: 1, target: root, clientX: 120, clientY: 100 });
+        root.dispatchEvent(new TouchEvent('touchend', {
+          bubbles: true, touches: [], targetTouches: [], changedTouches: [endTouch]
+        }));
+      });
+
+      await expect(slides.nth(1)).toHaveClass(/active/);
+      await expect(showcase.locator('.showcase-dot').nth(1)).toHaveAttribute('aria-current', 'true');
+    }
+  });
+
+  test('Cosmoderma slideshow marks a failed image without breaking the remaining slides', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/cosmoderma.html');
+
+    const showcase = page.locator('.hero-showcase');
+    await expect(showcase.locator('.showcase-dots .showcase-dot')).toHaveCount(11);
+    const firstSlide = showcase.locator('.showcase-image').first();
+    const firstImage = firstSlide.locator('img');
+    await expect(firstImage).toHaveCount(1);
+    const handlerAttached = await firstImage.evaluate(image => {
+      if (typeof image.onerror !== 'function') return false;
+      image.onerror(new Event('error'));
+      return true;
+    });
+    expect(handlerAttached).toBe(true);
+    await expect(firstSlide).toHaveClass(/image-missing/);
+    await expect(showcase.locator('.showcase-image')).toHaveCount(11);
+    await expect(showcase.locator('.showcase-dot')).toHaveCount(11);
+  });
+
 });
