@@ -152,7 +152,7 @@ for (const scenario of scenarios) {
     const query = new URL(mailto).searchParams;
     expect(query.get('subject')).toMatch(/^NIAZ NET — /);
     const body = query.get('body') || '';
-    expect(body.split('\\n').map(line => line.split(': ')[0])).toEqual(scenario.bodyFieldNames);
+    expect(body.split('\n').map(line => line.split(': ')[0])).toEqual(scenario.bodyFieldNames);
     expect(body).toContain('contact@example.com');
     expect(body).toContain('MAILTO_INPUT_SENTINEL');
     expect(body).toContain('MAILTO_BODY_SENTINEL');
