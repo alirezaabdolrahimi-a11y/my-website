@@ -865,15 +865,14 @@ test('Projects page places each project-detail link beside its matching category
       await expect(slides.nth(0)).toHaveClass(/active/);
 
       await showcase.evaluate(root => {
-        const point = (clientX, clientY) => ({ clientX, clientY });
-        const start = new Event('touchstart', { bubbles: true });
-        Object.defineProperty(start, 'touches', { value: [point(220, 100)] });
-        root.dispatchEvent(start);
-
-        const end = new Event('touchend', { bubbles: true });
-        Object.defineProperty(end, 'touches', { value: [] });
-        Object.defineProperty(end, 'changedTouches', { value: [point(120, 100)] });
-        root.dispatchEvent(end);
+        const startTouch = new Touch({ identifier: 1, target: root, clientX: 220, clientY: 100 });
+        root.dispatchEvent(new TouchEvent('touchstart', {
+          bubbles: true, touches: [startTouch], targetTouches: [startTouch], changedTouches: [startTouch]
+        }));
+        const endTouch = new Touch({ identifier: 1, target: root, clientX: 120, clientY: 100 });
+        root.dispatchEvent(new TouchEvent('touchend', {
+          bubbles: true, touches: [], targetTouches: [], changedTouches: [endTouch]
+        }));
       });
 
       await expect(slides.nth(1)).toHaveClass(/active/);
@@ -882,9 +881,13 @@ test('Projects page places each project-detail link beside its matching category
   });
 
   test('Cosmoderma slideshow marks a failed image without breaking the remaining slides', async ({ page }) => {
-    await page.route('**/images/COSMO/01Masport.png', route =>
-      route.fulfill({ status: 404, contentType: 'image/png', body: '' })
-    );
+    await page.route('**/*', route => {
+      const pathname = new URL(route.request().url()).pathname.toLowerCase();
+      if (pathname.endsWith('/01masport.png')) {
+        return route.fulfill({ status: 404, contentType: 'image/png', body: '' });
+      }
+      return route.continue();
+    });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/cosmoderma.html');
 
