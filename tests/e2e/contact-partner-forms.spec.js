@@ -5,6 +5,7 @@ const scenarios = [
     name: 'English Contact',
     url: '/contact.html',
     locale: 'en',
+    bodyFieldNames: ["Full name","Company","Job title / Position","Phone / WhatsApp","Business email","Request type","Request details"],
     labels: [
       'Full name *',
       'Company',
@@ -21,6 +22,7 @@ const scenarios = [
     name: 'English Become Our Partner',
     url: '/become-our-partner.html',
     locale: 'en',
+    bodyFieldNames: ["Full name","Company","Job title / Position","Phone / WhatsApp","Business email","Partner type","Product or service","Target market","Partnership proposal"],
     labels: [
       'Full name *',
       'Company *',
@@ -39,6 +41,7 @@ const scenarios = [
     name: 'Turkish Contact',
     url: '/tr/contact.html',
     locale: 'tr',
+    bodyFieldNames: ["Ad Soyad","Şirket","Görev / Pozisyon","Telefon / WhatsApp","İş e-postası","Talep türü","Talep ayrıntıları"],
     labels: [
       'Ad Soyad *',
       'Şirket',
@@ -55,6 +58,7 @@ const scenarios = [
     name: 'Turkish Become Our Partner',
     url: '/tr/become-our-partner.html',
     locale: 'tr',
+    bodyFieldNames: ["Ad Soyad","Şirket","Görev / Pozisyon","Telefon / WhatsApp","İş e-postası","İş ortağı türü","Ürün veya hizmet","Hedef pazar","İş birliği önerisi"],
     labels: [
       'Ad Soyad *',
       'Şirket *',
@@ -73,6 +77,7 @@ const scenarios = [
     name: 'Persian Contact query mode',
     url: '/rebuild/?page=%2Ffa%2Fcontact.html',
     locale: 'fa',
+    bodyFieldNames: ["نام و نام خانوادگی","شرکت","سمت","تلفن","ایمیل کاری","نوع درخواست","شرح درخواست"],
     labels: [
       'نام و نام خانوادگی',
       'نام شرکت',
@@ -89,6 +94,7 @@ const scenarios = [
     name: 'Persian Become Our Partner query mode',
     url: '/rebuild/?page=%2Ffa%2Fbecome-our-partner.html',
     locale: 'fa',
+    bodyFieldNames: ["نام و نام خانوادگی","شرکت","سمت","تلفن","ایمیل کاری","نوع شریک","محصول یا خدمت","بازار هدف","پیشنهاد همکاری"],
     labels: [
       'نام و نام خانوادگی',
       'نام شرکت',
@@ -146,6 +152,7 @@ for (const scenario of scenarios) {
     const query = new URL(mailto).searchParams;
     expect(query.get('subject')).toMatch(/^NIAZ NET — /);
     const body = query.get('body') || '';
+    expect(body.split('\\n').map(line => line.split(': ')[0])).toEqual(scenario.bodyFieldNames);
     expect(body).toContain('contact@example.com');
     expect(body).toContain('MAILTO_INPUT_SENTINEL');
     expect(body).toContain('MAILTO_BODY_SENTINEL');
