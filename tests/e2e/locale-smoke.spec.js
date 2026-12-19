@@ -68,7 +68,7 @@ test('Persian translation runtime handles dynamic content without rescanning the
   const button = page.locator('#fa-dynamic-translation-test button');
   await expect(link).toHaveText('تماس با تیم ما');
   await expect(link).toHaveAttribute('href', '/fa/about.html');
-  await expect(button).toHaveAttribute('aria-label', 'خانه');
+  await expect(button).toHaveAttribute('aria-label', 'صفحه اصلی');
 
   await link.evaluate(element => element.setAttribute('href', '/contact.html'));
   await button.evaluate(element => element.setAttribute('aria-label', 'Contact'));
