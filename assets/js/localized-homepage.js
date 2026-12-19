@@ -4,6 +4,52 @@ const isFrench = (document.documentElement.lang || '').toLowerCase().startsWith(
 const homePath = isFrench ? '/fr/index.html' : '/es/index.html';
 const contactTeamLabel = isFrench ? 'CONTACTEZ NOTRE ÉQUIPE →' : 'CONTACTE CON NUESTRO EQUIPO →';
 
+const accessibilityLabels = isFrench ? {
+  backToServices: 'Retour à tous les services',
+  featuredServices: 'Services à la une',
+  apiSlideshow: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques',
+  apiIngredientSourcing: 'Services d’approvisionnement en ingrédients pharmaceutiques',
+  pharmaSupplyCoordination: 'Coordination de l’approvisionnement pharmaceutique',
+  internationalPharmaSourcing: 'Coordination de l’approvisionnement pharmaceutique international',
+  sportsSlideshow: 'Diaporama sur la nutrition sportive et les compléments',
+  infantSlideshow: 'Présentation des préparations infantiles et de la nutrition des bébés',
+  infantNutrition: 'Préparations infantiles et nutrition des bébés',
+  infantShowcase: 'Présentation de produit de nutrition infantile',
+  reservedSportsBrands: 'Espaces réservés à quatre logos de marques de nutrition sportive',
+  reservedInfantBrands: 'Espaces réservés à quatre marques de nutrition infantile ou références de projets',
+  serviceSlideshow: 'présentation du service',
+  serviceVisual: 'visuel du service',
+  africanMarkets: 'Pages des marchés africains',
+  globalProducts: 'Produits mondiaux, opportunités mondiales',
+  productPortfolio: 'Portefeuille mondial de produits',
+  brandIngredientsExport: 'Solutions mondiales de marques, ingrédients et exportation',
+  brandAcquisition: 'Acquisition et enregistrement de marques',
+  sportsNutrition: 'Nutrition sportive',
+  internationalSportsBrands: 'Marques internationales de nutrition sportive'
+} : {
+  backToServices: 'Volver a todos los servicios',
+  featuredServices: 'Servicios destacados',
+  apiSlideshow: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos',
+  apiIngredientSourcing: 'Servicios de abastecimiento de ingredientes farmacéuticos',
+  pharmaSupplyCoordination: 'Coordinación del suministro farmacéutico',
+  internationalPharmaSourcing: 'Coordinación internacional del abastecimiento farmacéutico',
+  sportsSlideshow: 'Presentación de nutrición deportiva y suplementos',
+  infantSlideshow: 'Presentación de fórmulas infantiles y nutrición para bebés',
+  infantNutrition: 'Fórmula infantil y nutrición para bebés',
+  infantShowcase: 'Presentación de productos de nutrición infantil',
+  reservedSportsBrands: 'Espacios reservados para cuatro logotipos de marcas deportivas',
+  reservedInfantBrands: 'Espacios reservados para cuatro marcas de nutrición infantil o referencias de proyectos',
+  serviceSlideshow: 'presentación del servicio',
+  serviceVisual: 'visual del servicio',
+  africanMarkets: 'Páginas de mercados africanos',
+  globalProducts: 'Productos globales, oportunidades globales',
+  productPortfolio: 'Cartera global de productos',
+  brandIngredientsExport: 'Soluciones globales de marcas, ingredientes y exportación',
+  brandAcquisition: 'Adquisición y registro de marcas',
+  sportsNutrition: 'Nutrición deportiva',
+  internationalSportsBrands: 'Marcas internacionales de nutrición deportiva'
+};
+
 const serviceItems = [
   { name: 'Brand Registration', icon: 'gem', slug: 'brand-registration', paragraphs: ['Niaz Net Tehran supports brand owners and business partners through the commercial planning and coordination required to introduce a brand into a target market. We help clarify market objectives, identify the appropriate local route, and coordinate discussions with relevant commercial and regulatory stakeholders.', 'From initial assessment to follow-up with partners and documentation teams, our role is to keep the process organized, transparent, and aligned with the brand owner’s goals. Registration requirements and approval timelines depend on the product category and the competent authorities in each market.'] },
   { name: 'Sports Nutrition & Supplements', icon: 'dumbbell', slug: 'sports-nutrition', paragraphs: ['We help businesses explore representation opportunities with international sports nutrition and supplement brands, while coordinating commercial discussions with brand owners and potential market partners.', 'We also coordinate bulk sourcing opportunities for sports powders, vitamins, wellness supplements, and diet-related food products. Product specifications, quantities, supplier terms, and market requirements are reviewed for each opportunity.'] },
@@ -132,15 +178,15 @@ if (requestedService) {
             <h1>Find the Right Brand. <span>Unlock New Markets.</span></h1>
             <p>From international brand partnerships to brand registration and market growth, we help turn your business ambitions into practical opportunities.</p>
             <div class="hero-actions service-page-actions">
-              <a class="btn" href="${homePath}#services" aria-label="Back to all services">← BACK TO ALL SERVICES</a>
+              <a class="btn" href="${homePath}#services" aria-label="${accessibilityLabels.backToServices}">← BACK TO ALL SERVICES</a>
               <a class="btn btn-outline" href="mailto:info@niaznet.net?subject=Business%20Inquiry">${contactTeamLabel}</a>
             </div>
           </div>
-          <div class="hero-showcase" aria-label="Featured services">
-            <div class="showcase-image active"><img src="/images/00 -Global Products, Global Opportunities.png" alt="Global Products, Global Opportunities" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/08 -all 2 .png" alt="Global Product Portfolio" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/10-Global Brand, Ingredients, and Export Solutions.png" alt="Global Brand, Ingredients, and Export Solutions" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/11-brand-acquisition-registration.png" alt="Brand Acquisition & Registration" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+          <div class="hero-showcase" aria-label="${accessibilityLabels.featuredServices}">
+            <div class="showcase-image active"><img src="/images/00 -Global Products, Global Opportunities.png" alt="${accessibilityLabels.globalProducts}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/08 -all 2 .png" alt="${accessibilityLabels.productPortfolio}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/10-Global Brand, Ingredients, and Export Solutions.png" alt="${accessibilityLabels.brandIngredientsExport}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/11-brand-acquisition-registration.png" alt="${accessibilityLabels.brandAcquisition}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
 </div>
         </div>
       </section>
@@ -180,7 +226,7 @@ if (requestedService) {
     } else if (requestedService === 'api-supply') {
       document.title='API & Pharmaceutical Ingredients | NIAZ NET';
       main.innerHTML=`<section class="hero brand-registration-page"><div class="container hero-inner"><div class="hero-copy"><div class="eyebrow">NIAZ NET · API &amp; PHARMACEUTICAL INGREDIENTS</div><h1>Pharmaceutical Ingredients. <span>Qualified Supply Opportunities.</span></h1><p>Search our working portfolio of active pharmaceutical ingredients and selected pharmaceutical intermediates. Filter by material type and identify products for a focused sourcing inquiry.</p>
-<div class="hero-actions service-page-actions"><a class="btn" href="${homePath}#services">← BACK TO ALL SERVICES</a><a class="btn btn-outline" href="mailto:info@niaznet.net?subject=API%20Inquiry">${contactTeamLabel}</a></div></div><div class="hero-showcase" aria-label="API sourcing and pharmaceutical ingredients slideshow"><div class="showcase-image active"><img src="/images/14-api-pharmaceutical-ingredients.png" alt="Pharmaceutical ingredient sourcing services"></div><div class="showcase-image"><img src="/images/08 -all 2 .png" alt="Pharmaceutical supply coordination services" loading="lazy"></div><div class="showcase-image"><img src="/images/00 -Global Products, Global Opportunities.png" alt="International pharmaceutical sourcing coordination" loading="lazy"></div></div></div></section>
+<div class="hero-actions service-page-actions"><a class="btn" href="${homePath}#services">← BACK TO ALL SERVICES</a><a class="btn btn-outline" href="mailto:info@niaznet.net?subject=API%20Inquiry">${contactTeamLabel}</a></div></div><div class="hero-showcase" aria-label="${accessibilityLabels.apiSlideshow}"><div class="showcase-image active"><img src="/images/14-api-pharmaceutical-ingredients.png" alt="${accessibilityLabels.apiIngredientSourcing}"></div><div class="showcase-image"><img src="/images/08 -all 2 .png" alt="${accessibilityLabels.pharmaSupplyCoordination}" loading="lazy"></div><div class="showcase-image"><img src="/images/00 -Global Products, Global Opportunities.png" alt="${accessibilityLabels.internationalPharmaSourcing}" loading="lazy"></div></div></div></section>
       <section class="container section" style="max-width:1180px;padding-top:24px"><div class="panel" style="padding:28px"><div class="eyebrow">PRODUCT PORTFOLIO</div><h2>Search the API &amp; Ingredients Catalogue</h2><p style="color:var(--muted);line-height:1.8">API means Active Pharmaceutical Ingredient. Intermediates are materials or processed forms used during manufacturing. Excipients are non-active formulation ingredients. Confirm final classification, grade and specifications with the supplier.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0"><input id="apiSearchInput" type="search" placeholder="Search product name..." style="flex:2;min-width:220px;padding:12px"><select id="apiCategoryFilter" style="flex:1;min-width:160px;padding:12px"><option value="All">All</option></select><select id="apiSortDirection" style="padding:12px"><option value="asc">A to Z</option><option value="desc">Z to A</option></select></div>
       <p id="apiResultsCount" aria-live="polite">Loading catalogue…</p><div style="overflow-x:auto"><table id="apiCatalogTable" style="width:100%;min-width:480px;border-collapse:collapse;text-align:left"><thead><tr><th data-sort="number">NO. ↕</th><th data-sort="name">PRODUCT / MATERIAL ↕</th><th data-sort="category">CATEGORY ↕</th></tr></thead><tbody id="apiCatalogBody"></tbody></table></div><p id="apiNoResults" style="display:none">No matching materials found.</p>
@@ -200,14 +246,14 @@ const search=document.getElementById('apiSearchInput'),filter=document.getElemen
             <h1>Build Your Sports Portfolio. <span>Unlock New Opportunities.</span></h1>
             <p>From international sports nutrition brand representation to bulk powder sourcing, we help businesses explore commercial opportunities and develop their product portfolios.</p>
             <div class="hero-actions service-page-actions">
-              <a class="btn" href="${homePath}#services" aria-label="Back to all services">← BACK TO ALL SERVICES</a>
+              <a class="btn" href="${homePath}#services" aria-label="${accessibilityLabels.backToServices}">← BACK TO ALL SERVICES</a>
               <a class="btn btn-outline" href="mailto:info@niaznet.net?subject=Business%20Inquiry">${contactTeamLabel}</a>
             </div>
           </div>
-          <div class="hero-showcase" aria-label="Sports nutrition and supplement slideshow">
-            <div class="showcase-image active"><img src="/images/00 -Global Products, Global Opportunities.png" alt="Global Products, Global Opportunities" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/03-sports-nutrition.png" alt="Sports Nutrition" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/12-international-sports-brands.png" alt="International Sports Brands" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+          <div class="hero-showcase" aria-label="${accessibilityLabels.sportsSlideshow}">
+            <div class="showcase-image active"><img src="/images/00 -Global Products, Global Opportunities.png" alt="${accessibilityLabels.globalProducts}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/03-sports-nutrition.png" alt="${accessibilityLabels.sportsNutrition}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/12-international-sports-brands.png" alt="${accessibilityLabels.internationalSportsBrands}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
 </div>
         </div>
       </section>
@@ -236,7 +282,7 @@ const search=document.getElementById('apiSearchInput'),filter=document.getElemen
 
           <h3 class="brand-registration-categories-title">Sports brand experience &amp; portfolio</h3>
           <p>Selected sports brands and brand-partnership experience can be presented here. The four spaces below are reserved for brand logos and can be updated when the preferred brands are confirmed.</p>
-          <div class="sports-brand-grid" aria-label="Reserved spaces for four sports brand logos">
+          <div class="sports-brand-grid" aria-label="${accessibilityLabels.reservedSportsBrands}">
             <div class="sports-brand-placeholder"><span>SPORTS BRAND LOGO 01<br>To be added</span></div>
             <div class="sports-brand-placeholder"><span>SPORTS BRAND LOGO 02<br>To be added</span></div>
             <div class="sports-brand-placeholder"><span>SPORTS BRAND LOGO 03<br>To be added</span></div>
@@ -261,15 +307,15 @@ const search=document.getElementById('apiSearchInput'),filter=document.getElemen
             <h1>Build Better Beginnings. <span>Source with Confidence.</span></h1>
             <p>From leading international infant-formula brands to complete manufacturing-line solutions and carefully specified ingredients, NIAZ NET helps connect your project with qualified global partners.</p>
             <div class="hero-actions service-page-actions">
-              <a class="btn" href="${homePath}#services" aria-label="Back to all services">← BACK TO ALL SERVICES</a>
+              <a class="btn" href="${homePath}#services" aria-label="${accessibilityLabels.backToServices}">← BACK TO ALL SERVICES</a>
               <a class="btn btn-outline" href="mailto:info@niaznet.net?subject=Business%20Inquiry">${contactTeamLabel}</a>
             </div>
           </div>
-          <div class="hero-showcase" aria-label="Infant formula and baby nutrition showcase">
-            <div class="showcase-image active"><img src="/images/04-infant-formula.png" alt="Infant formula and baby nutrition" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/Infant%2001.png" alt="Infant nutrition product showcase 1" loading="lazy" decoding="async" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/Infant%2002.png" alt="Infant nutrition product showcase 2" loading="lazy" decoding="async" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
-            <div class="showcase-image"><img src="/images/Infant%2003.png" alt="Infant nutrition product showcase 3" loading="lazy" decoding="async" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+          <div class="hero-showcase" aria-label="${accessibilityLabels.infantSlideshow}">
+            <div class="showcase-image active"><img src="/images/04-infant-formula.png" alt="${accessibilityLabels.infantNutrition}" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/Infant%2001.png" alt="${accessibilityLabels.infantShowcase} 1" loading="lazy" decoding="async" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/Infant%2002.png" alt="${accessibilityLabels.infantShowcase} 2" loading="lazy" decoding="async" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
+            <div class="showcase-image"><img src="/images/Infant%2003.png" alt="${accessibilityLabels.infantShowcase} 3" loading="lazy" decoding="async" onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>
           </div>
         </div>
       </section>
@@ -299,7 +345,7 @@ const search=document.getElementById('apiSearchInput'),filter=document.getElemen
 
           <h3 class="brand-registration-categories-title">Selected brands, technology &amp; supply experience</h3>
           <p>Four spaces are reserved for infant-nutrition brands or selected project references. We will add the logos or approved references after you confirm which brands and projects should be displayed.</p>
-          <div class="sports-brand-grid infant-brand-grid" aria-label="Reserved spaces for four infant nutrition brands or project references">
+          <div class="sports-brand-grid infant-brand-grid" aria-label="${accessibilityLabels.reservedInfantBrands}">
             <div class="sports-brand-placeholder"><span>BRAND / PROJECT 01<br>To be added</span></div>
             <div class="sports-brand-placeholder"><span>BRAND / PROJECT 02<br>To be added</span></div>
             <div class="sports-brand-placeholder"><span>BRAND / PROJECT 03<br>To be added</span></div>
@@ -338,7 +384,7 @@ const search=document.getElementById('apiSearchInput'),filter=document.getElemen
         'nutraceuticals': ['03-sports-nutrition.png', '09-performance-nutrition.png', '14-api-pharmaceutical-ingredients.png']
       };
       const slideImages = serviceSlideshowImages[requestedService] || ['00 -Global Products, Global Opportunities.png', '02-all-global-trade.png', '10-Global Brand, Ingredients, and Export Solutions.png'];
-      const slideshowMarkup = `<div class="hero-showcase" aria-label="${selectedService.name} service slideshow">${slideImages.map((image, index) => `<div class="showcase-image${index === 0 ? ' active' : ''}"><img src="/images/${image}" alt="${selectedService.name} service visual ${index + 1}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>`).join('')}</div>`;
+      const slideshowMarkup = `<div class="hero-showcase" aria-label="${selectedService.name} — ${accessibilityLabels.serviceSlideshow}">${slideImages.map((image, index) => `<div class="showcase-image${index === 0 ? ' active' : ''}"><img src="/images/${image}" alt="${selectedService.name} — ${accessibilityLabels.serviceVisual} ${index + 1}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.closest('.showcase-image').classList.add('image-missing')"></div>`).join('')}</div>`;
       main.innerHTML = `
       <section class="hero" id="home" style="min-height:300px;padding-top:120px">
         <div class="container hero-inner" style="grid-template-columns:1fr">
@@ -350,7 +396,7 @@ const search=document.getElementById('apiSearchInput'),filter=document.getElemen
         <h2 class="section-title">${selectedService.name}</h2>
         <div class="panel" style="padding:clamp(22px,4vw,42px);font-size:15px;line-height:1.9;color:var(--muted)">
           <p>${selectedService.paragraphs[0]}</p><p>${selectedService.paragraphs[1]}</p>
-          ${requestedService === 'import-export' ? `<h3 style="margin:30px 0 14px;color:var(--navy)">Explore African Market Opportunities</h3><p>Dedicated market pages for commercial enquiries in selected African markets.</p><div class="project-grid" aria-label="African market pages"><a class="project-card" href="south-africa-market.html"><span class="project-symbol">🌍</span><h3>South Africa Market</h3><p>Pharmaceutical products, APIs, medical devices and distribution partnerships.</p></a><a class="project-card" href="kenya-market.html"><span class="project-symbol">🌍</span><h3>Kenya Market</h3><p>Medicines, health products, medical devices, nutrition and distribution enquiries.</p></a><a class="project-card" href="cote-divoire-market.html"><span class="project-symbol">🌍</span><h3>Côte d’Ivoire Market</h3><p>Marché pharmaceutique, principes actifs, dispositifs médicaux et partenariats commerciaux.</p></a></div>` : ''}
+          ${requestedService === 'import-export' ? `<h3 style="margin:30px 0 14px;color:var(--navy)">Explore African Market Opportunities</h3><p>Dedicated market pages for commercial enquiries in selected African markets.</p><div class="project-grid" aria-label="${accessibilityLabels.africanMarkets}"><a class="project-card" href="south-africa-market.html"><span class="project-symbol">🌍</span><h3>South Africa Market</h3><p>Pharmaceutical products, APIs, medical devices and distribution partnerships.</p></a><a class="project-card" href="kenya-market.html"><span class="project-symbol">🌍</span><h3>Kenya Market</h3><p>Medicines, health products, medical devices, nutrition and distribution enquiries.</p></a><a class="project-card" href="cote-divoire-market.html"><span class="project-symbol">🌍</span><h3>Côte d’Ivoire Market</h3><p>Marché pharmaceutique, principes actifs, dispositifs médicaux et partenariats commerciaux.</p></a></div>` : ''}
           <a class="btn" href="mailto:info@niaznet.net?subject=${encodeURIComponent('Inquiry: ' + selectedService.name)}">DISCUSS THIS SERVICE →</a>
         </div>
       </section>`;
