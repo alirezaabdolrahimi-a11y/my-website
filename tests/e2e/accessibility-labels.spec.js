@@ -130,6 +130,8 @@ test('every published route keeps shared accessibility labels and slideshow cont
     .split(/\r?\n/)
     .map(line => JSON.parse(line))
     .filter(record => !record.redirectTo);
+  const apiClassPages = JSON.parse(fs.readFileSync(path.join(root, 'data/api-class-pages.json'), 'utf8')).classes;
+  records.push(...apiClassPages.map(record => ({ path: record.path, lang: 'en', apiClassPage: true })));
   const localeByLanguage = new Map(locales.map(locale => [locale.lang, locale]));
 
   for (const record of records) {
@@ -138,6 +140,9 @@ test('every published route keeps shared accessibility labels and slideshow cont
 
     await page.goto(record.path, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html'), record.path).toHaveAttribute('lang', record.lang);
+    if (record.apiClassPage) {
+      await expect(page.locator('.breadcrumbs'), record.path).toHaveAttribute('aria-label', 'Breadcrumb');
+    }
     await expect(page.locator('.nav-toggle'), record.path).toHaveAttribute('aria-label', locale.open);
     await expect(page.locator('.language-select'), record.path).toHaveAttribute('aria-label', locale.language);
     await expect(page.locator('.whatsapp-float'), record.path).toHaveAttribute('aria-label', locale.whatsapp);
@@ -154,6 +159,21 @@ test('every published route keeps shared accessibility labels and slideshow cont
       await expect(slideshow.locator('.slide-dots'), record.path).toHaveAttribute('aria-label', locale.dots);
       await expect(slideshow.locator('.slide-dot').first(), record.path).toHaveAttribute('aria-label', locale.show + ' 1');
     }
+  }
+});
+
+test('API catalogue controls expose localized accessible names on every published API route', async ({ page }) => {
+  const cases = [
+    { route: '/api-supply.html', search: 'Search by product or category', categories: 'All categories', sort: 'Sort: original order' },
+    { route: '/fa/api-supply.html', search: 'جست‌وجو بر اساس نام محصول یا دسته', categories: 'همه دسته‌ها', sort: 'مرتب‌سازی: ترتیب اصلی' },
+    { route: '/tr/api-supply.html', search: 'Ürün veya kategori ara', categories: 'Tüm kategoriler', sort: 'Sıralama: özgün sıra' }
+  ];
+  for (const locale of cases) {
+    await page.goto('/rebuild/?page=' + encodeURIComponent(locale.route));
+    const controls = page.locator('.api-tools');
+    await expect(controls.locator('input[type="search"]')).toHaveAttribute('aria-label', locale.search);
+    await expect(controls.locator('select').nth(0)).toHaveAttribute('aria-label', locale.categories);
+    await expect(controls.locator('select').nth(1)).toHaveAttribute('aria-label', locale.sort);
   }
 });
 
