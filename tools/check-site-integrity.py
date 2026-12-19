@@ -241,8 +241,9 @@ for key,count in expected_slides.items():
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
 check(sum(len(manifest.get(k,[])) for k in expected_slides)==54,"The ten uploaded folders must map exactly 54 slides")
 check("fetch('/images/slideshow-manifest.json'" in hero,"Shared slideshow controller does not load the folder manifest")
-check("object-fit:contain!important;" in (ROOT/"assets/css/site-shell-enhancements.css").read_text(encoding="utf-8"),"Shared slideshow must preserve complete artwork without cropping")
-check(".showcase-arrow{display:none!important;" in (ROOT/"assets/css/site-shell-enhancements.css").read_text(encoding="utf-8"),"Left/right slideshow arrows must be hidden globally")
+showcase_css = (ROOT/"assets/css/hero-showcase.css").read_text(encoding="utf-8")
+check("object-fit:contain;" in showcase_css,"Shared slideshow must preserve complete artwork without cropping")
+check(".hero-showcase .showcase-arrow{display:none;" in showcase_css,"Left/right slideshow arrows must be hidden globally")
 page_map = {
     "home":["index.html","tr/index.html","es/index.html","fr/index.html"],
     "about":["about.html","fa/about.html","tr/about.html"],
