@@ -210,3 +210,86 @@ test('Turkish business-development SEO titles are distinct and remain fully loca
     expect(generatedTitle, pagePath + ' generated title').toBe(expectedTitle);
   }
 });
+
+
+test('generated Persian pages include localized Twitter metadata and logo alt text', () => {
+  const persianPages = generatedPages().filter(page => page.record.lang === 'fa');
+  const failures = [];
+  for (const page of persianPages) {
+    const html = fs.readFileSync(generatedFile(page.record), 'utf8');
+    const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? null;
+    const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? null;
+    const twitterTitle = html.match(/<meta name="twitter:title" content="([^"]*)"/i)?.[1] ?? null;
+    const twitterDescription = html.match(/<meta name="twitter:description" content="([^"]*)"/i)?.[1] ?? null;
+    const logoTags = [...html.matchAll(/<img\b[^>]*src="\/images\/niaz-net-logo\.png"[^>]*>/gi)].map(match => attribute(match[0], 'alt'));
+    if (!title || !description || twitterTitle !== title || twitterDescription !== description ||
+        logoTags.length < 2 || logoTags.some(alt => alt !== 'لوگوی NIAZ NET')) {
+      failures.push({ path: page.record.path, title, description, twitterTitle, twitterDescription, logoTags });
+    }
+  }
+  expect(persianPages.length, 'Persian generated pages must exist').toBeGreaterThan(0);
+  expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
+});
+
+test('legacy Persian runtime localizes Open Graph, Twitter, image alt and title attributes', async ({ page }) => {
+  const metaDescriptions = [
+    'Coordinate sourcing enquiries for active pharmaceutical ingredients (APIs), product specifications, quality documents, quotations and supplier discussions.',
+    'Explore business partnership opportunities with NIAZ NET in international distribution, sourcing, market entry and strategic business development.',
+    'Coordinate brand registration and market-entry planning for pharmaceutical, healthcare, nutrition and cosmetic products, subject to local rules.',
+    'Structure international business-development opportunities through partner identification, commercial introductions and market planning.',
+    'Coordinate preliminary CBD_NON THC product enquiries only where lawful, after reviewing product classification, licensing and destination-market requirements.',
+    'Explore contract manufacturing through discussions on product specifications, manufacturer capabilities, production terms and quality requirements.',
+    'NIAZ NET global commercial representation for MASPORT botulinum toxin. Institutional distributor and qualified healthcare professional enquiries for Türkiye and international markets.',
+    'Coordinate import and export enquiries, buyer-supplier communication, quotations, trade documents and logistics follow-up for eligible products.',
+    'Coordinate finished-pharmaceutical enquiries, product portfolios, supplier information, distribution discussions and market-specific requirements.'
+  ];
+
+  await page.goto('/about.html?lang=fa');
+  await page.evaluate(() => {
+    const description = document.querySelector('meta[name="description"]');
+    description.setAttribute('content', 'Learn about NIAZ NET, its international business development approach, strategic sourcing, distribution, trade and partnership services.');
+    document.querySelectorAll('meta[name="twitter:title"], meta[name="twitter:description"]').forEach(element => element.remove());
+  });
+  await page.addScriptTag({ url: '/fa-translation-runtime.js' });
+  await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
+
+  const title = await page.title();
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /[\u0600-\u06FF]/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description);
+
+  await page.evaluate(descriptions => {
+    const container = document.createElement('section');
+    container.id = 'fa-metadata-translation-regression';
+    for (const text of descriptions) {
+      const paragraph = document.createElement('p');
+      paragraph.className = 'fa-meta-description';
+      paragraph.textContent = text;
+      container.append(paragraph);
+    }
+    const image = document.createElement('img');
+    image.id = 'fa-logo-alt-regression';
+    image.alt = 'NIAZ NET gold monogram and white wordmark';
+    const link = document.createElement('a');
+    link.id = 'fa-social-title-regression';
+    link.title = 'LinkedIn profile URL to be added';
+    container.append(image, link);
+    document.body.append(container);
+  }, metaDescriptions);
+
+  const translatedDescriptions = page.locator('#fa-metadata-translation-regression .fa-meta-description');
+  await expect(translatedDescriptions).toHaveCount(9);
+  for (let i = 0; i < 9; i++) await expect(translatedDescriptions.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+
+  const image = page.locator('#fa-logo-alt-regression');
+  const link = page.locator('#fa-social-title-regression');
+  await expect(image).toHaveAttribute('alt', 'نشان مونوگرام طلایی و نام‌نوشت سفید NIAZ NET');
+  await expect(link).toHaveAttribute('title', 'نشانی پروفایل لینکدین به‌زودی افزوده می‌شود');
+  await image.evaluate(element => element.setAttribute('alt', 'NIAZ NET'));
+  await link.evaluate(element => element.setAttribute('title', 'Instagram profile URL to be added'));
+  await expect(image).toHaveAttribute('alt', 'لوگوی NIAZ NET');
+  await expect(link).toHaveAttribute('title', 'نشانی پروفایل اینستاگرام به‌زودی افزوده می‌شود');
+});
