@@ -80,3 +80,56 @@ test('Persian translation runtime handles dynamic content without rescanning the
 
   expect(await page.evaluate(() => window.__faBodyTreeWalkerCalls)).toBe(1);
 });
+
+
+test('Persian project details translate all dynamic project text', async ({ page }) => {
+  const projects = [
+    { title: 'Sports Nutrition Brands', description: 'Commercial agreements with sports-nutrition supplement brands.' },
+    { title: 'Infant Formula Manufacturers', description: 'Agreements with infant-formula manufacturers.' },
+    { title: 'Infant Formula Production Lines', description: 'Projects involving manufacturers of infant-formula production lines.' },
+    { title: 'Botulinum Toxin & Dermal Fillers', description: 'Agreements with manufacturers of botulinum toxin and dermal filler products.' },
+    { title: 'CBD_NON THC Products', description: 'Commercial agreements with CBD_NON THC manufacturers.' },
+    { title: 'Vitamin Supplements', description: 'An agreement with a vitamin-supplement manufacturer.' },
+    { title: 'Medical Devices', description: 'Agreements with medical-device manufacturers.' },
+    { title: 'Dog Food', description: 'An agreement with a dog-food manufacturer.' },
+    { title: 'Industrial Production Lines', description: 'Projects with industrial production-line manufacturers.' },
+    { title: 'CMO Project — Africa', description: 'Contract manufacturing for one brand across four products for the African market.' },
+    { title: 'CMO Project — CIS', description: 'Contract manufacturing for one brand across four products for CIS markets.' },
+    { title: 'CMO Pilot — Africa', description: 'Pilot / trial-stage project for one brand covering 300 products. Operations are expected to launch soon.' }
+  ];
+  const suffix = ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+
+  await page.goto('/project-details.html?lang=fa');
+  await page.addScriptTag({ url: '/fa-translation-runtime.js' });
+  await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
+  await page.evaluate(({ projects, suffix }) => {
+    const container = document.createElement('section');
+    container.id = 'fa-project-detail-regression';
+    for (const project of projects) {
+      const title = document.createElement('h3');
+      title.className = 'project-title';
+      title.textContent = project.title;
+      const description = document.createElement('p');
+      description.className = 'project-description';
+      description.textContent = project.description;
+      const longDescription = document.createElement('p');
+      longDescription.className = 'project-long-description';
+      longDescription.textContent = project.description + suffix;
+      container.append(title, description, longDescription);
+    }
+    document.body.append(container);
+  }, { projects, suffix });
+
+  const titles = page.locator('#fa-project-detail-regression .project-title');
+  const descriptions = page.locator('#fa-project-detail-regression .project-description');
+  const longDescriptions = page.locator('#fa-project-detail-regression .project-long-description');
+  await expect(titles).toHaveCount(12);
+  await expect(descriptions).toHaveCount(12);
+  await expect(longDescriptions).toHaveCount(12);
+  for (let i = 0; i < 12; i++) {
+    await expect(titles.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+    await expect(descriptions.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+    await expect(longDescriptions.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+    await expect(longDescriptions.nth(i)).not.toContainText('NIAZ NET coordinates relevant commercial discussions');
+  }
+});
