@@ -51,6 +51,62 @@ const common={
 "Nutraceuticals & Wellness Products":"محصولات نوتراسوتیک و سلامت‌محور",
 "Private Chamber of Commerce":"اتاق بازرگانی خصوصی",
 "International Business Development":"توسعه کسب‌وکار بین‌المللی"
+"NIAZ NET gold monogram and white wordmark":"نشان مونوگرام طلایی و نام‌نوشت سفید NIAZ NET",
+"About NIAZ NET":"درباره نیازنت",
+"NIAZ NET global business activities":"فعالیت‌های جهانی کسب‌وکار نیازنت",
+"NIAZ NET business and market overview":"نمای کلی کسب‌وکار و بازارهای نیازنت",
+"MASPORT botulinum toxin product presentation":"معرفی محصول سم بوتولینوم MASPORT",
+"MASPORT and ZABOTRIX product presentation":"معرفی محصولات MASPORT و ZABOTRIX",
+"Cosmoderma and aesthetic medicine services":"خدمات کازمودرما و پزشکی زیبایی",
+"Dermal fillers and skincare product portfolio":"سبد محصولات فیلرهای پوستی و مراقبت از پوست",
+"Cosmoderma aesthetic medicine showcase":"نمایش خدمات پزشکی زیبایی کازمودرما",
+"Cosmoderma product portfolio":"سبد محصولات کازمودرما",
+"Niaz Net and Cosmoderma showcase":"نمایش نیازنت و کازمودرما",
+"Sports nutrition icon":"نماد تغذیه ورزشی",
+"Infant formula icon":"نماد شیرخشک نوزاد",
+"Production technology icon":"نماد فناوری تولید",
+"Aesthetic products icon":"نماد محصولات زیبایی",
+"CBD_NON THC icon":"نماد محصولات CBD_NON THC",
+"Vitamins icon":"نماد ویتامین‌ها",
+"Medical devices icon":"نماد تجهیزات پزشکی",
+"Pet nutrition icon":"نماد تغذیه حیوانات خانگی",
+"Industrial technology icon":"نماد فناوری صنعتی",
+"Contract manufacturing icon":"نماد تولید قراردادی",
+"Pilot project icon":"نماد پروژه آزمایشی",
+"API sourcing and pharmaceutical raw-material coordination services":"خدمات تأمین API و هماهنگی مواد اولیه دارویی",
+"Medical device sourcing and healthcare equipment coordination":"هماهنگی تأمین تجهیزات پزشکی و تجهیزات سلامت",
+"CBD_NON THC product coordination and compliant sourcing services":"هماهنگی محصولات CBD_NON THC و تأمین مطابق مقررات",
+"Contract manufacturing and production coordination services":"خدمات تولید قراردادی و هماهنگی تولید",
+"Brand registration and dossier coordination services":"خدمات ثبت برند و هماهنگی پرونده فنی",
+"International business development and partner coordination services":"توسعه کسب‌وکار بین‌المللی و هماهنگی شرکا",
+"Trade networks, business introductions and institutional coordination services":"شبکه‌های تجاری، معرفی شرکای کسب‌وکار و هماهنگی نهادی",
+"International pharmaceutical and healthcare trade coordination":"هماهنگی تجارت بین‌المللی دارو و سلامت",
+"Global products and market opportunities":"محصولات و فرصت‌های بازار جهانی",
+"Global brand, ingredients and export solutions":"برندها، مواد اولیه و راهکارهای صادراتی جهانی",
+"Exclusive agency and commercial representation services":"خدمات نمایندگی انحصاری و نمایندگی تجاری",
+"International import, export and trade coordination services":"خدمات واردات، صادرات و هماهنگی تجارت بین‌المللی",
+"International business development and market coordination services":"خدمات توسعه کسب‌وکار بین‌المللی و هماهنگی بازار",
+"Licensing and strategic partnership coordination services":"خدمات صدور مجوز و هماهنگی مشارکت‌های راهبردی",
+"Market entry planning and international expansion coordination services":"خدمات برنامه‌ریزی ورود به بازار و هماهنگی توسعه بین‌المللی",
+"Nutraceuticals and wellness product sourcing coordination services":"خدمات تأمین نوتراسوتیک‌ها و محصولات سلامت‌محور",
+"Pet food and animal nutrition sourcing and supply coordination services":"خدمات تأمین غذای حیوانات خانگی و هماهنگی عرضه محصولات تغذیه حیوانات",
+"Pharmaceutical finished-product sourcing and supply coordination services":"خدمات تأمین و هماهنگی عرضه محصولات نهایی دارویی",
+"Private label and own-brand development coordination services":"خدمات تولید با برند اختصاصی و توسعه برند",
+"Product registration and technical dossier coordination services":"خدمات ثبت محصول و هماهنگی پرونده فنی",
+"Regulatory affairs and compliance documentation coordination services":"خدمات امور مقرراتی و هماهنگی اسناد انطباق",
+"Supply chain sourcing, coordination and logistics services":"خدمات تأمین، هماهنگی زنجیره تأمین و لجستیک",
+"Technology transfer and local production coordination services":"خدمات انتقال فناوری و هماهنگی تولید داخلی",
+"LinkedIn profile URL to be added":"نشانی پروفایل لینکدین به‌زودی افزوده می‌شود",
+"Instagram profile URL to be added":"نشانی پروفایل اینستاگرام به‌زودی افزوده می‌شود",
+"Coordinate sourcing enquiries for active pharmaceutical ingredients (APIs), product specifications, quality documents, quotations and supplier discussions.":"درخواست‌های تأمین مواد مؤثره دارویی (API)، مشخصات محصول، اسناد کیفیت، استعلام قیمت و گفت‌وگو با تأمین‌کنندگان را هماهنگ می‌کنیم.",
+"Explore business partnership opportunities with NIAZ NET in international distribution, sourcing, market entry and strategic business development.":"فرصت‌های همکاری تجاری با نیازنت در حوزه توزیع بین‌المللی، تأمین، ورود به بازار و توسعه راهبردی کسب‌وکار را بررسی کنید.",
+"Coordinate brand registration and market-entry planning for pharmaceutical, healthcare, nutrition and cosmetic products, subject to local rules.":"هماهنگی ثبت برند و برنامه‌ریزی ورود به بازار برای محصولات دارویی، سلامت، تغذیه و آرایشی، با رعایت مقررات محلی.",
+"Structure international business-development opportunities through partner identification, commercial introductions and market planning.":"فرصت‌های توسعه کسب‌وکار بین‌المللی را از طریق شناسایی شرکا، معرفی‌های تجاری و برنامه‌ریزی بازار ساختاردهی می‌کنیم.",
+"Coordinate preliminary CBD_NON THC product enquiries only where lawful, after reviewing product classification, licensing and destination-market requirements.":"درخواست‌های اولیه محصولات CBD_NON THC را فقط در موارد مجاز قانونی و پس از بررسی طبقه‌بندی محصول، الزامات مجوز و مقررات بازار مقصد هماهنگ می‌کنیم.",
+"Explore contract manufacturing through discussions on product specifications, manufacturer capabilities, production terms and quality requirements.":"فرصت‌های تولید قراردادی را از طریق گفت‌وگو درباره مشخصات محصول، توانمندی تولیدکننده، شرایط تولید و الزامات کیفیت بررسی کنید.",
+"NIAZ NET global commercial representation for MASPORT botulinum toxin. Institutional distributor and qualified healthcare professional enquiries for Türkiye and international markets.":"نمایندگی تجاری بین‌المللی نیازنت برای سم بوتولینوم MASPORT. درخواست‌های توزیع‌کنندگان سازمانی و متخصصان واجد صلاحیت حوزه سلامت در ترکیه و بازارهای بین‌المللی بررسی می‌شود.",
+"Coordinate import and export enquiries, buyer-supplier communication, quotations, trade documents and logistics follow-up for eligible products.":"درخواست‌های واردات و صادرات، ارتباط خریدار و تأمین‌کننده، استعلام قیمت، اسناد تجاری و پیگیری لجستیک محصولات مجاز را هماهنگ می‌کنیم.",
+"Coordinate finished-pharmaceutical enquiries, product portfolios, supplier information, distribution discussions and market-specific requirements.":"درخواست‌های مربوط به محصولات نهایی دارویی، سبد محصولات، اطلاعات تأمین‌کنندگان، گفت‌وگوهای توزیع و الزامات اختصاصی هر بازار را هماهنگ می‌کنیم.",
 };
 Object.assign(common,{"IMPORT / EXPORT":"واردات / صادرات","Import / Export":"واردات / صادرات"});
 Object.assign(common,{
@@ -2189,6 +2245,13 @@ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
 while(walker.nextNode())translateText(walker.currentNode);
 for(const el of within(root,'input[placeholder],textarea[placeholder]'))if(dict[norm(el.placeholder)]){el.placeholder=dict[norm(el.placeholder)];el.dir='rtl';}
 for(const el of within(root,'[aria-label]'))if(dict[norm(el.getAttribute('aria-label'))])el.setAttribute('aria-label',dict[norm(el.getAttribute('aria-label'))]);
+for(const el of within(root,'[alt],[title]')){
+ for(const attribute of ['alt','title']){
+  const raw=norm(el.getAttribute(attribute)||'');
+  const translated=attribute==='alt'&&raw==='NIAZ NET'?'لوگوی NIAZ NET':dict[raw];
+  if(translated)el.setAttribute(attribute,translated);
+ }
+}
 const formFieldNames={
 'Full name':'نام و نام خانوادگی',
 'Company':'شرکت',
@@ -2261,7 +2324,19 @@ Object.assign(titleMap,{"index.html":"توسعه کسب‌وکار جهانی و
 Object.assign(titleMap,{"cosmoderma.html":"MASPORT و کازمودرما | نیازنت","import-export.html":"خدمات واردات و صادرات بین‌المللی | نیازنت"});
 Object.assign(titleMap,{"index.html":"نیازنت | توزیع راهبردی، تجارت و توسعه کسب‌وکار","about.html":"درباره نیازنت | توسعه کسب‌وکار بین‌المللی","contact.html":"تماس با نیازنت | درخواست‌های تجاری و همکاری","project-details.html":"جزئیات پروژه | نیازنت"});
 if(titleMap[file])document.title=titleMap[file];
-const meta=document.querySelector('meta[name="description"]');if(meta&&dict[norm(meta.content)])meta.content=dict[norm(meta.content)];
+const meta=document.querySelector('meta[name="description"]');
+if(meta&&dict[norm(meta.content)])meta.content=dict[norm(meta.content)];
+function updateMeta(attribute,name,value){
+ if(!value)return;
+ let tag=document.querySelector('meta['+attribute+'="'+name+'"]');
+ if(!tag){tag=document.createElement('meta');tag.setAttribute(attribute,name);document.head.appendChild(tag);}
+ tag.setAttribute('content',value);
+}
+const translatedDescription=meta?meta.content:'';
+updateMeta('property','og:title',document.title);
+updateMeta('property','og:description',translatedDescription);
+updateMeta('name','twitter:title',document.title);
+updateMeta('name','twitter:description',translatedDescription);
 if(file==='cosmoderma.html'&&params.get('lang')==='fa'){
  const article=document.querySelector('.service-article');
  if(article&&!document.getElementById('fa-cosmoderma-portfolio')){
@@ -2317,6 +2392,6 @@ observer.observe(document.body,{
  subtree:true,
  characterData:true,
  attributes:true,
- attributeFilter:['href','placeholder','aria-label','name']
+ attributeFilter:['href','placeholder','aria-label','name','alt','title']
 });
 })();
