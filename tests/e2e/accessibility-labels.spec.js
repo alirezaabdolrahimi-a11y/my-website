@@ -99,7 +99,7 @@ const legacyLocalizedPages = [
       'Marcas internacionales de nutrición deportiva',
       'Fabricación de cosmoderma y estética',
       'Ingredientes farmacéuticos y API',
-      'Aislado de CBD sin THC — grado farmacéutico puro',
+      'Aislado de CBD sin THC — grado farmacéutico',
       'Producción de cosmoderma',
       'Producción premium de alimentos para mascotas'
     ]
@@ -134,7 +134,7 @@ const legacyLocalizedPages = [
       'Marques internationales de nutrition sportive',
       'Fabrication cosmoderma et esthétique',
       'Ingrédients pharmaceutiques et API',
-      'Isolat de CBD sans THC — qualité pharmaceutique pure',
+      'Isolat de CBD sans THC — qualité pharmaceutique',
       'Production cosmoderma',
       'Production premium d’aliments pour animaux'
     ]
