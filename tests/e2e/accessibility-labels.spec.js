@@ -121,3 +121,32 @@ test('infant-formula brand network heading and accessible name match the page la
     await expect(section.locator('.sports-brand-grid')).toHaveAttribute('aria-label', locale.heading);
   }
 });
+
+
+test('every published route keeps shared accessibility labels and slideshow controls in its page language', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .trim()
+    .split(/\\r?\\n/)
+    .map(line => JSON.parse(line))
+    .filter(record => !record.redirectTo);
+  const localeByLanguage = new Map(locales.map(locale => [locale.lang, locale]));
+
+  for (const record of records) {
+    const locale = localeByLanguage.get(record.lang);
+    expect(locale, record.path).toBeTruthy();
+
+    await page.goto(record.path, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html'), record.path).toHaveAttribute('lang', record.lang);
+    await expect(page.locator('.nav-toggle'), record.path).toHaveAttribute('aria-label', locale.open);
+    await expect(page.locator('.language-select'), record.path).toHaveAttribute('aria-label', locale.language);
+    await expect(page.locator('.whatsapp-float'), record.path).toHaveAttribute('aria-label', locale.whatsapp);
+
+    const slideshow = page.locator('.hero-showcase').first();
+    if (await slideshow.count()) {
+      await expect(slideshow, record.path).toHaveAttribute('aria-label', new RegExp(locale.slideshow + '$'));
+      await expect(slideshow.locator('.slide-dots'), record.path).toHaveAttribute('aria-label', locale.dots);
+      await expect(slideshow.locator('.slide-dot').first(), record.path).toHaveAttribute('aria-label', locale.show + ' 1');
+    }
+  }
+});
