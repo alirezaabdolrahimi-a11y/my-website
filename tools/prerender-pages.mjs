@@ -89,6 +89,7 @@ function canonicalFor(record, canonicalCounts) {
 }
 function renderHeader(record) {
   const lang = record.lang || 'en';
+  const brandAlt = lang === 'fa' ? 'لوگوی NIAZ NET' : 'NIAZ NET';
   const names = navLabels[lang] || navLabels.en;
   const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const prefix = languagePrefix(lang);
@@ -103,7 +104,7 @@ function renderHeader(record) {
     [names[7], localizedPath(lang, 'contact.html')]
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
-    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="NIAZ NET"></a>' +
+    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="' + attr(brandAlt) + '"></a>' +
     '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="' + attr(a11y.openNavigation) + '">☰</button>' +
     '<nav class="nav-links main-nav" id="main-nav">' + items.map((item, index) =>
       '<a' + (index === 7 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
@@ -490,6 +491,7 @@ function renderLinks(record) {
 }
 function renderFooter(record) {
   const lang = record.lang || 'en';
+  const brandAlt = lang === 'fa' ? 'لوگوی NIAZ NET' : 'NIAZ NET';
   const text = labels[lang] || labels.en;
   const footerCopy = {
     en:{quick:'Quick Links',about:'About Us',projects:'Projects',contact:'Contact',contactHeading:'Contact NIAZ NET',tagline:'NIAZ NET · International Business Development'},
@@ -498,7 +500,7 @@ function renderFooter(record) {
   };
   const copy = footerCopy[lang] || footerCopy.en;
   return '<footer class="footer" id="site-footer"><div class="container"><div class="footer-grid">' +
-    '<div class="footer-brand"><img src="/images/niaz-net-logo.png" alt="NIAZ NET"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
+    '<div class="footer-brand"><img src="/images/niaz-net-logo.png" alt="' + attr(brandAlt) + '"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(copy.quick) + '</h3><a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml(copy.about) + '</a><a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml(copy.projects) + '</a><a href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml(copy.contact) + '</a></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(text.services) + '</h3>' + services.filter(item => !item.vip).slice(0, 5).map(item => '<a href="' + attr(localizedPath(lang, item.slug + '.html')) + '">' + escapeHtml(item[lang] || item.en || item.slug) + '</a>').join('') + '</div>' +
     '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="https://wa.me/905340143473">+90 534 014 3473</a></div>' +
@@ -579,7 +581,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '<meta property="og:title" content="' + attr(title) + '"><meta property="og:description" content="' + attr(description) + '">' +
     '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/niaz-net-logo.png">' +
     '<script type="application/ld+json">' + structuredData + '</script>' +
-    '<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/rebuild/site.css">' +
+    '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + attr(title) + '"><meta name="twitter:description" content="' + attr(description) + '"><link rel="stylesheet" href="/rebuild/site.css">' +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/about-page.css">' : '') +
     (isAboutPage ? '<link rel="stylesheet" href="/assets/css/hero-showcase.css">' : '') +
     (pathName.endsWith('/sports-nutrition.html') ? '<link rel="stylesheet" href="/assets/css/sports-nutrition-page.css">' : '') +
