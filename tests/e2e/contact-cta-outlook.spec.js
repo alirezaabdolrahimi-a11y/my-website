@@ -105,3 +105,26 @@ test('WhatsApp links remain direct and are not rewritten to Outlook or the enqui
   const whatsapp = page.locator('a[href^="https://wa.me/"]').first();
   await expect(whatsapp).toHaveAttribute('href', 'https://wa.me/905340143473');
 });
+
+
+test('legacy homepage contact section stays hidden until its CTA is activated', async ({ page }) => {
+  const path = require('node:path');
+  await page.route(url => new URL(url).pathname === '/index.html', route =>
+    route.fulfill({ path: path.resolve(__dirname, '../../index.html') })
+  );
+
+  await page.goto('/index.html');
+  const contactSection = page.locator('#contact');
+  const contactHub = page.locator('#niaz-contact-hub');
+
+  await expect(contactSection).toBeHidden();
+  await expect(contactHub).toHaveCount(1);
+  await expect(contactHub).toBeHidden();
+
+  await page.locator('.footer-contact-link').click();
+
+  await expect(page).toHaveURL(/\\/index\\.html#niaz-contact-hub$/);
+  await expect(contactSection).toBeVisible();
+  await expect(contactHub).toBeVisible();
+  await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
+});
