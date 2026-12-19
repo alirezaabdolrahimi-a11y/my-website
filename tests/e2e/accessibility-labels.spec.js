@@ -165,7 +165,7 @@ test('every published route keeps shared accessibility labels and slideshow cont
       await expect(slideshow, record.path).toHaveAttribute('aria-label', new RegExp(locale.slideshow + '$'));
       await expect(slideshow.locator('.slide-dots'), record.path).toHaveAttribute('aria-label', locale.dots);
       await expect(slideshow.locator('.slide-dot').first(), record.path).toHaveAttribute('aria-label', locale.show + ' 1');
-      const heading = (await page.locator('h1').first().innerText()).replace(/\\s+/g, ' ').trim();
+      const heading = (await page.locator('h1').first().innerText()).replace(/\s+/g, ' ').trim();
       const images = slideshow.locator('img');
       for (let index = 0; index < await images.count(); index++) {
         await expect(images.nth(index), record.path + ' slide ' + (index + 1)).toHaveAttribute('alt', heading + ' — ' + (index + 1));
