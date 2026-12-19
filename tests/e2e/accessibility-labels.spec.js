@@ -90,8 +90,9 @@ test('legacy Spanish and French service-detail accessibility descriptions are lo
   }
 });
 
-test('infant-formula brand network heading and accessible name are localized in FA and TR', async ({ page }) => {
+test('infant-formula brand network heading and accessible name match the page language', async ({ page }) => {
   const cases = [
+    { route: '/infant-formula.html', heading: 'Selected Brands, Technology & Supply Experience' },
     { route: '/fa/infant-formula.html', heading: 'برندهای منتخب، فناوری و تجربه تأمین' },
     { route: '/tr/infant-formula.html', heading: 'Seçilmiş Markalar, Teknoloji ve Tedarik Deneyimi' }
   ];
