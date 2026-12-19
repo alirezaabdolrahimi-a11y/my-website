@@ -106,7 +106,7 @@ const common={
 "Explore contract manufacturing through discussions on product specifications, manufacturer capabilities, production terms and quality requirements.":"فرصت‌های تولید قراردادی را از طریق گفت‌وگو درباره مشخصات محصول، توانمندی تولیدکننده، شرایط تولید و الزامات کیفیت بررسی کنید.",
 "NIAZ NET global commercial representation for MASPORT botulinum toxin. Institutional distributor and qualified healthcare professional enquiries for Türkiye and international markets.":"نمایندگی تجاری بین‌المللی نیازنت برای سم بوتولینوم MASPORT. درخواست‌های توزیع‌کنندگان سازمانی و متخصصان واجد صلاحیت حوزه سلامت در ترکیه و بازارهای بین‌المللی بررسی می‌شود.",
 "Coordinate import and export enquiries, buyer-supplier communication, quotations, trade documents and logistics follow-up for eligible products.":"درخواست‌های واردات و صادرات، ارتباط خریدار و تأمین‌کننده، استعلام قیمت، اسناد تجاری و پیگیری لجستیک محصولات مجاز را هماهنگ می‌کنیم.",
-"Coordinate finished-pharmaceutical enquiries, product portfolios, supplier information, distribution discussions and market-specific requirements.":"درخواست‌های مربوط به محصولات نهایی دارویی، سبد محصولات، اطلاعات تأمین‌کنندگان، گفت‌وگوهای توزیع و الزامات اختصاصی هر بازار را هماهنگ می‌کنیم.",,
+"Coordinate finished-pharmaceutical enquiries, product portfolios, supplier information, distribution discussions and market-specific requirements.":"درخواست‌های مربوط به محصولات نهایی دارویی، سبد محصولات، اطلاعات تأمین‌کنندگان، گفت‌وگوهای توزیع و الزامات اختصاصی هر بازار را هماهنگ می‌کنیم.",
 
 "Niaz Net Tehran home":"صفحه اصلی نیازنت تهران",
 "Open navigation":"باز کردن منو",
