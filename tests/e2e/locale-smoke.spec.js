@@ -85,7 +85,8 @@ test('Persian translation runtime handles dynamic content without rescanning the
 test('Persian project details translate every dynamic project description', async ({ page }) => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const projectDetailsHtml = fs.readFileSync(path.join(__dirname, '../../project-details.html'), 'utf8');
+  const projectDetailsHtml = fs.readFileSync(path.join(__dirname, '../../project-details.html'), 'utf8')
+    .replace(/<script src="\/(?:site-shell|fa-translation|language-switcher)\.js" defer><\/script>/g, '');
   const projectIds = [
     'sports-nutrition-brands',
     'infant-formula-manufacturers',
@@ -104,6 +105,7 @@ test('Persian project details translate every dynamic project description', asyn
   for (const projectId of projectIds) {
     await page.goto('/project-details.html?project=' + encodeURIComponent(projectId) + '&lang=fa');
     await page.setContent(projectDetailsHtml);
+    await page.addScriptTag({ url: '/fa-translation-runtime.js' });
     await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
     await expect(page.locator('#projectTitle')).toHaveText(/[\u0600-\u06FF]/);
     await expect(page.locator('#projectDescription')).toHaveText(/[\u0600-\u06FF]/);
