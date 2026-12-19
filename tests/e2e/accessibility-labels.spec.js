@@ -142,6 +142,12 @@ test('every published route keeps shared accessibility labels and slideshow cont
     await expect(page.locator('.language-select'), record.path).toHaveAttribute('aria-label', locale.language);
     await expect(page.locator('.whatsapp-float'), record.path).toHaveAttribute('aria-label', locale.whatsapp);
 
+    const network = record.network || record.aboutLayout?.network;
+    if (network?.locations?.length) {
+      const locationNames = network.locations.map(location => Array.isArray(location) ? location[0] : location.name).join(', ');
+      await expect(page.locator('.network-map-modern').first(), record.path).toHaveAttribute('aria-label', locationNames);
+    }
+
     const slideshow = page.locator('.hero-showcase').first();
     if (await slideshow.count()) {
       await expect(slideshow, record.path).toHaveAttribute('aria-label', new RegExp(locale.slideshow + '$'));
