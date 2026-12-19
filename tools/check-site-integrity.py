@@ -235,7 +235,9 @@ for key,count in expected_slides.items():
         check(raw.startswith("/images/") and target.is_file(),f"Missing or invalid slideshow asset for {key}: {raw}")
         if target.is_file():
             try:
-                with Image.open(target) as image: check(image.format=="PNG" and image.size==(1944,809),f"Slideshow image must be 1944x809 PNG: {raw} is {image.format} {image.size}")
+                expected_format = "WEBP" if key == "home" and target.suffix.lower() == ".webp" else "PNG"
+                with Image.open(target) as image:
+                    check(image.format == expected_format and image.size == (1944, 809), f"Slideshow image must be 1944x809 {expected_format}: {raw} is {image.format} {image.size}")
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
 check(sum(len(manifest.get(k,[])) for k in expected_slides)==54,"The ten uploaded folders must map exactly 54 slides")
 check("fetch('/images/slideshow-manifest.json'" in hero,"Shared slideshow controller does not load the folder manifest")
