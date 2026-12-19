@@ -138,7 +138,7 @@ test('every published route keeps shared accessibility labels and slideshow cont
     const locale = localeByLanguage.get(record.lang);
     expect(locale, record.path).toBeTruthy();
 
-    await page.goto(record.path, { waitUntil: 'domcontentloaded' });
+    await page.goto(record.path, { waitUntil: 'commit' });
     await expect(page.locator('html'), record.path).toHaveAttribute('lang', record.lang);
     await expect(page.locator('.nav-toggle'), record.path).toHaveAttribute('aria-label', locale.open);
     await expect(page.locator('.language-select'), record.path).toHaveAttribute('aria-label', locale.language);
