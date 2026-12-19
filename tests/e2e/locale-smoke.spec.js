@@ -85,7 +85,7 @@ test('Persian translation runtime handles dynamic content without rescanning the
 test('Persian project details translate all dynamic project text', async ({ page }) => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const html = fs.readFileSync(path.join(__dirname, '../../project-details.html'), 'utf8');
+  const html = fs.readFileSync(path.resolve(process.cwd(), '../project-details.html'), 'utf8');
   const dataStart = html.indexOf('<script type="application/json" id="projectData">');
   const dataEnd = html.indexOf('</script>', dataStart);
   expect(dataStart).toBeGreaterThan(-1);
