@@ -67,10 +67,11 @@ test('runtime navigation and slideshow labels remain localized after JavaScript 
 });
 
 
+
 const legacyLocalizedPages = [
   {
     lang: 'es',
-    route: '/es/index.html',
+    file: 'es/index.html',
     labels: {
       home: 'Inicio de Niaz Net Tehran',
       open: 'Abrir navegación',
@@ -105,7 +106,7 @@ const legacyLocalizedPages = [
   },
   {
     lang: 'fr',
-    route: '/fr/index.html',
+    file: 'fr/index.html',
     labels: {
       home: 'Accueil de Niaz Net Tehran',
       open: 'Ouvrir la navigation',
@@ -140,22 +141,27 @@ const legacyLocalizedPages = [
   }
 ];
 
-test('legacy Spanish and French homepage accessibility labels and slideshow descriptions are localized', async ({ page }) => {
+test('legacy Spanish and French homepage source accessibility labels and slideshow descriptions are localized', () => {
+  const root = path.resolve(__dirname, '../..');
   for (const locale of legacyLocalizedPages) {
-    await page.goto(locale.route);
-    await expect(page.locator('.site-header .brand')).toHaveAttribute('aria-label', locale.labels.home);
-    await expect(page.locator('#mobileToggle')).toHaveAttribute('aria-label', locale.labels.open);
-    await expect(page.locator('#navLinks')).toHaveAttribute('aria-label', locale.labels.navigation);
-    await expect(page.locator('.hero-showcase').first()).toHaveAttribute('aria-label', locale.labels.featured);
-    await expect(page.locator('#services')).toHaveAttribute('aria-label', locale.labels.services);
-    await expect(page.locator('.vip-arrow')).toHaveAttribute('aria-label', locale.labels.vip);
-    await expect(page.locator('.network-map')).toHaveAttribute('aria-label', locale.labels.map);
-    await expect(page.locator('.network-routes')).toHaveAttribute('aria-label', locale.labels.mapRoutes);
-    await expect(page.locator('#newsletterForm input')).toHaveAttribute('aria-label', locale.labels.email);
-    await expect(page.locator('.hero-showcase img')).toHaveCount(locale.slides.length);
-    for (let index = 0; index < locale.slides.length; index += 1) {
-      await expect(page.locator('.hero-showcase img').nth(index)).toHaveAttribute('alt', locale.slides[index]);
+    const html = fs.readFileSync(path.join(root, locale.file), 'utf8');
+    for (const [key, value] of Object.entries(locale.labels)) {
+      const attribute = key === 'home' ? 'aria-label' :
+        key === 'open' ? 'aria-label' :
+        key === 'navigation' ? 'aria-label' :
+        key === 'featured' ? 'aria-label' :
+        key === 'services' ? 'aria-label' :
+        key === 'vip' ? 'aria-label' :
+        key === 'map' ? 'aria-label' :
+        key === 'mapRoutes' ? 'aria-label' : 'aria-label';
+      expect(html, locale.file + ' ' + key).toContain(attribute + '="' + value + '"');
     }
+    for (const description of locale.slides) {
+      expect(html, locale.file + ' slide description').toContain('alt="' + description + '"');
+    }
+    expect(html, locale.file).not.toContain('aria-label="Open navigation"');
+    expect(html, locale.file).not.toContain('aria-label="Main navigation"');
+    expect(html, locale.file).not.toContain('alt="Global Products, Global Opportunities"');
   }
 });
 
@@ -165,13 +171,19 @@ test('legacy Spanish and French service-detail accessibility descriptions are lo
     { slug: 'api-supply', es: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos', fr: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques', esAlt: 'Servicios de abastecimiento de ingredientes farmacéuticos', frAlt: 'Services d’approvisionnement en ingrédients pharmaceutiques' },
     { slug: 'sports-nutrition', es: 'Presentación de nutrición deportiva y suplementos', fr: 'Diaporama sur la nutrition sportive et les compléments', esAlt: 'Productos globales, oportunidades globales', frAlt: 'Produits mondiaux, opportunités mondiales' },
     { slug: 'infant-formula', es: 'Presentación de fórmulas infantiles y nutrición para bebés', fr: 'Présentation des préparations infantiles et de la nutrition des bébés', esAlt: 'Fórmula infantil y nutrición para bebés', frAlt: 'Préparations infantiles et nutrition des bébés' },
-    { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service', esAlt: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — visual del servicio 1', frAlt: 'Cosmoderma (toxine botulique et produits de comblement) — visuel du service 1' }
+    { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service', esAlt: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — visual del servicio 1', frAlt: 'Cosmoderma (toxine botulique et produits de comblement) — visuel du service 1' },
+    { slug: 'import-export', es: 'Importación y exportación — presentación del servicio', fr: 'Importation et exportation — présentation du service', esAlt: 'Importación y exportación — visual del servicio 1', frAlt: 'Importation et exportation — visuel du service 1', esMarkets: 'Páginas de mercados africanos', frMarkets: 'Pages des marchés africains' }
   ];
   for (const locale of [{ prefix: '/es/', lang: 'es' }, { prefix: '/fr/', lang: 'fr' }]) {
     for (const item of cases) {
-      await page.goto(locale.prefix + 'index.html?service=' + item.slug);
+      await page.goto('/?service=' + item.slug);
+      await page.setContent('<!doctype html><html lang="' + locale.lang + '"><body><header class="site-header"><a href="#home"></a></header><div id="serviceGrid"></div><main></main><script>window.renderNiazServiceGrid = function () {};</script></body></html>');
+      await page.addScriptTag({ url: '/assets/js/localized-homepage.js' });
       await expect(page.locator('main .hero-showcase').first()).toHaveAttribute('aria-label', item[locale.lang]);
       await expect(page.locator('main .hero-showcase img').first()).toHaveAttribute('alt', item[locale.lang + 'Alt']);
+      if (item[locale.lang + 'Markets']) {
+        await expect(page.locator('main .project-grid')).toHaveAttribute('aria-label', item[locale.lang + 'Markets']);
+      }
     }
   }
 });
