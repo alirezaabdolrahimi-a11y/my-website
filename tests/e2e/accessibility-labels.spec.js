@@ -146,15 +146,7 @@ test('legacy Spanish and French homepage source accessibility labels and slidesh
   for (const locale of legacyLocalizedPages) {
     const html = fs.readFileSync(path.join(root, locale.file), 'utf8');
     for (const [key, value] of Object.entries(locale.labels)) {
-      const attribute = key === 'home' ? 'aria-label' :
-        key === 'open' ? 'aria-label' :
-        key === 'navigation' ? 'aria-label' :
-        key === 'featured' ? 'aria-label' :
-        key === 'services' ? 'aria-label' :
-        key === 'vip' ? 'aria-label' :
-        key === 'map' ? 'aria-label' :
-        key === 'mapRoutes' ? 'aria-label' : 'aria-label';
-      expect(html, locale.file + ' ' + key).toContain(attribute + '="' + value + '"');
+      expect(html, locale.file + ' ' + key).toContain('aria-label="' + value + '"');
     }
     for (const description of locale.slides) {
       expect(html, locale.file + ' slide description').toContain('alt="' + description + '"');
@@ -174,7 +166,7 @@ test('legacy Spanish and French service-detail accessibility descriptions are lo
     { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service', esAlt: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — visual del servicio 1', frAlt: 'Cosmoderma (toxine botulique et produits de comblement) — visuel du service 1' },
     { slug: 'import-export', es: 'Importación y exportación — presentación del servicio', fr: 'Importation et exportation — présentation du service', esAlt: 'Importación y exportación — visual del servicio 1', frAlt: 'Importation et exportation — visuel du service 1', esMarkets: 'Páginas de mercados africanos', frMarkets: 'Pages des marchés africains' }
   ];
-  for (const locale of [{ prefix: '/es/', lang: 'es' }, { prefix: '/fr/', lang: 'fr' }]) {
+  for (const locale of [{ lang: 'es' }, { lang: 'fr' }]) {
     for (const item of cases) {
       await page.goto('/?service=' + item.slug);
       await page.setContent('<!doctype html><html lang="' + locale.lang + '"><body><header class="site-header"><a href="#home"></a></header><div id="serviceGrid"></div><main></main><script>window.renderNiazServiceGrid = function () {};</script></body></html>');
