@@ -900,4 +900,21 @@ test('Projects page places each project-detail link beside its matching category
     await expect(showcase.locator('.showcase-dot')).toHaveCount(11);
   });
 
+
+  test('project grid has one responsive centering rule and preserves breakpoint alignment', async ({ page }) => {
+    const css = fs.readFileSync(path.resolve(__dirname, '../../rebuild/site.css'), 'utf8');
+    const rules = [...css.matchAll(/\.project-grid\{([^}]*)\}/g)].map(match => match[1]);
+    expect(rules).toHaveLength(2);
+    expect(rules[0]).toContain('justify-content:start');
+    expect(rules[1]).toContain('justify-content:center');
+
+    await page.goto('/rebuild/?page=%2F');
+    const grid = page.locator('.project-grid').first();
+    await expect(grid).toBeVisible();
+    for (const [width, alignment] of [[1200, 'start'], [900, 'center'], [600, 'center'], [480, 'center']]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(grid).toHaveCSS('justify-content', alignment);
+    }
+  });
+
 });
