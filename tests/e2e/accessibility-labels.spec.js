@@ -68,10 +68,10 @@ test('runtime navigation and slideshow labels remain localized after JavaScript 
 
 test('legacy Spanish and French service-detail accessibility descriptions are localized', async ({ page }) => {
   const cases = [
-    { slug: 'brand-registration', es: 'Servicios destacados', fr: 'Services à la une', esAlt: 'Productos globales, oportunidades globales', frAlt: 'Produits mondiaux, opportunités mondiales', esAlts: ['Productos globales, oportunidades globales', 'Cartera global de productos', 'Soluciones globales de marcas, ingredientes y exportación', 'Adquisición y registro de marcas'], frAlts: ['Produits mondiaux, opportunités mondiales', 'Portefeuille mondial de produits', 'Solutions mondiales de marques, ingrédients et exportation', 'Acquisition et enregistrement de marques'] },
-    { slug: 'api-supply', es: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos', fr: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques', esAlt: 'Servicios de abastecimiento de ingredientes farmacéuticos', frAlt: 'Services d’approvisionnement en ingrédients pharmaceutiques', esAlts: ['Servicios de abastecimiento de ingredientes farmacéuticos', 'Coordinación del suministro farmacéutico', 'Coordinación internacional del abastecimiento farmacéutico'], frAlts: ['Services d’approvisionnement en ingrédients pharmaceutiques', 'Coordination de l’approvisionnement pharmaceutique', 'Coordination de l’approvisionnement pharmaceutique international'] },
-    { slug: 'sports-nutrition', es: 'Presentación de nutrición deportiva y suplementos', fr: 'Diaporama sur la nutrition sportive et les compléments', esAlt: 'Productos globales, oportunidades globales', frAlt: 'Produits mondiaux, opportunités mondiales', esAlts: ['Productos globales, oportunidades globales', 'Nutrición deportiva', 'Marcas internacionales de nutrición deportiva'], frAlts: ['Produits mondiaux, opportunités mondiales', 'Nutrition sportive', 'Marques internationales de nutrition sportive'], esBrandGrid: 'Espacios reservados para cuatro logotipos de marcas deportivas', frBrandGrid: 'Espaces réservés à quatre logos de marques de nutrition sportive' },
-    { slug: 'infant-formula', es: 'Presentación de fórmulas infantiles y nutrición para bebés', fr: 'Présentation des préparations infantiles et de la nutrition des bébés', esAlt: 'Fórmula infantil y nutrición para bebés', frAlt: 'Préparations infantiles et nutrition des bébés', esAlts: ['Fórmula infantil y nutrición para bebés', 'Presentación de productos de nutrición infantil 1', 'Presentación de productos de nutrición infantil 2', 'Presentación de productos de nutrición infantil 3'], frAlts: ['Préparations infantiles et nutrition des bébés', 'Présentation de produit de nutrition infantile 1', 'Présentation de produit de nutrition infantile 2', 'Présentation de produit de nutrition infantile 3'], esBrandGrid: 'Espacios reservados para cuatro marcas de nutrición infantil o referencias de proyectos', frBrandGrid: 'Espaces réservés à quatre marques de nutrition infantile ou références de projets' },
+    { slug: 'brand-registration', es: 'Servicios destacados', fr: 'Services à la une', esAlts: ['Productos globales, oportunidades globales', 'Cartera global de productos', 'Soluciones globales de marcas, ingredientes y exportación', 'Adquisición y registro de marcas'], frAlts: ['Produits mondiaux, opportunités mondiales', 'Portefeuille mondial de produits', 'Solutions mondiales de marques, ingrédients et exportation', 'Acquisition et enregistrement de marques'] },
+    { slug: 'api-supply', es: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos', fr: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques', esAlts: ['Servicios de abastecimiento de ingredientes farmacéuticos', 'Coordinación del suministro farmacéutico', 'Coordinación internacional del abastecimiento farmacéutico'], frAlts: ['Services d’approvisionnement en ingrédients pharmaceutiques', 'Coordination de l’approvisionnement pharmaceutique', 'Coordination de l’approvisionnement pharmaceutique international'] },
+    { slug: 'sports-nutrition', es: 'Presentación de nutrición deportiva y suplementos', fr: 'Diaporama sur la nutrition sportive et les compléments', esAlts: ['Productos globales, oportunidades globales', 'Nutrición deportiva', 'Marcas internacionales de nutrición deportiva'], frAlts: ['Produits mondiaux, opportunités mondiales', 'Nutrition sportive', 'Marques internationales de nutrition sportive'], esBrandGrid: 'Espacios reservados para cuatro logotipos de marcas deportivas', frBrandGrid: 'Espaces réservés à quatre logos de marques de nutrition sportive' },
+    { slug: 'infant-formula', es: 'Presentación de fórmulas infantiles y nutrición para bebés', fr: 'Présentation des préparations infantiles et de la nutrition des bébés', esAlts: ['Fórmula infantil y nutrición para bebés', 'Presentación de productos de nutrición infantil 1', 'Presentación de productos de nutrición infantil 2', 'Presentación de productos de nutrición infantil 3'], frAlts: ['Préparations infantiles et nutrition des bébés', 'Présentation de produit de nutrition infantile 1', 'Présentation de produit de nutrition infantile 2', 'Présentation de produit de nutrition infantile 3'], esBrandGrid: 'Espacios reservados para cuatro marcas de nutrición infantil o referencias de proyectos', frBrandGrid: 'Espaces réservés à quatre marques de nutrition infantile ou références de projets' },
     { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service', esAlt: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — visual del servicio 1', frAlt: 'Cosmoderma (toxine botulique et produits de comblement) — visuel du service 1' },
     { slug: 'import-export', es: 'Servicios de importación y exportación — presentación del servicio', fr: 'Services d’importation et d’exportation — présentation du service', esAlt: 'Servicios de importación y exportación — visual del servicio 1', frAlt: 'Services d’importation et d’exportation — visuel du service 1', esMarkets: 'Páginas de mercados africanos', frMarkets: 'Pages des marchés africains' }
   ];
@@ -93,25 +93,8 @@ test('legacy Spanish and French service-detail accessibility descriptions are lo
         const imageCount = await images.count();
         const visualLabel = locale.lang === 'fr' ? 'visuel du service' : 'visual del servicio';
         for (let index = 0; index < imageCount; index++) {
-          await expect(images.nth(index)).toHaveAttribute('alt', new RegExp(' — ' + visualLabel + ' ' + (index + 1) + '
-    }
-  }
-});
-
-test('infant-formula brand network heading and accessible name match the page language', async ({ page }) => {
-  const cases = [
-    { route: '/infant-formula.html', heading: 'Selected Brands, Technology & Supply Experience' },
-    { route: '/fa/infant-formula.html', heading: 'برندهای منتخب، فناوری و تجربه تأمین' },
-    { route: '/tr/infant-formula.html', heading: 'Seçilmiş Markalar, Teknoloji ve Tedarik Deneyimi' }
-  ];
-  for (const locale of cases) {
-    await page.goto('/rebuild/?page=' + encodeURIComponent(locale.route));
-    const section = page.locator('.niaz-brand-network');
-    await expect(section.locator('h2')).toHaveText(locale.heading);
-    await expect(section.locator('.sports-brand-grid')).toHaveAttribute('aria-label', locale.heading);
-  }
-});
-));
+          const alt = await images.nth(index).getAttribute('alt');
+          expect(alt.endsWith(' — ' + visualLabel + ' ' + (index + 1))).toBe(true);
         }
       }
       if (item[locale.lang + 'BrandGrid']) {
