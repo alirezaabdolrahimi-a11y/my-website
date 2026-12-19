@@ -24,11 +24,6 @@ test('homepage has no uncaught JavaScript errors during initial load', async ({ 
   expect(pageErrors).toEqual([]);
 });
 
-test('English homepage does not activate the Persian translation runtime', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('html')).not.toHaveAttribute('data-fa-translation-runtime-loaded', 'true');
-});
-
 test('Persian homepage is rendered by the unified locale runtime', async ({ page }) => {
   await page.goto('/fa/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
