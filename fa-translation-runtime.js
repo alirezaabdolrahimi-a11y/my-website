@@ -2108,7 +2108,15 @@ function within(root,selector){
  if(root.querySelectorAll)nodes.push(...root.querySelectorAll(selector));
  return nodes;
 }
+function translateText(node){
+ const p=node.parentElement;
+ if(!p||/^(SCRIPT|STYLE|SVG|NOSCRIPT|CODE|PRE)$/i.test(p.tagName)||p.closest('svg,script,style,noscript'))return;
+ const raw=norm(node.nodeValue);if(!raw)return;
+ if(/^Showing \d+ of \d+ records$/.test(raw)){const match=raw.match(/Showing (\d+) of (\d+) records/);node.nodeValue=node.nodeValue.replace(raw,'نمایش '+match[1]+' مورد از '+match[2]+' مورد');p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
+ else if(dict[raw]){node.nodeValue=node.nodeValue.replace(raw,dict[raw]);p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
+}
 function translate(root=document.body){
+ if(root&&root.nodeType===3){translateText(root);return;}
  if(!root||root.nodeType!==1)return;
 if(params.get('lang')==='fa'){
  within(root,'a[data-fcm-link][download]').forEach(function(anchor){
@@ -2142,13 +2150,7 @@ document.documentElement.dir='rtl';
 document.body.dataset.contentLang='fa';
 document.body.style.direction='ltr';
 const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-for(const node of nodes){
- const p=node.parentElement;if(!p||/^(SCRIPT|STYLE|SVG|NOSCRIPT|CODE|PRE)$/i.test(p.tagName)||p.closest('svg,script,style,noscript'))continue;
- const raw=norm(node.nodeValue);if(!raw)continue;
- if(/^Showing \d+ of \d+ records$/.test(raw)){const match=raw.match(/Showing (\d+) of (\d+) records/);node.nodeValue=node.nodeValue.replace(raw,'نمایش '+match[1]+' مورد از '+match[2]+' مورد');p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
- else if(dict[raw]){node.nodeValue=node.nodeValue.replace(raw,dict[raw]);p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
-}
+while(walker.nextNode())translateText(walker.currentNode);
 for(const el of within(root,'input[placeholder],textarea[placeholder]'))if(dict[norm(el.placeholder)]){el.placeholder=dict[norm(el.placeholder)];el.dir='rtl';}
 for(const el of within(root,'[aria-label]'))if(dict[norm(el.getAttribute('aria-label'))])el.setAttribute('aria-label',dict[norm(el.getAttribute('aria-label'))]);
 const formFieldNames={
@@ -2259,8 +2261,9 @@ const observer=new MutationObserver((records)=>{
    ? [record.target]
    : Array.from(record.addedNodes);
   candidates.forEach(node=>{
-   const root=node.nodeType===1?node:node.parentElement;
-   if(!root||root===document.body||root.matches('script,style,link,svg')||root.closest('script,style,svg'))return;
+   const root=node.nodeType===1||node.nodeType===3?node:node.parentElement;
+   if(!root)return;
+   if(root.nodeType===1&&(root.matches('script,style,link,svg')||root.closest('script,style,link,svg')))return;
    pendingRoots.add(root);
   });
  });
@@ -2270,7 +2273,7 @@ const observer=new MutationObserver((records)=>{
   translationTimer=0;
   const roots=Array.from(pendingRoots);
   pendingRoots.clear();
-  roots.filter(node=>!roots.some(other=>other!==node&&other.contains(node))).forEach(translate);
+  roots.filter(node=>!roots.some(other=>other!==node&&other.nodeType===1&&other.contains(node))).forEach(translate);
  },120);
 });
 observer.observe(document.body,{
