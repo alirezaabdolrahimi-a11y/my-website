@@ -133,3 +133,17 @@ test('Persian project details translate all dynamic project text', async ({ page
     await expect(longDescriptions.nth(i)).not.toContainText('NIAZ NET coordinates relevant commercial discussions');
   }
 });
+
+test('Persian legacy runtime localizes accessibility labels and descriptions', async ({ page }) => {
+  await page.goto('/?lang=fa');
+  await page.setContent('<!doctype html><html lang="en"><head><title>Accessibility translation test</title></head><body><button id="fa-accessibility-test" aria-label="Niaz Net Tehran home" aria-description="LinkedIn profile URL not yet provided">Home</button></body></html>');
+  await page.addScriptTag({ url: '/fa-translation.js' });
+  await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
+
+  const control = page.locator('#fa-accessibility-test');
+  await expect(control).toHaveAttribute('aria-label', 'صفحه اصلی نیازنت تهران');
+  await expect(control).toHaveAttribute('aria-description', 'نشانی پروفایل لینکدین هنوز ارائه نشده است');
+
+  await control.evaluate(element => element.setAttribute('aria-description', 'Instagram profile URL not yet provided'));
+  await expect(control).toHaveAttribute('aria-description', 'نشانی پروفایل اینستاگرام هنوز ارائه نشده است');
+});
