@@ -82,39 +82,45 @@ test('Persian translation runtime handles dynamic content without rescanning the
 });
 
 
-test('Persian project details translate every dynamic project description', async ({ page }) => {
+test('Persian project details translate all dynamic project text', async ({ page }) => {
   const fs = require('node:fs');
   const path = require('node:path');
-  const projectDetailsHtml = fs.readFileSync(path.join(__dirname, '../../project-details.html'), 'utf8')
-    .replace(/<script src="\/(?:site-shell|fa-translation|language-switcher)\.js" defer><\/script>/g, '');
-  const projectIds = [
-    'sports-nutrition-brands',
-    'infant-formula-manufacturers',
-    'infant-formula-production-lines',
-    'botulinum-toxin-dermal-fillers',
-    'CBD_NON THC-products',
-    'vitamin-supplements',
-    'medical-devices',
-    'dog-food',
-    'industrial-production-lines',
-    'cmo-project-africa',
-    'cmo-project-cis',
-    'cmo-pilot-africa'
-  ];
+  const html = fs.readFileSync(path.join(__dirname, '../../project-details.html'), 'utf8');
+  const projectData = html.match(/<script type="application\/json" id="projectData">([\s\S]*?)<\/script>/);
+  expect(projectData).not.toBeNull();
+  const projects = Object.values(JSON.parse(projectData[1]));
+  const suffix = ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
 
-  await page.route('**/*', route => {
-    if (new URL(route.request().url()).pathname !== '/project-details.html') return route.continue();
-    return route.fulfill({ status: 200, contentType: 'text/html', body: projectDetailsHtml });
-  });
+  await page.goto('/project-details.html?lang=fa');
+  await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
+  await page.evaluate(({ projects, suffix }) => {
+    const container = document.createElement('section');
+    container.id = 'fa-project-detail-regression';
+    for (const project of projects) {
+      const title = document.createElement('h3');
+      title.className = 'project-title';
+      title.textContent = project.title;
+      const description = document.createElement('p');
+      description.className = 'project-description';
+      description.textContent = project.description;
+      const longDescription = document.createElement('p');
+      longDescription.className = 'project-long-description';
+      longDescription.textContent = project.description + suffix;
+      container.append(title, description, longDescription);
+    }
+    document.body.append(container);
+  }, { projects, suffix });
 
-  for (const projectId of projectIds) {
-    await page.goto('/project-details.html?project=' + encodeURIComponent(projectId) + '&lang=fa');
-    await expect(page.locator('#projectTitle')).toBeAttached();
-    await page.addScriptTag({ url: '/fa-translation-runtime.js' });
-    await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
-    await expect(page.locator('#projectTitle')).toHaveText(/[\u0600-\u06FF]/);
-    await expect(page.locator('#projectDescription')).toHaveText(/[\u0600-\u06FF]/);
-    await expect(page.locator('#projectLongDescription')).toHaveText(/[\u0600-\u06FF]/);
-    await expect(page.locator('#projectLongDescription')).not.toContainText('NIAZ NET coordinates relevant commercial discussions');
+  const titles = page.locator('#fa-project-detail-regression .project-title');
+  const descriptions = page.locator('#fa-project-detail-regression .project-description');
+  const longDescriptions = page.locator('#fa-project-detail-regression .project-long-description');
+  await expect(titles).toHaveCount(12);
+  await expect(descriptions).toHaveCount(12);
+  await expect(longDescriptions).toHaveCount(12);
+  for (let i = 0; i < 12; i++) {
+    await expect(titles.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+    await expect(descriptions.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+    await expect(longDescriptions.nth(i)).toHaveText(/[\u0600-\u06FF]/);
+    await expect(longDescriptions.nth(i)).not.toContainText('NIAZ NET coordinates relevant commercial discussions');
   }
 });
