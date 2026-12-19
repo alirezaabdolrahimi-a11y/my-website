@@ -31,3 +31,47 @@ test('Persian homepage is rendered by the unified site renderer', async ({ page 
   await expect(page.locator('.hero h1')).toHaveText('شریک توسعه کسب‌وکار جهانی شما');
   await expect(page.locator('.language-select')).toHaveValue('fa');
 });
+
+
+test('Persian translation runtime handles dynamic content without rescanning the full page', async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalCreateTreeWalker = document.createTreeWalker.bind(document);
+    window.__faBodyTreeWalkerCalls = 0;
+    document.createTreeWalker = function (root, ...args) {
+      if (root === document.body) window.__faBodyTreeWalkerCalls += 1;
+      return originalCreateTreeWalker(root, ...args);
+    };
+  });
+
+  await page.goto('/cosmoderma.html?lang=fa');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+  await page.waitForFunction(() => window.__faBodyTreeWalkerCalls === 1);
+
+  await page.evaluate(() => {
+    const container = document.createElement('div');
+    container.id = 'fa-dynamic-translation-test';
+
+    const link = document.createElement('a');
+    link.href = '/about.html';
+    link.textContent = 'Contact Our Team';
+
+    const button = document.createElement('button');
+    button.setAttribute('aria-label', 'Open navigation');
+
+    container.append(link, button);
+    document.body.append(container);
+  });
+
+  const link = page.locator('#fa-dynamic-translation-test a');
+  const button = page.locator('#fa-dynamic-translation-test button');
+  await expect(link).toHaveText('ارتباط با تیم ما');
+  await expect(link).toHaveAttribute('href', '/fa/about.html');
+  await expect(button).toHaveAttribute('aria-label', 'باز کردن منو');
+
+  await link.evaluate(element => element.setAttribute('href', '/contact.html'));
+  await button.evaluate(element => element.setAttribute('aria-label', 'Close navigation'));
+  await expect(link).toHaveAttribute('href', '/contact.html?lang=fa');
+  await expect(button).toHaveAttribute('aria-label', 'بستن منو');
+
+  expect(await page.evaluate(() => window.__faBodyTreeWalkerCalls)).toBe(1);
+});
