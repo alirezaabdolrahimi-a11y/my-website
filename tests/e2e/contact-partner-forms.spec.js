@@ -199,3 +199,50 @@ for (const scenario of scenarios) {
     expect(await form.evaluate(element => element.checkValidity())).toBe(true);
   });
 }
+
+test('Turkish contact and partner forms preserve responsive layout at desktop, tablet and mobile widths', async ({ page }, testInfo) => {
+  const viewports = [
+    ['desktop', 1440, 2],
+    ['tablet', 820, 2],
+    ['mobile', 390, 1]
+  ];
+
+  for (const [pageName, route] of [
+    ['contact', '/tr/contact.html'],
+    ['partner', '/tr/become-our-partner.html']
+  ]) {
+    for (const [size, width, expectedColumns] of viewports) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route));
+
+      const form = page.locator('form#enquiry-form');
+      await expect(form).toBeVisible();
+      const layout = await form.evaluate(element => {
+        const bounds = element.getBoundingClientRect();
+        const fields = [...element.querySelectorAll('input, select, textarea')].map(field => {
+          const rect = field.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
+        return {
+          columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+          left: bounds.left,
+          right: bounds.right,
+          fields
+        };
+      });
+
+      expect(layout.columns, pageName + ' form columns at ' + size).toBe(expectedColumns);
+      expect(layout.left, pageName + ' form left edge at ' + size).toBeGreaterThanOrEqual(0);
+      expect(layout.right, pageName + ' form right edge at ' + size).toBeLessThanOrEqual(width + 0.5);
+      for (const field of layout.fields) {
+        expect(field.left, pageName + ' field left edge at ' + size).toBeGreaterThanOrEqual(layout.left - 0.5);
+        expect(field.right, pageName + ' field right edge at ' + size).toBeLessThanOrEqual(layout.right + 0.5);
+      }
+
+      await page.screenshot({
+        path: testInfo.outputPath('turkish-' + pageName + '-' + size + '.png'),
+        fullPage: true
+      });
+    }
+  }
+});
