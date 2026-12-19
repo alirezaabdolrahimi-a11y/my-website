@@ -105,9 +105,9 @@ test('Persian project details translate every dynamic project description', asyn
     await page.goto('/project-details.html?project=' + encodeURIComponent(projectId) + '&lang=fa');
     await page.setContent(projectDetailsHtml);
     await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
-    await expect(page.locator('#projectTitle')).toHaveText(/[\\u0600-\\u06FF]/);
-    await expect(page.locator('#projectDescription')).toHaveText(/[\\u0600-\\u06FF]/);
-    await expect(page.locator('#projectLongDescription')).toHaveText(/[\\u0600-\\u06FF]/);
+    await expect(page.locator('#projectTitle')).toHaveText(/[\u0600-\u06FF]/);
+    await expect(page.locator('#projectDescription')).toHaveText(/[\u0600-\u06FF]/);
+    await expect(page.locator('#projectLongDescription')).toHaveText(/[\u0600-\u06FF]/);
     await expect(page.locator('#projectLongDescription')).not.toContainText('NIAZ NET coordinates relevant commercial discussions');
   }
 });
