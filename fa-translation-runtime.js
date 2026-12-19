@@ -2102,13 +2102,28 @@ Object.assign(pages['project-details.html'], {'Project Details | NIAZ NET':'جز
 const file=location.pathname.split('/').pop() || 'index.html';
 const dict=Object.assign({},common,pages[file]||{});
 function norm(s){return s.replace(/\s+/g,' ').trim();}
-function translate(){
+function within(root,selector){
+ const nodes=[];
+ if(root.nodeType===1&&root.matches(selector))nodes.push(root);
+ if(root.querySelectorAll)nodes.push(...root.querySelectorAll(selector));
+ return nodes;
+}
+function translateText(node){
+ const p=node.parentElement;
+ if(!p||/^(SCRIPT|STYLE|SVG|NOSCRIPT|CODE|PRE)$/i.test(p.tagName)||p.closest('svg,script,style,noscript'))return;
+ const raw=norm(node.nodeValue);if(!raw)return;
+ if(/^Showing \d+ of \d+ records$/.test(raw)){const match=raw.match(/Showing (\d+) of (\d+) records/);node.nodeValue=node.nodeValue.replace(raw,'نمایش '+match[1]+' مورد از '+match[2]+' مورد');p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
+ else if(dict[raw]){node.nodeValue=node.nodeValue.replace(raw,dict[raw]);p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
+}
+function translate(root=document.body){
+ if(root&&root.nodeType===3){translateText(root);return;}
+ if(!root||root.nodeType!==1)return;
 if(params.get('lang')==='fa'){
- document.querySelectorAll('a[data-fcm-link][download]').forEach(function(anchor){
+ within(root,'a[data-fcm-link][download]').forEach(function(anchor){
   var downloadHref=anchor.getAttribute('href')||'';
   anchor.setAttribute('href',downloadHref.replace(/-(en|tr|es|fr)(?=\\.rtf$)/i,'-fa'));
  });
- document.querySelectorAll('a[href]').forEach(function(anchor){
+ within(root,'a[href]').forEach(function(anchor){
   var raw=anchor.getAttribute('href');
   if(!raw||raw.charAt(0)==='#'||anchor.hasAttribute('download')||/^(mailto:|tel:|javascript:|data:)/i.test(raw))return;
   var target;
@@ -2126,23 +2141,18 @@ if(params.get('lang')==='fa'){
    target.pathname=pathname;
    target.searchParams.set('lang','fa');
   }
-  anchor.setAttribute('href',target.pathname+target.search+target.hash);
+  const nextHref=target.pathname+target.search+target.hash;
+  if(nextHref!==raw)anchor.setAttribute('href',nextHref);
  });
 }
 document.documentElement.lang='fa';
 document.documentElement.dir='rtl';
 document.body.dataset.contentLang='fa';
 document.body.style.direction='ltr';
-const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-for(const node of nodes){
- const p=node.parentElement;if(!p||/^(SCRIPT|STYLE|SVG|NOSCRIPT|CODE|PRE)$/i.test(p.tagName)||p.closest('svg,script,style,noscript'))continue;
- const raw=norm(node.nodeValue);if(!raw)continue;
- if(/^Showing \d+ of \d+ records$/.test(raw)){const match=raw.match(/Showing (\d+) of (\d+) records/);node.nodeValue=node.nodeValue.replace(raw,'نمایش '+match[1]+' مورد از '+match[2]+' مورد');p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
- else if(dict[raw]){node.nodeValue=node.nodeValue.replace(raw,dict[raw]);p.setAttribute('dir','rtl');p.style.textAlign='right';p.style.unicodeBidi='plaintext';}
-}
-for(const el of document.querySelectorAll('input[placeholder],textarea[placeholder]'))if(dict[norm(el.placeholder)]){el.placeholder=dict[norm(el.placeholder)];el.dir='rtl';}
-for(const el of document.querySelectorAll('[aria-label]'))if(dict[norm(el.getAttribute('aria-label'))])el.setAttribute('aria-label',dict[norm(el.getAttribute('aria-label'))]);
+const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+while(walker.nextNode())translateText(walker.currentNode);
+for(const el of within(root,'input[placeholder],textarea[placeholder]'))if(dict[norm(el.placeholder)]){el.placeholder=dict[norm(el.placeholder)];el.dir='rtl';}
+for(const el of within(root,'[aria-label]'))if(dict[norm(el.getAttribute('aria-label'))])el.setAttribute('aria-label',dict[norm(el.getAttribute('aria-label'))]);
 const formFieldNames={
 'Full name':'نام و نام خانوادگی',
 'Company':'شرکت',
@@ -2156,7 +2166,7 @@ const formFieldNames={
 'Target market':'بازار هدف',
 'Partnership proposal':'پیشنهاد همکاری'
 };
-document.querySelectorAll('form[data-mailto-form] [name]').forEach(function(el){
+within(root,'form[data-mailto-form] [name]').forEach(function(el){
  const fieldName=el.getAttribute('name');
  if(formFieldNames[fieldName])el.setAttribute('name',formFieldNames[fieldName]);
 });
@@ -2244,17 +2254,33 @@ if(!document.getElementById(styleId)){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',translate,{once:true});else translate();
 let translationTimer=0;
+const pendingRoots=new Set();
 const observer=new MutationObserver((records)=>{
- const hasTranslatableNodes=records.some(record=>Array.from(record.addedNodes).some(node=>
-  node.nodeType===1 && !(node.matches&&node.matches('script,style,link,svg')) &&
-  !(node.closest&&node.closest('script,style,svg'))
- ));
- if(!hasTranslatableNodes)return;
+ records.forEach(record=>{
+  const candidates=record.type==='attributes'||record.type==='characterData'
+   ? [record.target]
+   : Array.from(record.addedNodes);
+  candidates.forEach(node=>{
+   const root=node.nodeType===1||node.nodeType===3?node:node.parentElement;
+   if(!root)return;
+   if(root.nodeType===1&&(root.matches('script,style,link,svg')||root.closest('script,style,link,svg')))return;
+   pendingRoots.add(root);
+  });
+ });
+ if(!pendingRoots.size)return;
  if(translationTimer)clearTimeout(translationTimer);
  translationTimer=setTimeout(()=>{
   translationTimer=0;
-  translate();
+  const roots=Array.from(pendingRoots);
+  pendingRoots.clear();
+  roots.filter(node=>!roots.some(other=>other!==node&&other.nodeType===1&&other.contains(node))).forEach(translate);
  },120);
 });
-observer.observe(document.body,{childList:true,subtree:true});
+observer.observe(document.body,{
+ childList:true,
+ subtree:true,
+ characterData:true,
+ attributes:true,
+ attributeFilter:['href','placeholder','aria-label','name']
+});
 })();
