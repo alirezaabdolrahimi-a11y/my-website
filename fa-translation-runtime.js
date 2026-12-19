@@ -50,7 +50,7 @@ const common={
 "Exclusive Agency & Brand Representation":"نمایندگی انحصاری و نمایندگی برند",
 "Nutraceuticals & Wellness Products":"محصولات نوتراسوتیک و سلامت‌محور",
 "Private Chamber of Commerce":"اتاق بازرگانی خصوصی",
-"International Business Development":"توسعه کسب‌وکار بین‌المللی"
+"International Business Development":"توسعه کسب‌وکار بین‌المللی",
 "NIAZ NET gold monogram and white wordmark":"نشان مونوگرام طلایی و نام‌نوشت سفید NIAZ NET",
 "About NIAZ NET":"درباره نیازنت",
 "NIAZ NET global business activities":"فعالیت‌های جهانی کسب‌وکار نیازنت",
