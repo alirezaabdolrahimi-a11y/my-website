@@ -102,7 +102,7 @@ test('Persian project details translate every dynamic project description', asyn
     'cmo-pilot-africa'
   ];
 
-  await page.route('**/project-details.html*', route => route.fulfill({
+  await page.route(/\/project-details\.html(?:\?.*)?$/, route => route.fulfill({
     status: 200,
     contentType: 'text/html',
     body: projectDetailsHtml
