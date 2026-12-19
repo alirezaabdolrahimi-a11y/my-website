@@ -148,6 +148,20 @@ const common={
 "Private label and own-brand development coordination services slideshow":"اسلایدشو تولید با برند اختصاصی و توسعه برند",
 "Selected Brands, Technology & Supply Experience":"برندهای منتخب، فناوری و تجربه تأمین",
 "International trade and healthcare market coordination":"هماهنگی تجارت بین‌المللی و بازار سلامت",
+"Language":"زبان",
+"Connecting Markets. Building Business Opportunities. slideshow":"اسلایدشو «پیوند بازارها؛ ایجاد فرصت‌های کسب‌وکار»",
+"Slideshow navigation":"ناوبری اسلایدشو",
+"Show slide 1":"نمایش اسلاید ۱",
+"Show slide 2":"نمایش اسلاید ۲",
+"Show slide 3":"نمایش اسلاید ۳",
+"Show slide 4":"نمایش اسلاید ۴",
+"Spain, Switzerland, Türkiye, Iran, India":"اسپانیا، سوئیس، ترکیه، ایران، هند",
+"WhatsApp":"واتساپ",
+"Essential pages":"صفحات ضروری",
+"Ouvrir la navigation":"باز کردن منو",
+"Langue":"زبان",
+"Pages essentielles":"صفحات ضروری",
+"Sports Nutrition, Brand Representation & Supplement Sourcing slideshow":"اسلایدشو تغذیه ورزشی، نمایندگی برند و تأمین مکمل‌ها",
 };
 Object.assign(common,{"IMPORT / EXPORT":"واردات / صادرات","Import / Export":"واردات / صادرات"});
 Object.assign(common,{
