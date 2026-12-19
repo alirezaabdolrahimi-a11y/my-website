@@ -3,11 +3,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const locales = [
-  { lang: 'en', route: '/', file: 'index.html', open: 'Open navigation', close: 'Close navigation', language: 'Language', slideshow: 'slideshow', dots: 'Slideshow navigation', show: 'Show slide', essential: 'Essential pages', whatsapp: 'WhatsApp' },
-  { lang: 'fa', route: '/fa/', file: 'fa/index.html', open: 'باز کردن منو', close: 'بستن منو', language: 'زبان', slideshow: 'اسلایدشو', dots: 'کنترل اسلایدها', show: 'نمایش اسلاید', essential: 'صفحات اصلی', whatsapp: 'واتساپ' },
-  { lang: 'tr', route: '/tr/', file: 'tr/index.html', open: 'Menüyü aç', close: 'Menüyü kapat', language: 'Dil', slideshow: 'slayt gösterisi', dots: 'Slayt gösterisi denetimleri', show: 'Slaytı göster', essential: 'Temel sayfalar', whatsapp: 'WhatsApp' },
-  { lang: 'es', route: '/es/', file: 'es/index.html', open: 'Abrir navegación', close: 'Cerrar navegación', language: 'Idioma', slideshow: 'presentación de diapositivas', dots: 'Controles de diapositivas', show: 'Mostrar diapositiva', essential: 'Páginas esenciales', whatsapp: 'WhatsApp' },
-  { lang: 'fr', route: '/fr/', file: 'fr/index.html', open: 'Ouvrir la navigation', close: 'Fermer la navigation', language: 'Langue', slideshow: 'diaporama', dots: 'Commandes du diaporama', show: 'Afficher la diapositive', essential: 'Pages essentielles', whatsapp: 'WhatsApp' }
+  { lang: 'en', route: '/', file: 'index.html', open: 'Open navigation', close: 'Close navigation', language: 'Language', slideshow: 'slideshow', dots: 'Slideshow navigation', show: 'Show slide', essential: 'Essential pages', whatsapp: 'WhatsApp', services: 'Our Services', downloadLanguage: 'Document language' },
+  { lang: 'fa', route: '/fa/', file: 'fa/index.html', open: 'باز کردن منو', close: 'بستن منو', language: 'زبان', slideshow: 'اسلایدشو', dots: 'کنترل اسلایدها', show: 'نمایش اسلاید', essential: 'صفحات اصلی', whatsapp: 'واتساپ', services: 'خدمات ما', downloadLanguage: 'زبان مدرک' },
+  { lang: 'tr', route: '/tr/', file: 'tr/index.html', open: 'Menüyü aç', close: 'Menüyü kapat', language: 'Dil', slideshow: 'slayt gösterisi', dots: 'Slayt gösterisi denetimleri', show: 'Slaytı göster', essential: 'Temel sayfalar', whatsapp: 'WhatsApp', services: 'Hizmetlerimiz', downloadLanguage: 'Belge dili' },
+  { lang: 'es', route: '/es/', file: 'es/index.html', open: 'Abrir navegación', close: 'Cerrar navegación', language: 'Idioma', slideshow: 'presentación de diapositivas', dots: 'Controles de diapositivas', show: 'Mostrar diapositiva', essential: 'Páginas esenciales', whatsapp: 'WhatsApp', services: 'Nuestros servicios', downloadLanguage: 'Idioma del documento' },
+  { lang: 'fr', route: '/fr/', file: 'fr/index.html', open: 'Ouvrir la navigation', close: 'Fermer la navigation', language: 'Langue', slideshow: 'diaporama', dots: 'Commandes du diaporama', show: 'Afficher la diapositive', essential: 'Pages essentielles', whatsapp: 'WhatsApp', services: 'Nos services', downloadLanguage: 'Langue du document' }
 ];
 
 const aboutPages = [
@@ -148,6 +148,16 @@ test('every published route keeps shared accessibility labels and slideshow cont
     if (network?.locations?.length) {
       const locationNames = network.locations.map(location => Array.isArray(location) ? location[0] : location.name).join(', ');
       await expect(page.locator('.network-map-modern').first(), record.path).toHaveAttribute('aria-label', locationNames);
+    }
+
+    const serviceSection = page.locator('.service-section').first();
+    if (await serviceSection.count()) {
+      await expect(serviceSection, record.path).toHaveAttribute('aria-label', locale.services);
+    }
+
+    const downloadLanguage = page.locator('#fcm-downloads select').first();
+    if (await downloadLanguage.count()) {
+      await expect(downloadLanguage, record.path).toHaveAttribute('aria-label', locale.downloadLanguage);
     }
 
     const slideshow = page.locator('.hero-showcase').first();
