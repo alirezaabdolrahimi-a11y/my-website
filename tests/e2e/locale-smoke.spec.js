@@ -102,11 +102,10 @@ test('Persian project details translate every dynamic project description', asyn
     'cmo-pilot-africa'
   ];
 
-  await page.route(/\/project-details\.html(?:\?.*)?$/, route => route.fulfill({
-    status: 200,
-    contentType: 'text/html',
-    body: projectDetailsHtml
-  }));
+  await page.route('**/*', route => {
+    if (new URL(route.request().url()).pathname !== '/project-details.html') return route.continue();
+    return route.fulfill({ status: 200, contentType: 'text/html', body: projectDetailsHtml });
+  });
 
   for (const projectId of projectIds) {
     await page.goto('/project-details.html?project=' + encodeURIComponent(projectId) + '&lang=fa');
