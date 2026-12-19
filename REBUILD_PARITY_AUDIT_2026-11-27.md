@@ -56,3 +56,8 @@
 The local rebuild is a useful shared-template/code starting point, but it is **not ready to replace the live site**. The next implementation must use its shared architecture while restoring verified live content and all existing features: the 239-record API catalogue, 54-image manifest, EN/FA/TR plus ES/FR homepage routes, all FCM/CMO downloads, project details, contact/partner routes, and complete page-specific content.
 
 Do not deploy or merge. Do not edit image binaries. Browser verification remains open under master checklist #101.
+
+
+## Performance baseline cross-reference — 19 December 2026
+
+A PageSpeed Insights baseline for the live homepage (`https://www.niaznet.net/`) was captured at 07:05 GMT+3:30. Mobile (Moto G Power emulation, Slow 4G) scored 74 Performance with LCP 12.1 s; desktop scored 89 with LCP 2.2 s. Mobile/desktop Accessibility 92, Best Practices 96 and SEO 100. TBT and CLS were both zero in both reports. Lighthouse estimated ~2,884 KiB potential image-delivery savings, ~498 KiB from cache-lifetime improvements and ~150 ms from render-blocking requests. No real-user CrUX data was available. This report is a later performance baseline and does not change the original parity-audit findings or its historical scope. The exact diagnostic sequence and no-change guardrails are recorded in `NIAZNET_PERFORMANCE_IMPROVEMENT_CHECKLIST_2026-12-19.md` and master technical audit item #179. No source, image, deployment or Vercel setting was changed by this audit entry.
