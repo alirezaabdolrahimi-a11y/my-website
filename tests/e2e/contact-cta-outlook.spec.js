@@ -45,6 +45,14 @@ const scenarios = [
     selectors: ['.footer-contact-link']
   },
   {
+    path: '/tr/sports-nutrition.html',
+    contactPath: '/tr/contact.html',
+    locale: 'tr',
+    firstField: 'Ad Soyad *',
+    subject: 'NIAZ NET Ticari Talep',
+    selectors: ['.content-panel a.contact-cta']
+  },
+  {
     path: '/fa/',
     contactPath: '/fa/contact.html',
     locale: 'fa',
