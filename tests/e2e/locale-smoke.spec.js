@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const localeRoutes = [
   { name: 'English', path: '/' },
-  { name: 'Persian', path: '/?lang=fa' },
+  { name: 'Persian', path: '/fa/' },
   { name: 'Turkish', path: '/tr/' }
 ];
 
@@ -29,27 +29,10 @@ test('English homepage does not activate the Persian translation runtime', async
   await expect(page.locator('html')).not.toHaveAttribute('data-fa-translation-runtime-loaded', 'true');
 });
 
-test('Persian homepage loads its translation runtime and translates dynamically added text', async ({ page }) => {
-  await page.goto('/?lang=fa');
-  await expect(page.locator('html')).toHaveAttribute('data-fa-translation-runtime-loaded', 'true');
-
-  const probe = page.locator('#fa-dynamic-translation-probe');
-  await page.evaluate(() => {
-    const element = document.createElement('span');
-    element.id = 'fa-dynamic-translation-probe';
-    element.textContent = 'Home';
-    document.body.appendChild(element);
-  });
-
-  await expect(probe).toHaveText('خانه');
-});
-
-test('saved Persian homepage preference activates the Persian translation runtime', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('niaznet-language', 'fa');
-  });
-
-  await page.goto('/');
-  await expect(page).toHaveURL(url => url.searchParams.get('lang') === 'fa');
-  await expect(page.locator('html')).toHaveAttribute('data-fa-translation-runtime-loaded', 'true');
+test('Persian homepage is rendered by the unified locale runtime', async ({ page }) => {
+  await page.goto('/fa/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('main h1')).toHaveText('شریک توسعه کسب‌وکار جهانی شما');
+  await expect(page.locator('.language-select')).toHaveValue('fa');
 });
