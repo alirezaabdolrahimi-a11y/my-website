@@ -80,3 +80,34 @@ test('Persian translation runtime handles dynamic content without rescanning the
 
   expect(await page.evaluate(() => window.__faBodyTreeWalkerCalls)).toBe(1);
 });
+
+
+test('Persian project details translate every dynamic project description', async ({ page }) => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const projectDetailsHtml = fs.readFileSync(path.join(__dirname, '../../project-details.html'), 'utf8');
+  const projectIds = [
+    'sports-nutrition-brands',
+    'infant-formula-manufacturers',
+    'infant-formula-production-lines',
+    'botulinum-toxin-dermal-fillers',
+    'CBD_NON THC-products',
+    'vitamin-supplements',
+    'medical-devices',
+    'dog-food',
+    'industrial-production-lines',
+    'cmo-project-africa',
+    'cmo-project-cis',
+    'cmo-pilot-africa'
+  ];
+
+  for (const projectId of projectIds) {
+    await page.goto('/project-details.html?project=' + encodeURIComponent(projectId) + '&lang=fa');
+    await page.setContent(projectDetailsHtml);
+    await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
+    await expect(page.locator('#projectTitle')).toHaveText(/[\\u0600-\\u06FF]/);
+    await expect(page.locator('#projectDescription')).toHaveText(/[\\u0600-\\u06FF]/);
+    await expect(page.locator('#projectLongDescription')).toHaveText(/[\\u0600-\\u06FF]/);
+    await expect(page.locator('#projectLongDescription')).not.toContainText('NIAZ NET coordinates relevant commercial discussions');
+  }
+});
