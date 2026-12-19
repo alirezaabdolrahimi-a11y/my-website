@@ -88,7 +88,7 @@ for (const scenario of scenarios) {
       expect(composeUrl.searchParams.get('to')).toBe('info@niaznet.net');
       expect(composeUrl.searchParams.get('subject')).toBe(scenario.subject);
 
-      await expect(page).toHaveURL(url => {
+  await expect(page).toHaveURL(/\/index\.html#niaz-contact-hub$/);
         const current = new URL(url);
         return current.pathname === scenario.contactPath && current.hash === '#enquiry-form';
       });
