@@ -338,7 +338,7 @@ All statuses below are historical and unverified on the current commit. The refe
 | 17 | Persian alt/title/Open Graph/Twitter metadata not translated | #49, #87, #105 |
 | 18 | Accessibility labels/descriptions remain English | #20, #49, #87, #177 (PR #83 covers the remaining audited labels; the broader historical scope is not fully re-verified) |
 | 19 | 725 duplicate CSS rules across 14 CSS files | #24–#28, #133–#134; historical count requires fresh measurement |
-| 20 | CSS injected by site-shell.js and other JavaScript files | #19–#21 |
+| 20 | CSS injected by site-shell.js and other JavaScript files | #19–#21, #179 |
 | 21 | Unnecessary newsletter.js loading on pages without the form | #16–#17 |
 | 22 | MutationObserver misses new anchors or href changes | #19, #48 |
 | 23 | Slideshow README/standard/controller documentation mismatch | #90, #92, #94, #97, #130 |
@@ -366,3 +366,6 @@ All statuses below are historical and unverified on the current commit. The refe
 
 ### Historical agent-team scope note
 The 27 November Library document proposed a free/open-source, local-only agent team with coordinator, architect, developer, independent reviewer, security reviewer, browser tester, content/SEO reviewer and final auditor roles. This is retained as historical planning context, not an active instruction to install local software: follow the owner's latest preference for a no-local-install, free/open-source cloud-first approach where available. Never promise always-on free hosted inference or incur costs without approval.
+
+
+179. [ ] Performance baseline recorded from PageSpeed Insights on 2026-12-19 at 07:05 (GMT+3:30), URL `https://www.niaznet.net/`. Mobile (Moto G Power emulation, Lighthouse 13.8.0, Slow 4G): Performance 74, Accessibility 92, Best Practices 96, SEO 100; FCP 1.1 s, LCP 12.1 s, TBT 0 ms, CLS 0, Speed Index 3.7 s, total transferred payload 3,785 KiB. Desktop: Performance 89, Accessibility 92, Best Practices 96, SEO 100; FCP 0.2 s, LCP 2.2 s, TBT 0 ms, CLS 0, Speed Index 0.4 s, total transferred payload 3,292 KiB. Reported opportunities: image delivery ~2,884 KiB, cache lifetime ~498 KiB, render-blocking requests ~150 ms; diagnostics also note image elements without explicit dimensions and ~4 KiB JavaScript minification opportunity. CrUX/real-user data is unavailable. This is a diagnostic baseline, not a verified field Core Web Vitals result. Priority: identify the exact mobile LCP element and its request/priority/size first; inspect image delivery candidates and Lighthouse treemap; then evaluate cache and render-blocking resources; separately track accessibility findings (undersized/poorly spaced touch targets, missing main landmark, non-sequential heading levels) and browser console errors. No image was deleted, recompressed, replaced or reordered; no slideshow, CSS, JS, Vercel, or Production setting was changed. Do not implement performance fixes until the LCP element and resource evidence are captured and a narrowly scoped change is planned. Detailed task list is maintained in `NIAZNET_PERFORMANCE_IMPROVEMENT_CHECKLIST_2026-12-19.md`.
