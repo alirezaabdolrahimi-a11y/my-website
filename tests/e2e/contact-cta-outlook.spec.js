@@ -88,7 +88,7 @@ for (const scenario of scenarios) {
       expect(composeUrl.searchParams.get('to')).toBe('info@niaznet.net');
       expect(composeUrl.searchParams.get('subject')).toBe(scenario.subject);
 
-  await expect(page).toHaveURL(/\/index\.html#niaz-contact-hub$/);
+      await expect(page).toHaveURL(url => {
         const current = new URL(url);
         return current.pathname === scenario.contactPath && current.hash === '#enquiry-form';
       });
@@ -123,7 +123,10 @@ test('legacy homepage contact section stays hidden until its CTA is activated', 
 
   await page.locator('.footer-contact-link').click();
 
-  await expect(page).toHaveURL(/\\/index\\.html#niaz-contact-hub$/);
+  await expect(page).toHaveURL(url => {
+    const currentUrl = new URL(url);
+    return currentUrl.pathname === '/index.html' && currentUrl.hash === '#niaz-contact-hub';
+  });
   await expect(contactSection).toBeVisible();
   await expect(contactHub).toBeVisible();
   await expect(page.locator('#niazContactHubForm')).toHaveCount(1);
