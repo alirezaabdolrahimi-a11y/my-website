@@ -73,5 +73,8 @@ test('Persian translation runtime handles dynamic content without rescanning the
   await expect(link).toHaveAttribute('href', '/contact.html?lang=fa');
   await expect(button).toHaveAttribute('aria-label', 'تماس با ما');
 
+  await page.evaluate(() => document.body.appendChild(document.createTextNode('Contact Our Team')));
+  await expect.poll(() => page.evaluate(() => document.body.lastChild.nodeValue)).toBe('ارتباط با تیم ما');
+
   expect(await page.evaluate(() => window.__faBodyTreeWalkerCalls)).toBe(1);
 });
