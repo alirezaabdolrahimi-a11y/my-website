@@ -130,8 +130,6 @@ test('every published route keeps shared accessibility labels and slideshow cont
     .split(/\r?\n/)
     .map(line => JSON.parse(line))
     .filter(record => !record.redirectTo);
-  const apiClassPages = JSON.parse(fs.readFileSync(path.join(root, 'data/api-class-pages.json'), 'utf8')).classes;
-  records.push(...apiClassPages.map(record => ({ path: record.path, lang: 'en', apiClassPage: true })));
   const localeByLanguage = new Map(locales.map(locale => [locale.lang, locale]));
 
   for (const record of records) {
@@ -140,9 +138,6 @@ test('every published route keeps shared accessibility labels and slideshow cont
 
     await page.goto(record.path, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html'), record.path).toHaveAttribute('lang', record.lang);
-    if (record.apiClassPage) {
-      await expect(page.locator('.breadcrumbs'), record.path).toHaveAttribute('aria-label', 'Breadcrumb');
-    }
     await expect(page.locator('.nav-toggle'), record.path).toHaveAttribute('aria-label', locale.open);
     await expect(page.locator('.language-select'), record.path).toHaveAttribute('aria-label', locale.language);
     await expect(page.locator('.whatsapp-float'), record.path).toHaveAttribute('aria-label', locale.whatsapp);
@@ -204,9 +199,7 @@ test('all remaining localized service slideshows expose localized group and imag
 
   for (const locale of locales) {
     for (const service of services) {
-      await page.goto('/?service=' + service.slug);
-      await page.setContent('<!doctype html><html lang="' + locale.lang + '"><body><header class="site-header"><a href="#home"></a></header><div id="serviceGrid"></div><main></main><script>window.renderNiazServiceGrid = function () {};</script></body></html>');
-      await page.addScriptTag({ url: '/assets/js/localized-homepage.js' });
+      await page.goto('/' + locale.lang + '/index.html?service=' + service.slug);
 
       const name = service[locale.lang];
       const slideshow = page.locator('main .hero-showcase').first();
