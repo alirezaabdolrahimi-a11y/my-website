@@ -293,3 +293,77 @@ test('legacy Persian runtime localizes Open Graph, Twitter, image alt and title 
   await expect(image).toHaveAttribute('alt', 'لوگوی NIAZ NET');
   await expect(link).toHaveAttribute('title', 'نشانی پروفایل اینستاگرام به‌زودی افزوده می‌شود');
 });
+
+
+test('legacy Persian accessibility labels are covered and generated Persian labels are localized', () => {
+  const legacyHtmlPaths = [
+    'about.html', 'api-supply.html', 'become-our-partner.html', 'brand-registration.html',
+    'business-development.html', 'cbd-products.html', 'chamber-of-commerce.html', 'contact.html',
+    'contract-manufacturing.html', 'cosmoderma.html', 'cote-divoire-market.html', 'exclusive-agency.html',
+    'import-export.html', 'index.html', 'infant-formula.html', 'international-business-development.html',
+    'international-markets.html', 'kenya-market.html', 'licensing-partnerships.html', 'market-entry.html',
+    'medical-devices.html', 'nutraceuticals.html', 'pet-food.html', 'pharmaceutical-products.html',
+    'private-label.html', 'product-registration.html', 'project-details.html', 'projects.html',
+    'regulatory-affairs.html', 'south-africa-market.html', 'sports-nutrition.html',
+    'supply-chain-solutions.html', 'technology-transfer.html'
+  ];
+  const runtime = fs.readFileSync(path.join(siteRoot, 'fa-translation-runtime.js'), 'utf8');
+  const missing = [];
+  for (const file of legacyHtmlPaths) {
+    const html = fs.readFileSync(path.join(siteRoot, file), 'utf8');
+    for (const match of html.matchAll(/\baria-(?:label|description)=["']([^"']+)["']/gi)) {
+      const label = match[1].replace(/&amp;/g, '&');
+      if (!runtime.includes(JSON.stringify(label)) && !runtime.includes("'" + label + "'")) missing.push({ file, label });
+    }
+  }
+
+  const generatedEnglishLabels = [];
+  for (const page of generatedPages().filter(item => item.record.lang === 'fa')) {
+    const html = fs.readFileSync(generatedFile(page.record), 'utf8');
+    for (const match of html.matchAll(/\baria-label="([^"]+)"/gi)) {
+      if (!/[\u0600-\u06FF]/.test(match[1])) generatedEnglishLabels.push({ path: page.record.path, label: match[1] });
+    }
+  }
+  expect(missing, JSON.stringify(missing, null, 2)).toEqual([]);
+  expect(generatedEnglishLabels, JSON.stringify(generatedEnglishLabels, null, 2)).toEqual([]);
+});
+
+test('legacy Persian runtime translates aria-label and aria-description without changing describedby IDs', async ({ page }) => {
+  await page.goto('/about.html?lang=fa');
+  await page.addScriptTag({ url: '/fa-translation-runtime.js' });
+  await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
+
+  await page.evaluate(() => {
+    const container = document.createElement('section');
+    container.id = 'fa-accessibility-translation-regression';
+
+    const labelled = document.createElement('button');
+    labelled.id = 'fa-accessibility-label';
+    labelled.setAttribute('aria-label', 'Open navigation');
+
+    const described = document.createElement('button');
+    described.id = 'fa-accessibility-description';
+    described.setAttribute('aria-description', 'Your email address');
+
+    const help = document.createElement('p');
+    help.id = 'fa-accessibility-help';
+    help.textContent = 'Your email address';
+
+    const input = document.createElement('input');
+    input.id = 'fa-accessibility-describedby';
+    input.setAttribute('aria-describedby', 'fa-accessibility-help');
+
+    container.append(labelled, described, help, input);
+    document.body.append(container);
+  });
+
+  await expect(page.locator('#fa-accessibility-label')).toHaveAttribute('aria-label', 'باز کردن منو');
+  await expect(page.locator('#fa-accessibility-description')).toHaveAttribute('aria-description', 'نشانی ایمیل شما');
+  await expect(page.locator('#fa-accessibility-help')).toHaveText('نشانی ایمیل شما');
+  await expect(page.locator('#fa-accessibility-describedby')).toHaveAttribute('aria-describedby', 'fa-accessibility-help');
+
+  await page.locator('#fa-accessibility-label').evaluate(element => element.setAttribute('aria-label', 'Main navigation'));
+  await page.locator('#fa-accessibility-description').evaluate(element => element.setAttribute('aria-description', 'Open navigation'));
+  await expect(page.locator('#fa-accessibility-label')).toHaveAttribute('aria-label', 'منوی اصلی');
+  await expect(page.locator('#fa-accessibility-description')).toHaveAttribute('aria-description', 'باز کردن منو');
+});
