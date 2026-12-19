@@ -199,7 +199,7 @@ test('all remaining localized service slideshows expose localized group and imag
 
   for (const locale of locales) {
     for (const service of services) {
-      await page.goto('/' + locale.lang + '/index.html?service=' + service.slug);
+      await page.goto('/' + locale.lang + '/?service=' + service.slug);
 
       const name = service[locale.lang];
       const slideshow = page.locator('main .hero-showcase').first();
