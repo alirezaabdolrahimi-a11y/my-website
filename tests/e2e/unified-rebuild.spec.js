@@ -2,6 +2,16 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 
+async function waitForActiveShowcaseImage(page) {
+  const image = page.locator('.hero-showcase .active img').first();
+  if (await image.count()) {
+    await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0), {
+      timeout: 15000
+    }).toBe(true);
+    await image.evaluate(img => img.decode());
+  }
+}
+
 test.describe('NIAZ NET unified rebuild preview', () => {
   test('clean published URLs resolve through the unified renderer', async ({ page }) => {
     const cases = [
@@ -600,6 +610,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
           await expect(page.locator('h1').first()).toBeVisible();
         }
         await page.evaluate(() => document.fonts.ready);
+        await waitForActiveShowcaseImage(page);
         const overflow = await page.evaluate(() => {
           const viewportWidth = document.documentElement.clientWidth;
           const elements = [...document.querySelectorAll('body *')].map(element => {
@@ -653,6 +664,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
           }
           await page.locator('body').waitFor({ state: 'visible' });
           await page.evaluate(() => document.fonts.ready);
+          await waitForActiveShowcaseImage(page);
           await page.screenshot({
             path: testInfo.outputPath('live-' + pageName + '-' + label + '.png'),
             fullPage: true
