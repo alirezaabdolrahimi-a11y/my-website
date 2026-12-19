@@ -107,6 +107,61 @@ const common={
 "NIAZ NET global commercial representation for MASPORT botulinum toxin. Institutional distributor and qualified healthcare professional enquiries for Türkiye and international markets.":"نمایندگی تجاری بین‌المللی نیازنت برای سم بوتولینوم MASPORT. درخواست‌های توزیع‌کنندگان سازمانی و متخصصان واجد صلاحیت حوزه سلامت در ترکیه و بازارهای بین‌المللی بررسی می‌شود.",
 "Coordinate import and export enquiries, buyer-supplier communication, quotations, trade documents and logistics follow-up for eligible products.":"درخواست‌های واردات و صادرات، ارتباط خریدار و تأمین‌کننده، استعلام قیمت، اسناد تجاری و پیگیری لجستیک محصولات مجاز را هماهنگ می‌کنیم.",
 "Coordinate finished-pharmaceutical enquiries, product portfolios, supplier information, distribution discussions and market-specific requirements.":"درخواست‌های مربوط به محصولات نهایی دارویی، سبد محصولات، اطلاعات تأمین‌کنندگان، گفت‌وگوهای توزیع و الزامات اختصاصی هر بازار را هماهنگ می‌کنیم.",
+
+"Niaz Net Tehran home":"صفحه اصلی نیازنت تهران",
+"Open navigation":"باز کردن منو",
+"Main navigation":"منوی اصلی",
+"Featured services":"خدمات منتخب",
+"Our services":"خدمات ما",
+"Contact about VIP services":"تماس درباره خدمات ویژه (VIP)",
+"World map showing business locations in Spain, Switzerland, Türkiye, Iran and India":"نقشه جهان با نمایش موقعیت‌های کسب‌وکار در اسپانیا، سوئیس، ترکیه، ایران و هند",
+"Business locations across Europe and Asia":"موقعیت‌های کسب‌وکار در اروپا و آسیا",
+"LinkedIn profile URL not yet provided":"نشانی پروفایل لینکدین هنوز ارائه نشده است",
+"Instagram profile URL not yet provided":"نشانی پروفایل اینستاگرام هنوز ارائه نشده است",
+"Your email address":"نشانی ایمیل شما",
+"NIAZ NET About Us slideshow":"اسلایدشو معرفی نیازنت",
+"Türkçe":"ترکی",
+"Partner logo placeholder":"جایگاه نشان تجاری شریک",
+"Open menu":"باز کردن منو",
+"Sports nutrition and supplement sourcing slideshow":"اسلایدشو تأمین تغذیه ورزشی و مکمل‌ها",
+"Breadcrumb":"مسیر راهنما",
+"Cosmoderma and aesthetic medicine services slideshow":"اسلایدشو خدمات کازمودرما و پزشکی زیبایی",
+"API sourcing and pharmaceutical raw-material coordination services slideshow":"اسلایدشو تأمین API و هماهنگی مواد اولیه دارویی",
+"Contract manufacturing and production coordination services slideshow":"اسلایدشو تولید قراردادی و هماهنگی تولید",
+"International import, export and trade coordination services slideshow":"اسلایدشو واردات، صادرات و هماهنگی تجارت بین‌الملل",
+"African market pages":"صفحات بازارهای آفریقا",
+"Medical device sourcing and healthcare equipment coordination slideshow":"اسلایدشو تأمین تجهیزات پزشکی و هماهنگی تجهیزات سلامت",
+"Pharmaceutical finished-product sourcing and supply coordination services slideshow":"اسلایدشو تأمین و هماهنگی عرضه محصولات نهایی دارویی",
+"Market entry planning and international expansion coordination services slideshow":"اسلایدشو برنامه‌ریزی ورود به بازار و هماهنگی توسعه بین‌المللی",
+"Licensing and strategic partnership coordination services slideshow":"اسلایدشو صدور مجوز و هماهنگی مشارکت‌های راهبردی",
+"Regulatory affairs and compliance documentation coordination services slideshow":"اسلایدشو امور مقرراتی و هماهنگی مستندات انطباق",
+"Technology transfer and local production coordination services slideshow":"اسلایدشو انتقال فناوری و هماهنگی تولید محلی",
+"Brand registration and dossier coordination services slideshow":"اسلایدشو ثبت برند و هماهنگی پرونده فنی",
+"International business development and partner coordination services slideshow":"اسلایدشو توسعه کسب‌وکار بین‌المللی و هماهنگی شرکا",
+"CBD_NON THC product coordination and compliant sourcing services slideshow":"اسلایدشو هماهنگی محصولات CBD_NON THC و تأمین مطابق مقررات",
+"Trade networks, business introductions and institutional coordination services slideshow":"اسلایدشو شبکه‌های تجاری، معرفی شرکای کسب‌وکار و هماهنگی نهادی",
+"Exclusive agency and commercial representation services slideshow":"اسلایدشو نمایندگی انحصاری و نمایندگی تجاری",
+"Infant formula and baby nutrition slideshow":"اسلایدشو شیرخشک نوزاد و تغذیه کودک",
+"International business development and market coordination services slideshow":"اسلایدشو توسعه کسب‌وکار بین‌المللی و هماهنگی بازار",
+"Nutraceuticals and wellness product sourcing coordination services slideshow":"اسلایدشو تأمین نوتراسوتیک‌ها و محصولات سلامت‌محور",
+"Pet food and animal nutrition sourcing and supply coordination services slideshow":"اسلایدشو تأمین غذای حیوانات خانگی و تغذیه حیوانات",
+"Private label and own-brand development coordination services slideshow":"اسلایدشو تولید با برند اختصاصی و توسعه برند",
+"Selected Brands, Technology & Supply Experience":"برندهای منتخب، فناوری و تجربه تأمین",
+"International trade and healthcare market coordination":"هماهنگی تجارت بین‌المللی و بازار سلامت",
+"Language":"زبان",
+"Connecting Markets. Building Business Opportunities. slideshow":"اسلایدشو «پیوند بازارها؛ ایجاد فرصت‌های کسب‌وکار»",
+"Slideshow navigation":"ناوبری اسلایدشو",
+"Show slide 1":"نمایش اسلاید ۱",
+"Show slide 2":"نمایش اسلاید ۲",
+"Show slide 3":"نمایش اسلاید ۳",
+"Show slide 4":"نمایش اسلاید ۴",
+"Spain, Switzerland, Türkiye, Iran, India":"اسپانیا، سوئیس، ترکیه، ایران، هند",
+"WhatsApp":"واتساپ",
+"Essential pages":"صفحات ضروری",
+"Ouvrir la navigation":"باز کردن منو",
+"Langue":"زبان",
+"Pages essentielles":"صفحات ضروری",
+"Sports Nutrition, Brand Representation & Supplement Sourcing slideshow":"اسلایدشو تغذیه ورزشی، نمایندگی برند و تأمین مکمل‌ها",
 };
 Object.assign(common,{"IMPORT / EXPORT":"واردات / صادرات","Import / Export":"واردات / صادرات"});
 Object.assign(common,{
@@ -2244,7 +2299,12 @@ document.body.style.direction='ltr';
 const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
 while(walker.nextNode())translateText(walker.currentNode);
 for(const el of within(root,'input[placeholder],textarea[placeholder]'))if(dict[norm(el.placeholder)]){el.placeholder=dict[norm(el.placeholder)];el.dir='rtl';}
-for(const el of within(root,'[aria-label]'))if(dict[norm(el.getAttribute('aria-label'))])el.setAttribute('aria-label',dict[norm(el.getAttribute('aria-label'))]);
+for(const el of within(root,'[aria-label],[aria-description]')){
+ for(const attribute of ['aria-label','aria-description']){
+  const raw=norm(el.getAttribute(attribute)||'');
+  if(dict[raw])el.setAttribute(attribute,dict[raw]);
+ }
+}
 for(const el of within(root,'[alt],[title]')){
  for(const attribute of ['alt','title']){
   const raw=norm(el.getAttribute(attribute)||'');
@@ -2392,6 +2452,6 @@ observer.observe(document.body,{
  subtree:true,
  characterData:true,
  attributes:true,
- attributeFilter:['href','placeholder','aria-label','name','alt','title']
+ attributeFilter:['href','placeholder','aria-label','aria-description','name','alt','title']
 });
 })();
