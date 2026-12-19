@@ -56,7 +56,7 @@ test('Persian translation runtime handles dynamic content without rescanning the
     link.textContent = 'Contact Our Team';
 
     const button = document.createElement('button');
-    button.setAttribute('aria-label', 'Open navigation');
+    button.setAttribute('aria-label', 'Home');
 
     container.append(link, button);
     document.body.append(container);
@@ -66,12 +66,12 @@ test('Persian translation runtime handles dynamic content without rescanning the
   const button = page.locator('#fa-dynamic-translation-test button');
   await expect(link).toHaveText('ارتباط با تیم ما');
   await expect(link).toHaveAttribute('href', '/fa/about.html');
-  await expect(button).toHaveAttribute('aria-label', 'باز کردن منو');
+  await expect(button).toHaveAttribute('aria-label', 'خانه');
 
   await link.evaluate(element => element.setAttribute('href', '/contact.html'));
-  await button.evaluate(element => element.setAttribute('aria-label', 'Close navigation'));
+  await button.evaluate(element => element.setAttribute('aria-label', 'Contact'));
   await expect(link).toHaveAttribute('href', '/contact.html?lang=fa');
-  await expect(button).toHaveAttribute('aria-label', 'بستن منو');
+  await expect(button).toHaveAttribute('aria-label', 'تماس با ما');
 
   expect(await page.evaluate(() => window.__faBodyTreeWalkerCalls)).toBe(1);
 });
