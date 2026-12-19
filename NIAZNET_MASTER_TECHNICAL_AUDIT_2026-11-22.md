@@ -1,5 +1,5 @@
 # NIAZ NET — Master Technical Audit & Repair Checklist
-Last updated: 2026-12-16
+Last updated: 2026-12-19
 Repository: alirezaabdolrahimi-a11y/my-website
 Working branch: fix/sitewide-rebuild-2026-11-21
 Backup baseline commit: 3ac6b2823158e8fd4ad605f28f867cd1e3796bd3
@@ -336,7 +336,7 @@ All statuses below are historical and unverified on the current commit. The refe
 | 15 | Duplicate/conflicting Persian dictionary definitions | #75 |
 | 16 | Dynamic project-details content not translated | #20, #49, #87 |
 | 17 | Persian alt/title/Open Graph/Twitter metadata not translated | #49, #87, #105 |
-| 18 | Accessibility labels/descriptions remain English | #20, #49, #87, #177 (PR #83 covers the remaining audited labels; the broader historical scope is not fully re-verified) |
+| 18 | Accessibility labels/descriptions remain English | #20, #49, #87, #177 (PR #83), #179 (PR #114 extends tested ES/FR service descriptions and infant-formula EN/FA/TR heading/name coverage; broader historical scope is not fully re-verified) |
 | 19 | 725 duplicate CSS rules across 14 CSS files | #24–#28, #133–#134; historical count requires fresh measurement |
 | 20 | CSS injected by site-shell.js and other JavaScript files | #19–#21 |
 | 21 | Unnecessary newsletter.js loading on pages without the form | #16–#17 |
@@ -364,5 +364,7 @@ All statuses below are historical and unverified on the current commit. The refe
 
 178. [x] Verified and repaired the image-only push trigger gap identified in #171. PR #85 added `images/**` to the existing `normalize-slides.yml` `push.paths` filter. PR #86 added only a temporary plain-text marker under `images/`; the resulting `push` event on `main` (commit `9a497d3f5817663cd176b88ac9d91a4dd19af28b`) triggered `Normalize NIAZ NET slideshow assets` run [49723724925](https://github.com/alirezaabdolrahimi-a11y/my-website/actions/runs/49723724925), which completed successfully. PR #87 removed that exact marker; the deletion was also confirmed to trigger the workflow on `push` (commit `ad3741a5297520b5f57de7418c75dfea6d57d51f`), and run [49725125647](https://github.com/alirezaabdolrahimi-a11y/my-website/actions/runs/49725125647) completed successfully. The marker is absent from `main`. These tests directly verify image-path addition and deletion triggers; no real image, manifest, site source, visual asset, Vercel setting or deployment configuration was changed.
 
+
+179. [x] Extended the verified accessibility-label scope in PR #114, squash-merged on 2026-12-19 as `7ef1924ab759fc2ddf0662043c10e6dc2edffe92`. The PR changed exactly `assets/js/localized-homepage.js`, `rebuild/site.js` and `tests/e2e/accessibility-labels.spec.js`. Playwright passed 129/129 and all 9 commit checks passed on head `dbd0bf0032e46fe719f3f840a2e3bebc6ed3b58a`. Coverage includes ES/FR service-detail accessibility descriptions and all rendered service-image alt descriptions in six audited service cases, relevant brand/market grid accessible names, and the infant-formula heading/accessibility name in EN/FA/TR. Generated HTML, visual assets and layout were not changed. This records only the tested scope; historical issue #18 remains open pending broader verification.
 ### Historical agent-team scope note
 The 27 November Library document proposed a free/open-source, local-only agent team with coordinator, architect, developer, independent reviewer, security reviewer, browser tester, content/SEO reviewer and final auditor roles. This is retained as historical planning context, not an active instruction to install local software: follow the owner's latest preference for a no-local-install, free/open-source cloud-first approach where available. Never promise always-on free hosted inference or incur costs without approval.
