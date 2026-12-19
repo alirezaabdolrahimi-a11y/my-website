@@ -127,7 +127,7 @@ test('every published route keeps shared accessibility labels and slideshow cont
   const root = path.resolve(__dirname, '../..');
   const records = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
     .trim()
-    .split(/\\r?\\n/)
+    .split(/\r?\n/)
     .map(line => JSON.parse(line))
     .filter(record => !record.redirectTo);
   const localeByLanguage = new Map(locales.map(locale => [locale.lang, locale]));
