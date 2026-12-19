@@ -102,9 +102,15 @@ test('Persian project details translate every dynamic project description', asyn
     'cmo-pilot-africa'
   ];
 
+  await page.route('**/project-details.html*', route => route.fulfill({
+    status: 200,
+    contentType: 'text/html',
+    body: projectDetailsHtml
+  }));
+
   for (const projectId of projectIds) {
     await page.goto('/project-details.html?project=' + encodeURIComponent(projectId) + '&lang=fa');
-    await page.setContent(projectDetailsHtml);
+    await expect(page.locator('#projectTitle')).toBeAttached();
     await page.addScriptTag({ url: '/fa-translation-runtime.js' });
     await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
     await expect(page.locator('#projectTitle')).toHaveText(/[\u0600-\u06FF]/);
