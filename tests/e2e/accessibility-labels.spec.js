@@ -161,16 +161,17 @@ test('legacy Spanish and French homepage accessibility labels and slideshow desc
 
 test('legacy Spanish and French service-detail accessibility descriptions are localized', async ({ page }) => {
   const cases = [
-    { slug: 'brand-registration', es: 'Servicios destacados', fr: 'Services à la une' },
-    { slug: 'api-supply', es: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos', fr: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques' },
-    { slug: 'sports-nutrition', es: 'Presentación de nutrición deportiva y suplementos', fr: 'Diaporama sur la nutrition sportive et les compléments' },
-    { slug: 'infant-formula', es: 'Presentación de fórmulas infantiles y nutrición para bebés', fr: 'Présentation des préparations infantiles et de la nutrition des bébés' },
-    { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service' }
+    { slug: 'brand-registration', es: 'Servicios destacados', fr: 'Services à la une', esAlt: 'Productos globales, oportunidades globales', frAlt: 'Produits mondiaux, opportunités mondiales' },
+    { slug: 'api-supply', es: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos', fr: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques', esAlt: 'Servicios de abastecimiento de ingredientes farmacéuticos', frAlt: 'Services d’approvisionnement en ingrédients pharmaceutiques' },
+    { slug: 'sports-nutrition', es: 'Presentación de nutrición deportiva y suplementos', fr: 'Diaporama sur la nutrition sportive et les compléments', esAlt: 'Productos globales, oportunidades globales', frAlt: 'Produits mondiaux, opportunités mondiales' },
+    { slug: 'infant-formula', es: 'Presentación de fórmulas infantiles y nutrición para bebés', fr: 'Présentation des préparations infantiles et de la nutrition des bébés', esAlt: 'Fórmula infantil y nutrición para bebés', frAlt: 'Préparations infantiles et nutrition des bébés' },
+    { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service', esAlt: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — visual del servicio 1', frAlt: 'Cosmoderma (toxine botulique et produits de comblement) — visuel du service 1' }
   ];
   for (const locale of [{ prefix: '/es/', lang: 'es' }, { prefix: '/fr/', lang: 'fr' }]) {
     for (const item of cases) {
       await page.goto(locale.prefix + 'index.html?service=' + item.slug);
       await expect(page.locator('main .hero-showcase').first()).toHaveAttribute('aria-label', item[locale.lang]);
+      await expect(page.locator('main .hero-showcase img').first()).toHaveAttribute('alt', item[locale.lang + 'Alt']);
     }
   }
 });
