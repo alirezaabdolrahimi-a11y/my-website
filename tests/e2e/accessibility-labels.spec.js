@@ -65,3 +65,112 @@ test('runtime navigation and slideshow labels remain localized after JavaScript 
     await expect(slideshow.locator('.slide-dot').first()).toHaveAttribute('aria-label', locale.show + ' 1');
   }
 });
+
+
+const legacyLocalizedPages = [
+  {
+    lang: 'es',
+    route: '/es/index.html',
+    labels: {
+      home: 'Inicio de Niaz Net Tehran',
+      open: 'Abrir navegación',
+      navigation: 'Navegación principal',
+      featured: 'Servicios destacados',
+      services: 'Nuestros servicios',
+      vip: 'Consultar sobre servicios VIP',
+      map: 'Mapa mundial de las ubicaciones comerciales en España, Suiza, Türkiye, Irán e India',
+      mapRoutes: 'Ubicaciones comerciales en Europa y Asia',
+      email: 'Su dirección de correo electrónico'
+    },
+    slides: [
+      'Productos globales, oportunidades globales',
+      'Alianzas de marca',
+      'Comercio global',
+      'Nutrición deportiva',
+      'Fórmula infantil',
+      'Aislado de CBD sin THC — grado farmacéutico puro',
+      'Producción de medicina estética de lujo',
+      'Alimentos premium para mascotas',
+      'Cartera global de productos',
+      'Nutrición para el rendimiento',
+      'Soluciones globales de marcas, ingredientes y exportación',
+      'Adquisición y registro de marcas',
+      'Marcas internacionales de nutrición deportiva',
+      'Fabricación de cosmoderma y estética',
+      'Ingredientes farmacéuticos y API',
+      'Aislado de CBD sin THC — grado farmacéutico puro',
+      'Producción de cosmoderma',
+      'Producción premium de alimentos para mascotas'
+    ]
+  },
+  {
+    lang: 'fr',
+    route: '/fr/index.html',
+    labels: {
+      home: 'Accueil de Niaz Net Tehran',
+      open: 'Ouvrir la navigation',
+      navigation: 'Navigation principale',
+      featured: 'Services à la une',
+      services: 'Nos services',
+      vip: 'Contacter au sujet des services VIP',
+      map: 'Carte du monde montrant les implantations commerciales en Espagne, en Suisse, en Türkiye, en Iran et en Inde',
+      mapRoutes: 'Implantations commerciales en Europe et en Asie',
+      email: 'Votre adresse e-mail'
+    },
+    slides: [
+      'Produits mondiaux, opportunités mondiales',
+      'Partenariats de marque',
+      'Commerce mondial',
+      'Nutrition sportive',
+      'Préparations infantiles',
+      'Isolat de CBD sans THC — qualité pharmaceutique pure',
+      'Production de médecine esthétique de luxe',
+      'Aliments premium pour animaux',
+      'Portefeuille mondial de produits',
+      'Nutrition de performance',
+      'Solutions mondiales de marques, ingrédients et exportation',
+      'Acquisition et enregistrement de marques',
+      'Marques internationales de nutrition sportive',
+      'Fabrication cosmoderma et esthétique',
+      'Ingrédients pharmaceutiques et API',
+      'Isolat de CBD sans THC — qualité pharmaceutique pure',
+      'Production cosmoderma',
+      'Production premium d’aliments pour animaux'
+    ]
+  }
+];
+
+test('legacy Spanish and French homepage accessibility labels and slideshow descriptions are localized', async ({ page }) => {
+  for (const locale of legacyLocalizedPages) {
+    await page.goto(locale.route);
+    await expect(page.locator('.site-header .brand')).toHaveAttribute('aria-label', locale.labels.home);
+    await expect(page.locator('#mobileToggle')).toHaveAttribute('aria-label', locale.labels.open);
+    await expect(page.locator('#navLinks')).toHaveAttribute('aria-label', locale.labels.navigation);
+    await expect(page.locator('.hero-showcase').first()).toHaveAttribute('aria-label', locale.labels.featured);
+    await expect(page.locator('#services')).toHaveAttribute('aria-label', locale.labels.services);
+    await expect(page.locator('.vip-arrow')).toHaveAttribute('aria-label', locale.labels.vip);
+    await expect(page.locator('.network-map')).toHaveAttribute('aria-label', locale.labels.map);
+    await expect(page.locator('.network-routes')).toHaveAttribute('aria-label', locale.labels.mapRoutes);
+    await expect(page.locator('#newsletterForm input')).toHaveAttribute('aria-label', locale.labels.email);
+    await expect(page.locator('.hero-showcase img')).toHaveCount(locale.slides.length);
+    for (let index = 0; index < locale.slides.length; index += 1) {
+      await expect(page.locator('.hero-showcase img').nth(index)).toHaveAttribute('alt', locale.slides[index]);
+    }
+  }
+});
+
+test('legacy Spanish and French service-detail accessibility descriptions are localized', async ({ page }) => {
+  const cases = [
+    { slug: 'brand-registration', es: 'Servicios destacados', fr: 'Services à la une' },
+    { slug: 'api-supply', es: 'Presentación de servicios de abastecimiento de API e ingredientes farmacéuticos', fr: 'Diaporama sur l’approvisionnement en API et les ingrédients pharmaceutiques' },
+    { slug: 'sports-nutrition', es: 'Presentación de nutrición deportiva y suplementos', fr: 'Diaporama sur la nutrition sportive et les compléments' },
+    { slug: 'infant-formula', es: 'Presentación de fórmulas infantiles y nutrición para bebés', fr: 'Présentation des préparations infantiles et de la nutrition des bébés' },
+    { slug: 'cosmoderma', es: 'Cosmoderma (toxina botulínica y rellenos dérmicos) — presentación del servicio', fr: 'Cosmoderma (toxine botulique et produits de comblement) — présentation du service' }
+  ];
+  for (const locale of [{ prefix: '/es/', lang: 'es' }, { prefix: '/fr/', lang: 'fr' }]) {
+    for (const item of cases) {
+      await page.goto(locale.prefix + 'index.html?service=' + item.slug);
+      await expect(page.locator('main .hero-showcase').first()).toHaveAttribute('aria-label', item[locale.lang]);
+    }
+  }
+});
