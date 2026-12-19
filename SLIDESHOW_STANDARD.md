@@ -4,14 +4,14 @@ Mandatory for every NIAZ NET page and locale.
 
 ## Canonical frame
 - Exact image canvas: **1944 × 809 px** (the homepage reference frame); every page and locale uses the same 1944:809 aspect ratio.
-- Every slide is a PNG on that exact canvas. Verify source dimensions before release.
+- Every slide uses that exact canvas. PNG is required for non-home folders; the home slideshow accepts PNG or optimized WebP when listed in the manifest. The current 19-slide home manifest uses optimized WebP derivatives to reduce transfer size while retaining the approved visual quality. Verify dimensions and actual file format before release.
 - Preserve complete artwork: scale proportionally with contain; never crop, stretch, or change its content.
 - Fill any unused canvas with NIAZ NET navy (#061A36).
-- Keep uploaded originals intact in their named folders under images/; the shared manifest references those files directly.
+- Keep uploaded originals intact in their named folders under images/. The shared manifest references those source files for non-home folders and the optimized WebP derivatives for the home slideshow where configured.
 - The frame size and aspect ratio stay consistent across pages because the uploaded artwork uses the same canvas. The number of slides changes per folder; it must never be forced to a fixed site-wide number.
 
 ## One shared implementation
-- Behavior/controller: /hero-slideshow.js.
+- Behavior/controller: /hero-slideshow.js. The controller uses each manifest path as-is; it does not convert image formats.
 - Visual/global UI rules: the niaz-slideshow-standard block in /site-shell.js.
 - The shared frame rule uses a deliberate high-specificity override so legacy page/service CSS cannot change slideshow height, aspect ratio, or image fitting.
 - Exactly one .hero-showcase root per slideshow page.
