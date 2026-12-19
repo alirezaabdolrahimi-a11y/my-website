@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize uploaded NIAZ NET slideshow PNG canvases without cropping or stretching artwork."""
+"""Normalize PNG slideshow canvases and validate optimized homepage WebP canvases without cropping or stretching artwork."""
 from pathlib import Path
 from PIL import Image, ImageOps
 import json
