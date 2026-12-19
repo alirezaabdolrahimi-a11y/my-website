@@ -44,6 +44,7 @@ test('Persian translation runtime handles dynamic content without rescanning the
   });
 
   await page.goto('/cosmoderma.html?lang=fa');
+  await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
   await page.waitForFunction(() => window.__faBodyTreeWalkerCalls === 1);
 
