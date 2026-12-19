@@ -1282,7 +1282,7 @@ pages['project-details.html'] = {
   "Discuss This Project":"گفت‌وگو درباره این پروژه",
   "Contact NIAZ NET to discuss the project scope, partner requirements and next steps.":"برای بررسی دامنه پروژه، الزامات همکاری و گام‌های بعدی با نیازنت تماس بگیرید.",
   "BECOME OUR PARTNER →":"همکاری با ما ←","CONTACT OUR TEAM →":"تماس با تیم ما ←",
-  "NIAZ NET connects companies, manufacturers and markets across pharmaceuticals, healthcare and nutrition.":"نیازنت میان شرکت‌ها، تولیدکنندگان و بازارهای حوزه دارو، سلامت و تغذیه ارتباط تجاری برقرار می‌کند."
+  "NIAZ NET connects companies, manufacturers and markets across pharmaceuticals, healthcare and nutrition.":"نیازنت میان شرکت‌ها، تولیدکنندگان و بازارهای حوزه دارو، سلامت و تغذیه ارتباط تجاری برقرار می‌کند.",
   "Sports Nutrition Brands": "برندهای تغذیه ورزشی",
   "Commercial agreements with sports-nutrition supplement brands.": "توافق‌های تجاری با برندهای مکمل تغذیه ورزشی.",
   "Commercial agreements with sports-nutrition supplement brands. NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.": "توافق‌های تجاری با برندهای مکمل تغذیه ورزشی. نیازنت هماهنگی گفت‌وگوهای تجاری مرتبط، معرفی طرف‌های همکاری و پیگیری پروژه را انجام می‌دهد. جزئیات مشخص محصول، تأمین‌کننده، تولید، امور مقرراتی و بازار برای هر فرصت با طرف‌های مسئول تأیید می‌شوند.",
