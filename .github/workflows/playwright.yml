@@ -27,11 +27,11 @@ jobs:
         working-directory: tests
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install pinned Playwright
@@ -42,7 +42,7 @@ jobs:
         run: npm run test:e2e -- --config=playwright.config.js
       - name: Upload Playwright QA artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: niaznet-playwright-report
           path: |
