@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const localeRoutes = [
   { name: 'English', path: '/' },
-  { name: 'Persian', path: '/?lang=fa' },
+  { name: 'Persian', path: '/fa/' },
   { name: 'Turkish', path: '/tr/' }
 ];
 
@@ -22,4 +22,12 @@ test('homepage has no uncaught JavaScript errors during initial load', async ({ 
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   expect(pageErrors).toEqual([]);
+});
+
+test('Persian homepage is rendered by the unified site renderer', async ({ page }) => {
+  await page.goto('/fa/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('.hero h1')).toHaveText('شریک توسعه کسب‌وکار جهانی شما');
+  await expect(page.locator('.language-select')).toHaveValue('fa');
 });
