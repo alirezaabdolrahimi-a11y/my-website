@@ -50,6 +50,6 @@ test('saved Persian homepage preference activates the Persian translation runtim
   });
 
   await page.goto('/');
-  await expect(page).toHaveURL(/\\?lang=fa(?:$|#)/);
+  await expect(page).toHaveURL(url => url.searchParams.get('lang') === 'fa');
   await expect(page.locator('html')).toHaveAttribute('data-fa-translation-runtime-loaded', 'true');
 });
