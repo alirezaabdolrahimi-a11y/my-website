@@ -156,3 +156,47 @@ test('every published route keeps shared accessibility labels and slideshow cont
     }
   }
 });
+
+test('all remaining localized service slideshows expose localized group and image descriptions', async ({ page }) => {
+  const services = [
+    { slug: 'medical-devices', es: 'Dispositivos médicos y equipos sanitarios', fr: 'Dispositifs médicaux et équipements de santé' },
+    { slug: 'cbd-products', es: 'Productos de CBD sin THC', fr: 'Produits CBD sans THC' },
+    { slug: 'exclusive-agency', es: 'Representación exclusiva', fr: 'Représentation exclusive' },
+    { slug: 'business-development', es: 'Desarrollo empresarial', fr: 'Développement commercial' },
+    { slug: 'chamber-of-commerce', es: 'Cámara de comercio privada', fr: 'Chambre de commerce privée' },
+    { slug: 'market-entry', es: 'Estrategia y soluciones de entrada al mercado', fr: 'Stratégie et solutions d’entrée sur le marché' },
+    { slug: 'licensing-partnerships', es: 'Licencias y alianzas estratégicas', fr: 'Licences et partenariats stratégiques' },
+    { slug: 'pharmaceutical-products', es: 'Productos farmacéuticos terminados', fr: 'Produits pharmaceutiques finis' },
+    { slug: 'product-registration', es: 'Registro de productos y coordinación de expedientes', fr: 'Enregistrement des produits et coordination des dossiers' },
+    { slug: 'regulatory-affairs', es: 'Asuntos regulatorios y cumplimiento', fr: 'Affaires réglementaires et conformité' },
+    { slug: 'contract-manufacturing', es: 'Fabricación por contrato (FCM y CMO)', fr: 'Fabrication à façon (FCM et CMO)' },
+    { slug: 'technology-transfer', es: 'Transferencia de tecnología y producción local', fr: 'Transfert de technologie et production locale' },
+    { slug: 'international-business-development', es: 'Desarrollo empresarial internacional', fr: 'Développement commercial international' },
+    { slug: 'supply-chain-solutions', es: 'Soluciones de cadena de suministro', fr: 'Solutions de chaîne d’approvisionnement' },
+    { slug: 'private-label', es: 'Marca propia y desarrollo de marca', fr: 'Marque de distributeur et développement de marque' },
+    { slug: 'pet-food', es: 'Alimentación y nutrición animal', fr: 'Alimentation et nutrition animales' },
+    { slug: 'nutraceuticals', es: 'Nutracéuticos y productos de bienestar', fr: 'Nutraceutiques et produits de bien-être' }
+  ];
+  const locales = [
+    { lang: 'es', slideshow: 'presentación del servicio', visual: 'visual del servicio' },
+    { lang: 'fr', slideshow: 'présentation du service', visual: 'visuel du service' }
+  ];
+
+  for (const locale of locales) {
+    for (const service of services) {
+      await page.goto('/?service=' + service.slug);
+      await page.setContent('<!doctype html><html lang="' + locale.lang + '"><body><header class="site-header"><a href="#home"></a></header><div id="serviceGrid"></div><main></main><script>window.renderNiazServiceGrid = function () {};</script></body></html>');
+      await page.addScriptTag({ url: '/assets/js/localized-homepage.js' });
+
+      const name = service[locale.lang];
+      const slideshow = page.locator('main .hero-showcase').first();
+      await expect(slideshow).toHaveAttribute('aria-label', name + ' — ' + locale.slideshow);
+      const images = slideshow.locator('img');
+      const count = await images.count();
+      expect(count, service.slug + ' ' + locale.lang).toBeGreaterThan(0);
+      for (let index = 0; index < count; index++) {
+        await expect(images.nth(index)).toHaveAttribute('alt', name + ' — ' + locale.visual + ' ' + (index + 1));
+      }
+    }
+  }
+});
