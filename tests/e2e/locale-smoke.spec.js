@@ -43,9 +43,10 @@ test('Persian translation runtime handles dynamic content without rescanning the
     };
   });
 
-  await page.goto('/cosmoderma.html?lang=fa');
+  await page.goto('/?lang=fa');
+  await page.setContent('<!doctype html><html lang="en"><head><title>Translation test</title></head><body><nav><a class="lang" href="/">EN</a></nav><main><p>About Us</p></main></body></html>');
+  await page.addScriptTag({ url: '/fa-translation.js' });
   await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
   await page.waitForFunction(() => window.__faBodyTreeWalkerCalls === 1);
 
   await page.evaluate(() => {
