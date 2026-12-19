@@ -100,6 +100,7 @@ test('Persian project details translate all dynamic project text', async ({ page
   const suffix = ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
 
   await page.goto('/project-details.html?lang=fa');
+  await page.addScriptTag({ url: '/fa-translation-runtime.js' });
   await page.waitForFunction(() => document.documentElement.dataset.faTranslationRuntimeLoaded === 'true');
   await page.evaluate(({ projects, suffix }) => {
     const container = document.createElement('section');
