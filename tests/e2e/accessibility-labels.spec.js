@@ -154,6 +154,8 @@ test('legacy Spanish and French homepage source accessibility labels and slidesh
     expect(html, locale.file).not.toContain('aria-label="Open navigation"');
     expect(html, locale.file).not.toContain('aria-label="Main navigation"');
     expect(html, locale.file).not.toContain('alt="Global Products, Global Opportunities"');
+    expect(html, locale.file).not.toContain('title="Instagram profile URL to be added"');
+    expect(html, locale.file).not.toContain('title="LinkedIn profile URL to be added"');
   }
 });
 
