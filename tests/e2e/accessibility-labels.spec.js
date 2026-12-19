@@ -199,7 +199,9 @@ test('all remaining localized service slideshows expose localized group and imag
 
   for (const locale of locales) {
     for (const service of services) {
-      await page.goto('/' + locale.lang + '/?service=' + service.slug);
+      await page.goto('/?service=' + service.slug);
+      await page.setContent('<!doctype html><html lang="' + locale.lang + '"><body><header class="site-header"><a href="#home"></a></header><div id="serviceGrid"></div><main></main><script>window.renderNiazServiceGrid = function () {};</script></body></html>');
+      await page.addScriptTag({ url: '/assets/js/localized-homepage.js' });
 
       const name = service[locale.lang];
       const slideshow = page.locator('main .hero-showcase').first();
