@@ -89,3 +89,16 @@ test('legacy Spanish and French service-detail accessibility descriptions are lo
     }
   }
 });
+
+test('infant-formula brand network heading and accessible name are localized in FA and TR', async ({ page }) => {
+  const cases = [
+    { route: '/fa/infant-formula.html', heading: 'برندهای منتخب، فناوری و تجربه تأمین' },
+    { route: '/tr/infant-formula.html', heading: 'Seçilmiş Markalar, Teknoloji ve Tedarik Deneyimi' }
+  ];
+  for (const locale of cases) {
+    await page.goto('/rebuild/?page=' + encodeURIComponent(locale.route));
+    const section = page.locator('.niaz-brand-network');
+    await expect(section.locator('h2')).toHaveText(locale.heading);
+    await expect(section.locator('.sports-brand-grid')).toHaveAttribute('aria-label', locale.heading);
+  }
+});
