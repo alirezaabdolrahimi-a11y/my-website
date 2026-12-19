@@ -81,6 +81,7 @@ test('legacy Spanish and French service-detail accessibility descriptions are lo
       await page.setContent('<!doctype html><html lang="' + locale.lang + '"><body><header class="site-header"><a href="#home"></a></header><div id="serviceGrid"></div><main></main><script>window.renderNiazServiceGrid = function () {};</script></body></html>');
       await page.addScriptTag({ url: '/assets/js/localized-homepage.js' });
       await expect(page.locator('main .hero-showcase').first()).toHaveAttribute('aria-label', item[locale.lang]);
+      await expect(page.locator('main .hero-actions .btn').first()).toHaveAttribute('aria-label', locale.lang === 'fr' ? 'Retour à tous les services' : 'Volver a todos los servicios');
       await expect(page.locator('main .hero-showcase img').first()).toHaveAttribute('alt', item[locale.lang + 'Alt']);
       if (item[locale.lang + 'Markets']) {
         await expect(page.locator('main .project-grid')).toHaveAttribute('aria-label', item[locale.lang + 'Markets']);
