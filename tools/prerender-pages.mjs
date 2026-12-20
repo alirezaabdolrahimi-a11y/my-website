@@ -129,8 +129,8 @@ function renderHero(record) {
       sportSlides.map((src, index) => '<button class="slide-dot showcase-dot" type="button" aria-label="' + attr(a11y.showSlide + ' ' + (index + 1)) + '" aria-current="' + (index === 0) + '"></button>').join('') +
       '</div></div>'
     : homeSlide
-      ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' ' + a11y.slideshow) + '">' +
-        '<div class="slide showcase-image is-active active" aria-hidden="false"><img src="' + attr(homeSlide) + '" alt="' + attr(heading + ' — 1') + '" decoding="async" fetchpriority="high"></div></div>'
+      ? '<div class="slideshow hero-showcase">' +
+        '<div class="slide showcase-image is-active active"><img src="' + attr(homeSlide) + '" alt="' + attr(heading + ' — 1') + '" decoding="async" fetchpriority="high"></div></div>'
       : '';
   const actions = '<div class="hero-actions"><a class="btn btn-gold-cta" href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml(text.contact) + '</a>' +
     '<a class="btn partner-hero-btn" href="' + attr(localizedPath(lang, 'become-our-partner.html')) + '">' + escapeHtml(text.partner) + '</a></div>';
