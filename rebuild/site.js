@@ -181,7 +181,7 @@
     };
     return exact[slug] || '';
   }
-  function slideMarkup(group, lang, label) {
+  function slideMarkup(group, lang, label, initialHeroImage) {
     const a11y = ACCESSIBILITY_COPY[lang] || ACCESSIBILITY_COPY.en;
     let list = Array.isArray(manifest[group]) ? manifest[group].slice() : [];
     if (lang !== 'fa') list = list.filter(src => !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
@@ -196,10 +196,16 @@
     list.forEach((src, index) => {
       const slide = el('div', 'slide showcase-image' + (index === 0 ? ' is-active active' : ''));
       slide.setAttribute('aria-hidden', String(index !== 0));
-      const img = document.createElement('img');
-      img.dataset.src = src;
+      const reuseInitialImage = index === 0 && initialHeroImage && initialHeroImage.getAttribute('src') === src;
+      const img = reuseInitialImage ? initialHeroImage : document.createElement('img');
+      if (!reuseInitialImage) img.dataset.src = src;
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
+      if (reuseInitialImage) {
+        img.loading = 'eager';
+        img.fetchPriority = 'high';
+      }
+      img.onerror = () => slide.classList.add('image-missing');
       slide.appendChild(img);
       wrap.appendChild(slide);
       slides.push(slide);
@@ -338,7 +344,7 @@
     header.appendChild(inner);
     return header;
   }
-  function renderHero(record, path, lang) {
+  function renderHero(record, path, lang, initialHeroImage) {
     const t = COPY[lang] || COPY.en;
     const hero = el('section', 'hero');
     const grid = el('div', 'container hero-inner hero-grid');
@@ -371,7 +377,7 @@
     grid.appendChild(copy);
     const group = slideGroup(path);
     if (group) {
-      const slides = slideMarkup(group, lang, titleFor(record));
+      const slides = slideMarkup(group, lang, titleFor(record), initialHeroImage);
       if (slides) grid.appendChild(slides);
     }
     hero.appendChild(grid);
@@ -1517,9 +1523,10 @@
       pageStyle.href = '/assets/css/about-page.css';
       document.head.appendChild(pageStyle);
     }
+    const initialHomeHeroImage = home ? app.querySelector('.hero .hero-showcase img[src]') : null;
     app.replaceChildren();
     app.appendChild(renderHeader(lang, path));
-    app.appendChild(isAboutPage ? renderAboutHero(record, path, lang) : renderHero(record, path, lang));
+    app.appendChild(isAboutPage ? renderAboutHero(record, path, lang) : renderHero(record, path, lang, initialHomeHeroImage));
     if (home) {
       app.appendChild(renderServiceGrid(lang));
       renderHomeSections(record, lang).forEach(section => app.appendChild(section));

@@ -11,4 +11,44 @@ test('preloads the first homepage slideshow image', async () => {
   expect(generatedHomepage).toContain(
     '<link rel="preload" as="image" href="' + firstHomeSlide + '" fetchpriority="high">'
   );
+  expect(generatedHomepage).toContain(
+    '<img src="' + firstHomeSlide + '" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
+  );
+});
+
+test('preserves the prerendered homepage LCP image through client rendering', async ({ page }) => {
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const image = document.querySelector('#app .hero .hero-showcase img[src]');
+      if (image && !window.__initialHomepageLcpImage) {
+        window.__initialHomepageLcpImage = image;
+        observer.disconnect();
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+
+  await page.goto('/');
+  await expect(page.locator('#app .hero .hero-showcase img[src]')).toBeVisible();
+
+  const originalNodeIsRetained = await page.evaluate(() =>
+    Boolean(
+      window.__initialHomepageLcpImage &&
+      window.__initialHomepageLcpImage === document.querySelector('#app .hero .hero-showcase img[src]')
+    )
+  );
+  expect(originalNodeIsRetained).toBe(true);
+});
+
+
+test('keeps the homepage LCP image optimization isolated from non-homepage routes', async ({ page }) => {
+  const manifestPath = path.join(__dirname, '../../images/slideshow-manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
+  await page.goto('/sports-nutrition.html');
+
+  const firstSlideImage = page.locator('#app .hero .hero-showcase .slide img').first();
+  await expect(firstSlideImage).toBeVisible();
+  await expect(firstSlideImage).toHaveAttribute('src', manifest.sport[0]);
+  await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(0);
 });
