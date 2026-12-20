@@ -179,25 +179,33 @@ function renderServices(lang) {
     '</div></section>';
 }
 function renderApiCatalogStatic(lang) {
-  const headings = {
-    en:['API & Pharmaceutical Raw Materials Catalogue','Product / Material','Category'],
-    fa:['فهرست مواد اولیه دارویی و مواد مؤثره','محصول / ماده','دسته‌بندی'],
-    tr:['API ve Farmasötik Hammaddeler Kataloğu','Ürün / Hammadde','Kategori'],
-    es:['Catálogo de API y materias primas farmacéuticas','Producto / Material','Categoría'],
-    fr:['Catalogue des API et matières premières pharmaceutiques','Produit / Matière','Catégorie']
+  const copy = {
+    en:{title:'API & Pharmaceutical Raw Materials Catalogue',product:'Product / Material',category:'Category',search:'Search by product or category',all:'All categories',sort:['Sort: original order','Name A–Z','Name Z–A','Category'],empty:'No matching materials found.'},
+    fa:{title:'فهرست مواد مؤثره دارویی و مواد اولیه',product:'محصول / ماده',category:'دسته‌بندی',search:'جست‌وجو بر اساس نام محصول یا دسته',all:'همه دسته‌ها',sort:['مرتب‌سازی: ترتیب اصلی','نام: الف تا ی','نام: ی تا الف','دسته‌بندی'],empty:'موردی مطابق جست‌وجو پیدا نشد.'},
+    tr:{title:'API ve Farmasötik Hammaddeler Kataloğu',product:'Ürün / Hammadde',category:'Kategori',search:'Ürün veya kategori ara',all:'Tüm kategoriler',sort:['Sıralama: özgün sıra','Ad A–Z','Ad Z–A','Kategori'],empty:'Eşleşen ürün bulunamadı.'}
   };
-  const labels = headings[lang] || headings.en;
+  const labels = copy[lang] || copy.en;
   const items = readJson(path.join(ROOT, 'api-catalog.json'));
+  const categories = [...new Set(items.map(item => String(item.category)))].sort((a, b) => a.localeCompare(b));
   const rows = items.map(item => {
     const target = lang === 'en' ? apiProductLinks.get(String(item.name).toLowerCase()) : null;
     const productName = target
       ? '<a href="' + attr(target.path + '#' + target.anchor) + '">' + escapeHtml(item.name) + '</a>'
       : escapeHtml(item.name);
-    return '<tr><td>' + productName + '</td><td>' + escapeHtml(item.category) + '</td></tr>';
+    return '<tr data-name="' + attr(String(item.name).toLowerCase()) + '" data-category="' + attr(item.category) + '">' +
+      '<td>' + productName + '</td><td>' + escapeHtml(item.category) + '</td></tr>';
   }).join('');
-  return '<section class="section white" id="api-catalogue"><div class="container"><div class="content-panel"><h2>' + escapeHtml(labels[0]) + '</h2>' +
-    '<div class="table-wrap api-catalog-wrap"><table class="api-table"><thead><tr><th>' + escapeHtml(labels[1]) + '</th><th>' + escapeHtml(labels[2]) + '</th></tr></thead><tbody>' +
-    rows + '</tbody></table></div></div></div></section>';
+  return '<section class="section white" id="api-catalogue"><div class="container"><div class="content-panel"><h2>' + escapeHtml(labels.title) + '</h2>' +
+    '<div id="niazApiCatalog"><div class="api-tools">' +
+    '<input class="field" id="niazApiSearch" type="search" placeholder="' + attr(labels.search) + '" aria-label="' + attr(labels.search) + '" autocomplete="off">' +
+    '<select class="field" id="niazApiCategory" aria-label="' + attr(labels.all) + '"><option value="all">' + escapeHtml(labels.all) + '</option>' +
+    categories.map(category => '<option value="' + attr(category) + '">' + escapeHtml(category) + '</option>').join('') + '</select>' +
+    '<select class="field" id="niazApiSort" aria-label="' + attr(labels.sort[0]) + '">' +
+    [['original',labels.sort[0]],['name-asc',labels.sort[1]],['name-desc',labels.sort[2]],['category',labels.sort[3]]].map(([value,label]) =>
+      '<option value="' + value + '">' + escapeHtml(label) + '</option>').join('') + '</select></div>' +
+    '<p class="api-count" id="niazApiCount" aria-live="polite"></p>' +
+    '<div class="table-wrap api-catalog-wrap"><table class="api-table" id="niazApiTable"><thead><tr><th>' + escapeHtml(labels.product) + '</th><th>' + escapeHtml(labels.category) + '</th></tr></thead><tbody id="niazApiResults">' + rows + '</tbody></table></div>' +
+    '<div class="empty-state" id="niazApiEmpty" hidden>' + escapeHtml(labels.empty) + '</div></div></div></div></section>';
 }
 function renderApiClassPage(record) {
   const lang = record.lang || 'en';
@@ -588,6 +596,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     '</head><body><div id="app">' + renderHeader(record) + (isAboutPage ? renderAboutHero(record) : record.apiClassPage ? '' : renderHero(record)) + mainContent + renderFooter(record) +
     '<a class="whatsapp whatsapp-float" href="https://wa.me/905340143473" aria-label="' + attr(labels[lang].whatsapp) + '">WhatsApp</a></div>' +
     '<noscript><nav aria-label="' + attr(a11y.essentialPages) + '"><a href="' + attr(languageHome(lang)) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[0]) + '</a> · <a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[1]) + '</a> · <a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[4]) + '</a> · <a href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[6]) + '</a> · <a href="' + attr(localizedPath(lang, 'become-our-partner.html')) + '">' + escapeHtml((navLabels[lang] || navLabels.en)[7]) + '</a></nav></noscript>' +
+    (pathName.endsWith('/api-supply.html') ? '<script src="/assets/js/api-catalog.js" defer></script>' : '') +
     '<script src="/rebuild/site.js" defer></script></body></html>';
 }
 function build() {
