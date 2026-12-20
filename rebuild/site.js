@@ -201,7 +201,7 @@
       if (!reuseInitialImage) img.dataset.src = src;
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
-      if (index === 0) {
+      if (reuseInitialImage) {
         img.loading = 'eager';
         img.fetchPriority = 'high';
       }
