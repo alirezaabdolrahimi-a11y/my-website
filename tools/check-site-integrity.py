@@ -124,18 +124,23 @@ check("form[data-mailto-form]" in shell and "form.dataset.mailtoBound = 'true'" 
 check("nav.classList.toggle('open')" in shell and "toggle.setAttribute('aria-expanded', String(open))" in shell,"Mobile navigation state/ARIA handler is missing")
 check("contactObserver.observe(document.body, { childList: true, subtree: true })" in shell,"Dynamic contact-link observer is missing")
 check("routeContactLinks(document)" in shell and r"contact\.html|become-our-partner\.html" in shell,"Contact/partner CTA routing is not applied to static and dynamic links")
-# Static load-order/dependency audit for all pages that include the shared shell.
-shell_pages=[]
+# Static load-order/dependency audit for the active page renderer.
+shared_renderer_pages=[]
 for rel, audit in page_data.items():
+    renderer_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith(('site-shell.js','rebuild/site.js'))]
     shell_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('site-shell.js')]
     language_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('language-switcher.js')]
-    if shell_refs:
-        shell_pages.append(rel)
-        check(len(shell_refs)==1,f"site-shell.js must load exactly once in {rel}")
-        if language_refs:
+    if renderer_refs:
+        shared_renderer_pages.append(rel)
+        check(len(renderer_refs)==1,f"A page must load exactly one shared renderer in {rel}")
+        if shell_refs and language_refs:
             check(len(language_refs)==1 and shell_refs[0]<language_refs[0],f"Shared shell/language-switcher order is invalid in {rel}")
-expected_shell_pages=[rel for rel in page_data if not rel.startswith('downloads/fcm-cmo/')]
-check(len(shell_pages)==len(expected_shell_pages),f"Expected every non-download page to load the shared shell once; found {len(shell_pages)} of {len(expected_shell_pages)}")
+expected_renderer_pages=[
+    rel for rel in page_data
+    if not rel.startswith('downloads/fcm-cmo/')
+    and '<meta http-equiv="refresh"' not in (ROOT/rel).read_text(encoding="utf-8")
+]
+check(len(shared_renderer_pages)==len(expected_renderer_pages),f"Expected every non-download, non-redirect page to load one shared renderer; found {len(shared_renderer_pages)} of {len(expected_renderer_pages)}")
 check("form[data-mailto-form]" in shell and "mailto:info@niaznet.net?subject=" in shell,"Shared mailto form handler or destination is missing")
 check("niazContactHubForm" in shell and "niaz-contact-hub" in shell,"Homepage contact hub is missing")
 for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/become-our-partner.html"):
