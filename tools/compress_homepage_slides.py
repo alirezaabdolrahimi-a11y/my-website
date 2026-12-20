@@ -108,6 +108,7 @@ def write_candidate(source, destination, quality):
 def prepare_slide(path, expected_size=EXPECTED_SIZE):
     original_size = path.stat().st_size
     candidate_path = None
+    last_attempt = None
     try:
         with Image.open(path) as source:
             if source.format != "WEBP" or getattr(source, "n_frames", 1) != 1:
@@ -136,6 +137,7 @@ def prepare_slide(path, expected_size=EXPECTED_SIZE):
                     metrics = similarity_metrics(original, encoded)
 
                 candidate_size = candidate_path.stat().st_size
+                last_attempt = {"quality": quality, "size": candidate_size, **metrics}
                 if candidate_is_acceptable(candidate_size, original_size, metrics):
                     return {
                         "path": path,
@@ -150,7 +152,8 @@ def prepare_slide(path, expected_size=EXPECTED_SIZE):
 
         raise ValueError(
             f"{path.name}: no smaller candidate met quality guards "
-            f"(PSNR >= {MIN_PSNR_DB} dB, SSIM >= {MIN_SSIM}, tile SSIM >= {MIN_TILE_SSIM})"
+            f"(PSNR >= {MIN_PSNR_DB} dB, SSIM >= {MIN_SSIM}, tile SSIM >= {MIN_TILE_SSIM}); "
+            f"last attempt={last_attempt}, original={original_size:,} bytes"
         )
     except Exception:
         if candidate_path is not None:
