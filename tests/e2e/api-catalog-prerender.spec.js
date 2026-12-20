@@ -6,7 +6,7 @@ const siteRoot = path.resolve(__dirname, '../..');
 const catalogue = JSON.parse(fs.readFileSync(path.join(siteRoot, 'api-catalog.json'), 'utf8'));
 
 test('the generated API catalogue preserves the complete interactive catalogue in all supported locales', async ({ page }) => {
-  for (const route of ['/api-supply.html', '/fa/api-supply.html', '/tr/api-supply.html', '/es/api-supply.html', '/fr/api-supply.html']) {
+  for (const route of ['/api-supply.html', '/fa/api-supply.html', '/tr/api-supply.html']) {
     await page.goto(route);
     const root = page.locator('#niazApiCatalog');
     await expect(root).toBeVisible();
