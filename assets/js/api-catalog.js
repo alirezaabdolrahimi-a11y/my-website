@@ -63,6 +63,7 @@
             ? 'Affichage de ' + shown + ' sur ' + rows.length + ' entrées'
             : 'Showing ' + shown + ' of ' + rows.length + ' records';
     empty.hidden = shown !== 0;
+    empty.style.display = shown ? 'none' : 'block';
   }
 
   input.addEventListener('input', render);
