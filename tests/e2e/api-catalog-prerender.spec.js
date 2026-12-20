@@ -30,14 +30,17 @@ test('the hydrated API catalogue searches, filters categories and shows the empt
   await search.fill(first.name);
   await expect(section.locator('.api-table tbody tr')).toHaveCount(1);
   await expect(section.locator('.api-table tbody')).toContainText(first.name);
+  await expect(section.locator('.api-count')).toContainText('1 / ' + catalogue.length);
 
   await search.clear();
   await category.selectOption(first.category);
   await expect(section.locator('.api-table tbody tr')).toHaveCount(categoryCount);
+  await expect(section.locator('.api-count')).toContainText(categoryCount + ' / ' + catalogue.length);
 
   await search.fill('niaznet-no-such-material-2026');
   await expect(section.locator('.api-table tbody tr')).toHaveCount(0);
   await expect(section.locator('.empty-state')).toBeVisible();
+  await expect(section.locator('.api-count')).toContainText('0 / ' + catalogue.length);
 });
 
 test('the hydrated API catalogue supports the four approved sort orders', async ({ page }) => {
