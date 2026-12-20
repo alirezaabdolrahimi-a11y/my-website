@@ -184,7 +184,7 @@
   function slideMarkup(group, lang, label, initialHeroImage, existingWrap) {
     const a11y = ACCESSIBILITY_COPY[lang] || ACCESSIBILITY_COPY.en;
     let list = Array.isArray(manifest[group]) ? manifest[group].slice() : [];
-    if (lang !== 'fa') list = list.filter(src => !/(^|\\/)(FA[^/]*|[^/]*FA_[^/]*)\\.png$/i.test(src));
+    if (lang !== 'fa') list = list.filter(src => !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
     if (!list.length) return null;
     const wrap = existingWrap || el('div', 'slideshow hero-showcase');
     wrap.setAttribute('role', 'group');
