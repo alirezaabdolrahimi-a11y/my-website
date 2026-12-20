@@ -3,7 +3,7 @@
 **Created:** 19 December 2026  
 **Baseline URL:** https://www.niaznet.net/  
 **Report timestamp:** 19 December 2026, 07:05 (GMT+3:30)  
-**Related master audit:** `NIAZNET_MASTER_TECHNICAL_AUDIT_2026-11-22.md`, item #179  
+**Related master audit:** `NIAZNET_MASTER_TECHNICAL_AUDIT_2026-11-22.md`, item #183  
 **Related historical parity audit:** `REBUILD_PARITY_AUDIT_2026-11-27.md`
 
 ## Operating rules

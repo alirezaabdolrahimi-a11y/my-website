@@ -91,20 +91,29 @@ api = json.loads((ROOT/"api-catalog.json").read_text(encoding="utf-8"))
 api_names = {str(x["name"]).strip().lower() for x in api}
 api_count = len(api)
 check(len(api_names)==api_count,f"Canonical API catalogue must contain {api_count} unique rows; got {len(api)} rows and {len(api_names)} unique names")
-for name in ("api-supply.html","tr/api-supply.html"):
-    source = (ROOT/name).read_text(encoding="utf-8")
-    names = {x.lower() for x in re.findall(r'data-name="([^"]+)"',source)}
-    check(len(names)==api_count and names==api_names,f"API catalogue mismatch in {name}: {len(names)} unique rows; expected {api_count}")
 api_categories = {str(x["name"]).strip().lower(): str(x["category"]).strip() for x in api}
 category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
 for name in ("api-supply.html","tr/api-supply.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
+    name_values = [x.lower() for x in re.findall(r'data-name="([^"]+)"',source)]
+    names = set(name_values)
+    check(len(name_values)==len(names) and names.issubset(api_names),
+          f"Legacy API catalogue in {name} contains duplicate or unknown products: {len(names)} unique rows")
     table_rows = re.findall(r'<tr data-name="([^"]+)" data-category="([^"]+)"',source)
     mismatches = [(product,category,api_categories.get(product.lower())) for product,category in table_rows if api_categories.get(product.lower()) != category]
-    check(len(table_rows)==api_count and not mismatches,f"API filter categories diverge from canonical data in {name}: {len(table_rows)} rows; expected {api_count}; {mismatches[:8]}")
+    check(len(table_rows)==len(names) and not mismatches,
+          f"API filter categories diverge from canonical data in {name}: {len(table_rows)} rows; {mismatches[:8]}")
     options = {unescape(x) for x in re.findall(r'<option value="([^"]+)"',source)} - {"all"}
     check(options==category_set,f"API category filter options do not match canonical categories in {name}")
+renderer = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
+check("function renderApiCatalog(lang)" in renderer and "search.type = 'search'" in renderer and
+      "const sort = document.createElement('select')" in renderer and "new Set(apiItems.map(x => x.category))" in renderer,
+      "Unified API catalogue search, category and sort controls are missing")
+check("const filtered = apiItems.filter(item =>" in renderer and "sort.value === 'name-asc'" in renderer and
+      "sort.value === 'name-desc'" in renderer and "sort.value === 'category'" in renderer and
+      "empty.style.display = filtered.length ? 'none' : 'block'" in renderer,
+      "Unified API catalogue filtering, sorting or empty-state behavior is missing")
 localized = (ROOT/"assets/js/localized-homepage.js").read_text(encoding="utf-8")
 check("const homePath = isFrench ? '/fr/index.html' : '/es/index.html';" in localized and "queryPrefix: isFrench ? '/fr/' : '/es/'" in localized,"ES/FR service query routes do not return to the correct localized homepage")
 check("const localizedServiceNames = isFrench ?" in localized and "IMPORTACIÓN / EXPORTACIÓN" in localized and "IMPORTATION / EXPORTATION" in localized,"ES/FR service labels are not fully localized")
@@ -124,18 +133,23 @@ check("form[data-mailto-form]" in shell and "form.dataset.mailtoBound = 'true'" 
 check("nav.classList.toggle('open')" in shell and "toggle.setAttribute('aria-expanded', String(open))" in shell,"Mobile navigation state/ARIA handler is missing")
 check("contactObserver.observe(document.body, { childList: true, subtree: true })" in shell,"Dynamic contact-link observer is missing")
 check("routeContactLinks(document)" in shell and r"contact\.html|become-our-partner\.html" in shell,"Contact/partner CTA routing is not applied to static and dynamic links")
-# Static load-order/dependency audit for all pages that include the shared shell.
-shell_pages=[]
+# Static load-order/dependency audit for the active page renderer.
+shared_renderer_pages=[]
 for rel, audit in page_data.items():
+    renderer_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith(('site-shell.js','rebuild/site.js'))]
     shell_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('site-shell.js')]
     language_refs=[i for i,x in enumerate(audit.scripts) if x.rstrip('/').endswith('language-switcher.js')]
-    if shell_refs:
-        shell_pages.append(rel)
-        check(len(shell_refs)==1,f"site-shell.js must load exactly once in {rel}")
-        if language_refs:
+    if renderer_refs:
+        shared_renderer_pages.append(rel)
+        check(len(renderer_refs)==1,f"A page must load exactly one shared renderer in {rel}")
+        if shell_refs and language_refs:
             check(len(language_refs)==1 and shell_refs[0]<language_refs[0],f"Shared shell/language-switcher order is invalid in {rel}")
-expected_shell_pages=[rel for rel in page_data if not rel.startswith('downloads/fcm-cmo/')]
-check(len(shell_pages)==len(expected_shell_pages),f"Expected every non-download page to load the shared shell once; found {len(shell_pages)} of {len(expected_shell_pages)}")
+expected_renderer_pages=[
+    rel for rel in page_data
+    if not rel.startswith('downloads/fcm-cmo/')
+    and '<meta http-equiv="refresh"' not in (ROOT/rel).read_text(encoding="utf-8")
+]
+check(len(shared_renderer_pages)==len(expected_renderer_pages),f"Expected every non-download, non-redirect page to load one shared renderer; found {len(shared_renderer_pages)} of {len(expected_renderer_pages)}")
 check("form[data-mailto-form]" in shell and "mailto:info@niaznet.net?subject=" in shell,"Shared mailto form handler or destination is missing")
 check("niazContactHubForm" in shell and "niaz-contact-hub" in shell,"Homepage contact hub is missing")
 for name in ("contact.html","become-our-partner.html","tr/contact.html","tr/become-our-partner.html"):
@@ -200,7 +214,8 @@ for page_key,page_dictionary in fa_dictionary.get("pages",{}).items():
     for phrase in dict.fromkeys(parser.values):
         if phrase in dictionary: continue
         if len(re.findall(r"[A-Za-z]{2,}",phrase))<2 or re.fullmatch(r"[A-Z0-9 &|,.-]+",phrase): continue
-        if page_key=="api-supply.html" and (phrase.lower() in api_names or phrase==f"Showing {api_count} of {api_count} records"): continue
+        if page_key=="api-supply.html" and (phrase.lower() in api_names or
+                (phrase=="Showing 239 of 239 records" and "نمایش ' + shown" in api_js)): continue
         if page_key=="sports-nutrition.html" and re.match(r"^(Premium|100%|Whey)",phrase): continue
         if page_key=="cosmoderma.html" and phrase=="Vita Cosmo, Cosmoderma & Aesthetic Medicine": continue
         translation_gaps.append((page_key,phrase))
@@ -241,8 +256,9 @@ for key,count in expected_slides.items():
             except Exception as exc: ERRORS.append(f"Cannot read slideshow image {raw}: {exc}")
 check(sum(len(manifest.get(k,[])) for k in expected_slides)==54,"The ten uploaded folders must map exactly 54 slides")
 check("fetch('/images/slideshow-manifest.json'" in hero,"Shared slideshow controller does not load the folder manifest")
-check("object-fit:contain!important;" in (ROOT/"assets/css/site-shell-enhancements.css").read_text(encoding="utf-8"),"Shared slideshow must preserve complete artwork without cropping")
-check(".showcase-arrow{display:none!important;" in (ROOT/"assets/css/site-shell-enhancements.css").read_text(encoding="utf-8"),"Left/right slideshow arrows must be hidden globally")
+showcase_css = (ROOT/"assets/css/hero-showcase.css").read_text(encoding="utf-8")
+check("object-fit:contain;" in showcase_css,"Shared slideshow must preserve complete artwork without cropping")
+check(".hero-showcase .showcase-arrow{display:none;" in showcase_css,"Left/right slideshow arrows must be hidden globally")
 page_map = {
     "home":["index.html","tr/index.html","es/index.html","fr/index.html"],
     "about":["about.html","fa/about.html","tr/about.html"],

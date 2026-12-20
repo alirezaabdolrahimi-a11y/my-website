@@ -29,7 +29,7 @@
       faLimited:'صفحه اصلی، صفحات اصلی کسب‌وکار و مجموعه‌ای از خدمات منتخب به فارسی در دسترس‌اند؛ سایر خدمات تا زمان تکمیل ترجمه به انگلیسی نمایش داده می‌شوند.',
       notFound:'This page is not included in the current live-site inventory.',
       office:'Tehran Office',address:'Unit 603, 6th Floor, Marjan Tower, North Mofatteh St., Tehran, Iran',
-      email:'Email',addressLabel:'Tehran Address',contactHeading:'Contact NIAZ NET',copyright:'NIAZ NET · International Business Development'
+      email:'Email',addressLabel:'Tehran Address',contactHeading:'Contact NIAZ NET',copyright:'NIAZ NET · International Business Development',infantBrandsTitle:'Selected Brands, Technology & Supply Experience'
     },
     tr: {
       home:'Ana Sayfa',about:'Hakkımızda',navServices:'Hizmetlerimiz',partners:'İş Ortakları',projects:'Projeler',news:'Haberler',contact:'İletişim',getInTouch:'Bize Ulaşın',
@@ -42,7 +42,7 @@
       faLimited:'Farsça içerik şu anda yalnızca Hakkımızda sayfasında mevcuttur. Diğer hizmet ayrıntıları çevirileri tamamlanana kadar İngilizce açılır.',
       notFound:'Bu sayfa mevcut canlı site envanterinde bulunmuyor.',
       office:'Tahran Ofisi',address:'Marjan Tower, 6. Kat, 603 numaralı ofis, Kuzey Mofatteh Caddesi, Tahran, İran',
-      email:'E-posta',addressLabel:'Tahran Adresi',contactHeading:'NIAZ NET İletişim',copyright:'NIAZ NET · Uluslararası İş Geliştirme'
+      email:'E-posta',addressLabel:'Tahran Adresi',contactHeading:'NIAZ NET İletişim',copyright:'NIAZ NET · Uluslararası İş Geliştirme',infantBrandsTitle:'Seçilmiş Markalar, Teknoloji ve Tedarik Deneyimi'
     },
     fa: {
       home:'صفحه اصلی',about:'درباره ما',navServices:'خدمات',partners:'شرکای ما',projects:'پروژه‌ها',news:'اخبار',contact:'تماس با ما',getInTouch:'تماس با ما',
@@ -55,7 +55,7 @@
       faLimited:'صفحه اصلی، صفحات درباره ما، پروژه‌ها، تماس و همکاری و ۲۶ صفحه خدمات به زبان فارسی در دسترس هستند.',
       notFound:'این صفحه در فهرست فعلی صفحات آنلاین وجود ندارد.',
       office:'دفتر تهران',address:'ایران، تهران، خیابان مفتح شمالی، برج مرجان، طبقه ششم، واحد ۶۰۳',
-      email:'ایمیل',addressLabel:'نشانی دفتر تهران',contactHeading:'تماس با نیاز نت',copyright:'نیاز نت · توسعه کسب‌وکار بین‌المللی'
+      email:'ایمیل',addressLabel:'نشانی دفتر تهران',contactHeading:'تماس با نیاز نت',copyright:'نیاز نت · توسعه کسب‌وکار بین‌المللی',infantBrandsTitle:'برندهای منتخب، فناوری و تجربه تأمین'
     },
     es: {
       home:'Inicio',about:'Quiénes somos',navServices:'Servicios',partners:'Socios',projects:'Proyectos',news:'Noticias',contact:'Contacto',getInTouch:'Contacte',
@@ -68,7 +68,7 @@
       faLimited:'El contenido en persa está disponible actualmente solo para la página Acerca de nosotros.',
       notFound:'Esta página no figura en el inventario actual del sitio.',
       office:'Oficina de Teherán',address:'Unidad 603, 6.º piso, Marjan Tower, North Mofatteh St., Teherán, Irán',
-      email:'Correo electrónico',addressLabel:'Dirección de Teherán',copyright:'NIAZ NET · Vista previa unificada · Rama aislada'
+      email:'Correo electrónico',addressLabel:'Dirección de Teherán',copyright:'NIAZ NET · Vista previa unificada · Rama aislada',infantBrandsTitle:'Marcas seleccionadas, tecnología y experiencia en suministro'
     },
     fr: {
       home:'Accueil',about:'À propos',navServices:'Services',partners:'Partenaires',projects:'Projets',news:'Actualités',contact:'Contact',getInTouch:'Nous contacter',
@@ -81,7 +81,7 @@
       faLimited:'Le contenu en persan est actuellement disponible uniquement pour la page À propos.',
       notFound:'Cette page ne figure pas dans l’inventaire actuel du site.',
       office:'Bureau de Téhéran',address:'Unité 603, 6e étage, Marjan Tower, North Mofatteh St., Téhéran, Iran',
-      email:'E-mail',addressLabel:'Adresse de Téhéran',copyright:'NIAZ NET · Aperçu unifié · Branche isolée'
+      email:'E-mail',addressLabel:'Adresse de Téhéran',copyright:'NIAZ NET · Aperçu unifié · Branche isolée',infantBrandsTitle:'Marques sélectionnées, technologie et expérience en approvisionnement'
     }
   };
 
@@ -583,7 +583,7 @@
       const brandSection = el('section', 'service-content niaz-brand-network');
       const brandPanel = el('div', 'panel');
       const sportsCopy = sportsPageCopy(lang);
-      const heading = isSportsPage ? sportsCopy.brandTitle : 'Selected Brands, Technology & Supply Experience';
+      const heading = isSportsPage ? sportsCopy.brandTitle : COPY[lang].infantBrandsTitle;
       const intro = isSportsPage
         ? sportsCopy.brandIntro
         : 'Four spaces are reserved for infant-nutrition brands or selected project references. Logos or approved references will be added after the brands and projects are confirmed.';
@@ -1497,6 +1497,12 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     updateMetadata(record);
+    if (path.endsWith('/contract-manufacturing.html') && !document.head.querySelector('link[href="/assets/css/fcm-cmo-downloads.css"]')) {
+      const pageStyle = document.createElement('link');
+      pageStyle.rel = 'stylesheet';
+      pageStyle.href = '/assets/css/fcm-cmo-downloads.css';
+      document.head.appendChild(pageStyle);
+    }
     if (path.endsWith('/sports-nutrition.html') && !document.head.querySelector('link[href="/assets/css/sports-nutrition-page.css"]')) {
       const pageStyle = document.createElement('link');
       pageStyle.rel = 'stylesheet';
