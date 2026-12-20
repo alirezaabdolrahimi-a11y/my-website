@@ -91,20 +91,28 @@ api = json.loads((ROOT/"api-catalog.json").read_text(encoding="utf-8"))
 api_names = {str(x["name"]).strip().lower() for x in api}
 api_count = len(api)
 check(len(api_names)==api_count,f"Canonical API catalogue must contain {api_count} unique rows; got {len(api)} rows and {len(api_names)} unique names")
-for name in ("api-supply.html","tr/api-supply.html"):
-    source = (ROOT/name).read_text(encoding="utf-8")
-    names = {x.lower() for x in re.findall(r'data-name="([^"]+)"',source)}
-    check(len(names)==api_count and names==api_names,f"API catalogue mismatch in {name}: {len(names)} unique rows; expected {api_count}")
 api_categories = {str(x["name"]).strip().lower(): str(x["category"]).strip() for x in api}
 category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
 for name in ("api-supply.html","tr/api-supply.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
-    table_rows = re.findall(r'<tr data-name="([^"]+)" data-category="([^"]+)"',source)
-    mismatches = [(product,category,api_categories.get(product.lower())) for product,category in table_rows if api_categories.get(product.lower()) != category]
-    check(len(table_rows)==api_count and not mismatches,f"API filter categories diverge from canonical data in {name}: {len(table_rows)} rows; expected {api_count}; {mismatches[:8]}")
-    options = {unescape(x) for x in re.findall(r'<option value="([^"]+)"',source)} - {"all"}
-    check(options==category_set,f"API category filter options do not match canonical categories in {name}")
+    table_rows = re.findall(r'<tr><td>([\\s\\S]*?)</td><td>([\\s\\S]*?)</td></tr>',source)
+    row_data = [
+        (unescape(re.sub(r'<[^>]+>', '', product)).strip().lower(), unescape(re.sub(r'<[^>]+>', '', category)).strip())
+        for product, category in table_rows
+    ]
+    names = {product for product, _ in row_data}
+    mismatches = [(product,category,api_categories.get(product)) for product,category in row_data if api_categories.get(product) != category]
+    check(len(row_data)==api_count and len(names)==api_count and names==api_names and not mismatches,
+          f"Generated API catalogue mismatch in {name}: {len(row_data)} rows; expected {api_count}; {mismatches[:8]}")
+renderer = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
+check("function renderApiCatalog(lang)" in renderer and "search.type = 'search'" in renderer and
+      "const sort = document.createElement('select')" in renderer and "new Set(apiItems.map(x => x.category))" in renderer,
+      "Unified API catalogue search, category and sort controls are missing")
+check("const filtered = apiItems.filter(item =>" in renderer and "sort.value === 'name-asc'" in renderer and
+      "sort.value === 'name-desc'" in renderer and "sort.value === 'category'" in renderer and
+      "empty.style.display = filtered.length ? 'none' : 'block'" in renderer,
+      "Unified API catalogue filtering, sorting or empty-state behavior is missing")
 localized = (ROOT/"assets/js/localized-homepage.js").read_text(encoding="utf-8")
 check("const homePath = isFrench ? '/fr/index.html' : '/es/index.html';" in localized and "queryPrefix: isFrench ? '/fr/' : '/es/'" in localized,"ES/FR service query routes do not return to the correct localized homepage")
 check("const localizedServiceNames = isFrench ?" in localized and "IMPORTACIÓN / EXPORTACIÓN" in localized and "IMPORTATION / EXPORTATION" in localized,"ES/FR service labels are not fully localized")
