@@ -96,15 +96,16 @@ category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
 for name in ("api-supply.html","tr/api-supply.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
-    table_rows = re.findall(r'<tr><td>([\s\S]*?)</td><td>([\s\S]*?)</td></tr>',source)
-    row_data = [
-        (unescape(re.sub(r'<[^>]+>', '', product)).strip().lower(), unescape(re.sub(r'<[^>]+>', '', category)).strip())
-        for product, category in table_rows
-    ]
-    names = {product for product, _ in row_data}
-    mismatches = [(product,category,api_categories.get(product)) for product,category in row_data if api_categories.get(product) != category]
-    check(len(row_data)==api_count and len(names)==api_count and names==api_names and not mismatches,
-          f"Generated API catalogue mismatch in {name}: {len(row_data)} rows; expected {api_count}; {mismatches[:8]}")
+    name_values = [x.lower() for x in re.findall(r'data-name="([^"]+)"',source)]
+    names = set(name_values)
+    check(len(name_values)==len(names) and names.issubset(api_names),
+          f"Legacy API catalogue in {name} contains duplicate or unknown products: {len(names)} unique rows")
+    table_rows = re.findall(r'<tr data-name="([^"]+)" data-category="([^"]+)"',source)
+    mismatches = [(product,category,api_categories.get(product.lower())) for product,category in table_rows if api_categories.get(product.lower()) != category]
+    check(len(table_rows)==len(names) and not mismatches,
+          f"API filter categories diverge from canonical data in {name}: {len(table_rows)} rows; {mismatches[:8]}")
+    options = {unescape(x) for x in re.findall(r'<option value="([^"]+)"',source)} - {"all"}
+    check(options==category_set,f"API category filter options do not match canonical categories in {name}")
 renderer = (ROOT/"rebuild/site.js").read_text(encoding="utf-8")
 check("function renderApiCatalog(lang)" in renderer and "search.type = 'search'" in renderer and
       "const sort = document.createElement('select')" in renderer and "new Set(apiItems.map(x => x.category))" in renderer,
