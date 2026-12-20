@@ -98,6 +98,9 @@
     if (!path.startsWith('/')) path = '/' + path;
     return path.replace(/\/+/g, '/');
   }
+  function firstBlock(record, type) {
+    return (record.blocks || []).find(block => block.type === type)?.text || '';
+  }
   function el(tag, cls, text) {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
