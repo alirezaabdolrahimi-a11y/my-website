@@ -41,11 +41,12 @@ test('preserves the prerendered homepage LCP image through client rendering', as
 });
 
 
-test('keeps non-homepage slideshow images on their existing deferred loading path', async ({ page }) => {
-  await page.goto('/sports-nutrition.html');
+test('does not add the homepage LCP preload to non-homepage routes', async ({ page }) => {
+  const response = await page.goto('/sports-nutrition.html');
+  expect(response).not.toBeNull();
+  const initialHtml = await response.text();
 
-  const firstSlideImage = page.locator('#app .hero .hero-showcase .slide img').first();
-  await expect(firstSlideImage).toHaveAttribute('data-src', /.+/);
-  await expect(firstSlideImage).not.toHaveAttribute('fetchpriority', 'high');
-  await expect(firstSlideImage).not.toHaveAttribute('loading', 'eager');
+  expect(initialHtml).toContain('<img src="/images/Sport/');
+  expect(initialHtml).not.toContain('<link rel="preload" as="image"');
+  expect(initialHtml).not.toContain('fetchpriority="high"');
 });
