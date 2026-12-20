@@ -570,13 +570,16 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredData = structuredDataFor(home, canonical);
+  const homeLcpPreload = pathName === '/' && slideManifest.home && slideManifest.home[0]
+    ? '<link rel="preload" as="image" href="' + attr(slideManifest.home[0]) + '" fetchpriority="high">'
+    : '';
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<link rel="icon" type="image/x-icon" href="/images/optimized-assets/favicon.ico">' +
     '<link rel="apple-touch-icon" href="/images/optimized-assets/apple-touch-icon.png">' +
     '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">' +
     '<title>' + escapeHtml(title) + '</title><meta name="description" content="' + attr(description) + '">' +
-    '<link rel="canonical" href="' + attr(canonical) + '">' + alternateTags +
+    '<link rel="canonical" href="' + attr(canonical) + '">' + alternateTags + homeLcpPreload +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="NIAZ NET">' +
     '<meta property="og:title" content="' + attr(title) + '"><meta property="og:description" content="' + attr(description) + '">' +
     '<meta property="og:url" content="' + attr(canonical) + '"><meta property="og:image" content="' + SITE + '/images/niaz-net-logo.png">' +
