@@ -61,7 +61,7 @@ Device emulation: Moto G Power; Lighthouse 13.8.0; Slow 4G; single-page initial 
 - Browser console errors were reported under Best Practices.
 - Real-user CrUX data: unavailable. These lab values are not field Core Web Vitals.
 
-## 2. Investigation sequence — no code changes yet
+## 2. Investigation sequence — remaining diagnostic evidence
 
 - [ ] Open **LCP breakdown** and record the exact LCP DOM element, its image/text source, URL, transfer size, request start, resource load delay, resource load duration and render delay.
 - [ ] Open **Improve image delivery** and record each image URL, displayed dimensions, intrinsic dimensions, format, transfer size and estimated savings. Map each URL to its source asset and every page/manifest reference.
@@ -92,4 +92,18 @@ Device emulation: Moto G Power; Lighthouse 13.8.0; Slow 4G; single-page initial 
 - [ ] Production status/settings unchanged; no manual deploy.
 - [ ] Final report records measured improvement, remaining limitations and exact merged PRs.
 
-**Current status:** baseline recorded; diagnostic evidence (LCP breakdown, image candidates and treemap) still required. No performance code or image changes authorized or made.
+**Current status:** baseline recorded. On 2026-12-20, all 19 homepage slideshow images were compressed on an authorized repair branch, reducing their combined size by 52.49% while preserving 1944×809 dimensions and manifest order. Details and quality checks are recorded in section 5 and master audit item #184. This is not a verified LCP fix: exact LCP element/resource evidence and a matching before/after Lighthouse run are still outstanding; issue #183 remains open. No Production deployment or settings change.
+
+
+## 5. Completed owner-approved homepage slideshow asset reduction — 2026-12-20
+
+- [x] All 19 paths in `images/slideshow-manifest.json` were reduced; no partial set.
+- [x] Total: 10,657,716 → 5,063,488 bytes (5,594,228 bytes saved; 52.49%).
+- [x] Every slide remains 1944×809; count, order, manifest and layout are unchanged.
+- [x] Candidate selection used per-slide q92/q95 lossy WebP and required smaller output plus PSNR ≥39.5 dB, mean tilewise SSIM ≥0.994 and minimum tile score ≥0.850.
+- [x] Five regression tests passed; site integrity check passed.
+- [x] Side-by-side spot-check of the three largest slides showed no obvious visible change. This is not a full manual pixel inspection of all 19.
+- [ ] Capture matching mobile and desktop Lighthouse reports and exact LCP resource evidence. Do not claim this asset reduction improved LCP until measured.
+- Evidence: GitHub Actions run 50592280607; image commit `bfe199f232a7081b95e722bd0964681e3ae39a41`.
+
+The one-off compressor, tests and branch-only workflow were removed after producing and verifying the assets; the final change set retains the 19 optimized images and checklist evidence only. No PR, merge, Production deployment or Production-setting change was made.
