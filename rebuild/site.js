@@ -181,33 +181,41 @@
     };
     return exact[slug] || '';
   }
-  function slideMarkup(group, lang, label, initialHeroImage) {
+  function slideMarkup(group, lang, label, initialHeroImage, existingWrap) {
     const a11y = ACCESSIBILITY_COPY[lang] || ACCESSIBILITY_COPY.en;
     let list = Array.isArray(manifest[group]) ? manifest[group].slice() : [];
     if (lang !== 'fa') list = list.filter(src => !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
     if (!list.length) return null;
-    const wrap = el('div', 'slideshow hero-showcase');
+    const wrap = existingWrap || el('div', 'slideshow hero-showcase');
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', label + ' ' + a11y.slideshow);
+    const existingFirstSlide = existingWrap ? existingWrap.querySelector('.slide') : null;
+    const existingDots = existingWrap ? existingWrap.querySelector('.slide-dots') : null;
+    if (existingDots) existingDots.remove();
     const slides = [];
     const dots = el('div', 'slide-dots showcase-dots');
     dots.setAttribute('role', 'group');
     dots.setAttribute('aria-label', a11y.slideshowNavigation);
     list.forEach((src, index) => {
-      const slide = el('div', 'slide showcase-image' + (index === 0 ? ' is-active active' : ''));
+      const isExistingFirstSlide = index === 0 && existingFirstSlide;
+      const slide = isExistingFirstSlide
+        ? existingFirstSlide
+        : el('div', 'slide showcase-image' + (index === 0 ? ' is-active active' : ''));
+      slide.className = 'slide showcase-image' + (index === 0 ? ' is-active active' : '');
       slide.setAttribute('aria-hidden', String(index !== 0));
-      const reuseInitialImage = index === 0 && initialHeroImage && initialHeroImage.getAttribute('src') === src;
+      const reuseInitialImage = isExistingFirstSlide && initialHeroImage && initialHeroImage.getAttribute('src') === src;
       const img = reuseInitialImage ? initialHeroImage : document.createElement('img');
-      if (!reuseInitialImage) img.dataset.src = src;
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
       if (reuseInitialImage) {
         img.loading = 'eager';
         img.fetchPriority = 'high';
+      } else {
+        img.dataset.src = src;
+        slide.appendChild(img);
       }
       img.onerror = () => slide.classList.add('image-missing');
-      slide.appendChild(img);
-      wrap.appendChild(slide);
+      if (!isExistingFirstSlide) wrap.appendChild(slide);
       slides.push(slide);
       const dot = el('button', 'slide-dot showcase-dot');
       dot.type = 'button';
@@ -1523,10 +1531,19 @@
       pageStyle.href = '/assets/css/about-page.css';
       document.head.appendChild(pageStyle);
     }
-    const initialHomeHeroImage = home ? app.querySelector('.hero .hero-showcase img[src]') : null;
-    app.replaceChildren();
-    app.appendChild(renderHeader(lang, path));
-    app.appendChild(isAboutPage ? renderAboutHero(record, path, lang) : renderHero(record, path, lang, initialHomeHeroImage));
+    const initialHomeHero = home ? app.querySelector('.hero') : null;
+    const originalAppChildren = initialHomeHero ? [...app.children] : [];
+    if (initialHomeHero) {
+      const initialHomeHeroImage = initialHomeHero.querySelector('.hero-showcase img[src]');
+      const initialHomeShowcase = initialHomeHero.querySelector('.hero-showcase');
+      const heroHeading = firstBlock(record, 'h1') || record.title;
+      slideMarkup('home', lang, heroHeading, initialHomeHeroImage, initialHomeShowcase);
+      app.insertBefore(renderHeader(lang, path), initialHomeHero);
+    } else {
+      app.replaceChildren();
+      app.appendChild(renderHeader(lang, path));
+      app.appendChild(isAboutPage ? renderAboutHero(record, path, lang) : renderHero(record, path, lang));
+    }
     if (home) {
       app.appendChild(renderServiceGrid(lang));
       renderHomeSections(record, lang).forEach(section => app.appendChild(section));
@@ -1588,6 +1605,11 @@
     wa.target = '_blank';
     wa.rel = 'noopener noreferrer';
     app.appendChild(wa);
+    if (initialHomeHero) {
+      originalAppChildren.forEach(node => {
+        if (node !== initialHomeHero) node.remove();
+      });
+    }
   }
 
   // Open Outlook synchronously from the CTA click; let the original link navigation continue.

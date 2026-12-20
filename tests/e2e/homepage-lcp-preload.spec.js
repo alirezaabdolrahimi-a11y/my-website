@@ -52,3 +52,39 @@ test('keeps the homepage LCP image optimization isolated from non-homepage route
   await expect(firstSlideImage).toHaveAttribute('src', manifest.sport[0]);
   await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(0);
 });
+
+test('keeps the prerendered homepage LCP image connected during hydration', async ({ page }) => {
+  await page.addInitScript(() => {
+    const state = { image: null, ancestors: new Set(), detached: false };
+    const observer = new MutationObserver(records => {
+      if (!state.image) {
+        state.image = document.querySelector('#app .hero .hero-showcase img[src]');
+        if (state.image) {
+          let node = state.image;
+          while (node) {
+            state.ancestors.add(node);
+            node = node.parentElement;
+          }
+        }
+      }
+      for (const record of records) {
+        for (const removed of record.removedNodes) {
+          if (state.ancestors.has(removed)) state.detached = true;
+        }
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+    window.__homepageLcpConnection = state;
+  });
+
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const stayedConnected = await page.evaluate(() =>
+    Boolean(
+      window.__homepageLcpConnection.image &&
+      !window.__homepageLcpConnection.detached &&
+      window.__homepageLcpConnection.image.isConnected
+    )
+  );
+  expect(stayedConnected).toBe(true);
+});
