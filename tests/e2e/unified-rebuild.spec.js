@@ -917,4 +917,23 @@ test('Projects page places each project-detail link beside its matching category
     }
   });
 
+
+  test('FCM and CMO form styles come from the stylesheet without runtime style injection', async ({ page }) => {
+    await page.goto('/');
+    await page.setContent('<!doctype html><html><head><link rel="stylesheet" href="/assets/css/service-page-shared.css"><link rel="stylesheet" href="/assets/css/fcm-cmo-downloads.css"></head><body><div id="fcm-cmo-forms-mount"></div></body></html>');
+    await page.addScriptTag({ url: '/assets/js/fcm-cmo-forms.js' });
+
+    const form = page.locator('#fcm-cmo-forms');
+    await expect(form).toBeVisible();
+    await expect(page.locator('style[data-fcm-cmo-forms]')).toHaveCount(0);
+    await expect(form.locator('.fcm-fieldset').first()).toHaveCSS('border-radius', '4px');
+    await expect(form.locator('.fcm-choice').first()).toHaveCSS('gap', '8px 18px');
+    await expect(form.locator('.fcm-actions')).toHaveCSS('gap', '10px');
+    await expect(form.locator('.fcm-consent')).toHaveCSS('align-items', 'flex-start');
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(form.locator('.fcm-actions')).toHaveCSS('display', 'none');
+    await expect(form.locator('.content-panel')).toHaveCSS('padding', '0px');
+  });
+
 });
