@@ -96,7 +96,7 @@ category_set = {x["category"] for x in api}
 check(len(category_set)==7,"Canonical API catalogue must contain seven distinct categories")
 for name in ("api-supply.html","tr/api-supply.html"):
     source = (ROOT/name).read_text(encoding="utf-8")
-    table_rows = re.findall(r'<tr><td>([\\s\\S]*?)</td><td>([\\s\\S]*?)</td></tr>',source)
+    table_rows = re.findall(r'<tr><td>([\s\S]*?)</td><td>([\s\S]*?)</td></tr>',source)
     row_data = [
         (unescape(re.sub(r'<[^>]+>', '', product)).strip().lower(), unescape(re.sub(r'<[^>]+>', '', category)).strip())
         for product, category in table_rows
