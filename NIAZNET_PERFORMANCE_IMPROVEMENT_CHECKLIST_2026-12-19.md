@@ -106,4 +106,4 @@ Device emulation: Moto G Power; Lighthouse 13.8.0; Slow 4G; single-page initial 
 - [ ] Capture matching mobile and desktop Lighthouse reports and exact LCP resource evidence. Do not claim this asset reduction improved LCP until measured.
 - Evidence: GitHub Actions run 50592280607; image commit `bfe199f232a7081b95e722bd0964681e3ae39a41`.
 
-The one-off compressor, tests and branch-only workflow were removed after producing and verifying the assets; the final change set retains the 19 optimized images and checklist evidence only. No PR, merge, Production deployment or Production-setting change was made.
+The one-off compressor, tests and branch-only workflow were removed after producing and verifying the assets; the merged PR retains the 19 optimized images and checklist evidence only. PR #122 was squash-merged to `main` on 2026-12-20 at 07:49:27 UTC as `a8ef27366dd51915f5c0614c55620134515986f9`; the working branch was retained. No manual/Production deployment or Production-setting change was made.
