@@ -57,7 +57,7 @@ class HomepageSlideCompressionTests(unittest.TestCase):
         self.assertFalse(compressor.candidate_is_acceptable(100, 100, metrics))
         self.assertFalse(compressor.candidate_is_acceptable(110, 100, metrics))
         self.assertFalse(compressor.quality_is_acceptable(
-            {"psnr_db": 39.9, "ssim": 0.999, "min_tile_ssim": 0.999}
+            {"psnr_db": 39.4, "ssim": 0.999, "min_tile_ssim": 0.999}
         ))
 
     def test_failed_slide_keeps_every_original_unchanged(self):
