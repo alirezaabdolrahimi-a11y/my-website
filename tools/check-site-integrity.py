@@ -214,7 +214,8 @@ for page_key,page_dictionary in fa_dictionary.get("pages",{}).items():
     for phrase in dict.fromkeys(parser.values):
         if phrase in dictionary: continue
         if len(re.findall(r"[A-Za-z]{2,}",phrase))<2 or re.fullmatch(r"[A-Z0-9 &|,.-]+",phrase): continue
-        if page_key=="api-supply.html" and (phrase.lower() in api_names or phrase==f"Showing {api_count} of {api_count} records"): continue
+        if page_key=="api-supply.html" and (phrase.lower() in api_names or
+                (phrase=="Showing 239 of 239 records" and "نمایش ' + shown" in api_js)): continue
         if page_key=="sports-nutrition.html" and re.match(r"^(Premium|100%|Whey)",phrase): continue
         if page_key=="cosmoderma.html" and phrase=="Vita Cosmo, Cosmoderma & Aesthetic Medicine": continue
         translation_gaps.append((page_key,phrase))
