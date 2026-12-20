@@ -1,0 +1,66 @@
+name: Lossless homepage slideshow compression
+
+on:
+  push:
+    branches:
+      - perf/compress-homepage-slides-lossless-2026-12-20
+    paths:
+      - tools/compress_homepage_slides.py
+      - tools/test_compress_homepage_slides.py
+      - .github/workflows/compress-homepage-slides.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: niaznet-homepage-slides-lossless
+  cancel-in-progress: false
+
+jobs:
+  compress:
+    if: github.ref == 'refs/heads/perf/compress-homepage-slides-lossless-2026-12-20'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the authorized repair branch
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install existing image-processing dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Run compression regression tests
+        run: python tools/test_compress_homepage_slides.py
+      - name: Recompress homepage slides without changing decoded pixels
+        run: python tools/compress_homepage_slides.py
+      - name: Run repository integrity checks
+        run: python tools/check-site-integrity.py
+      - name: Commit only smaller, pixel-identical homepage slides
+        shell: bash
+        run: |
+          git add -- images/optimized-slides
+          if git diff --cached --quiet; then
+            echo "No smaller pixel-identical WebP files were found; original assets remain unchanged."
+            exit 0
+          fi
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          manifest = json.loads(Path("images/slideshow-manifest.json").read_text(encoding="utf-8"))
+          allowed = {item.lstrip("/") for item in manifest["home"]}
+          changed = set(subprocess.check_output(
+              ["git", "diff", "--cached", "--name-only"], text=True
+          ).splitlines())
+          if not changed or not changed.issubset(allowed) or len(changed) > 19:
+              raise SystemExit(f"Refusing unexpected staged paths: {sorted(changed - allowed)}")
+          print(f"Verified {len(changed)} staged homepage WebP assets; no other paths are staged.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "perf: losslessly compress homepage slideshow images"
+          git push origin "HEAD:$GITHUB_REF_NAME"
