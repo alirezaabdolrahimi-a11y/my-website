@@ -15,3 +15,27 @@ test('preloads the first homepage slideshow image', async () => {
     '<img src="' + firstHomeSlide + '" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
   );
 });
+
+test('preserves the prerendered homepage LCP image through client rendering', async ({ page }) => {
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const image = document.querySelector('#app .hero .hero-showcase img[src]');
+      if (image && !window.__initialHomepageLcpImage) {
+        window.__initialHomepageLcpImage = image;
+        observer.disconnect();
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+  });
+
+  await page.goto('/');
+  await expect(page.locator('#app .hero .hero-showcase img[src]')).toBeVisible();
+
+  const originalNodeIsRetained = await page.evaluate(() =>
+    Boolean(
+      window.__initialHomepageLcpImage &&
+      window.__initialHomepageLcpImage === document.querySelector('#app .hero .hero-showcase img[src]')
+    )
+  );
+  expect(originalNodeIsRetained).toBe(true);
+});
