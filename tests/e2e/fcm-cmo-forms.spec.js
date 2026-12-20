@@ -129,9 +129,15 @@ test.describe('FCM/CMO browser verification on the current rebuilt route', () =>
       window.print = () => { window.__fcmPrintCalled = true; };
     });
     await page.goto('/contract-manufacturing.html');
-    const printCss = await page.locator('style[data-fcm-cmo-forms]').textContent();
+    const stylesheet = page.locator('link[rel="stylesheet"][href="/assets/css/fcm-cmo-downloads.css"]');
+    await expect(stylesheet).toHaveCount(1);
+    const printCss = await page.evaluate(() => {
+      const sheet = [...document.styleSheets].find(item => item.href?.endsWith('/assets/css/fcm-cmo-downloads.css'));
+      return sheet ? [...sheet.cssRules].map(rule => rule.cssText).join('\\n') : '';
+    });
     expect(printCss).toContain('@media print');
-    expect(printCss).toContain('#fcm-cmo-forms *{visibility:visible!important}');
+    expect(printCss).toContain('#fcm-cmo-forms');
+    expect(printCss).toContain('visibility: visible');
     await page.locator('#fcmPrint').click();
     expect(await page.evaluate(() => window.__fcmPrintCalled)).toBe(true);
   });

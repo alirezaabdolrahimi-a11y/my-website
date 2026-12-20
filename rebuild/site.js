@@ -1497,6 +1497,12 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     updateMetadata(record);
+    if (path.endsWith('/contract-manufacturing.html') && !document.head.querySelector('link[href="/assets/css/fcm-cmo-downloads.css"]')) {
+      const pageStyle = document.createElement('link');
+      pageStyle.rel = 'stylesheet';
+      pageStyle.href = '/assets/css/fcm-cmo-downloads.css';
+      document.head.appendChild(pageStyle);
+    }
     if (path.endsWith('/sports-nutrition.html') && !document.head.querySelector('link[href="/assets/css/sports-nutrition-page.css"]')) {
       const pageStyle = document.createElement('link');
       pageStyle.rel = 'stylesheet';
