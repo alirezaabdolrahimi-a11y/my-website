@@ -138,6 +138,12 @@ def prepare_slide(path, expected_size=EXPECTED_SIZE):
 
                 candidate_size = candidate_path.stat().st_size
                 last_attempt = {"quality": quality, "size": candidate_size, **metrics}
+                print(
+                    f"Trial {path.name}: q={quality}, {candidate_size:,} bytes, "
+                    f"PSNR={metrics['psnr_db']:.2f} dB, SSIM={metrics['ssim']:.5f}, "
+                    f"min-tile={metrics['min_tile_ssim']:.5f}",
+                    flush=True,
+                )
                 if candidate_is_acceptable(candidate_size, original_size, metrics):
                     return {
                         "path": path,
