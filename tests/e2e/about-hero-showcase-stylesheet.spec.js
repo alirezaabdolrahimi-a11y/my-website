@@ -93,3 +93,17 @@ test('About pages load the hero showcase stylesheet only where the slideshow is 
   const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   expect(homepage).not.toContain('/assets/css/hero-showcase.css');
 });
+
+
+test('site integrity checker validates the current shared slideshow stylesheet', () => {
+  const root = path.resolve(__dirname, '../..');
+  const checker = fs.readFileSync(path.join(root, 'tools/check-site-integrity.py'), 'utf8');
+  const stylesheet = fs.readFileSync(path.join(root, 'assets/css/hero-showcase.css'), 'utf8');
+
+  expect(checker).toContain('assets/css/hero-showcase.css');
+  expect(checker).not.toContain('assets/css/site-shell-enhancements.css');
+  expect(checker).toContain('object-fit:contain;');
+  expect(checker).toContain('.hero-showcase .showcase-arrow{display:none;');
+  expect(stylesheet).toContain('object-fit:contain;');
+  expect(stylesheet).toContain('.hero-showcase .showcase-arrow{display:none;');
+});

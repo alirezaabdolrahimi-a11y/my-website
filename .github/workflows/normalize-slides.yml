@@ -57,9 +57,8 @@ jobs:
             node --check "$normalized_dir/rebuild/site.js"
             node --check "$normalized_dir/tests/serve-rewrite.js"
             echo "Unified rebuild branch: slideshow canvases and shared renderer syntax validated; route, locale and browser integrity are covered by the dedicated Playwright suite."
-          else
-            python "$normalized_dir/tools/check-site-integrity.py"
           fi
+          python "$normalized_dir/tools/check-site-integrity.py"
           if [ -n "$(git status --porcelain)" ]; then
             echo "The normalization job modified the checked-out repository."
             git status --short
