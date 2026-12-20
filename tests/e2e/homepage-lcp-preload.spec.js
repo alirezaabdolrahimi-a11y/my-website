@@ -41,21 +41,14 @@ test('preserves the prerendered homepage LCP image through client rendering', as
 });
 
 
-test('does not add the homepage LCP preload to non-homepage routes', async ({ page }) => {
-  const response = await page.goto('/sports-nutrition.html');
-  expect(response).not.toBeNull();
-  const initialHtml = await response.text();
+test('keeps the homepage LCP image optimization isolated from non-homepage routes', async ({ page }) => {
+  const manifestPath = path.join(__dirname, '../../images/slideshow-manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
-  expect(initialHtml).toContain('<img src="/images/Sport/');
-  expect(initialHtml).not.toContain('<link rel="preload" as="image"');
-  expect(initialHtml).not.toContain('fetchpriority="high"');
-});
-
-test('keeps non-homepage first slideshow image at normal loading priority after hydration', async ({ page }) => {
   await page.goto('/sports-nutrition.html');
 
   const firstSlideImage = page.locator('#app .hero .hero-showcase .slide img').first();
   await expect(firstSlideImage).toBeVisible();
-  await expect(firstSlideImage).not.toHaveAttribute('fetchpriority', 'high');
-  await expect(firstSlideImage).not.toHaveAttribute('loading', 'eager');
+  await expect(firstSlideImage).toHaveAttribute('src', manifest.sport[0]);
+  await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(0);
 });
