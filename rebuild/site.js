@@ -678,7 +678,7 @@
     map.setAttribute('role', 'group');
     map.setAttribute('aria-label', 'Our Global Network');
     const names = (network.locations || []).map(point => point.name || point[0]).filter(Boolean);
-    const image = el('img', 'real-world-map');
+    const image = el('img', 'real-world-map network-world-map');
     image.src = '/images/network-world-map.svg';
     image.alt = names.join(', ');
     image.width = 1200;
