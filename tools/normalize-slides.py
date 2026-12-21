@@ -17,8 +17,11 @@ def main():
     if not manifest_path.is_file():
         raise FileNotFoundError("images/slideshow-manifest.json is missing")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if set(manifest) != set(EXPECTED):
+    allowed_keys = set(EXPECTED) | {"homeEnabled"}
+    if set(manifest) - allowed_keys or not set(EXPECTED).issubset(manifest):
         raise RuntimeError(f"Unexpected slideshow manifest keys: {sorted(manifest)}")
+    if "homeEnabled" in manifest and not isinstance(manifest["homeEnabled"], bool):
+        raise RuntimeError("homeEnabled must be a boolean when present")
     total = 0
     changed = []
     for key, expected_count in EXPECTED.items():
