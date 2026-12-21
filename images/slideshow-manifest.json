@@ -1,5 +1,6 @@
 {
   "home": [
+    "/images/optimized-slides/00ALL.webp",
     "/images/optimized-slides/01brand.webp",
     "/images/optimized-slides/02sports.webp",
     "/images/optimized-slides/03infant formula.webp",
@@ -71,5 +72,6 @@
     "/images/BRAND/01brand.png",
     "/images/BRAND/02BRAND.png",
     "/images/BRAND/FA_About Sample.png"
-  ]
+  ],
+  "homeEnabled": false
 }
