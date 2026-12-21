@@ -675,51 +675,17 @@
   }
   function renderNetworkMap(network) {
     const map = el('div', 'network-map network-map-modern');
-    map.setAttribute('role', 'img');
-    map.setAttribute('aria-label', (network.locations || []).map(x => x.name).join(', '));
-    map.appendChild(el('div', 'real-world-map'));
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'network-routes');
-    svg.setAttribute('viewBox', '0 0 900 430');
-    svg.setAttribute('role', 'presentation');
-    const paths = [
-      'M440 119 Q470 103 537 122',
-      'M470 103 Q505 108 537 122',
-      'M537 122 Q560 130 582 138',
-      'M537 122 Q586 140 645 162',
-      'M582 138 Q610 148 645 162'
-    ];
-    paths.forEach(d => {
-      const path = document.createElementNS(ns, 'path');
-      path.setAttribute('d', d);
-      path.setAttribute('fill', 'none');
-      path.setAttribute('stroke', '#c99a43');
-      path.setAttribute('stroke-width', '3');
-      path.setAttribute('stroke-linecap', 'round');
-      path.setAttribute('opacity', '.9');
-      svg.appendChild(path);
-    });
-    (network.locations || []).forEach(point => {
-      const circle = document.createElementNS(ns, 'circle');
-      circle.setAttribute('cx', point.x);
-      circle.setAttribute('cy', point.y);
-      circle.setAttribute('r', '8');
-      circle.setAttribute('fill', '#071b38');
-      circle.setAttribute('stroke', '#fff');
-      circle.setAttribute('stroke-width', '4');
-      svg.appendChild(circle);
-      const label = document.createElementNS(ns, 'text');
-      label.setAttribute('x', point.x + (point.x === 440 ? -38 : 10));
-      label.setAttribute('y', point.y + (point.name === 'Switzerland' || point.name === 'İsviçre' || point.name === 'سوئیس' || point.name === 'Suiza' || point.name === 'Suisse' ? -12 : 8));
-      label.setAttribute('fill', '#071b38');
-      label.setAttribute('font-family', 'Arial,sans-serif');
-      label.setAttribute('font-size', '18');
-      label.setAttribute('font-weight', '700');
-      label.textContent = point.name;
-      svg.appendChild(label);
-    });
-    map.appendChild(svg);
+    map.setAttribute('role', 'group');
+    map.setAttribute('aria-label', 'Our Global Network');
+    const names = (network.locations || []).map(point => point.name || point[0]).filter(Boolean);
+    const image = el('img', 'real-world-map');
+    image.src = '/images/network-world-map.svg';
+    image.alt = names.join(', ');
+    image.width = 1200;
+    image.height = 600;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    map.appendChild(image);
     map.appendChild(el('div', 'network-caption', network.caption || ''));
     return map;
   }
