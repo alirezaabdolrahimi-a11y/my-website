@@ -676,7 +676,7 @@
   function renderNetworkMap(network) {
     const map = el('div', 'network-map network-map-modern');
     map.setAttribute('role', 'group');
-    map.setAttribute('aria-label', 'Our Global Network');
+    map.setAttribute('aria-label', names.join(', '));
     const names = (network.locations || []).map(point => point.name || point[0]).filter(Boolean);
     const image = el('img', 'real-world-map network-world-map');
     image.src = '/images/network-world-map.svg';
@@ -755,7 +755,7 @@
     whyPanel.appendChild(reasons);
     const networkPanel = el('div', 'about-feature-panel');
     networkPanel.appendChild(el('h2', '', groups[1]?.title || ''));
-    const locations = (layout.network?.locations || []).map(([name, x, y]) => ({ name, x, y }));
+    const locations = (layout.network?.locations || []).map(point => Array.isArray(point) ? ({ name: point[0], x: point[1], y: point[2] }) : point);
     if (locations.length) networkPanel.appendChild(renderNetworkMap({ locations, caption: layout.network.caption || '' }));
     featureSection.append(whyPanel, networkPanel);
     page.appendChild(featureSection);
