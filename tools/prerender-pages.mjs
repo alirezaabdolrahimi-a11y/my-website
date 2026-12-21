@@ -294,11 +294,14 @@ function getAboutItems(group) {
   });
   return items;
 }
-function renderAboutNetwork(layout) {
-  const names = (layout.network?.locations || []).map(point => Array.isArray(point) ? point[0] : point.name).filter(Boolean);
+function renderNetworkMap(network) {
+  const names = (network?.locations || []).map(point => Array.isArray(point) ? point[0] : point.name).filter(Boolean);
   return '<div class="network-map network-map-modern" role="group" aria-label="' + attr(names.join(', ')) + '">' +
     '<img class="real-world-map network-world-map" src="/images/network-world-map.svg" alt="' + attr(names.join(', ')) + '" width="1200" height="600" loading="lazy" decoding="async">' +
-    '<div class="network-caption">' + escapeHtml(layout.network?.caption || '') + '</div></div>';
+    '<div class="network-caption">' + escapeHtml(network?.caption || '') + '</div></div>';
+}
+function renderAboutNetwork(layout) {
+  return renderNetworkMap(layout.network || {});
 }
 
 function renderAboutPage(record) {
@@ -412,7 +415,7 @@ function renderBlocks(record) {
     '<div class="partner-strip">' + partnerEntries.map(partner => '<div class="partner">' +
     (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') +
     escapeHtml(partner.name) + '</div>').join('') + '</div>';
-  if (record.network?.locations?.length) body += '<h3>' + escapeHtml(record.network.locations.map(point => point.name).join(' · ')) + '</h3>' + (record.network.caption ? '<p>' + escapeHtml(record.network.caption) + '</p>' : '');
+  if (record.network?.locations?.length) body += renderNetworkMap(record.network);
   if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => '<img src="' + attr(src) + '" alt="" loading="lazy">').join('') + '</div>';
   const pricing = isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0 ? renderSportsPricing(record, lang, pricingTitleIndex, tableIndex) : '';
   const brand = isSportsPage ? renderSportsBrandSection(lang) : '';
