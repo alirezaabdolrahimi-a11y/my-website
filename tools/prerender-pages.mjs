@@ -120,7 +120,7 @@ function renderHero(record) {
   const text = labels[lang] || labels.en;
   const a11y = accessibilityLabels[lang] || accessibilityLabels.en;
   const sportSlides = normalize(record.path).endsWith('/sports-nutrition.html') ? (slideManifest.sport || []) : [];
-  const homeSlide = normalize(record.path) === '/' ? (slideManifest.home || [])[0] : '';
+  const homeSlide = normalize(record.path) === '/' && slideManifest.homeEnabled !== false ? (slideManifest.home || [])[0] : '';
   const showcase = sportSlides.length
     ? '<div class="slideshow hero-showcase" role="group" aria-label="' + attr(heading + ' ' + a11y.slideshow) + '">' +
       sportSlides.map((src, index) => '<div class="slide showcase-image' + (index === 0 ? ' is-active active' : '') + '" aria-hidden="' + (index !== 0) + '">' +
@@ -573,7 +573,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
     (pathName.endsWith('/api-supply.html') ? renderApiCatalogStatic(lang) : '') + renderBlocks(record) + renderDownloadsStatic(record) + renderForm(record) + renderLinks(record);
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredData = structuredDataFor(home, canonical);
-  const homeLcpPreload = pathName === '/' && slideManifest.home && slideManifest.home[0]
+  const homeLcpPreload = pathName === '/' && slideManifest.homeEnabled !== false && slideManifest.home && slideManifest.home[0]
     ? '<link rel="preload" as="image" href="' + attr(slideManifest.home[0]) + '" fetchpriority="high">'
     : '';
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
