@@ -62,7 +62,7 @@ test('capture production mobile LCP element and image resource timings', async (
       transferSize: entry.transferSize,
       encodedBodySize: entry.encodedBodySize,
       decodedBodySize: entry.decodedBodySize
-    })).filter(entry => /\\.(?:avif|webp|png|jpe?g|svg)(?:[?#]|$)/i.test(entry.name));
+    })).filter(entry => /\.(?:avif|webp|png|jpe?g|svg)(?:[?#]|$)/i.test(entry.name));
 
     return {
       url: location.href,
