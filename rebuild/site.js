@@ -674,10 +674,10 @@
     return section;
   }
   function renderNetworkMap(network) {
+    const names = (network.locations || []).map(point => point.name || point[0]).filter(Boolean);
     const map = el('div', 'network-map network-map-modern');
     map.setAttribute('role', 'group');
     map.setAttribute('aria-label', names.join(', '));
-    const names = (network.locations || []).map(point => point.name || point[0]).filter(Boolean);
     const image = el('img', 'real-world-map network-world-map');
     image.src = '/images/network-world-map.svg';
     image.alt = names.join(', ');
