@@ -1,6 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
+const slideshowManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../images/slideshow-manifest.json'), 'utf8'));
+const homepageSlideshowDisabled = slideshowManifest.homeEnabled === false;
 
 test.describe('NIAZ NET unified rebuild preview', () => {
   test('clean published URLs resolve through the unified renderer', async ({ page }) => {
@@ -256,13 +258,19 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       if (url.pathname.endsWith('/api-catalog.json')) apiRequests.push(url.href);
       if (decodeURIComponent(url.pathname).includes('/images/Home page/') || url.pathname.includes('/images/optimized-slides/')) slideRequests.push(url.href);    });
     await page.goto('/rebuild/');
-    const firstImage = page.locator('.slideshow .slide.is-active img');
-    await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    if (homepageSlideshowDisabled) {
+      await expect(page.locator('.slideshow, .hero-showcase')).toHaveCount(0);
+      expect(slideRequests).toHaveLength(0);
+    } else {
+      const firstImage = page.locator('.slideshow .slide.is-active img');
+      await expect.poll(() => firstImage.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      expect(slideRequests.length).toBeGreaterThan(0);
+      expect(slideRequests.length).toBeLessThanOrEqual(2);
+    }
     expect(apiRequests).toHaveLength(0);
-    expect(slideRequests.length).toBeGreaterThan(0);
-    expect(slideRequests.length).toBeLessThanOrEqual(2);
     await page.goto('/rebuild/?page=%2Fnot-a-real-page.html');
-    await expect(page.locator('.slideshow')).toHaveCount(1);
+    if (homepageSlideshowDisabled) await expect(page.locator('.slideshow')).toHaveCount(0);
+    else await expect(page.locator('.slideshow')).toHaveCount(1);
   });
 
   test('Persian service cards use their published Persian routes and larger layout', async ({ page }) => {
@@ -305,16 +313,29 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('.api-tools select')).toHaveCount(2);
     await expect(page.locator('.table-wrap')).toBeVisible();
   });
-  test('root homepage uses the unified 19-slide manifest', async ({ page }) => {
+  test('root homepage follows the slideshow manifest while preserving all 19 source slides', async ({ page }) => {
+    expect(slideshowManifest.home).toHaveLength(19);
     await page.goto('/');
-    const slideshow = page.locator('.slideshow');
-    await expect(slideshow).toHaveCount(1);
-    await expect(slideshow.locator('.slide')).toHaveCount(19);
-    await expect(slideshow.locator('.slide-dot')).toHaveCount(19);
+    if (homepageSlideshowDisabled) {
+      await expect(page.locator('.slideshow, .hero-showcase')).toHaveCount(0);
+      await expect(page.locator('.hero h1')).toBeVisible();
+      await expect(page.locator('.hero-actions .btn')).toHaveCount(2);
+    } else {
+      const slideshow = page.locator('.slideshow');
+      await expect(slideshow).toHaveCount(1);
+      await expect(slideshow.locator('.slide')).toHaveCount(19);
+      await expect(slideshow.locator('.slide-dot')).toHaveCount(19);
+    }
   });
 
-  test('shared slideshow manifest renders matching dots and no arrow controls', async ({ page }) => {
+  test('shared slideshow manifest preserves all slides and honors the homepage diagnostic switch', async ({ page }) => {
     await page.goto('/rebuild/');
+    if (homepageSlideshowDisabled) {
+      await expect(page.locator('.slideshow, .hero-showcase')).toHaveCount(0);
+      expect(slideshowManifest.home).toHaveLength(19);
+      await expect(page.locator('.hero-actions .btn')).toHaveCount(2);
+      return;
+    }
     const slideshow = page.locator('.slideshow');
     await expect(slideshow).toHaveCount(1);
     const slideCount = await slideshow.locator('.slide').count();
@@ -333,12 +354,12 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(slideshow.locator('.slide').nth(1)).toHaveClass(/is-active/);
   });
 
-  test('reduced-motion preference disables slideshow autoplay', async ({ page }) => {
+  test('reduced-motion preference disables slideshow autoplay on About page', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/rebuild/');
-    const activeBefore = await page.locator('.slideshow .slide.is-active').count();
+    await page.goto('/rebuild/?page=%2Fabout.html');
+    const activeBefore = await page.locator('.about-hero-showcase .slide.is-active').count();
     await page.waitForTimeout(5200);
-    const activeAfter = await page.locator('.slideshow .slide.is-active').count();
+    const activeAfter = await page.locator('.about-hero-showcase .slide.is-active').count();
     expect(activeBefore).toBe(1);
     expect(activeAfter).toBe(1);
   });
