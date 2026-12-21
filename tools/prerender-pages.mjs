@@ -104,7 +104,7 @@ function renderHeader(record) {
     [names[7], localizedPath(lang, 'contact.html')]
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
-    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" alt="' + attr(brandAlt) + '"></a>' +
+    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" width="2048" height="765" alt="' + attr(brandAlt) + '"></a>' +
     '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="' + attr(a11y.openNavigation) + '">☰</button>' +
     '<nav class="nav-links main-nav" id="main-nav">' + items.map((item, index) =>
       '<a' + (index === 7 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
@@ -503,7 +503,7 @@ function renderFooter(record) {
   };
   const copy = footerCopy[lang] || footerCopy.en;
   return '<footer class="footer" id="site-footer"><div class="container"><div class="footer-grid">' +
-    '<div class="footer-brand"><img src="/images/niaz-net-logo.png" alt="' + attr(brandAlt) + '"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
+    '<div class="footer-brand"><img src="/images/niaz-net-logo.png" width="2048" height="765" loading="lazy" decoding="async" alt="' + attr(brandAlt) + '"><p>' + escapeHtml(copy.tagline) + '</p></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(copy.quick) + '</h3><a href="' + attr(localizedPath(lang, 'about.html')) + '">' + escapeHtml(copy.about) + '</a><a href="' + attr(localizedPath(lang, 'projects.html')) + '">' + escapeHtml(copy.projects) + '</a><a href="' + attr(localizedPath(lang, 'contact.html')) + '">' + escapeHtml(copy.contact) + '</a></div>' +
     '<div class="footer-col"><h3>' + escapeHtml(text.services) + '</h3>' + services.filter(item => !item.vip).slice(0, 5).map(item => '<a href="' + attr(localizedPath(lang, item.slug + '.html')) + '">' + escapeHtml(item[lang] || item.en || item.slug) + '</a>').join('') + '</div>' +
     '<div class="footer-col footer-contact"><h3>' + escapeHtml(copy.contactHeading) + '</h3><a href="mailto:info@niaznet.net">info@niaznet.net</a><a href="tel:+982188322100">' + escapeHtml(lang === 'fa' ? '+98 21 8832 2100 · داخلی ۲' : lang === 'tr' ? '+98 21 8832 2100 · dahili 2' : '+98 21 8832 2100 ext. 2') + '</a><a href="https://wa.me/905340143473">+90 534 014 3473</a></div>' +
