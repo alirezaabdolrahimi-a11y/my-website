@@ -88,3 +88,17 @@ test('keeps the prerendered homepage LCP image connected during hydration', asyn
   );
   expect(stayedConnected).toBe(true);
 });
+
+
+test('loads the network map from the site without a third-party map request', async ({ page }) => {
+  const mapRequests = [];
+  page.on('request', request => {
+    if (/network-world-map\\.svg|wikimedia\\.org/.test(request.url())) mapRequests.push(request.url());
+  });
+
+  await page.goto('/');
+  const mapResponse = await page.request.get('/images/network-world-map.svg');
+  expect(mapResponse.ok()).toBe(true);
+  expect(mapRequests.some(url => url.includes('/images/network-world-map.svg'))).toBe(true);
+  expect(mapRequests.some(url => url.includes('wikimedia.org'))).toBe(false);
+});
