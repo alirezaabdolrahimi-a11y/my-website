@@ -107,3 +107,36 @@ Device emulation: Moto G Power; Lighthouse 13.8.0; Slow 4G; single-page initial 
 - Evidence: GitHub Actions run 50592280607; image commit `bfe199f232a7081b95e722bd0964681e3ae39a41`.
 
 The one-off compressor, tests and branch-only workflow were removed after producing and verifying the assets; the merged PR retains the 19 optimized images and checklist evidence only. PR #122 was squash-merged to `main` on 2026-12-20 at 07:49:27 UTC as `a8ef27366dd51915f5c0614c55620134515986f9`; the working branch was retained. No manual/Production deployment or Production-setting change was made.
+
+
+## 6. Production Lighthouse follow-up — 2026-12-21
+
+Run against `https://www.niaznet.net/` using Lighthouse 13.4.0 at 2026-12-21 06:57 UTC. This is a new lab run, not a perfectly identical repeat of the 19 December PSI run (tool/version and run environment differ), so compare directionally and retain the original baseline.
+
+| Metric | 19 Dec mobile baseline | 21 Dec mobile | 19 Dec desktop baseline | 21 Dec desktop |
+|---|---:|---:|---:|---:|
+| Performance | 74 | 75 | 89 | 92 |
+| Accessibility | 92 | 92 | 92 | 92 |
+| Best Practices | 96 | 100 | 96 | 100 |
+| FCP | 1.1 s | 0.9 s | 0.2 s | 0.3 s |
+| LCP | 12.1 s | 9.3 s | 2.2 s | 1.9 s |
+| TBT | 0 ms | 0 ms | 0 ms | 0 ms |
+| CLS | 0 | 0 | 0 | 0 |
+| Speed Index | 3.7 s | 0.9 s | 0.4 s | 0.4 s |
+
+### New evidence
+
+- Mobile image-delivery insight: estimated savings 1,732 KiB; desktop: 1,677 KiB.
+- Largest listed image candidate: shared header logo `/images/niaz-net-logo.png`, 1,061,447 bytes, intrinsic dimensions 2048×765. Source audit confirms it is used in the shared header; CSS renders it at 64px desktop and 52px mobile height.
+- The homepage first hero image `/images/optimized-slides/00ALL.webp` is 391,406 bytes, 1944×809. Prerendered HTML emits it with `fetchpriority="high"` and a matching `rel=preload`.
+- Lighthouse also flags 23 image candidates in total, one render-blocking stylesheet (`/rebuild/site.css`, 8,814 bytes), approximately 4.6 KiB unminified JS in `/rebuild/site.js`, and missing explicit dimensions on two logo instances.
+- Accessibility findings remain: non-sequential heading level (`h3`), 19 undersized slideshow dot targets, and missing main landmark.
+
+### Still required before implementation
+
+- [ ] Obtain the exact LCP element breakdown and confirm whether the LCP is the hero slide, logo or another element. The current Lighthouse connector response omits this breakdown; do not infer LCP attribution from the image-delivery list.
+- [ ] Map all 23 image-delivery candidates to their source files, intrinsic/displayed dimensions, transfer sizes and page/manifest usages.
+- [ ] Inspect the treemap, network dependency tree, cache headers and exact browser console errors.
+- [ ] Only after exact LCP attribution and source mapping, propose one small reversible repair with a regression test and matching before/after mobile+desktop measurements.
+
+No source assets, code, CSS, JavaScript, Vercel settings or Production deployment were changed during this diagnostic update.
