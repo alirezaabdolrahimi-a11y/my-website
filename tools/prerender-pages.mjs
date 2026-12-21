@@ -297,7 +297,7 @@ function getAboutItems(group) {
 function renderAboutNetwork(layout) {
   const names = (layout.network?.locations || []).map(([name]) => name).filter(Boolean);
   return '<div class="network-map network-map-modern" role="group" aria-label="Our Global Network">' +
-    '<img class="real-world-map" src="/images/network-world-map.svg" alt="' + attr(names.join(', ')) + '" width="1200" height="600" loading="lazy" decoding="async">' +
+    '<img class="real-world-map network-world-map" src="/images/network-world-map.svg" alt="' + attr(names.join(', ')) + '" width="1200" height="600" loading="lazy" decoding="async">' +
     '<div class="network-caption">' + escapeHtml(layout.network?.caption || '') + '</div></div>';
 }
 
