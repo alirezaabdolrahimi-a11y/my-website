@@ -294,17 +294,16 @@ function getAboutItems(group) {
   });
   return items;
 }
-function renderAboutNetwork(layout) {
-  const points = layout.network?.locations || [];
-  const paths = ['M440 119 Q470 103 537 122','M470 103 Q505 108 537 122','M537 122 Q560 130 582 138','M537 122 Q586 140 645 162','M582 138 Q610 148 645 162'];
-  const routes = paths.map(d => '<path d="' + d + '" fill="none" stroke="#c99a43" stroke-width="3" stroke-linecap="round" opacity=".9"></path>').join('');
-  const marks = points.map(([name,x,y]) => '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#071b38" stroke="#fff" stroke-width="4"></circle>' +
-    '<text x="' + (x === 440 ? x - 38 : x + 10) + '" y="' + (name.toLowerCase().includes('switzerland') || name === 'سوئیس' || name === 'İsviçre' ? y - 12 : y + 8) +
-    '" fill="#071b38" font-family="Arial,sans-serif" font-size="18" font-weight="700">' + escapeHtml(name) + '</text>').join('');
-  return '<div class="network-map network-map-modern" role="img" aria-label="' + attr(points.map(point => point[0]).join(', ')) + '">' +
-    '<div class="real-world-map" aria-hidden="true"></div><svg class="network-routes" viewBox="0 0 900 430" role="presentation">' +
-    '<g fill="none">' + routes + '</g><g>' + marks + '</g></svg><div class="network-caption">' + escapeHtml(layout.network?.caption || '') + '</div></div>';
+function renderNetworkMap(network) {
+  const names = (network?.locations || []).map(point => Array.isArray(point) ? point[0] : point.name).filter(Boolean);
+  return '<div class="network-map network-map-modern" role="group" aria-label="' + attr(names.join(', ')) + '">' +
+    '<img class="real-world-map network-world-map" src="/images/network-world-map.svg" alt="' + attr(names.join(', ')) + '" width="1200" height="600" loading="lazy" decoding="async">' +
+    '<div class="network-caption">' + escapeHtml(network?.caption || '') + '</div></div>';
 }
+function renderAboutNetwork(layout) {
+  return renderNetworkMap(layout.network || {});
+}
+
 function renderAboutPage(record) {
   const lang = record.lang || 'en';
   const layout = record.aboutLayout || {};
@@ -416,7 +415,7 @@ function renderBlocks(record) {
     '<div class="partner-strip">' + partnerEntries.map(partner => '<div class="partner">' +
     (partner.mark ? '<span class="' + attr(partner.tone || '') + '">' + escapeHtml(partner.mark) + '</span> ' : '') +
     escapeHtml(partner.name) + '</div>').join('') + '</div>';
-  if (record.network?.locations?.length) body += '<h3>' + escapeHtml(record.network.locations.map(point => point.name).join(' · ')) + '</h3>' + (record.network.caption ? '<p>' + escapeHtml(record.network.caption) + '</p>' : '');
+  if (record.network?.locations?.length) body += renderNetworkMap(record.network);
   if (record.projectImages?.length) body += '<div class="project-image-list">' + record.projectImages.map(src => '<img src="' + attr(src) + '" alt="" loading="lazy">').join('') + '</div>';
   const pricing = isSportsPage && pricingTitleIndex >= 0 && tableIndex >= 0 ? renderSportsPricing(record, lang, pricingTitleIndex, tableIndex) : '';
   const brand = isSportsPage ? renderSportsBrandSection(lang) : '';

@@ -121,3 +121,41 @@ test('loads the network map from the site without a third-party map request', as
   expect(mapRequests.some(url => new URL(url).pathname === '/images/network-world-map.svg')).toBe(true);
   expect(mapRequests.some(isWikimediaHost)).toBe(false);
 });
+
+
+test('renders the detailed world map on the homepage and About page', async ({ page }) => {
+  await page.goto('/');
+  const homepageMap = page.locator('.network-map-modern img.network-world-map');
+  await expect(homepageMap).toBeVisible();
+  await expect(homepageMap).toHaveAttribute(
+    'alt',
+    /Spain.*Switzerland.*Türkiye.*Iran.*India.*China.*United Arab Emirates.*Italy/
+  );
+
+  await page.goto('/about.html');
+  const mapImage = page.locator('.network-map-modern img.network-world-map');
+  await expect(mapImage).toBeVisible();
+  await expect(mapImage).toHaveAttribute(
+    'alt',
+    /Spain.*Switzerland.*Türkiye.*Iran.*India.*China.*United Arab Emirates.*Italy/
+  );
+
+  const mapResponse = await page.evaluate(async () => {
+    const response = await fetch('/images/network-world-map.svg');
+    return { ok: response.ok, svg: await response.text() };
+  });
+  expect(mapResponse.ok).toBe(true);
+  const svg = mapResponse.svg;
+
+  const selectedCountryCodes = ['ESP', 'CHE', 'TUR', 'IRN', 'IND', 'CHN', 'ARE', 'ITA'];
+  for (const countryCode of selectedCountryCodes) {
+    expect(svg).toContain('data-country-code="' + countryCode + '" fill="#36A66A"');
+  }
+  const routeCountryCodes = new Set(
+    [...svg.matchAll(/data-(?:from|to)="([A-Z]{3})"/g)].map(match => match[1])
+  );
+  expect(routeCountryCodes).toEqual(new Set(selectedCountryCodes));
+  expect((svg.match(/class="network-route"/g) || []).length).toBe(7);
+  expect(svg).toContain('stroke="#111111"');
+  expect((svg.match(/class="country-border"/g) || []).length).toBeGreaterThan(150);
+});
