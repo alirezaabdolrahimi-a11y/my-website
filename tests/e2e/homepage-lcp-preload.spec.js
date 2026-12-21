@@ -112,8 +112,12 @@ test('loads the network map from the site without a third-party map request', as
   });
 
   await page.goto('/');
-  const mapResponse = await page.request.get('/images/network-world-map.svg');
-  expect(mapResponse.ok()).toBe(true);
+  const mapResponse = await page.evaluate(async () => {
+    const response = await fetch('/images/network-world-map.svg', { cache: 'no-store' });
+    return { ok: response.ok, contentType: response.headers.get('content-type') };
+  });
+  expect(mapResponse.ok).toBe(true);
+  expect(mapResponse.contentType).toContain('image/svg+xml');
   expect(mapRequests.some(url => new URL(url).pathname === '/images/network-world-map.svg')).toBe(true);
   expect(mapRequests.some(isWikimediaHost)).toBe(false);
 });
