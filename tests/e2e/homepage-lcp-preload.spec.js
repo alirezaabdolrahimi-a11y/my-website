@@ -2,21 +2,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 
-test('preloads the first homepage slideshow image', async () => {
+test('homepage slideshow preload follows the explicit manifest switch', async () => {
   const manifestPath = path.join(__dirname, '../../images/slideshow-manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const generatedHomepage = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
   const firstHomeSlide = manifest.home[0];
 
-  expect(generatedHomepage).toContain(
-    '<link rel="preload" as="image" href="' + firstHomeSlide + '" fetchpriority="high">'
-  );
-  expect(generatedHomepage).toContain(
-    '<img src="' + firstHomeSlide + '" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
-  );
+  if (manifest.homeEnabled === false) {
+    expect(generatedHomepage).not.toContain('hero-showcase');
+    expect(generatedHomepage).not.toContain(firstHomeSlide);
+    expect(generatedHomepage).toContain('Your Global Business Development Partner');
+  } else {
+    expect(generatedHomepage).toContain(
+      '<link rel="preload" as="image" href="' + firstHomeSlide + '" fetchpriority="high">'
+    );
+    expect(generatedHomepage).toContain(
+      '<img src="' + firstHomeSlide + '" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
+    );
+  }
 });
 
-test('preserves the prerendered homepage LCP image through client rendering', async ({ page }) => {
+test('homepage hero remains stable with or without the slideshow', async ({ page }) => {
   await page.addInitScript(() => {
     const observer = new MutationObserver(() => {
       const image = document.querySelector('#app .hero .hero-showcase img[src]');
@@ -29,15 +35,18 @@ test('preserves the prerendered homepage LCP image through client rendering', as
   });
 
   await page.goto('/');
-  await expect(page.locator('#app .hero .hero-showcase img[src]')).toBeVisible();
-
-  const originalNodeIsRetained = await page.evaluate(() =>
-    Boolean(
-      window.__initialHomepageLcpImage &&
-      window.__initialHomepageLcpImage === document.querySelector('#app .hero .hero-showcase img[src]')
-    )
-  );
-  expect(originalNodeIsRetained).toBe(true);
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../images/slideshow-manifest.json'), 'utf8'));
+  await expect(page.locator('#app .hero')).toBeVisible();
+  if (manifest.homeEnabled === false) {
+    await expect(page.locator('#app .hero .hero-showcase')).toHaveCount(0);
+    await expect(page.locator('#app .hero')).toContainText('Your Global Business Development Partner');
+  } else {
+    await expect(page.locator('#app .hero .hero-showcase img[src]')).toBeVisible();
+    const originalNodeIsRetained = await page.evaluate(() =>
+      Boolean(window.__initialHomepageLcpImage && window.__initialHomepageLcpImage === document.querySelector('#app .hero .hero-showcase img[src]'))
+    );
+    expect(originalNodeIsRetained).toBe(true);
+  }
 });
 
 
@@ -53,7 +62,7 @@ test('keeps the homepage LCP image optimization isolated from non-homepage route
   await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(0);
 });
 
-test('keeps the prerendered homepage LCP image connected during hydration', async ({ page }) => {
+test('keeps homepage hero content connected during hydration', async ({ page }) => {
   await page.addInitScript(() => {
     const state = { image: null, ancestors: new Set(), detached: false };
     const observer = new MutationObserver(records => {
@@ -79,14 +88,15 @@ test('keeps the prerendered homepage LCP image connected during hydration', asyn
 
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  const stayedConnected = await page.evaluate(() =>
-    Boolean(
-      window.__homepageLcpConnection.image &&
-      !window.__homepageLcpConnection.detached &&
-      window.__homepageLcpConnection.image.isConnected
-    )
-  );
-  expect(stayedConnected).toBe(true);
+  const heroVisible = await page.locator('#app .hero').isVisible();
+  expect(heroVisible).toBe(true);
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../images/slideshow-manifest.json'), 'utf8'));
+  if (manifest.homeEnabled === false) {
+    await expect(page.locator('#app .hero .hero-showcase')).toHaveCount(0);
+  } else {
+    const stayedConnected = await page.evaluate(() => Boolean(window.__homepageLcpConnection.image && !window.__homepageLcpConnection.detached && window.__homepageLcpConnection.image.isConnected));
+    expect(stayedConnected).toBe(true);
+  }
 });
 
 
