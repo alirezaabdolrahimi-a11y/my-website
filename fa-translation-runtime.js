@@ -110,6 +110,8 @@ const common={
 
 "Niaz Net Tehran home":"صفحه اصلی نیازنت تهران",
 "Open navigation":"باز کردن منو",
+"Spain, Switzerland, Türkiye, Iran, India, China, United Arab Emirates, Italy":"اسپانیا، سوئیس، ترکیه، ایران، هند، چین، امارات متحده عربی، ایتالیا",
+
 "Main navigation":"منوی اصلی",
 "Featured services":"خدمات منتخب",
 "Our services":"خدمات ما",
