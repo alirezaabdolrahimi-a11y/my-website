@@ -140,9 +140,14 @@ test('renders the detailed world map with all eight selected countries and black
   expect(mapResponse.ok).toBe(true);
   const svg = mapResponse.svg;
 
-  for (const countryCode of ['ESP', 'CHE', 'TUR', 'IRN', 'IND', 'CHN', 'ARE', 'ITA']) {
-    expect(svg).toContain('data-country-code="' + countryCode + '"');
+  const selectedCountryCodes = ['ESP', 'CHE', 'TUR', 'IRN', 'IND', 'CHN', 'ARE', 'ITA'];
+  for (const countryCode of selectedCountryCodes) {
+    expect(svg).toContain('data-country-code="' + countryCode + '" fill="#36A66A"');
   }
+  const routeCountryCodes = new Set(
+    [...svg.matchAll(/data-(?:from|to)="([A-Z]{3})"/g)].map(match => match[1])
+  );
+  expect(routeCountryCodes).toEqual(new Set(selectedCountryCodes));
   expect((svg.match(/class="network-route"/g) || []).length).toBe(7);
   expect(svg).toContain('stroke="#111111"');
   expect((svg.match(/class="country-border"/g) || []).length).toBeGreaterThan(150);
