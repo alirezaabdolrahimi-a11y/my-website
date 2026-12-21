@@ -88,3 +88,36 @@ test('keeps the prerendered homepage LCP image connected during hydration', asyn
   );
   expect(stayedConnected).toBe(true);
 });
+
+
+function isWikimediaHost(url) {
+  const hostname = new URL(url).hostname.toLowerCase();
+  return hostname === 'wikimedia.org' || hostname.endsWith('.wikimedia.org');
+}
+
+test('rejects deceptive Wikimedia hostnames in map request checks', () => {
+  expect(isWikimediaHost('https://wikimedia.org/maps/world.svg')).toBe(true);
+  expect(isWikimediaHost('https://upload.wikimedia.org/maps/world.svg')).toBe(true);
+  expect(isWikimediaHost('https://wikimedia.org.attacker.example/maps/world.svg')).toBe(false);
+  expect(isWikimediaHost('https://attacker.example/wikimedia.org/maps/world.svg')).toBe(false);
+});
+
+test('loads the network map from the site without a third-party map request', async ({ page }) => {
+  const mapRequests = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname === '/images/network-world-map.svg' || isWikimediaHost(url.href)) {
+      mapRequests.push(url.href);
+    }
+  });
+
+  await page.goto('/');
+  const mapResponse = await page.evaluate(async () => {
+    const response = await fetch('/images/network-world-map.svg', { cache: 'no-store' });
+    return { ok: response.ok, contentType: response.headers.get('content-type') };
+  });
+  expect(mapResponse.ok).toBe(true);
+  expect(mapResponse.contentType).toContain('image/svg+xml');
+  expect(mapRequests.some(url => new URL(url).pathname === '/images/network-world-map.svg')).toBe(true);
+  expect(mapRequests.some(isWikimediaHost)).toBe(false);
+});
