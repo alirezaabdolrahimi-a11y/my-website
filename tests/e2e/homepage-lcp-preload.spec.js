@@ -121,3 +121,28 @@ test('loads the network map from the site without a third-party map request', as
   expect(mapRequests.some(url => new URL(url).pathname === '/images/network-world-map.svg')).toBe(true);
   expect(mapRequests.some(isWikimediaHost)).toBe(false);
 });
+
+
+test('renders the detailed world map with all eight selected countries and black network routes', async ({ page }) => {
+  await page.goto('/about.html');
+
+  const mapImage = page.locator('.network-map-modern img.network-world-map');
+  await expect(mapImage).toBeVisible();
+  await expect(mapImage).toHaveAttribute(
+    'alt',
+    /Spain.*Switzerland.*Türkiye.*Iran.*India.*China.*United Arab Emirates.*Italy/
+  );
+
+  const svg = await page.evaluate(async () => {
+    const response = await fetch('/images/network-world-map.svg');
+    expect(response.ok).toBe(true);
+    return response.text();
+  });
+
+  for (const countryCode of ['ESP', 'CHE', 'TUR', 'IRN', 'IND', 'CHN', 'ARE', 'ITA']) {
+    expect(svg).toContain('data-country-code="' + countryCode + '"');
+  }
+  expect((svg.match(/class="network-route"/g) || []).length).toBe(7);
+  expect(svg).toContain('stroke="#111111"');
+  expect((svg.match(/class="country-border"/g) || []).length).toBeGreaterThan(150);
+});
