@@ -72,5 +72,6 @@
     "/images/BRAND/01brand.png",
     "/images/BRAND/02BRAND.png",
     "/images/BRAND/FA_About Sample.png"
-  ]
+  ],
+  "homeEnabled": false
 }

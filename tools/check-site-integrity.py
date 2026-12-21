@@ -240,7 +240,8 @@ except Exception as exc:
     manifest = {}
     ERRORS.append(f"Cannot read slideshow manifest: {exc}")
 expected_slides = {"home":19,"about":6,"sport":3,"api":2,"infant":4,"cbd":2,"all":2,"cosmo":11,"pet":2,"brand":3}
-check(set(manifest)==set(expected_slides),f"Slideshow manifest keys mismatch: {sorted(manifest)}")
+check(set(expected_slides).issubset(manifest) and not (set(manifest)-set(expected_slides)-{"homeEnabled"}),f"Slideshow manifest keys mismatch: {sorted(manifest)}")
+check("homeEnabled" not in manifest or isinstance(manifest["homeEnabled"], bool),"homeEnabled must be a boolean when present")
 for key,count in expected_slides.items():
     paths=manifest.get(key,[])
     check(len(paths)==count,f"Slideshow {key} expected {count} images, found {len(paths)}")

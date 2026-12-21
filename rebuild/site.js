@@ -185,6 +185,7 @@
     return exact[slug] || '';
   }
   function slideMarkup(group, lang, label, initialHeroImage, existingWrap) {
+    if (group === 'home' && manifest.homeEnabled === false) return null;
     const a11y = ACCESSIBILITY_COPY[lang] || ACCESSIBILITY_COPY.en;
     let list = Array.isArray(manifest[group]) ? manifest[group].slice() : [];
     if (lang !== 'fa') list = list.filter(src => !/(^|\/)(FA[^/]*|[^/]*FA_[^/]*)\.png$/i.test(src));
