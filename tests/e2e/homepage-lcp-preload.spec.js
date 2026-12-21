@@ -123,9 +123,16 @@ test('loads the network map from the site without a third-party map request', as
 });
 
 
-test('renders the detailed world map with all eight selected countries and black network routes', async ({ page }) => {
-  await page.goto('/about.html');
+test('renders the detailed world map on the homepage and About page', async ({ page }) => {
+  await page.goto('/');
+  const homepageMap = page.locator('.network-map-modern img.network-world-map');
+  await expect(homepageMap).toBeVisible();
+  await expect(homepageMap).toHaveAttribute(
+    'alt',
+    /Spain.*Switzerland.*Türkiye.*Iran.*India.*China.*United Arab Emirates.*Italy/
+  );
 
+  await page.goto('/about.html');
   const mapImage = page.locator('.network-map-modern img.network-world-map');
   await expect(mapImage).toBeVisible();
   await expect(mapImage).toHaveAttribute(
