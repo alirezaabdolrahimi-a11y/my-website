@@ -133,11 +133,12 @@ test('renders the detailed world map with all eight selected countries and black
     /Spain.*Switzerland.*Türkiye.*Iran.*India.*China.*United Arab Emirates.*Italy/
   );
 
-  const svg = await page.evaluate(async () => {
+  const mapResponse = await page.evaluate(async () => {
     const response = await fetch('/images/network-world-map.svg');
-    expect(response.ok).toBe(true);
-    return response.text();
+    return { ok: response.ok, svg: await response.text() };
   });
+  expect(mapResponse.ok).toBe(true);
+  const svg = mapResponse.svg;
 
   for (const countryCode of ['ESP', 'CHE', 'TUR', 'IRN', 'IND', 'CHN', 'ARE', 'ITA']) {
     expect(svg).toContain('data-country-code="' + countryCode + '"');
