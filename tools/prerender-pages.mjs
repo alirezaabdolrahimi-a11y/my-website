@@ -295,16 +295,12 @@ function getAboutItems(group) {
   return items;
 }
 function renderAboutNetwork(layout) {
-  const points = layout.network?.locations || [];
-  const paths = ['M440 119 Q470 103 537 122','M470 103 Q505 108 537 122','M537 122 Q560 130 582 138','M537 122 Q586 140 645 162','M582 138 Q610 148 645 162'];
-  const routes = paths.map(d => '<path d="' + d + '" fill="none" stroke="#c99a43" stroke-width="3" stroke-linecap="round" opacity=".9"></path>').join('');
-  const marks = points.map(([name,x,y]) => '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#071b38" stroke="#fff" stroke-width="4"></circle>' +
-    '<text x="' + (x === 440 ? x - 38 : x + 10) + '" y="' + (name.toLowerCase().includes('switzerland') || name === 'سوئیس' || name === 'İsviçre' ? y - 12 : y + 8) +
-    '" fill="#071b38" font-family="Arial,sans-serif" font-size="18" font-weight="700">' + escapeHtml(name) + '</text>').join('');
-  return '<div class="network-map network-map-modern" role="img" aria-label="' + attr(points.map(point => point[0]).join(', ')) + '">' +
-    '<div class="real-world-map" aria-hidden="true"></div><svg class="network-routes" viewBox="0 0 900 430" role="presentation">' +
-    '<g fill="none">' + routes + '</g><g>' + marks + '</g></svg><div class="network-caption">' + escapeHtml(layout.network?.caption || '') + '</div></div>';
+  const names = (layout.network?.locations || []).map(([name]) => name).filter(Boolean);
+  return '<div class="network-map network-map-modern" role="group" aria-label="Our Global Network">' +
+    '<img class="real-world-map" src="/images/network-world-map.svg" alt="' + attr(names.join(', ')) + '" width="1200" height="600" loading="lazy" decoding="async">' +
+    '<div class="network-caption">' + escapeHtml(layout.network?.caption || '') + '</div></div>';
 }
+
 function renderAboutPage(record) {
   const lang = record.lang || 'en';
   const layout = record.aboutLayout || {};
