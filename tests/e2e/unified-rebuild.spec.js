@@ -363,7 +363,9 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await page.goto('/rebuild/');
     await expect(page.locator('#partners .partner')).toHaveCount(11);
     await expect(page.locator('#about .network-map')).toBeVisible();
-    await expect(page.locator('#about .network-routes circle')).toHaveCount(5);
+    const networkMap = page.locator('#about .network-map img.network-world-map');
+    await expect(networkMap).toBeVisible();
+    await expect(networkMap).toHaveAttribute('alt', /Spain, Switzerland, Türkiye, Iran, India, China, United Arab Emirates, Italy/);
     await expect(page.locator('#projects .project-card .project-symbol img')).toHaveCount(12);
     await expect(page.locator('#contact .home-contact-item')).toHaveCount(4);
     await expect(page.locator('#contact')).toBeHidden();
@@ -375,6 +377,9 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route));
       await expect(page.locator('#partners .partner')).toHaveCount(11);
       await expect(page.locator('#about .network-map')).toBeVisible();
+      await expect(page.locator('#about .network-map img.network-world-map')).toBeVisible();
+      const networkAlt = await page.locator('#about .network-map img.network-world-map').getAttribute('alt');
+      expect(networkAlt.split(', ')).toHaveLength(8);
       await expect(page.locator('#projects .project-card .project-symbol img')).toHaveCount(12);
       await expect(page.locator('#contact .home-contact-item')).toHaveCount(4);
     });
