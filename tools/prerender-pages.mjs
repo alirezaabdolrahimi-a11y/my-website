@@ -172,10 +172,10 @@ function renderServices(lang) {
     const href = prefix + service.slug + '.html';
     const target = byPath.has(normalize(href)) ? href : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang);
     return '<a class="service-card' + (service.slug === 'import-export' ? ' import-export-card' : '') + '" href="' + attr(target) + '">' +
-      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy"></span><h3>' + escapeHtml(title) + '</h3></a>';
+      '<span class="service-icon"><img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy" fetchpriority="low"></span><h3>' + escapeHtml(title) + '</h3></a>';
   }).join('');
   const vipCards = vip.map(service => { const target = byPath.has(normalize(prefix + service.slug + '.html')) ? prefix + service.slug + '.html' : byPath.has('/' + service.slug + '.html') ? '/' + service.slug + '.html' : languageHome(lang); return '<a class="vip-service-link" href="' + attr(target) + '">' +
-    '<img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy"><span class="vip-label">' +
+    '<img src="/images/service-icons/' + attr(service.icon) + '" alt="" loading="lazy" fetchpriority="low"><span class="vip-label">' +
     escapeHtml(service[lang] || service.en || service.slug) + '</span></a>'; }).join('');
   return '<section class="container service-section" id="services" aria-label="' + attr(text.services) + '">' +
     '<div class="services-layout"><div class="services-grid">' + cards + '</div>' +
