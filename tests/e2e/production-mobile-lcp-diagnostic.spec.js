@@ -62,7 +62,14 @@ test('capture production mobile LCP element and image resource timings', async (
       transferSize: entry.transferSize,
       encodedBodySize: entry.encodedBodySize,
       decodedBodySize: entry.decodedBodySize
-    })).filter(entry => /\.(?:avif|webp|png|jpe?g|svg)(?:[?#]|$)/i.test(entry.name));
+    })).filter(entry => {
+      const isImage = /\.(?:avif|webp|png|jpe?g|svg)(?:[?#]|$)/i.test(entry.name);
+      const isStylesheet = entry.initiatorType === 'link' && /\.css(?:[?#]|$)/i.test(entry.name);
+      const isExternal = new URL(entry.name).origin !== location.origin;
+      return isImage || isStylesheet || isExternal || entry.initiatorType === 'css';
+    });
+    const hero = document.querySelector('.hero');
+    const heroBefore = hero ? getComputedStyle(hero, '::before') : null;
 
     return {
       url: location.href,
@@ -70,7 +77,9 @@ test('capture production mobile LCP element and image resource timings', async (
       lcpEntries: window.__niazLcpEntries || [],
       longTasks: window.__niazLongTasks || [],
       observerError: window.__niazLcpObserverError || null,
-      imageResources: resources
+      heroBackgroundImage: heroBefore?.backgroundImage || null,
+      heroBackgroundOpacity: heroBefore?.opacity || null,
+      criticalResources: resources
     };
   });
 
