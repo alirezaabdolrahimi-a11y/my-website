@@ -169,3 +169,15 @@ test('renders the detailed world map on the homepage and About page', async ({ p
   expect(svg).toContain('stroke="#111111"');
   expect((svg.match(/class="country-border"/g) || []).length).toBeGreaterThan(150);
 });
+
+test('homepage header and footer logos declare intrinsic dimensions', () => {
+  const generatedHomepage = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
+  const logoTags = generatedHomepage.match(/<img\\b[^>]*src="\\/images\\/niaz-net-logo\\.png"[^>]*>/g) || [];
+
+  expect(logoTags).toHaveLength(2);
+  for (const tag of logoTags) {
+    expect(tag).toMatch(/\\bwidth="2048"/);
+    expect(tag).toMatch(/\\bheight="765"/);
+  }
+  expect(logoTags.some(tag => /loading="lazy"/.test(tag))).toBe(true);
+});
