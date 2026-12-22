@@ -94,6 +94,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
   test('service tile icon and label form one centered horizontal group', async ({ page }) => {
     await page.goto('/rebuild/');
     const card = page.locator('.services-grid .service-card').nth(1);
+    await expect(card.locator('.service-icon img')).toHaveAttribute('fetchpriority', 'low');
     const icon = await card.locator('.service-icon').boundingBox();
     const label = await card.locator('h3').boundingBox();
     const tile = await card.boundingBox();
