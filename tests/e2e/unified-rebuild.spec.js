@@ -55,17 +55,20 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('header and footer logos use compact responsive display dimensions', async ({ page }) => {
-    await page.goto('/rebuild/');
-    const headerLogo = page.locator('.site-header .brand-logo');
-    const footerLogo = page.locator('.footer-brand img');
+  test('site header and footer logos use compact responsive display dimensions', async ({ page }) => {
+    for (const route of ['/', '/rebuild/']) {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(route);
+      const headerLogo = page.locator('.site-header .brand-logo');
+      const footerLogo = page.locator('.footer-brand img');
 
-    await expect(headerLogo).toHaveCSS('height', '48px');
-    await expect(footerLogo).toHaveCSS('height', '44px');
+      await expect(headerLogo).toHaveCSS('height', '48px');
+      await expect(footerLogo).toHaveCSS('height', '44px');
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(headerLogo).toHaveCSS('height', '40px');
-    await expect(footerLogo).toHaveCSS('height', '38px');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(headerLogo).toHaveCSS('height', '40px');
+      await expect(footerLogo).toHaveCSS('height', '38px');
+    }
   });
 
   test('homepage renders 18 primary service tiles and 3 separate VIP tiles', async ({ page }) => {
