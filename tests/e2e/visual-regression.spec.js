@@ -27,7 +27,7 @@ test('visual QA captures page families and verifies responsive design invariants
       expect(response.status(), route.path + ' returned an unsuccessful status').toBeLessThan(400);
 
       await expect(page.locator('body')).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => document.fonts.ready.then(() => true));
 
       const metrics = await page.evaluate(() => {
         const rect = element => {
@@ -43,6 +43,9 @@ test('visual QA captures page families and verifies responsive design invariants
         const nav = document.querySelector('.nav-links, .main-nav');
         const toggle = document.querySelector('.mobile-toggle, .nav-toggle');
         const activeSlide = document.querySelector('.hero-showcase .showcase-image.active img');
+        const serviceIcon = document.querySelector('.service-card .service-icon img');
+        const serviceLabel = document.querySelector('.service-card h3');
+        const footerLogo = document.querySelector('footer img, .site-footer img, .footer img');
         return {
           viewportWidth: window.innerWidth,
           documentWidth: document.documentElement.scrollWidth,
@@ -59,7 +62,11 @@ test('visual QA captures page families and verifies responsive design invariants
           navDisplay: nav ? getComputedStyle(nav).display : null,
           toggleDisplay: toggle ? getComputedStyle(toggle).display : null,
           activeSlideLoaded: activeSlide ? activeSlide.complete && activeSlide.naturalWidth > 0 : null,
-          serviceCards: document.querySelectorAll('.service-card').length
+          serviceCards: document.querySelectorAll('.service-card').length,
+          serviceIcon: rect(serviceIcon),
+          serviceLabelFont: serviceLabel ? getComputedStyle(serviceLabel).fontSize : null,
+          footerLogo: rect(footerLogo),
+          footerBackground: footer ? getComputedStyle(footer).backgroundColor : null
         };
       });
 
@@ -68,10 +75,19 @@ test('visual QA captures page families and verifies responsive design invariants
       expect(metrics.bodyFont, route.path + ' has no computed font family').not.toBe('');
       expect(metrics.header, route.path + ' has no visible header geometry').not.toBeNull();
       expect(metrics.header.width, route.path + ' header is not laid out').toBeGreaterThan(0);
+      expect(metrics.footer, route.path + ' has no footer geometry').not.toBeNull();
+      expect(metrics.footer.width, route.path + ' footer is not laid out').toBeGreaterThan(0);
+      expect(metrics.footer.right, route.path + ' footer exceeds the viewport').toBeLessThanOrEqual(viewport.width + 1);
       expect(metrics.header.x, route.path + ' header begins outside the viewport').toBeGreaterThanOrEqual(-1);
       expect(metrics.header.right, route.path + ' header exceeds the viewport').toBeLessThanOrEqual(viewport.width + 1);
       expect(metrics.navy || metrics.bodyColor, route.path + ' has no detectable theme color').not.toBe('');
       expect(metrics.gold || metrics.bodyBackground, route.path + ' has no detectable accent/background color').not.toBe('');
+
+      if (route.name === 'home' && metrics.serviceCards > 0) {
+        expect(metrics.serviceIcon, 'Homepage service icons have no measurable size').not.toBeNull();
+        expect(metrics.serviceIcon.width).toBeGreaterThan(0);
+        expect(metrics.serviceLabelFont).not.toBeNull();
+      }
 
       if (metrics.hero && route.name !== 'unified-home') {
         expect(metrics.hero.width, route.path + ' hero has no width').toBeGreaterThan(0);
