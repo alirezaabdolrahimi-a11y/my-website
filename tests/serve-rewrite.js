@@ -41,9 +41,11 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  const servedPath = publishedPaths.has(pathname)
-    ? path.join(root, 'rebuild/index.html')
-    : path.resolve(root, '.' + pathname);
+  const servedPath = pathname === '/__qa/prerendered-home.html'
+    ? path.join(root, 'index.html')
+    : publishedPaths.has(pathname)
+      ? path.join(root, 'rebuild/index.html')
+      : path.resolve(root, '.' + pathname);
 
   if (servedPath !== path.join(root, 'rebuild/index.html') &&
       servedPath !== root && !servedPath.startsWith(root + path.sep)) {
