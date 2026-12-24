@@ -4,6 +4,7 @@
   const DATA = {
     pages: '/data/live-page-inventory.jsonl',
     slides: '/images/slideshow-manifest.json',
+    homeHeroSrcset: '/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w',
     api: '/api-catalog.json',
     services: '/data/rebuild-services.json'
   };
@@ -211,6 +212,10 @@
       const img = reuseInitialImage ? initialHeroImage : document.createElement('img');
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
+      if (group === 'home' && index === 0) {
+        img.srcset = DATA.homeHeroSrcset;
+        img.sizes = '100vw';
+      }
       if (reuseInitialImage) {
         img.loading = 'eager';
         img.fetchPriority = 'high';
@@ -297,10 +302,10 @@
     brand.href = linkTo(langHome(lang));
     const logo = document.createElement('img');
     logo.className = 'brand-logo';
-    logo.src = '/images/niaz-net-logo.png';
+    logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
-    logo.width = 2048;
-    logo.height = 682;
+    logo.width = 512;
+    logo.height = 170;
     logo.onerror = () => {
       logo.hidden = true;
       brand.appendChild(el('span', 'brand-fallback-text', 'NIAZ NET TEHRAN'));
@@ -1375,10 +1380,10 @@
 
     const brand = el('div', 'footer-brand');
     const logo = document.createElement('img');
-    logo.src = '/images/niaz-net-logo.png';
+    logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
-    logo.width = 2048;
-    logo.height = 682;
+    logo.width = 512;
+    logo.height = 170;
     logo.loading = 'lazy';
     brand.append(logo, el('p', '', t.copyright));
 

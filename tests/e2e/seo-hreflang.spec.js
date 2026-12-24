@@ -221,7 +221,7 @@ test('generated Persian pages include localized Twitter metadata and logo alt te
     const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? null;
     const twitterTitle = html.match(/<meta name="twitter:title" content="([^"]*)"/i)?.[1] ?? null;
     const twitterDescription = html.match(/<meta name="twitter:description" content="([^"]*)"/i)?.[1] ?? null;
-    const logoTags = [...html.matchAll(/<img\b[^>]*src="\/images\/niaz-net-logo\.png"[^>]*>/gi)].map(match => attribute(match[0], 'alt'));
+    const logoTags = [...html.matchAll(/<img\b[^>]*src="\/images\/optimized-assets\/niaz-net-logo\.webp"[^>]*>/gi)].map(match => attribute(match[0], 'alt'));
     if (!title || !description || twitterTitle !== title || twitterDescription !== description ||
         logoTags.length < 2 || logoTags.some(alt => alt !== 'لوگوی NIAZ NET')) {
       failures.push({ path: page.record.path, title, description, twitterTitle, twitterDescription, logoTags });
