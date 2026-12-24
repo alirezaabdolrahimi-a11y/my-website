@@ -1021,3 +1021,19 @@ test('mobile service useful-links section keeps a clear gap after service conten
   const firstLink = await firstUsefulLink.boundingBox();
   expect(firstLink.y).toBeGreaterThan(heroActions.y + heroActions.height);
 });
+
+
+test('ALL service slideshow loads optimized responsive WebP assets', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/rebuild/?page=%2Fimport-export.html');
+
+  const firstSlideImage = page.locator('.hero-showcase .showcase-image').first().locator('img');
+  await expect(firstSlideImage).toBeVisible();
+  await expect.poll(() => firstSlideImage.evaluate(image => image.currentSrc || image.src)).toMatch(/\\.webp(?:\\?|$)/i);
+  const imageBytes = await firstSlideImage.evaluate(async image => {
+    const response = await fetch(image.currentSrc || image.src);
+    return (await response.blob()).size;
+  });
+  expect(imageBytes).toBeLessThan(180_000);
+});
