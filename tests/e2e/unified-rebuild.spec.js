@@ -65,6 +65,13 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       const mobilePage = await page.context().newPage();
       await mobilePage.setViewportSize({ width: 390, height: 844 });
       await mobilePage.goto(route);
+      const mobileViewport = await mobilePage.evaluate(() => ({
+        width: window.innerWidth,
+        mediaMatches: window.matchMedia('(max-width: 760px)').matches
+      }));
+      console.log('Logo mobile viewport', route, mobileViewport);
+      expect(mobileViewport.width).toBe(390);
+      expect(mobileViewport.mediaMatches).toBe(true);
       await expect(mobilePage.locator('.site-header .brand-logo')).toHaveCSS('height', '40px');
       await expect(mobilePage.locator('.footer-brand img')).toHaveCSS('height', '38px');
       await mobilePage.close();
