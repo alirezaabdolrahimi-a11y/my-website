@@ -1065,3 +1065,57 @@ test('ALL service slideshow loads optimized responsive WebP assets for every sli
     expect(imageBytes).toBeLessThan(180_000);
   }
 });
+
+
+test('representative page families load without browser console, runtime or network errors', async ({ page }) => {
+  const diagnostics = [];
+  const isLocalRequest = url => /^http:\/\/127\.0\.0\.1:4173(?:\/|$)/.test(url);
+
+  page.on('pageerror', error => {
+    diagnostics.push('pageerror: ' + error.message);
+  });
+  page.on('console', message => {
+    if (message.type() === 'error') {
+      const location = message.location();
+      diagnostics.push('console.error: ' + message.text() + (location.url ? ' (' + location.url + ')' : ''));
+    }
+  });
+  page.on('requestfailed', request => {
+    if (isLocalRequest(request.url())) {
+      diagnostics.push('requestfailed: ' + request.url() + ' — ' + (request.failure()?.errorText || 'unknown'));
+    }
+  });
+  page.on('response', response => {
+    if (isLocalRequest(response.url()) && response.status() >= 400) {
+      diagnostics.push('HTTP ' + response.status() + ': ' + response.url());
+    }
+  });
+
+  const routes = [
+    '/',
+    '/fa/',
+    '/tr/',
+    '/es/',
+    '/fr/',
+    '/about.html',
+    '/api-supply.html',
+    '/sports-nutrition.html',
+    '/tr/sports-nutrition.html',
+    '/fa/sports-nutrition.html',
+    '/infant-formula.html',
+    '/contact.html',
+    '/tr/contact.html',
+    '/fa/contact.html',
+    '/partners.html',
+    '/projects.html'
+  ];
+
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: 'load' });
+    expect(response, 'No HTTP response for ' + route).not.toBeNull();
+    expect(response.status(), route + ' returned an unsuccessful status').toBeLessThan(400);
+    await expect(page.locator('body'), route + ' did not render a visible body').toBeVisible();
+  }
+
+  expect(diagnostics, 'Browser diagnostics across representative page families').toEqual([]);
+});
