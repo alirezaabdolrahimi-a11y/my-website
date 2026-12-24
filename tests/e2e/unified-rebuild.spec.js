@@ -1023,17 +1023,22 @@ test('mobile service useful-links section keeps a clear gap after service conten
 });
 
 
-test('ALL service slideshow loads optimized responsive WebP assets', async ({ page }) => {
+test('ALL service slideshow loads optimized responsive WebP assets for every slide', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/rebuild/?page=%2Fimport-export.html');
 
-  const firstSlideImage = page.locator('.hero-showcase .showcase-image').first().locator('img');
-  await expect(firstSlideImage).toBeVisible();
-  await expect.poll(() => firstSlideImage.evaluate(image => image.currentSrc || image.src)).toMatch(/\\.webp(?:\\?|$)/i);
-  const imageBytes = await firstSlideImage.evaluate(async image => {
-    const response = await fetch(image.currentSrc || image.src);
-    return (await response.blob()).size;
-  });
-  expect(imageBytes).toBeLessThan(180_000);
+  const showcase = page.locator('.hero-showcase');
+  const slides = showcase.locator('.showcase-image');
+  await expect(slides).toHaveCount(2);
+  for (let index = 0; index < 2; index += 1) {
+    await showcase.locator('.showcase-dot').nth(index).click();
+    const image = slides.nth(index).locator('img');
+    await expect.poll(() => image.evaluate(node => node.currentSrc || node.src)).toMatch(/\\.webp(?:\\?|$)/i);
+    const imageBytes = await image.evaluate(async node => {
+      const response = await fetch(node.currentSrc || node.src);
+      return (await response.blob()).size;
+    });
+    expect(imageBytes).toBeLessThan(180_000);
+  }
 });
