@@ -69,7 +69,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       });
       const mobilePage = await mobileContext.newPage();
       await mobilePage.goto(route);
-      await expect(mobilePage).toHaveJSProperty('innerWidth', 390);
+      expect(await mobilePage.evaluate(() => window.innerWidth)).toBe(390);
       await expect(mobilePage.locator('.site-header .brand-logo')).toHaveCSS('height', '40px');
       await expect(mobilePage.locator('.footer-brand img')).toHaveCSS('height', '38px');
       await mobileContext.close();
