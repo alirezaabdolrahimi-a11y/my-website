@@ -1008,3 +1008,16 @@ test('Projects page places each project-detail link beside its matching category
   });
 
 });
+
+test('mobile service useful-links section keeps a clear gap after service content', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/rebuild/?page=%2Fimport-export.html');
+  const usefulLinksSection = page.locator('#app > section.section').filter({ hasText: /Useful links/i }).last();
+  await expect(usefulLinksSection).toBeVisible();
+  await expect(usefulLinksSection).toHaveCSS('margin-top', '16px');
+  const firstUsefulLink = usefulLinksSection.locator('.content-link, .contact-cta').first();
+  await expect(firstUsefulLink).toBeVisible();
+  const heroActions = await page.locator('.hero-actions').boundingBox();
+  const firstLink = await firstUsefulLink.boundingBox();
+  expect(firstLink.y).toBeGreaterThan(heroActions.y + heroActions.height);
+});
