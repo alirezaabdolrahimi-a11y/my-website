@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Normalize PNG slideshow canvases and validate optimized homepage WebP canvases without cropping or stretching artwork."""
+# Temporary LCP export instrumentation is scoped to this review branch only.
 from pathlib import Path
 from PIL import Image, ImageOps
 import base64
