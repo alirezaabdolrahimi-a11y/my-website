@@ -55,29 +55,26 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('site header and footer logos use compact responsive display dimensions', async ({ page }) => {
+  test('site header and footer logos use compact responsive display dimensions', async ({ page, browser }) => {
     for (const route of ['/', '/rebuild/']) {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(route);
       await expect(page.locator('.site-header .brand-logo')).toHaveCSS('height', '48px');
       await expect(page.locator('.footer-brand img')).toHaveCSS('height', '44px');
 
-      const mobilePage = await page.context().newPage();
-      await mobilePage.setViewportSize({ width: 390, height: 844 });
+      const mobileContext = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true
+      });
+      const mobilePage = await mobileContext.newPage();
       await mobilePage.goto(route);
-      const mobileViewport = await mobilePage.evaluate(() => ({
-        width: window.innerWidth,
-        mediaMatches: window.matchMedia('(max-width: 760px)').matches
-      }));
-      console.log('Logo mobile viewport', route, mobileViewport);
-      expect(mobileViewport.width).toBe(390);
-      expect(mobileViewport.mediaMatches).toBe(true);
+      await expect(mobilePage).toHaveJSProperty('innerWidth', 390);
       await expect(mobilePage.locator('.site-header .brand-logo')).toHaveCSS('height', '40px');
       await expect(mobilePage.locator('.footer-brand img')).toHaveCSS('height', '38px');
-      await mobilePage.close();
+      await mobileContext.close();
     }
   });
-
   test('homepage renders 18 primary service tiles and 3 separate VIP tiles', async ({ page }) => {
     await page.goto('/rebuild/');
     await expect(page.locator('.site-header')).toBeVisible();
