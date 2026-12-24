@@ -4,7 +4,7 @@
   const DATA = {
     pages: '/data/live-page-inventory.jsonl',
     slides: '/images/slideshow-manifest.json',
-    homeHeroSrcset: '/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1440.webp 1440w',
+    homeHeroSrcset: '/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w',
     api: '/api-catalog.json',
     services: '/data/rebuild-services.json'
   };
