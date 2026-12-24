@@ -298,7 +298,7 @@ test('the prerendered English homepage preserves the gold Partner heading withou
     await page.goto('/__qa/prerendered-home.html');
     const heading = page.locator('.hero-copy h1');
     await expect(heading.locator('span')).toHaveText('Partner');
-    await expect(heading.locator('span')).toHaveCSS('color', 'rgb(201, 154, 67)');
+    await expect(heading.locator('span')).toHaveCSS('color', 'rgb(226, 182, 95)');
   } finally {
     await context.close();
   }
