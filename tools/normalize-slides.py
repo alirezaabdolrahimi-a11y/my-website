@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
 """Normalize PNG slideshow canvases and validate optimized homepage WebP canvases without cropping or stretching artwork."""
-# Temporary LCP export instrumentation is scoped to this review branch only.
 from pathlib import Path
 from PIL import Image, ImageOps
-import base64
 import json
-import os
-import subprocess
-import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZE = (1944, 809)
@@ -73,14 +67,6 @@ def main():
             print(f" - {raw}: {old_size[0]}x{old_size[1]} -> {SIZE[0]}x{SIZE[1]}")
     else:
         print("All source image canvases were already canonical; no binary files changed.")
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        with tempfile.TemporaryDirectory(prefix="niaznet-lcp-assets-") as temp_dir:
-            subprocess.run([sys.executable, str(ROOT / "tools" / "optimize-lcp-images.py"), temp_dir], check=True)
-            for asset in sorted(Path(temp_dir).rglob("*.webp")):
-                relative = asset.relative_to(temp_dir).as_posix()
-                print(f"LCP_ASSET_BEGIN:{relative}")
-                print(base64.b64encode(asset.read_bytes()).decode("ascii"))
-                print("LCP_ASSET_END")
 
 if __name__ == "__main__":
     main()
