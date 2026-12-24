@@ -14,10 +14,10 @@ test('homepage slideshow preload follows the explicit manifest switch', async ()
     expect(generatedHomepage).toContain('Your Global Business Development Partner');
   } else {
     expect(generatedHomepage).toContain(
-      '<link rel="preload" as="image" href="' + firstHomeSlide + '" fetchpriority="high">'
+      '<link rel="preload" as="image" imagesrcset="/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">'
     );
     expect(generatedHomepage).toContain(
-      '<img src="' + firstHomeSlide + '" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
+      '<img src="' + firstHomeSlide + '" srcset="/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w" sizes="100vw" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
     );
   }
 });
@@ -172,12 +172,12 @@ test('renders the detailed world map on the homepage and About page', async ({ p
 
 test('homepage header and footer logos declare intrinsic dimensions', () => {
   const generatedHomepage = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8');
-  const logoTags = generatedHomepage.match(/<img\b[^>]*src="\/images\/niaz-net-logo\.png"[^>]*>/g) || [];
+  const logoTags = generatedHomepage.match(/<img\b[^>]*src="\/images\/optimized-assets\/niaz-net-logo\.webp"[^>]*>/g) || [];
 
   expect(logoTags).toHaveLength(2);
   for (const tag of logoTags) {
-    expect(tag).toMatch(/\bwidth="2048"/);
-    expect(tag).toMatch(/\bheight="682"/);
+    expect(tag).toMatch(/\bwidth="512"/);
+    expect(tag).toMatch(/\bheight="170"/);
   }
   expect(logoTags.some(tag => /loading="lazy"/.test(tag))).toBe(true);
 });
