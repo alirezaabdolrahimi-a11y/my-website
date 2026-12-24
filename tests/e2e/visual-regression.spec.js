@@ -163,3 +163,129 @@ test('visual QA captures page families and verifies responsive design invariants
     }
   }
 });
+
+
+test('published page screenshots stay within the approved Production visual baseline', async ({ browser }, testInfo) => {
+  test.setTimeout(240_000);
+  const productionRoutes = routes.filter(route => route.name !== 'unified-home');
+  const context = await browser.newContext({ reducedMotion: 'reduce', deviceScaleFactor: 1 });
+  const productionPage = await context.newPage();
+  const candidatePage = await context.newPage();
+
+  const waitForVisualAssets = page => page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(Array.from(document.images)
+      .filter(image => image.complete && image.naturalWidth > 0)
+      .map(image => image.decode().catch(() => undefined)));
+  });
+
+  const comparePngPixels = async (page, productionPng, candidatePng) => page.evaluate(async ({ production, candidate }) => {
+    const decode = async encoded => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + encoded;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const drawing = canvas.getContext('2d', { willReadFrequently: true });
+      drawing.drawImage(image, 0, 0);
+      return {
+        width: canvas.width,
+        height: canvas.height,
+        pixels: drawing.getImageData(0, 0, canvas.width, canvas.height).data
+      };
+    };
+
+    const [baseline, current] = await Promise.all([decode(production), decode(candidate)]);
+    if (baseline.width !== current.width || baseline.height !== current.height) {
+      return {
+        sameDimensions: false,
+        baseline: { width: baseline.width, height: baseline.height },
+        candidate: { width: current.width, height: current.height },
+        diffPixels: null,
+        diffRatio: 1,
+        meanChannelDelta: null
+      };
+    }
+
+    let diffPixels = 0;
+    let totalChannelDelta = 0;
+    let maxChannelDelta = 0;
+    const pixelCount = baseline.width * baseline.height;
+    for (let index = 0; index < baseline.pixels.length; index += 4) {
+      const red = Math.abs(baseline.pixels[index] - current.pixels[index]);
+      const green = Math.abs(baseline.pixels[index + 1] - current.pixels[index + 1]);
+      const blue = Math.abs(baseline.pixels[index + 2] - current.pixels[index + 2]);
+      const delta = Math.max(red, green, blue);
+      if (delta > 12) diffPixels += 1;
+      totalChannelDelta += red + green + blue;
+      maxChannelDelta = Math.max(maxChannelDelta, delta);
+    }
+
+    return {
+      sameDimensions: true,
+      width: baseline.width,
+      height: baseline.height,
+      diffPixels,
+      diffRatio: diffPixels / pixelCount,
+      meanChannelDelta: totalChannelDelta / (pixelCount * 3),
+      maxChannelDelta
+    };
+  }, {
+    production: productionPng.toString('base64'),
+    candidate: candidatePng.toString('base64')
+  });
+
+  try {
+    for (const viewport of viewports) {
+      await Promise.all([
+        productionPage.setViewportSize({ width: viewport.width, height: viewport.height }),
+        candidatePage.setViewportSize({ width: viewport.width, height: viewport.height })
+      ]);
+
+      for (const route of productionRoutes) {
+        const productionUrl = new URL(route.path, 'https://www.niaznet.net').toString();
+        const candidateUrl = new URL(route.path, 'http://127.0.0.1:4173').toString();
+        const [productionResponse, candidateResponse] = await Promise.all([
+          productionPage.goto(productionUrl, { waitUntil: 'load' }),
+          candidatePage.goto(candidateUrl, { waitUntil: 'load' })
+        ]);
+
+        expect(productionResponse, productionUrl + ' returned no Production response').not.toBeNull();
+        expect(productionResponse.status(), productionUrl + ' returned an unsuccessful Production status').toBeLessThan(400);
+        expect(candidateResponse, candidateUrl + ' returned no candidate response').not.toBeNull();
+        expect(candidateResponse.status(), candidateUrl + ' returned an unsuccessful candidate status').toBeLessThan(400);
+
+        await Promise.all([
+          waitForVisualAssets(productionPage),
+          waitForVisualAssets(candidatePage)
+        ]);
+
+        const [productionPng, candidatePng] = await Promise.all([
+          productionPage.screenshot({ fullPage: true, animations: 'disabled' }),
+          candidatePage.screenshot({ fullPage: true, animations: 'disabled' })
+        ]);
+        const comparison = await comparePngPixels(candidatePage, productionPng, candidatePng);
+
+        expect(comparison.sameDimensions, route.path + ' changed full-page screenshot dimensions at ' + viewport.name)
+          .toBe(true);
+        expect(comparison.diffRatio, route.path + ' exceeded the Production visual-drift threshold at ' + viewport.name)
+          .toBeLessThanOrEqual(0.005);
+        expect(comparison.meanChannelDelta, route.path + ' exceeded the Production pixel-difference threshold at ' + viewport.name)
+          .toBeLessThanOrEqual(1);
+
+        console.log('[visual-baseline-diff]', JSON.stringify({
+          route: route.path,
+          viewport: viewport.name,
+          comparison
+        }));
+        testInfo.attach('production-visual-diff-' + route.name + '-' + viewport.name, {
+          body: JSON.stringify(comparison, null, 2),
+          contentType: 'application/json'
+        });
+      }
+    }
+  } finally {
+    await context.close();
+  }
+});
