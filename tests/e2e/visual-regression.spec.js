@@ -103,8 +103,8 @@ test('visual QA captures page families and verifies responsive design invariants
       expect(metrics.gold.toLowerCase(), route.path + ' gold token drifted from the approved palette')
         .toMatch(/^#(?:c99a43|e8b548)$/);
 
-      if (metrics.nav) {
-        expect(metrics.nav.width, route.path + ' navigation has no measurable width').toBeGreaterThan(0);
+      if (metrics.nav && metrics.navDisplay !== 'none') {
+        expect(metrics.nav.width, route.path + ' visible navigation has no measurable width').toBeGreaterThan(0);
         expect(metrics.nav.right, route.path + ' navigation exceeds the viewport').toBeLessThanOrEqual(viewport.width + 1);
       }
       if (metrics.footerBackground) {
