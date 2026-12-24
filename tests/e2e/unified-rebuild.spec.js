@@ -55,25 +55,31 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('site header and footer logos use compact responsive display dimensions', async ({ page, browser }) => {
-    for (const route of ['/', '/rebuild/']) {
+  test('site header and footer use one logo asset and compact responsive dimensions across page families', async ({ page, browser }) => {
+    const routes = ['/', '/tr/', '/es/', '/fr/', '/brand-registration.html', '/tr/brand-registration.html', '/fa/about.html', '/rebuild/'];
+    const mobileContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+    const mobilePage = await mobileContext.newPage();
+
+    for (const route of routes) {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(route);
       await expect(page.locator('.site-header .brand-logo')).toHaveCSS('height', '48px');
       await expect(page.locator('.footer-brand img')).toHaveCSS('height', '44px');
+      expect(await page.locator('.site-header .brand-logo').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
+      expect(await page.locator('.footer-brand img').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
 
-      const mobileContext = await browser.newContext({
-        viewport: { width: 390, height: 844 },
-        isMobile: true,
-        hasTouch: true
-      });
-      const mobilePage = await mobileContext.newPage();
       await mobilePage.goto(route);
       expect(await mobilePage.evaluate(() => window.innerWidth)).toBe(390);
       await expect(mobilePage.locator('.site-header .brand-logo')).toHaveCSS('height', '40px');
       await expect(mobilePage.locator('.footer-brand img')).toHaveCSS('height', '38px');
-      await mobileContext.close();
+      expect(await mobilePage.locator('.site-header .brand-logo').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
+      expect(await mobilePage.locator('.footer-brand img').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
     }
+    await mobileContext.close();
   });
   test('homepage renders 18 primary service tiles and 3 separate VIP tiles', async ({ page }) => {
     await page.goto('/rebuild/');
