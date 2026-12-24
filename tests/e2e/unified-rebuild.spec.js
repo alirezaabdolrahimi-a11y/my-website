@@ -71,6 +71,12 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       await expect(page.locator('.footer-brand img')).toHaveCSS('height', '44px');
       expect(await page.locator('.site-header .brand-logo').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
       expect(await page.locator('.footer-brand img').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
+      await expect(page.locator('.site-header .brand-logo')).toHaveAttribute('width', '2048');
+      await expect(page.locator('.site-header .brand-logo')).toHaveAttribute('height', '682');
+      await expect(page.locator('.footer-brand img')).toHaveAttribute('width', '2048');
+      await expect(page.locator('.footer-brand img')).toHaveAttribute('height', '682');
+      expect(await page.locator('.site-header .brand-logo').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
+      expect(await page.locator('.footer-brand img').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
 
       await mobilePage.goto(route);
       expect(await mobilePage.evaluate(() => window.innerWidth)).toBe(390);
@@ -78,6 +84,12 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       await expect(mobilePage.locator('.footer-brand img')).toHaveCSS('height', '38px');
       expect(await mobilePage.locator('.site-header .brand-logo').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
       expect(await mobilePage.locator('.footer-brand img').evaluate(img => new URL(img.src).pathname)).toBe('/images/niaz-net-logo.png');
+      await expect(mobilePage.locator('.site-header .brand-logo')).toHaveAttribute('width', '2048');
+      await expect(mobilePage.locator('.site-header .brand-logo')).toHaveAttribute('height', '682');
+      await expect(mobilePage.locator('.footer-brand img')).toHaveAttribute('width', '2048');
+      await expect(mobilePage.locator('.footer-brand img')).toHaveAttribute('height', '682');
+      expect(await mobilePage.locator('.site-header .brand-logo').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
+      expect(await mobilePage.locator('.footer-brand img').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
     }
     await mobileContext.close();
   });
