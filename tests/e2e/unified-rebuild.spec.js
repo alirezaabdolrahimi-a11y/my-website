@@ -129,18 +129,18 @@ test.describe('NIAZ NET unified rebuild preview', () => {
 
     await expect(toggle).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(navigation).not.toHaveClass(/(?:^|\\s)is-open(?:\\s|$)/);
+    await expect(navigation).not.toHaveClass(/(?:^|\s)is-open(?:\s|$)/);
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(toggle).toHaveAttribute('aria-label', /close/i);
-    await expect(navigation).toHaveClass(/(?:^|\\s)is-open(?:\\s|$)/);
+    await expect(navigation).toHaveClass(/(?:^|\s)is-open(?:\s|$)/);
     await expect(navigation).toBeVisible();
 
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(toggle).toHaveAttribute('aria-label', /open/i);
-    await expect(navigation).not.toHaveClass(/(?:^|\\s)is-open(?:\\s|$)/);
+    await expect(navigation).not.toHaveClass(/(?:^|\s)is-open(?:\s|$)/);
   });
 
   test('About Us restores its full content, graphic sections and three market cards in EN, TR and FA', async ({ page }) => {
@@ -703,11 +703,11 @@ test.describe('NIAZ NET unified rebuild preview', () => {
             const style = window.getComputedStyle(element);
             return {
               tag: element.tagName.toLowerCase(),
-              text: element.textContent?.trim().replace(/\\s+/g, ' ').slice(0, 100) || '',
+              text: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 100) || '',
               id: element.id,
               className: typeof element.className === 'string' ? element.className : '',
-              parent: parent ? parent.tagName.toLowerCase() + (parent.id ? '#' + parent.id : '') + (typeof parent.className === 'string' && parent.className ? '.' + parent.className.trim().replace(/\\s+/g, '.') : '') : '',
-              grandparent: grandparent ? grandparent.tagName.toLowerCase() + (grandparent.id ? '#' + grandparent.id : '') + (typeof grandparent.className === 'string' && grandparent.className ? '.' + grandparent.className.trim().replace(/\\s+/g, '.') : '') : '',
+              parent: parent ? parent.tagName.toLowerCase() + (parent.id ? '#' + parent.id : '') + (typeof parent.className === 'string' && parent.className ? '.' + parent.className.trim().replace(/\s+/g, '.') : '') : '',
+              grandparent: grandparent ? grandparent.tagName.toLowerCase() + (grandparent.id ? '#' + grandparent.id : '') + (typeof grandparent.className === 'string' && grandparent.className ? '.' + grandparent.className.trim().replace(/\s+/g, '.') : '') : '',
               position: style.position,
               display: style.display,
               transform: style.transform,
