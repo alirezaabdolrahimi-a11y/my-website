@@ -139,8 +139,11 @@ function renderHero(record) {
   const ctaMarkup = backLink
     ? '<div class="hero-cta-stack">' + actions + backLink + '</div>'
     : actions;
+  const headingMarkup = lang === 'en' && heading.endsWith(' Partner')
+    ? escapeHtml(heading.slice(0, -7)) + '<span>Partner</span>'
+    : escapeHtml(heading);
   return '<section class="hero"><div class="container hero-inner hero-grid"><div class="hero-copy">' +
-    '<div class="eyebrow">' + escapeHtml(text.tagline) + '</div><h1>' + escapeHtml(heading) + '</h1>' +
+    '<div class="eyebrow">' + escapeHtml(text.tagline) + '</div><h1>' + headingMarkup + '</h1>' +
     '<p class="hero-description">' + escapeHtml(description) + '</p>' + ctaMarkup + '</div>' + showcase + '</div></section>';
 }
 function renderAboutHero(record) {
