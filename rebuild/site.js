@@ -304,8 +304,8 @@
     logo.className = 'brand-logo';
     logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
-    logo.width = 2048;
-    logo.height = 682;
+    logo.width = 512;
+    logo.height = 170;
     logo.onerror = () => {
       logo.hidden = true;
       brand.appendChild(el('span', 'brand-fallback-text', 'NIAZ NET TEHRAN'));
@@ -1382,8 +1382,8 @@
     const logo = document.createElement('img');
     logo.src = '/images/optimized-assets/niaz-net-logo.webp';
     logo.alt = 'NIAZ NET Tehran';
-    logo.width = 2048;
-    logo.height = 682;
+    logo.width = 512;
+    logo.height = 170;
     logo.loading = 'lazy';
     brand.append(logo, el('p', '', t.copyright));
 
