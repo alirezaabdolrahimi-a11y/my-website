@@ -8,6 +8,16 @@
     api: '/api-catalog.json',
     services: '/data/rebuild-services.json'
   };
+  const ALL_SLIDE_RESPONSIVE = {
+    '/images/ALL/01All.png': {
+      src: '/images/optimized-slides/all/01All-1200.webp',
+      srcset: '/images/optimized-slides/all/01All-900.webp 900w, /images/optimized-slides/all/01All-1200.webp 1200w'
+    },
+    '/images/ALL/01Global .png': {
+      src: '/images/optimized-slides/all/01Global-1200.webp',
+      srcset: '/images/optimized-slides/all/01Global-900.webp 900w, /images/optimized-slides/all/01Global-1200.webp 1200w'
+    }
+  };
   const app = document.getElementById('app');
   const params = new URLSearchParams(window.location.search);
   const directPath = window.location.pathname.replace(/^\/rebuild(?=\/|$)/, '') || '/';
@@ -212,15 +222,19 @@
       const img = reuseInitialImage ? initialHeroImage : document.createElement('img');
       img.alt = label + ' — ' + (index + 1);
       img.decoding = 'async';
+      const responsiveAllSlide = group === 'all' ? ALL_SLIDE_RESPONSIVE[src] : null;
       if (group === 'home' && index === 0) {
         img.srcset = DATA.homeHeroSrcset;
+        img.sizes = '100vw';
+      } else if (responsiveAllSlide) {
+        img.srcset = responsiveAllSlide.srcset;
         img.sizes = '100vw';
       }
       if (reuseInitialImage) {
         img.loading = 'eager';
         img.fetchPriority = 'high';
       } else {
-        img.dataset.src = src;
+        img.dataset.src = responsiveAllSlide ? responsiveAllSlide.src : src;
         slide.appendChild(img);
       }
       img.onerror = () => slide.classList.add('image-missing');
