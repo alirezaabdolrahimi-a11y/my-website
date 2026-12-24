@@ -23,3 +23,18 @@ test('homepage runtime keeps the responsive hero candidates on the initial slide
   await expect(heroImage).toHaveJSProperty('complete', true);
   expect(await heroImage.evaluate(img => img.currentSrc)).toContain('00ALL-900.webp');
 });
+
+test('optimized homepage image assets are valid WebP files within transfer budgets', () => {
+  const assets = [
+    ['images/optimized-assets/niaz-net-logo.webp', 50_000],
+    ['images/optimized-slides/00ALL-900.webp', 90_000],
+    ['images/optimized-slides/00ALL-1200.webp', 130_000]
+  ];
+  for (const [relativePath, maxBytes] of assets) {
+    const file = path.join(siteRoot, relativePath);
+    const bytes = fs.readFileSync(file);
+    expect(bytes.subarray(0, 4).toString('ascii'), relativePath + ' RIFF signature').toBe('RIFF');
+    expect(bytes.subarray(8, 12).toString('ascii'), relativePath + ' WEBP signature').toBe('WEBP');
+    expect(bytes.length, relativePath + ' byte budget').toBeLessThan(maxBytes);
+  }
+});
