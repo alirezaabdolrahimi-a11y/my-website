@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "optimized-lcp-output"
 
-def save_variant(source: Path, destination: Path, width: int, quality: int) -> dict:
+def save_variant(source: Path, destination: Path, width: int, quality: int, lossless: bool = False) -> dict:
     with Image.open(source) as opened:
         image = ImageOps.exif_transpose(opened)
         ratio = image.height / image.width
@@ -17,7 +17,7 @@ def save_variant(source: Path, destination: Path, width: int, quality: int) -> d
         image = image.convert("RGBA" if has_alpha else "RGB")
         image = image.resize((width, height), Image.Resampling.LANCZOS)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        options = {"format": "WEBP", "quality": quality, "method": 6, "exact": True}
+        options = {"format": "WEBP", "quality": quality, "method": 6, "exact": True, "lossless": lossless}
         if has_alpha:
             options["alpha_quality"] = 100
         image.save(destination, **options)
@@ -47,9 +47,9 @@ def main():
         if im.size != (1944, 809):
             raise RuntimeError(f"Unexpected homepage slide dimensions: {im.size}")
     report = {
-        "logo": save_variant(logo, OUT / "images/optimized-assets/niaz-net-logo.webp", 640, 90),
-        "hero_mobile": save_variant(hero, OUT / "images/optimized-slides/00ALL-900.webp", 900, 84),
-        "hero_desktop": save_variant(hero, OUT / "images/optimized-slides/00ALL-1440.webp", 1440, 84),
+        "logo": save_variant(logo, OUT / "images/optimized-assets/niaz-net-logo.webp", 512, 100, lossless=True),
+        "hero_mobile": save_variant(hero, OUT / "images/optimized-slides/00ALL-900.webp", 900, 86),
+        "hero_desktop": save_variant(hero, OUT / "images/optimized-slides/00ALL-1440.webp", 1440, 86),
     }
     (OUT / "optimization-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
