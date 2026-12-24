@@ -120,6 +120,29 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('.language-select option')).toHaveCount(5);
   });
 
+  test('mobile navigation opens and closes with synchronized accessible state', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/rebuild/');
+
+    const toggle = page.locator('.site-header .mobile-toggle');
+    const navigation = page.locator('.site-header .nav-links');
+
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(navigation).not.toHaveClass(/(?:^|\\s)is-open(?:\\s|$)/);
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toHaveAttribute('aria-label', /close/i);
+    await expect(navigation).toHaveClass(/(?:^|\\s)is-open(?:\\s|$)/);
+    await expect(navigation).toBeVisible();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toHaveAttribute('aria-label', /open/i);
+    await expect(navigation).not.toHaveClass(/(?:^|\\s)is-open(?:\\s|$)/);
+  });
+
   test('About Us restores its full content, graphic sections and three market cards in EN, TR and FA', async ({ page }) => {
     for (const [path, language] of [['/about.html','en'], ['/tr/about.html','tr'], ['/fa/about.html','fa']]) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(path));
