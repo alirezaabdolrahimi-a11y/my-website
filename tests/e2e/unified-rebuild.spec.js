@@ -1034,7 +1034,7 @@ test('ALL service slideshow loads optimized responsive WebP assets for every sli
   for (let index = 0; index < 2; index += 1) {
     await showcase.locator('.showcase-dot').nth(index).click();
     const image = slides.nth(index).locator('img');
-    await expect.poll(() => image.evaluate(node => node.currentSrc || node.src)).toMatch(/\\.webp(?:\\?|$)/i);
+    await expect.poll(() => image.evaluate(node => node.currentSrc || node.src)).toMatch(/\.webp(?:\?|$)/i);
     const imageBytes = await image.evaluate(async node => {
       const response = await fetch(node.currentSrc || node.src);
       return (await response.blob()).size;
