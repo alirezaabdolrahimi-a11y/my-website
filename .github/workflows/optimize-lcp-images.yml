@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/optimize-lcp-images.py'
       - '.github/workflows/optimize-lcp-images.yml'
+      - 'images/niaz-net-logo.png'
+      - 'images/optimized-slides/00ALL.webp'
 permissions:
   contents: read
 jobs:
