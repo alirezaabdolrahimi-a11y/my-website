@@ -27,7 +27,7 @@ const apiProductLinks = new Map(apiClassPages.flatMap(page => page.products.map(
   product.name.toLowerCase(), { path: page.path, anchor: product.anchor }
 ])));
 const slideManifest = readJson(path.join(ROOT, 'images/slideshow-manifest.json'));
-const homeHeroSrcset = '/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1440.webp 1440w';
+const homeHeroSrcset = '/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w';
 const services = readJson(servicesFile);
 const byPath = new Map(records.map(record => [normalize(record.path), record]));
 const languageNames = { en:'EN', fa:'FA', tr:'TR', es:'ES', fr:'FR' };
