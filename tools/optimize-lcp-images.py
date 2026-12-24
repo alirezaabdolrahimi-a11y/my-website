@@ -51,23 +51,9 @@ def main():
         "hero_mobile": save_variant(hero, OUT / "images/optimized-slides/00ALL-900.webp", 900, 86),
         "hero_desktop": save_variant(hero, OUT / "images/optimized-slides/00ALL-1200.webp", 1200, 86),
     }
-    all_sources = {
-        "all_slide_1": ROOT / "images/ALL/01All.png",
-        "all_slide_2": ROOT / "images/ALL/01Global .png",
-    }
-    for key, source in all_sources.items():
-        if not source.is_file():
-            raise FileNotFoundError(source)
-        stem = source.stem.strip().replace(" ", "")
-        report[f"{key}_mobile"] = save_variant(source, OUT / f"images/optimized-slides/all/{stem}-900.webp", 900, 86)
-        report[f"{key}_tablet"] = save_variant(source, OUT / f"images/optimized-slides/all/{stem}-1200.webp", 1200, 86)
-    (OUT / "optimization-report.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    (OUT / "optimization-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
-    limits = {
-        "logo": 100_000, "hero_mobile": 140_000, "hero_desktop": 260_000,
-        "all_slide_1_mobile": 180_000, "all_slide_1_tablet": 300_000,
-        "all_slide_2_mobile": 180_000, "all_slide_2_tablet": 300_000,
-    }
+    limits = {"logo": 100_000, "hero_mobile": 140_000, "hero_desktop": 260_000}
     for key, limit in limits.items():
         if report[key]["output_bytes"] > limit:
             raise RuntimeError(f"{key} output exceeds its byte budget: {report[key]['output_bytes']} > {limit}")
