@@ -11,6 +11,7 @@ test('prerendered homepage preloads the responsive optimized hero image candidat
   expect(html).toContain('srcset="/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w"');
   expect(html).toContain('sizes="100vw"');
   expect(html).toContain('src="/images/optimized-assets/niaz-net-logo.webp"');
+  expect(html).toContain('width="512" height="170"');
 });
 
 test('homepage runtime keeps the responsive hero candidates on the initial slide', async ({ page }) => {
