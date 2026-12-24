@@ -177,7 +177,7 @@ test('homepage header and footer logos declare intrinsic dimensions', () => {
   expect(logoTags).toHaveLength(2);
   for (const tag of logoTags) {
     expect(tag).toMatch(/\bwidth="2048"/);
-    expect(tag).toMatch(/\bheight="765"/);
+    expect(tag).toMatch(/\bheight="682"/);
   }
   expect(logoTags.some(tag => /loading="lazy"/.test(tag))).toBe(true);
 });
