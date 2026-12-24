@@ -120,6 +120,29 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('.language-select option')).toHaveCount(5);
   });
 
+  test('mobile navigation opens and closes with synchronized accessible state', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/rebuild/');
+
+    const toggle = page.locator('.site-header .mobile-toggle');
+    const navigation = page.locator('.site-header .nav-links');
+
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(navigation).not.toHaveClass(/(?:^|\s)is-open(?:\s|$)/);
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toHaveAttribute('aria-label', /close/i);
+    await expect(navigation).toHaveClass(/(?:^|\s)is-open(?:\s|$)/);
+    await expect(navigation).toBeVisible();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toHaveAttribute('aria-label', /open/i);
+    await expect(navigation).not.toHaveClass(/(?:^|\s)is-open(?:\s|$)/);
+  });
+
   test('About Us restores its full content, graphic sections and three market cards in EN, TR and FA', async ({ page }) => {
     for (const [path, language] of [['/about.html','en'], ['/tr/about.html','tr'], ['/fa/about.html','fa']]) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(path));
@@ -680,11 +703,11 @@ test.describe('NIAZ NET unified rebuild preview', () => {
             const style = window.getComputedStyle(element);
             return {
               tag: element.tagName.toLowerCase(),
-              text: element.textContent?.trim().replace(/\\s+/g, ' ').slice(0, 100) || '',
+              text: element.textContent?.trim().replace(/\s+/g, ' ').slice(0, 100) || '',
               id: element.id,
               className: typeof element.className === 'string' ? element.className : '',
-              parent: parent ? parent.tagName.toLowerCase() + (parent.id ? '#' + parent.id : '') + (typeof parent.className === 'string' && parent.className ? '.' + parent.className.trim().replace(/\\s+/g, '.') : '') : '',
-              grandparent: grandparent ? grandparent.tagName.toLowerCase() + (grandparent.id ? '#' + grandparent.id : '') + (typeof grandparent.className === 'string' && grandparent.className ? '.' + grandparent.className.trim().replace(/\\s+/g, '.') : '') : '',
+              parent: parent ? parent.tagName.toLowerCase() + (parent.id ? '#' + parent.id : '') + (typeof parent.className === 'string' && parent.className ? '.' + parent.className.trim().replace(/\s+/g, '.') : '') : '',
+              grandparent: grandparent ? grandparent.tagName.toLowerCase() + (grandparent.id ? '#' + grandparent.id : '') + (typeof grandparent.className === 'string' && grandparent.className ? '.' + grandparent.className.trim().replace(/\s+/g, '.') : '') : '',
               position: style.position,
               display: style.display,
               transform: style.transform,
@@ -1041,4 +1064,58 @@ test('ALL service slideshow loads optimized responsive WebP assets for every sli
     });
     expect(imageBytes).toBeLessThan(180_000);
   }
+});
+
+
+test('representative page families load without browser console, runtime or network errors', async ({ page }) => {
+  const diagnostics = [];
+  const isLocalRequest = url => /^http:\/\/127\.0\.0\.1:4173(?:\/|$)/.test(url);
+
+  page.on('pageerror', error => {
+    diagnostics.push('pageerror: ' + error.message);
+  });
+  page.on('console', message => {
+    if (message.type() === 'error') {
+      const location = message.location();
+      diagnostics.push('console.error: ' + message.text() + (location.url ? ' (' + location.url + ')' : ''));
+    }
+  });
+  page.on('requestfailed', request => {
+    if (isLocalRequest(request.url())) {
+      diagnostics.push('requestfailed: ' + request.url() + ' — ' + (request.failure()?.errorText || 'unknown'));
+    }
+  });
+  page.on('response', response => {
+    if (isLocalRequest(response.url()) && response.status() >= 400) {
+      diagnostics.push('HTTP ' + response.status() + ': ' + response.url());
+    }
+  });
+
+  const routes = [
+    '/',
+    '/fa/',
+    '/tr/',
+    '/es/',
+    '/fr/',
+    '/about.html',
+    '/api-supply.html',
+    '/sports-nutrition.html',
+    '/tr/sports-nutrition.html',
+    '/fa/sports-nutrition.html',
+    '/infant-formula.html',
+    '/contact.html',
+    '/tr/contact.html',
+    '/fa/contact.html',
+    '/partners.html',
+    '/projects.html'
+  ];
+
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: 'load' });
+    expect(response, 'No HTTP response for ' + route).not.toBeNull();
+    expect(response.status(), route + ' returned an unsuccessful status').toBeLessThan(400);
+    await expect(page.locator('body'), route + ' did not render a visible body').toBeVisible();
+  }
+
+  expect(diagnostics, 'Browser diagnostics across representative page families').toEqual([]);
 });
