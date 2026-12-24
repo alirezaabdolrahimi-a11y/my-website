@@ -240,3 +240,9 @@ body{background:#fff}
 /* Keep outlined hero actions tactile without changing their dark premium treatment. */
 .btn.btn-outline{box-shadow:0 3px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.btn-outline:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+
+
+/* Keep the final service useful-links panel visually separate from preceding content. */
+@media(max-width:760px){
+  #app > .hero ~ section.section:last-of-type:not(.white){margin-top:16px}
+}
