@@ -27,6 +27,7 @@ const apiProductLinks = new Map(apiClassPages.flatMap(page => page.products.map(
   product.name.toLowerCase(), { path: page.path, anchor: product.anchor }
 ])));
 const slideManifest = readJson(path.join(ROOT, 'images/slideshow-manifest.json'));
+const homeHeroSrcset = '/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1440.webp 1440w';
 const services = readJson(servicesFile);
 const byPath = new Map(records.map(record => [normalize(record.path), record]));
 const languageNames = { en:'EN', fa:'FA', tr:'TR', es:'ES', fr:'FR' };
@@ -104,7 +105,7 @@ function renderHeader(record) {
     [names[7], localizedPath(lang, 'contact.html')]
   ];
   return '<header class="site-header"><div class="container nav header-inner">' +
-    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/niaz-net-logo.png" width="2048" height="682" alt="' + attr(brandAlt) + '"></a>' +
+    '<a class="brand" href="' + attr(languageHome(lang)) + '"><img class="brand-logo" src="/images/optimized-assets/niaz-net-logo.webp" width="2048" height="682" alt="' + attr(brandAlt) + '"></a>' +
     '<button class="mobile-toggle nav-toggle" type="button" aria-expanded="false" aria-label="' + attr(a11y.openNavigation) + '">☰</button>' +
     '<nav class="nav-links main-nav" id="main-nav">' + items.map((item, index) =>
       '<a' + (index === 7 ? ' class="nav-cta"' : '') + ' href="' + attr(item[1]) + '">' + escapeHtml(item[0]) + '</a>'
@@ -574,7 +575,7 @@ function pageHtml(record, canonical, canonicalCounts, titleCounts, descriptionCo
   const direction = lang === 'fa' ? 'rtl' : 'ltr';
   const structuredData = structuredDataFor(home, canonical);
   const homeLcpPreload = pathName === '/' && slideManifest.homeEnabled !== false && slideManifest.home && slideManifest.home[0]
-    ? '<link rel="preload" as="image" href="' + attr(slideManifest.home[0]) + '" fetchpriority="high">'
+    ? '<link rel="preload" as="image" imagesrcset="' + attr(homeHeroSrcset) + '" imagesizes="100vw" fetchpriority="high">'
     : '';
   return '<!doctype html><html lang="' + attr(lang) + '" dir="' + direction + '" data-prerendered="true"><head>' +
     '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
