@@ -629,6 +629,7 @@
     image.src = '/images/service-icons/' + service.icon;
     image.alt = '';
     image.loading = 'lazy';
+    image.fetchPriority = 'low';
     image.decoding = 'async';
     return image;
   }
