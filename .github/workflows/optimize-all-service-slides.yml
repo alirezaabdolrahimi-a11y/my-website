@@ -35,14 +35,14 @@ jobs:
             images/optimized-slides/all/01Global-900.webp \
             images/optimized-slides/all/01Global-1200.webp
           actual="$(git diff --cached --name-only | sort)"
-          expected="$(printf '%s\\n' \
+          expected="$(printf '%s\n' \
             images/optimized-slides/all/01All-1200.webp \
             images/optimized-slides/all/01All-900.webp \
             images/optimized-slides/all/01Global-1200.webp \
             images/optimized-slides/all/01Global-900.webp | sort)"
           if [[ "$actual" != "$expected" ]]; then
             echo 'Unexpected generated paths; refusing to commit.'
-            printf '%s\\n' "$actual"
+            printf '%s\n' "$actual"
             exit 1
           fi
           git config user.name 'github-actions[bot]'
