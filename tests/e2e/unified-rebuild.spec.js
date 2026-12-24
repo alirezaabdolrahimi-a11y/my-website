@@ -76,7 +76,10 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       await expect(page.locator('.footer-brand img')).toHaveAttribute('width', '2048');
       await expect(page.locator('.footer-brand img')).toHaveAttribute('height', '682');
       expect(await page.locator('.site-header .brand-logo').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
-      expect(await page.locator('.footer-brand img').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
+      const desktopFooterLogo = page.locator('.footer-brand img');
+      await desktopFooterLogo.scrollIntoViewIfNeeded();
+      await desktopFooterLogo.evaluate(img => img.decode());
+      expect(await desktopFooterLogo.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
 
       await mobilePage.goto(route);
       expect(await mobilePage.evaluate(() => window.innerWidth)).toBe(390);
@@ -89,7 +92,10 @@ test.describe('NIAZ NET unified rebuild preview', () => {
       await expect(mobilePage.locator('.footer-brand img')).toHaveAttribute('width', '2048');
       await expect(mobilePage.locator('.footer-brand img')).toHaveAttribute('height', '682');
       expect(await mobilePage.locator('.site-header .brand-logo').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
-      expect(await mobilePage.locator('.footer-brand img').evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
+      const mobileFooterLogo = mobilePage.locator('.footer-brand img');
+      await mobileFooterLogo.scrollIntoViewIfNeeded();
+      await mobileFooterLogo.evaluate(img => img.decode());
+      expect(await mobileFooterLogo.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([2048, 682]);
     }
     await mobileContext.close();
   });
