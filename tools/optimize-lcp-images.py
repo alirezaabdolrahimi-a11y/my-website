@@ -49,7 +49,7 @@ def main():
     report = {
         "logo": save_variant(logo, OUT / "images/optimized-assets/niaz-net-logo.webp", 512, 100, lossless=True),
         "hero_mobile": save_variant(hero, OUT / "images/optimized-slides/00ALL-900.webp", 900, 86),
-        "hero_desktop": save_variant(hero, OUT / "images/optimized-slides/00ALL-1440.webp", 1440, 86),
+        "hero_desktop": save_variant(hero, OUT / "images/optimized-slides/00ALL-1200.webp", 1200, 86),
     }
     (OUT / "optimization-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
