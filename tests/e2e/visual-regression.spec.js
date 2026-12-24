@@ -44,9 +44,10 @@ test('visual QA captures page families and verifies responsive design invariants
         const nav = document.querySelector('.nav-links, .main-nav');
         const toggle = document.querySelector('.mobile-toggle, .nav-toggle');
         const activeSlide = document.querySelector('.hero-showcase .showcase-image.active img');
-        const serviceIcon = document.querySelector('.service-card .service-icon img');
-        const serviceLabel = document.querySelector('.service-card h3');
-        const firstCard = document.querySelector('.service-card');
+        const standardServiceCard = document.querySelector('.service-card:not(.import-export-card)');
+        const serviceIcon = standardServiceCard?.querySelector('.service-icon img');
+        const serviceLabel = standardServiceCard?.querySelector('h3');
+        const firstCard = standardServiceCard;
         const footerLogo = document.querySelector('footer img, .site-footer img, .footer img');
         const heading = document.querySelector('h1');
         const footerStyle = footer ? getComputedStyle(footer) : null;
