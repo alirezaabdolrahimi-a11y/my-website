@@ -59,15 +59,15 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     for (const route of ['/', '/rebuild/']) {
       await page.setViewportSize({ width: 1280, height: 800 });
       await page.goto(route);
-      const headerLogo = page.locator('.site-header .brand-logo');
-      const footerLogo = page.locator('.footer-brand img');
+      await expect(page.locator('.site-header .brand-logo')).toHaveCSS('height', '48px');
+      await expect(page.locator('.footer-brand img')).toHaveCSS('height', '44px');
 
-      await expect(headerLogo).toHaveCSS('height', '48px');
-      await expect(footerLogo).toHaveCSS('height', '44px');
-
-      await page.setViewportSize({ width: 390, height: 844 });
-      await expect(headerLogo).toHaveCSS('height', '40px');
-      await expect(footerLogo).toHaveCSS('height', '38px');
+      const mobilePage = await page.context().newPage();
+      await mobilePage.setViewportSize({ width: 390, height: 844 });
+      await mobilePage.goto(route);
+      await expect(mobilePage.locator('.site-header .brand-logo')).toHaveCSS('height', '40px');
+      await expect(mobilePage.locator('.footer-brand img')).toHaveCSS('height', '38px');
+      await mobilePage.close();
     }
   });
 
