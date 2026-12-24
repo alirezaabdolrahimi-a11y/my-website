@@ -107,7 +107,7 @@ test('visual QA captures page families and verifies responsive design invariants
         expect(metrics.nav.right, route.path + ' navigation exceeds the viewport').toBeLessThanOrEqual(viewport.width + 1);
       }
       if (metrics.footerBackground) {
-        const rgb = metrics.footerBackground.match(/\\d+(?:\\.\\d+)?/g)?.map(Number) || [];
+        const rgb = metrics.footerBackground.match(/\d+(?:\.\d+)?/g)?.map(Number) || [];
         expect(rgb.length, route.path + ' footer background is not a measurable color').toBeGreaterThanOrEqual(3);
         expect(rgb[0], route.path + ' footer is not in the approved dark navy family').toBeLessThan(20);
         expect(rgb[1], route.path + ' footer is not in the approved dark navy family').toBeLessThan(60);
