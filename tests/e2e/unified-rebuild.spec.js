@@ -55,12 +55,17 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     }
   });
 
-  test('runtime header and footer logos preserve intrinsic dimensions', async ({ page }) => {
+  test('header and footer logos use compact responsive display dimensions', async ({ page }) => {
     await page.goto('/rebuild/');
-    for (const logo of [page.locator('.site-header .brand-logo'), page.locator('.footer-brand img')]) {
-      await expect(logo).toHaveAttribute('width', '2048');
-      await expect(logo).toHaveAttribute('height', '765');
-    }
+    const headerLogo = page.locator('.site-header .brand-logo');
+    const footerLogo = page.locator('.footer-brand img');
+
+    await expect(headerLogo).toHaveCSS('height', '48px');
+    await expect(footerLogo).toHaveCSS('height', '44px');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(headerLogo).toHaveCSS('height', '40px');
+    await expect(footerLogo).toHaveCSS('height', '38px');
   });
 
   test('homepage renders 18 primary service tiles and 3 separate VIP tiles', async ({ page }) => {
