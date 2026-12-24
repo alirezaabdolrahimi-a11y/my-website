@@ -289,3 +289,17 @@ test('published page screenshots stay within the approved Production visual base
     await context.close();
   }
 });
+
+
+test('the prerendered English homepage preserves the gold Partner heading without client JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    const heading = page.locator('.hero-copy h1');
+    await expect(heading.locator('span')).toHaveText('Partner');
+    await expect(heading.locator('span')).toHaveCSS('color', 'rgb(201, 154, 67)');
+  } finally {
+    await context.close();
+  }
+});
