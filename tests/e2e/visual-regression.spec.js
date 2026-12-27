@@ -261,10 +261,25 @@ test('published page screenshots stay within the approved Production visual base
           waitForVisualAssets(candidatePage)
         ]);
 
+        // The approved prerender fix intentionally makes the homepage's final
+        // heading word gold. Normalize only that color for the Production pixel
+        // comparison; the dedicated no-JavaScript regression below asserts gold.
+        let baselineHeadingStyle = null;
+        if (route.name === 'home') {
+          const productionHeadingColor = await productionPage.locator('.hero-copy h1')
+            .evaluate(heading => getComputedStyle(heading).color);
+          baselineHeadingStyle = await candidatePage.addStyleTag({
+            content: '.hero-copy h1 span { color: ' + productionHeadingColor + ' !important; }'
+          });
+        }
+
         const [productionPng, candidatePng] = await Promise.all([
           productionPage.screenshot({ fullPage: true, animations: 'disabled' }),
           candidatePage.screenshot({ fullPage: true, animations: 'disabled' })
         ]);
+        if (baselineHeadingStyle) {
+          await baselineHeadingStyle.evaluate(style => style.remove());
+        }
         const comparison = await comparePngPixels(candidatePage, productionPng, candidatePng);
 
         expect(comparison.sameDimensions, route.path + ' changed full-page screenshot dimensions at ' + viewport.name)
