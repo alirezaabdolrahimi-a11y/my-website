@@ -277,7 +277,7 @@ test('published page screenshots stay within the approved Production visual base
           waitForVisualAssets(candidatePage)
         ]);
 
-        if (route.name === 'home' && viewport.name === 'tablet') {
+        if (route.name === 'about' && viewport.name === 'tablet') {
           const [productionLayout, candidateLayout] = await Promise.all([
             productionPage.evaluate(() => {
               const describe = selector => {
