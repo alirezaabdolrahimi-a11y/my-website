@@ -277,6 +277,66 @@ test('published page screenshots stay within the approved Production visual base
           waitForVisualAssets(candidatePage)
         ]);
 
+        if (route.name === 'home' && viewport.name === 'tablet') {
+          const [productionLayout, candidateLayout] = await Promise.all([
+            productionPage.evaluate(() => {
+              const describe = selector => {
+                const node = document.querySelector(selector);
+                if (!node) return null;
+                const rect = node.getBoundingClientRect();
+                const style = getComputedStyle(node);
+                return {
+                  text: node.textContent.trim(),
+                  rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+                  font: style.font,
+                  lineHeight: style.lineHeight,
+                  color: style.color,
+                  display: style.display,
+                  grid: style.gridTemplateColumns,
+                  margin: style.margin,
+                  padding: style.padding
+                };
+              };
+              return {
+                heading: describe('.hero-copy h1'),
+                partner: describe('.hero-copy h1 span'),
+                copy: describe('.hero-copy'),
+                showcase: describe('.hero-showcase'),
+                hero: describe('.hero'),
+                activeSlide: document.querySelector('.hero-showcase .slide.active img')?.currentSrc || null
+              };
+            }),
+            candidatePage.evaluate(() => {
+              const describe = selector => {
+                const node = document.querySelector(selector);
+                if (!node) return null;
+                const rect = node.getBoundingClientRect();
+                const style = getComputedStyle(node);
+                return {
+                  text: node.textContent.trim(),
+                  rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+                  font: style.font,
+                  lineHeight: style.lineHeight,
+                  color: style.color,
+                  display: style.display,
+                  grid: style.gridTemplateColumns,
+                  margin: style.margin,
+                  padding: style.padding
+                };
+              };
+              return {
+                heading: describe('.hero-copy h1'),
+                partner: describe('.hero-copy h1 span'),
+                copy: describe('.hero-copy'),
+                showcase: describe('.hero-showcase'),
+                hero: describe('.hero'),
+                activeSlide: document.querySelector('.hero-showcase .slide.active img')?.currentSrc || null
+              };
+            })
+          ]);
+          console.log('[home-tablet-layout-diagnostic]', JSON.stringify({ productionLayout, candidateLayout }));
+        }
+
         // The approved prerender fix intentionally makes the homepage's final
         // heading word gold. Normalize only that color for the Production pixel
         // comparison; the dedicated no-JavaScript regression below asserts gold.
