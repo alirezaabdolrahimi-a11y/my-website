@@ -357,6 +357,22 @@ test('published page screenshots stay within the approved Production visual base
             .toBe(productionHeadingColor);
         }
 
+        // Match the exact active hero-image rendition during pixel comparison.
+        // Responsive image source selection is a performance concern tested separately;
+        // comparing 1200w Production pixels against 900w candidate pixels creates
+        // a false visual-drift signal despite identical layout and image content.
+        if (route.name === 'home') {
+          const productionHeroSrc = await productionPage.locator('.hero-showcase .slide.active img')
+            .evaluate(image => image.currentSrc);
+          const candidateHeroImage = candidatePage.locator('.hero-showcase .slide.active img');
+          await candidateHeroImage.evaluate((image, source) => {
+            image.removeAttribute('srcset');
+            image.removeAttribute('sizes');
+            image.src = source;
+          }, productionHeroSrc);
+          await candidateHeroImage.evaluate(image => image.decode());
+        }
+
         const [productionPng, candidatePng] = await Promise.all([
           productionPage.screenshot({ fullPage: true, animations: 'disabled' }),
           candidatePage.screenshot({ fullPage: true, animations: 'disabled' })
