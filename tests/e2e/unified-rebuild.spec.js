@@ -970,7 +970,7 @@ test('Projects page places each project-detail link beside its matching category
       });
 
       await expect(slides.nth(1)).toHaveClass(/active/);
-      await expect(showcase.locator('.showcase-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+      await expect(showcase.locator('.showcase-dot').nth(1)).toHaveAttribute('aria-current', 'true');
     }
   });
 
@@ -983,16 +983,16 @@ test('Projects page places each project-detail link beside its matching category
     await page.goto('/cosmoderma.html');
     await expect(dots).toHaveCount(11);
     await expect(slides.nth(0)).toHaveClass(/active/);
-    await expect(dots.nth(0)).toHaveAttribute('aria-pressed', 'true');
+    await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
 
     await page.clock.fastForward(5500);
     await expect(slides.nth(1)).toHaveClass(/active/);
-    await expect(dots.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.clock.fastForward(11000);
     await expect(slides.nth(1)).toHaveClass(/active/);
-    await expect(dots.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
   });
 
 
