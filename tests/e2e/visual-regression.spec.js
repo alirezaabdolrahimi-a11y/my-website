@@ -264,21 +264,32 @@ test('published page screenshots stay within the approved Production visual base
         // The approved prerender fix intentionally makes the homepage's final
         // heading word gold. Normalize only that color for the Production pixel
         // comparison; the dedicated no-JavaScript regression below asserts gold.
-        let baselineHeadingStyle = null;
+        let candidateHeadingSpan = null;
+        let originalSpanColor = null;
         if (route.name === 'home') {
           const productionHeadingColor = await productionPage.locator('.hero-copy h1')
             .evaluate(heading => getComputedStyle(heading).color);
-          baselineHeadingStyle = await candidatePage.addStyleTag({
-            content: '.hero-copy h1 span { color: ' + productionHeadingColor + ' !important; }'
+          candidateHeadingSpan = candidatePage.locator('.hero-copy h1 span');
+          originalSpanColor = await candidateHeadingSpan.evaluate(span => {
+            const original = span.style.getPropertyValue('color');
+            const priority = span.style.getPropertyPriority('color');
+            span.style.setProperty('color', '${productionHeadingColor}', 'important');
+            return { color: original, priority };
           });
+          const normalizedColor = await candidateHeadingSpan.evaluate(span => getComputedStyle(span).color);
+          expect(normalizedColor, 'Homepage heading color was not normalized for the Production pixel comparison')
+            .toBe(productionHeadingColor);
         }
 
         const [productionPng, candidatePng] = await Promise.all([
           productionPage.screenshot({ fullPage: true, animations: 'disabled' }),
           candidatePage.screenshot({ fullPage: true, animations: 'disabled' })
         ]);
-        if (baselineHeadingStyle) {
-          await baselineHeadingStyle.evaluate(style => style.remove());
+        if (candidateHeadingSpan && originalSpanColor) {
+          await candidateHeadingSpan.evaluate((span, original) => {
+            if (original.color) span.style.setProperty('color', original.color, original.priority);
+            else span.style.removeProperty('color');
+          }, originalSpanColor);
         }
         const comparison = await comparePngPixels(candidatePage, productionPng, candidatePng);
 
