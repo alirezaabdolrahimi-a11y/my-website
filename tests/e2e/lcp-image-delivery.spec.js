@@ -40,4 +40,7 @@ test('optimized homepage image assets are valid WebP files within transfer budge
     expect(bytes.subarray(8, 12).toString('ascii'), relativePath + ' WEBP signature').toBe('WEBP');
     expect(bytes.length, relativePath + ' byte budget').toBeLessThan(maxBytes);
   }
+  const smallMobileBytes = fs.statSync(path.join(siteRoot, 'images/optimized-slides/00ALL-480.webp')).size;
+  const existingMobileBytes = fs.statSync(path.join(siteRoot, 'images/optimized-slides/00ALL-900.webp')).size;
+  expect(smallMobileBytes).toBeLessThan(existingMobileBytes * 0.5);
 });
