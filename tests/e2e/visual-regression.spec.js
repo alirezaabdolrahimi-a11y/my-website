@@ -211,15 +211,24 @@ test('published page screenshots stay within the approved Production visual base
     let diffPixels = 0;
     let totalChannelDelta = 0;
     let maxChannelDelta = 0;
+    const bandCount = 10;
+    const bandDiffPixels = Array(bandCount).fill(0);
     const pixelCount = baseline.width * baseline.height;
-    for (let index = 0; index < baseline.pixels.length; index += 4) {
-      const red = Math.abs(baseline.pixels[index] - current.pixels[index]);
-      const green = Math.abs(baseline.pixels[index + 1] - current.pixels[index + 1]);
-      const blue = Math.abs(baseline.pixels[index + 2] - current.pixels[index + 2]);
-      const delta = Math.max(red, green, blue);
-      if (delta > 12) diffPixels += 1;
-      totalChannelDelta += red + green + blue;
-      maxChannelDelta = Math.max(maxChannelDelta, delta);
+    for (let y = 0; y < baseline.height; y += 1) {
+      const band = Math.min(bandCount - 1, Math.floor(y / baseline.height * bandCount));
+      for (let x = 0; x < baseline.width; x += 1) {
+        const index = (y * baseline.width + x) * 4;
+        const red = Math.abs(baseline.pixels[index] - current.pixels[index]);
+        const green = Math.abs(baseline.pixels[index + 1] - current.pixels[index + 1]);
+        const blue = Math.abs(baseline.pixels[index + 2] - current.pixels[index + 2]);
+        const delta = Math.max(red, green, blue);
+        if (delta > 12) {
+          diffPixels += 1;
+          bandDiffPixels[band] += 1;
+        }
+        totalChannelDelta += red + green + blue;
+        maxChannelDelta = Math.max(maxChannelDelta, delta);
+      }
     }
 
     return {
@@ -228,6 +237,13 @@ test('published page screenshots stay within the approved Production visual base
       height: baseline.height,
       diffPixels,
       diffRatio: diffPixels / pixelCount,
+      bandDiffPixels: bandDiffPixels.map((count, index) => ({
+        verticalBand: index + 1,
+        yStart: Math.floor(index / bandCount * baseline.height),
+        yEnd: Math.floor((index + 1) / bandCount * baseline.height),
+        diffPixels: count,
+        diffRatio: count / (baseline.width * (Math.floor((index + 1) / bandCount * baseline.height) - Math.floor(index / bandCount * baseline.height)))
+      })),
       meanChannelDelta: totalChannelDelta / (pixelCount * 3),
       maxChannelDelta
     };
@@ -293,6 +309,15 @@ test('published page screenshots stay within the approved Production visual base
         }
         const comparison = await comparePngPixels(candidatePage, productionPng, candidatePng);
 
+        console.log('[visual-baseline-diff]', JSON.stringify({
+          route: route.path,
+          viewport: viewport.name,
+          comparison
+        }));
+        if (route.name === 'home' && viewport.name === 'tablet') {
+          testInfo.attach('home-tablet-production-baseline', { body: productionPng, contentType: 'image/png' });
+          testInfo.attach('home-tablet-candidate', { body: candidatePng, contentType: 'image/png' });
+        }
         expect(comparison.sameDimensions, route.path + ' changed full-page screenshot dimensions at ' + viewport.name)
           .toBe(true);
         expect(comparison.diffRatio, route.path + ' exceeded the Production visual-drift threshold at ' + viewport.name)
