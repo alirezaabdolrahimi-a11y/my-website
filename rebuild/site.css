@@ -246,3 +246,6 @@ body{background:#fff}
 @media(max-width:760px){
   #app > .hero ~ section.section:last-of-type:not(.white){margin-top:16px}
 }
+
+/* Match the published About-page tablet hero alignment. */
+.about-hero-inner>.about-hero-showcase{align-self:start}
