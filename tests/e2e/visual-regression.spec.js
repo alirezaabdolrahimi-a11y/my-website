@@ -303,7 +303,7 @@ test('published page screenshots stay within the approved Production visual base
                 copy: describe('.hero-copy'),
                 showcase: describe('.hero-showcase'),
                 hero: describe('.hero'),
-                activeSlide: document.querySelector('.hero-showcase .slide.active img')?.currentSrc || null
+                activeSlide: document.querySelector('.hero-showcase .slide.active img, .about-hero-showcase .slide.active img')?.currentSrc || null
               };
             }),
             candidatePage.evaluate(() => {
@@ -330,7 +330,7 @@ test('published page screenshots stay within the approved Production visual base
                 copy: describe('.hero-copy'),
                 showcase: describe('.hero-showcase'),
                 hero: describe('.hero'),
-                activeSlide: document.querySelector('.hero-showcase .slide.active img')?.currentSrc || null
+                activeSlide: document.querySelector('.hero-showcase .slide.active img, .about-hero-showcase .slide.active img')?.currentSrc || null
               };
             })
           ]);
@@ -361,8 +361,8 @@ test('published page screenshots stay within the approved Production visual base
         // Responsive image source selection is a performance concern tested separately;
         // comparing 1200w Production pixels against 900w candidate pixels creates
         // a false visual-drift signal despite identical layout and image content.
-        const productionHeroImage = productionPage.locator('.hero-showcase .slide.active img');
-        const candidateHeroImage = candidatePage.locator('.hero-showcase .slide.active img');
+        const productionHeroImage = productionPage.locator('.hero-showcase .slide.active img, .about-hero-showcase .slide.active img');
+        const candidateHeroImage = candidatePage.locator('.hero-showcase .slide.active img, .about-hero-showcase .slide.active img');
         if (await productionHeroImage.count() && await candidateHeroImage.count()) {
           const productionHeroSrc = await productionHeroImage.evaluate(image => image.currentSrc);
           await candidateHeroImage.evaluate((image, source) => {
