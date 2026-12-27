@@ -18,7 +18,7 @@ test('homepage runtime keeps the responsive hero candidates on the initial slide
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const heroImage = page.locator('.hero-showcase .slide.is-active img').first();
-  await expect(heroImage).toHaveAttribute('srcset', /00ALL-480\\.webp 480w/);
+  await expect(heroImage).toHaveAttribute('srcset', /00ALL-480\.webp 480w/);
   await expect(heroImage).toHaveAttribute('srcset', /00ALL-900\.webp 900w/);
   await expect(heroImage).toHaveAttribute('srcset', /00ALL-1200\.webp 1200w/);
   await expect(heroImage).toHaveAttribute('sizes', '100vw');
