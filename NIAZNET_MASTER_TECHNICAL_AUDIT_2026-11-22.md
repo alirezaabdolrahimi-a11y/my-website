@@ -53,7 +53,7 @@ This is the single numbered master list. Every newly discovered issue must be ap
 34. [x] Confirm Sports Nutrition EN/TR each retain four empty logo placeholders.
 35. [x] Confirm Infant Formula EN/TR dynamically receive four existing slideshow images, each 1944x809.
 36. [x] Confirm Infant Formula EN/TR each retain four empty brand/project placeholders.
-37. [ ] Browser-test slideshow order, dots, swipe, loading, reduced-motion and missing-image behavior.
+37. [x] Browser-test slideshow order, dots, swipe, loading, reduced-motion and missing-image behavior (Playwright run #819: all 6 behaviors covered; 155 tests passed; visual-baseline test passed on retry after a transient image-decode error).
 38. [x] Preserve all existing slideshow artwork and order except the explicitly restored homepage slide 09 and the specifically requested Vitacosmetic replacement in the offline Cosmoderma build; all other source artwork remains unchanged.
 
 ## API catalogue

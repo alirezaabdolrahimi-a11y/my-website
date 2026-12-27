@@ -974,6 +974,31 @@ test('Projects page places each project-detail link beside its matching category
     }
   });
 
+  test('shared slideshow autoplay advances normally and remains paused for reduced motion', async ({ page }) => {
+    const showcase = page.locator('.hero-showcase');
+    const slides = showcase.locator('.showcase-image');
+    const dots = showcase.locator('.showcase-dot');
+
+    await page.clock.install();
+    await page.goto('/cosmoderma.html');
+    await expect(dots).toHaveCount(11);
+    await expect(slides.nth(0)).toHaveClass(/active/);
+    await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
+
+    await page.clock.fastForward(5500);
+    await expect(slides.nth(1)).toHaveClass(/active/);
+    await expect(dots.nth(1)).toHaveAttribute('aria-current', 'true');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(slides.nth(0)).toHaveClass(/active/);
+    await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
+    await page.clock.fastForward(11000);
+    await expect(slides.nth(0)).toHaveClass(/active/);
+    await expect(dots.nth(0)).toHaveAttribute('aria-current', 'true');
+  });
+
+
   test('Cosmoderma slideshow marks a failed image without breaking the remaining slides', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/cosmoderma.html');
