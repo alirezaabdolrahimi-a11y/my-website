@@ -286,12 +286,12 @@ test('published page screenshots stay within the approved Production visual base
           const productionHeadingColor = await productionPage.locator('.hero-copy h1')
             .evaluate(heading => getComputedStyle(heading).color);
           candidateHeadingSpan = candidatePage.locator('.hero-copy h1 span');
-          originalSpanColor = await candidateHeadingSpan.evaluate(span => {
+          originalSpanColor = await candidateHeadingSpan.evaluate((span, productionColor) => {
             const original = span.style.getPropertyValue('color');
             const priority = span.style.getPropertyPriority('color');
-            span.style.setProperty('color', '${productionHeadingColor}', 'important');
+            span.style.setProperty('color', productionColor, 'important');
             return { color: original, priority };
-          });
+          }, productionHeadingColor);
           const normalizedColor = await candidateHeadingSpan.evaluate(span => getComputedStyle(span).color);
           expect(normalizedColor, 'Homepage heading color was not normalized for the Production pixel comparison')
             .toBe(productionHeadingColor);
