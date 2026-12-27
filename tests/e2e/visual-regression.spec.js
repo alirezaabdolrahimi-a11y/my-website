@@ -172,12 +172,18 @@ test('published page screenshots stay within the approved Production visual base
   const productionPage = await context.newPage();
   const candidatePage = await context.newPage();
 
-  const waitForVisualAssets = page => page.evaluate(async () => {
-    await document.fonts.ready;
-    await Promise.all(Array.from(document.images)
-      .filter(image => image.complete && image.naturalWidth > 0)
-      .map(image => image.decode().catch(() => undefined)));
-  });
+  const waitForVisualAssets = async page => {
+    // The deferred rebuild script fetches its page inventory and service data
+    // asynchronously after the load event. Wait until those requests and the
+    // resulting render have settled before comparing full-page dimensions.
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(Array.from(document.images)
+        .filter(image => image.complete && image.naturalWidth > 0)
+        .map(image => image.decode().catch(() => undefined)));
+    });
+  };
 
   const comparePngPixels = async (page, productionPng, candidatePng) => page.evaluate(async ({ production, candidate }) => {
     const decode = async encoded => {
