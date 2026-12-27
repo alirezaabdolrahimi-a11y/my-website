@@ -298,11 +298,11 @@ test('published page screenshots stay within the approved Production visual base
                 };
               };
               return {
-                heading: describe('.hero-copy h1'),
-                partner: describe('.hero-copy h1 span'),
-                copy: describe('.hero-copy'),
+                heading: describe('.about-hero h1'),
+                partner: describe('.about-hero h1 span'),
+                copy: describe('.about-hero-copy'),
                 showcase: describe('.hero-showcase'),
-                hero: describe('.hero'),
+                hero: describe('.about-hero'),
                 activeSlide: document.querySelector('.hero-showcase .slide.active img, .about-hero-showcase .slide.active img')?.currentSrc || null
               };
             }),
@@ -325,11 +325,11 @@ test('published page screenshots stay within the approved Production visual base
                 };
               };
               return {
-                heading: describe('.hero-copy h1'),
-                partner: describe('.hero-copy h1 span'),
-                copy: describe('.hero-copy'),
+                heading: describe('.about-hero h1'),
+                partner: describe('.about-hero h1 span'),
+                copy: describe('.about-hero-copy'),
                 showcase: describe('.hero-showcase'),
-                hero: describe('.hero'),
+                hero: describe('.about-hero'),
                 activeSlide: document.querySelector('.hero-showcase .slide.active img, .about-hero-showcase .slide.active img')?.currentSrc || null
               };
             })
