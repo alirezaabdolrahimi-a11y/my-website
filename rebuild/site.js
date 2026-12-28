@@ -1504,8 +1504,10 @@
     const project = projectDetails[selectedKey];
     if (!project) return record;
 
-    const longDescription = project.description +
-      ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+    const longDescriptionSuffix = record.lang === 'tr'
+      ? ' NIAZ NET, ilgili ticari görüşmeleri, iş ortağı tanıtımlarını ve proje takibini koordine eder. Ürün, tedarikçi, üretim, mevzuat ve pazar ayrıntıları her fırsat için sorumlu taraflarla doğrulanır.'
+      : ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+    const longDescription = project.description + longDescriptionSuffix;
     let headingUpdated = false;
     let subheadingUpdated = false;
     let paragraphIndex = 0;
@@ -1529,7 +1531,7 @@
     const canonicalBase = String(record.canonical || '').split('?')[0];
     return {
       ...record,
-      title: project.title + ' | Projects | NIAZ NET',
+      title: project.title + (record.lang === 'tr' ? ' | Projeler | NIAZ NET' : ' | Projects | NIAZ NET'),
       description: project.description,
       canonical: canonicalBase ? canonicalBase + '?project=' + encodeURIComponent(selectedKey) : record.canonical,
       blocks,
