@@ -432,11 +432,11 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     expect(activeAfter).toBe(1);
   });
 
-  test('homepage preserves the live feature, project and office sections', async ({ page }) => {
+  test('homepage preserves the live feature, project and verified office sections', async ({ page }) => {
     await page.goto('/rebuild/');
     await expect(page.locator('#about .reasons .reason')).toHaveCount(8);
     await expect(page.locator('#projects .project-card')).toHaveCount(12);
-    await expect(page.locator('#offices .office-card')).toHaveCount(3);
+    await expect(page.locator('#offices .office-card')).toHaveCount(2);
     await expect(page.locator('#contact .home-cta')).toBeAttached();
     await expect(page.locator('#contact')).toBeHidden();
   });
@@ -894,7 +894,7 @@ test('Partners navigation opens a dedicated localized partner directory, separat
     ['/tr/', 'İş Ortakları', '/tr/partners.html', 'Küresel İş Ortakları'],
     ['/fa/', 'شرکای ما', '/fa/partners.html', 'شرکای جهانی'],
     ['/es/', 'Socios', '/es/partners.html', 'Socios Globales'],
-    ['/fr/', 'Partenaires', '/fr/partners.html', 'Partenaires Mondiaux']
+    ['/fr/', 'Partenaires', '/fr/partners.html', 'Partenaires internationaux']
   ];
   for (const [home, label, route, heading] of cases) {
     await page.goto(home);
