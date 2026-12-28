@@ -1145,33 +1145,43 @@ test('representative page families load without browser console, runtime or netw
   expect(diagnostics, 'Browser diagnostics across representative page families').toEqual([]);
 });
 
-test('project detail query renders the selected project title, description and metadata in EN and TR', async ({ page }) => {
-  const cases = [
-    {
-      url: '/rebuild/?page=%2Fproject-details.html&project=infant-formula-manufacturers',
-      language: 'en',
-      title: 'Infant Formula Manufacturers',
-      description: 'Agreements with infant-formula manufacturers.',
-      canonical: 'https://www.niaznet.net/project-details.html?project=infant-formula-manufacturers'
-    },
-    {
-      url: '/rebuild/?page=%2Ftr%2Fproject-details.html&project=infant-formula-manufacturers',
-      language: 'tr',
-      title: 'Bebek Maması Üreticileri',
-      description: 'Bebek maması üreticileriyle anlaşmalar.',
-      canonical: 'https://www.niaznet.net/tr/project-details.html?project=infant-formula-manufacturers'
-    }
-  ];
+test('project detail query renders all localized project titles, descriptions and metadata', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const inventory = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
 
-  for (const item of cases) {
-    await page.goto(item.url);
-    await expect(page.locator('html')).toHaveAttribute('lang', item.language);
-    await expect(page.locator('.hero h1')).toHaveText(item.title);
-    await expect(page.locator('.hero-description')).toHaveText(item.description);
-    await expect(page.locator('.content-panel h2').first()).toHaveText(item.title);
-    await expect(page.locator('.content-panel p').first()).toContainText(item.description);
-    await expect(page).toHaveTitle(item.title + ' | Projects | NIAZ NET');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', item.description);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+  for (const [route, language] of [['/project-details.html', 'en'], ['/tr/project-details.html', 'tr']]) {
+    const record = inventory.find(item => item.path === route);
+    expect(record && record.projectDetails, route + ' should include source-backed project details').toBeTruthy();
+    expect(Object.keys(record.projectDetails)).toHaveLength(12);
+
+    for (const [key, project] of Object.entries(record.projectDetails)) {
+      await page.goto('/rebuild/?page=' + encodeURIComponent(route) + '&project=' + encodeURIComponent(key));
+      const longDescription = project.description +
+        ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.locator('.hero h1')).toHaveText(project.title);
+      await expect(page.locator('.hero-description')).toHaveText(project.description);
+      await expect(page.locator('.content-panel h2').first()).toHaveText(project.title);
+      await expect(page.locator('.content-panel p').first()).toHaveText(longDescription);
+      await expect(page).toHaveTitle(project.title + ' | Projects | NIAZ NET');
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', project.description);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        'https://www.niaznet.net' + route + '?project=' + encodeURIComponent(key)
+      );
+    }
   }
+});
+
+test('unknown project detail keys use the documented default project', async ({ page }) => {
+  await page.goto('/rebuild/?page=%2Fproject-details.html&project=unknown-project');
+  await expect(page.locator('.hero h1')).toHaveText('Sports Nutrition Brands');
+  await expect(page.locator('.hero-description')).toHaveText('Commercial agreements with sports-nutrition supplement brands.');
+  await expect(page).toHaveTitle('Sports Nutrition Brands | Projects | NIAZ NET');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://www.niaznet.net/project-details.html?project=sports-nutrition-brands'
+  );
 });
