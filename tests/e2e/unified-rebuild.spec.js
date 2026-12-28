@@ -1196,19 +1196,19 @@ test('Persian project cards open all 12 localized project-detail variants', asyn
     expect(links.some(link => link.href === '/fa/project-details.html?project=' + encodeURIComponent(key))).toBe(true);
   }
 
-  await page.goto('/rebuild/?page=%2Ffa%2Fprojects.html');
+  await page.goto('/fa/projects.html');
   const renderedLinks = page.locator('a.project-detail-link');
   await expect(renderedLinks).toHaveCount(12);
   const renderedTargets = await renderedLinks.evaluateAll(anchors => anchors.map(anchor => {
     const url = new URL(anchor.href);
-    return { page: url.searchParams.get('page'), project: url.searchParams.get('project') };
+    return { path: url.pathname, project: url.searchParams.get('project') };
   }));
-  expect(renderedTargets).toEqual(keys.map(project => ({ page: '/fa/project-details.html', project })));
+  expect(renderedTargets).toEqual(keys.map(project => ({ path: '/fa/project-details.html', project })));
 
   const longSuffix = ' نیازنت هماهنگی گفت‌وگوهای تجاری مرتبط، معرفی شرکای بالقوه و پیگیری پروژه را انجام می‌دهد. جزئیات محصول، تأمین‌کننده، تولید، مقررات و بازار برای هر فرصت با طرف‌های مسئول تأیید می‌شوند.';
 
   for (const [key, project] of Object.entries(record.projectDetails)) {
-    await page.goto('/rebuild/?page=' + encodeURIComponent('/fa/project-details.html') + '&project=' + encodeURIComponent(key));
+    await page.goto('/fa/project-details.html?project=' + encodeURIComponent(key));
     await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
     await expect(page.locator('.hero h1')).toHaveText(project.title);
     await expect(page.locator('.hero-description')).toHaveText(project.description);
