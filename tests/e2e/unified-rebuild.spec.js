@@ -1188,3 +1188,12 @@ test('unknown project detail keys use the documented default project', async ({ 
     'https://www.niaznet.net/project-details.html?project=sports-nutrition-brands'
   );
 });
+
+test('Persian international markets page localizes its import and export CTA', async ({ page }) => {
+  await page.goto('/fa/international-markets.html');
+  await expect(page.getByRole('link', { name: 'خدمات واردات و صادرات ←' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'خدمات واردات و صادرات ←' })).toHaveAttribute(
+    'href',
+    /\/fa\/import-export\.html$/
+  );
+});
