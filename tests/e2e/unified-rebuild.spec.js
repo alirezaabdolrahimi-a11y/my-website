@@ -1157,15 +1157,18 @@ test('project detail query renders all localized project titles, descriptions an
 
     for (const [key, project] of Object.entries(record.projectDetails)) {
       await page.goto('/rebuild/?page=' + encodeURIComponent(route) + '&project=' + encodeURIComponent(key));
-      const longDescription = project.description +
-        ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+      const longSuffix = language === 'tr'
+        ? ' NIAZ NET, ilgili ticari görüşmeleri, iş ortağı tanıtımlarını ve proje takibini koordine eder. Ürün, tedarikçi, üretim, mevzuat ve pazar ayrıntıları her fırsat için sorumlu taraflarla doğrulanır.'
+        : ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+      const longDescription = project.description + longSuffix;
+      const expectedTitle = project.title + (language === 'tr' ? ' | Projeler | NIAZ NET' : ' | Projects | NIAZ NET');
 
       await expect(page.locator('html')).toHaveAttribute('lang', language);
       await expect(page.locator('.hero h1')).toHaveText(project.title);
       await expect(page.locator('.hero-description')).toHaveText(project.description);
       await expect(page.locator('.content-panel h2').first()).toHaveText(project.title);
       await expect(page.locator('.content-panel p').first()).toHaveText(longDescription);
-      await expect(page).toHaveTitle(project.title + ' | Projects | NIAZ NET');
+      await expect(page).toHaveTitle(expectedTitle);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', project.description);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
