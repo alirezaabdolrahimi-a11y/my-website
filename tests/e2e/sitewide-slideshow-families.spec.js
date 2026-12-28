@@ -56,9 +56,10 @@ for (const viewport of viewports) {
       await expect(showcase, family.route + ' did not render the ' + family.group + ' slideshow')
         .toHaveCount(1);
 
-      const expectedSources = manifest[family.group].filter(src =>
-        !/(^|\\/)(FA[^/]*|[^/]*FA_[^/]*)\\.png$/i.test(src)
-      );
+      const expectedSources = manifest[family.group].filter(src => {
+        const filename = src.split('/').pop();
+        return !filename.startsWith('FA') && !filename.includes('FA_');
+      });
       const slides = showcase.locator('.slide');
       const dots = showcase.locator('.showcase-dot');
       await expect(slides).toHaveCount(expectedSources.length);
