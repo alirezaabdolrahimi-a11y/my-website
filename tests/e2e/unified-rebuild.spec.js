@@ -1178,6 +1178,37 @@ test('project detail query renders all localized project titles, descriptions an
   }
 });
 
+test('Persian project cards open all 12 localized project-detail variants', async ({ page }) => {
+  const root = path.resolve(__dirname, '../..');
+  const inventory = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
+    .split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line));
+  const projectsPage = inventory.find(item => item.path === '/fa/projects.html');
+  const record = inventory.find(item => item.path === '/fa/project-details.html');
+
+  expect(projectsPage, 'Persian Projects route should exist').toBeTruthy();
+  expect(record && record.projectDetails, 'Persian project-detail route should contain localized project data').toBeTruthy();
+  expect(Object.keys(record.projectDetails)).toHaveLength(12);
+
+  const links = projectsPage.links.filter(link => link.href.startsWith('/fa/project-details.html?project='));
+  expect(links).toHaveLength(12);
+
+  const longSuffix = ' نیازنت هماهنگی گفت‌وگوهای تجاری مرتبط، معرفی طرف‌های همکاری و پیگیری پروژه را انجام می‌دهد. جزئیات مشخص محصول، تأمین‌کننده، تولید، امور مقرراتی و بازار برای هر فرصت با طرف‌های مسئول تأیید می‌شوند.';
+
+  for (const [key, project] of Object.entries(record.projectDetails)) {
+    expect(links.some(link => link.href === '/fa/project-details.html?project=' + encodeURIComponent(key))).toBe(true);
+    await page.goto('/rebuild/?page=' + encodeURIComponent('/fa/project-details.html') + '&project=' + encodeURIComponent(key));
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('.hero h1')).toHaveText(project.title);
+    await expect(page.locator('.hero-description')).toHaveText(project.description);
+    await expect(page.locator('.content-panel h2').first()).toHaveText(project.title);
+    await expect(page.locator('.content-panel p').first()).toHaveText(project.description + longSuffix);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://www.niaznet.net/fa/project-details.html?project=' + encodeURIComponent(key)
+    );
+  }
+});
+
 test('unknown project detail keys use the documented default project', async ({ page }) => {
   await page.goto('/rebuild/?page=%2Fproject-details.html&project=unknown-project');
   await expect(page.locator('.hero h1')).toHaveText('Sports Nutrition Brands');
