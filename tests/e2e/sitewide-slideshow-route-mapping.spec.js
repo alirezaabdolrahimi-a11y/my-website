@@ -27,6 +27,9 @@ const groupBySlug = {
   'kenya-market': 'all',
   'south-africa-market': 'all',
   'contract-manufacturing': 'all',
+  'fcm-cmo-fa-1': 'all',
+  'fcm-cmo-fa-2': 'all',
+  'fcm-cmo-fa-3': 'all',
   'market-entry': 'all',
   'chamber-of-commerce': 'all',
   'exclusive-agency': 'brand',
@@ -73,7 +76,7 @@ for (const viewport of viewports) {
       expect(response.status(), route.path + ' returned an unsuccessful response at ' + viewport.name)
         .toBeLessThan(400);
 
-      const group = expectedGroup(new URL(page.url()).pathname);
+      const group = expectedGroup(new URL(page.url()).pathname) || expectedGroup(route.path);
       const showcase = page.locator('.hero-showcase');
       const expectedCount = expectedSlideCount(group, route.lang);
       await expect(showcase, route.path + ' has an unexpected slideshow family at ' + viewport.name)
