@@ -68,12 +68,12 @@ for (const viewport of viewports) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
     for (const route of inventory) {
-      const group = expectedGroup(route.path);
       const response = await page.goto(route.path, { waitUntil: 'domcontentloaded' });
       expect(response, route.path + ' returned no response at ' + viewport.name).not.toBeNull();
       expect(response.status(), route.path + ' returned an unsuccessful response at ' + viewport.name)
         .toBeLessThan(400);
 
+      const group = expectedGroup(new URL(response.url()).pathname);
       const showcase = page.locator('.hero-showcase');
       const expectedCount = expectedSlideCount(group, route.lang);
       await expect(showcase, route.path + ' has an unexpected slideshow family at ' + viewport.name)
