@@ -1144,3 +1144,34 @@ test('representative page families load without browser console, runtime or netw
 
   expect(diagnostics, 'Browser diagnostics across representative page families').toEqual([]);
 });
+
+test('project detail query renders the selected project title, description and metadata in EN and TR', async ({ page }) => {
+  const cases = [
+    {
+      url: '/rebuild/?page=%2Fproject-details.html&project=infant-formula-manufacturers',
+      language: 'en',
+      title: 'Infant Formula Manufacturers',
+      description: 'Agreements with infant-formula manufacturers.',
+      canonical: 'https://www.niaznet.net/project-details.html?project=infant-formula-manufacturers'
+    },
+    {
+      url: '/rebuild/?page=%2Ftr%2Fproject-details.html&project=infant-formula-manufacturers',
+      language: 'tr',
+      title: 'Bebek Maması Üreticileri',
+      description: 'Bebek maması üreticileriyle anlaşmalar.',
+      canonical: 'https://www.niaznet.net/tr/project-details.html?project=infant-formula-manufacturers'
+    }
+  ];
+
+  for (const item of cases) {
+    await page.goto(item.url);
+    await expect(page.locator('html')).toHaveAttribute('lang', item.language);
+    await expect(page.locator('.hero h1')).toHaveText(item.title);
+    await expect(page.locator('.hero-description')).toHaveText(item.description);
+    await expect(page.locator('.content-panel h2').first()).toHaveText(item.title);
+    await expect(page.locator('.content-panel p').first()).toContainText(item.description);
+    await expect(page).toHaveTitle(item.title + ' | Projects | NIAZ NET');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', item.description);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', item.canonical);
+  }
+});
