@@ -15,7 +15,7 @@ test('all rendered internal route, anchor and download links resolve', async ({ 
   const targets = new Map();
 
   for (const record of inventory) {
-    const response = await page.goto(record.path, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(record.path, { waitUntil: 'networkidle' });
     expect(response, record.path + ' returned no response while collecting links').not.toBeNull();
     expect(response.status(), record.path + ' returned an unsuccessful response while collecting links')
       .toBeLessThan(400);
