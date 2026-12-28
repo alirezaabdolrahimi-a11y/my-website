@@ -1192,7 +1192,7 @@ test('Persian project cards open all 12 localized project-detail variants', asyn
   const links = projectsPage.links.filter(link => link.href.startsWith('/fa/project-details.html?project='));
   expect(links).toHaveLength(12);
 
-  const longSuffix = ' نیازنت هماهنگی گفت‌وگوهای تجاری مرتبط، معرفی طرف‌های همکاری و پیگیری پروژه را انجام می‌دهد. جزئیات مشخص محصول، تأمین‌کننده، تولید، امور مقرراتی و بازار برای هر فرصت با طرف‌های مسئول تأیید می‌شوند.';
+  const longSuffix = ' نیازنت هماهنگی گفت‌وگوهای تجاری مرتبط، معرفی شرکای بالقوه و پیگیری پروژه را انجام می‌دهد. جزئیات محصول، تأمین‌کننده، تولید، مقررات و بازار برای هر فرصت با طرف‌های مسئول تأیید می‌شوند.';
 
   for (const [key, project] of Object.entries(record.projectDetails)) {
     expect(links.some(link => link.href === '/fa/project-details.html?project=' + encodeURIComponent(key))).toBe(true);
