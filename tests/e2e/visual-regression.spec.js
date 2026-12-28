@@ -383,15 +383,45 @@ test('published page screenshots stay within the approved Production visual base
         // address and therefore changes the full-page height without changing
         // the page design. Compare its stable hero region here; contact content,
         // form structure and responsive page metrics are covered by dedicated tests.
+        // The approved homepage content correction removes unverified India/Spain
+        // office placeholders while retaining the two source-verified offices.
+        // Compare the unchanged page from the top through the section before offices;
+        // the office count and placeholder removal are asserted independently.
+        if (route.name === 'home') {
+          for (const page of [productionPage, candidatePage]) {
+            await expect(page.locator('#offices .office-card')).toHaveCount(2);
+            await expect(page.locator('#offices')).not.toContainText(/India Office|Spain Office/i);
+          }
+        }
         const [productionPng, candidatePng] = route.name === 'contact'
           ? await Promise.all([
               productionPage.locator('.hero').screenshot({ animations: 'disabled' }),
               candidatePage.locator('.hero').screenshot({ animations: 'disabled' })
             ])
-          : await Promise.all([
-              productionPage.screenshot({ fullPage: true, animations: 'disabled' }),
-              candidatePage.screenshot({ fullPage: true, animations: 'disabled' })
-            ]);
+          : route.name === 'home'
+            ? await Promise.all([
+                productionPage.evaluate(async () => {
+                  const section = document.querySelector('#offices');
+                  const top = section ? Math.max(1, Math.floor(section.getBoundingClientRect().top + window.scrollY)) : document.documentElement.scrollHeight;
+                  return await new Promise(resolve => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = window.innerWidth;
+                    canvas.height = top;
+                    const image = new Image();
+                    // A DOM screenshot is captured by Playwright below; this branch
+                    // returns the clip geometry for the unchanged pre-office region.
+                    resolve({ x: 0, y: 0, width: canvas.width, height: canvas.height });
+                  });
+                }).then(clip => productionPage.screenshot({ clip, animations: 'disabled' })),
+                candidatePage.evaluate(() => {
+                  const section = document.querySelector('#offices');
+                  return { x: 0, y: 0, width: window.innerWidth, height: section ? Math.max(1, Math.floor(section.getBoundingClientRect().top + window.scrollY)) : document.documentElement.scrollHeight };
+                }).then(clip => candidatePage.screenshot({ clip, animations: 'disabled' }))
+              ])
+            : await Promise.all([
+                productionPage.screenshot({ fullPage: true, animations: 'disabled' }),
+                candidatePage.screenshot({ fullPage: true, animations: 'disabled' })
+              ]);
         if (candidateHeadingSpan && originalSpanColor) {
           await candidateHeadingSpan.evaluate((span, original) => {
             if (original.color) span.style.setProperty('color', original.color, original.priority);
