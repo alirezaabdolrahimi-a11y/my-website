@@ -14,10 +14,10 @@ test('homepage slideshow preload follows the explicit manifest switch', async ()
     expect(generatedHomepage).toContain('Your Global Business Development Partner');
   } else {
     expect(generatedHomepage).toContain(
-      '<link rel="preload" as="image" imagesrcset="/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">'
+      '<link rel="preload" as="image" imagesrcset="/images/optimized-slides/00ALL-480.webp 480w, /images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">'
     );
     expect(generatedHomepage).toContain(
-      '<img src="' + firstHomeSlide + '" srcset="/images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w" sizes="100vw" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
+      '<img src="' + firstHomeSlide + '" srcset="/images/optimized-slides/00ALL-480.webp 480w, /images/optimized-slides/00ALL-900.webp 900w, /images/optimized-slides/00ALL-1200.webp 1200w" sizes="100vw" alt="Your Global Business Development Partner — 1" decoding="async" fetchpriority="high">'
     );
   }
 });

@@ -48,12 +48,13 @@ def main():
             raise RuntimeError(f"Unexpected homepage slide dimensions: {im.size}")
     report = {
         "logo": save_variant(logo, OUT / "images/optimized-assets/niaz-net-logo.webp", 512, 100, lossless=True),
+        "hero_small_mobile": save_variant(hero, OUT / "images/optimized-slides/00ALL-480.webp", 480, 86),
         "hero_mobile": save_variant(hero, OUT / "images/optimized-slides/00ALL-900.webp", 900, 86),
         "hero_desktop": save_variant(hero, OUT / "images/optimized-slides/00ALL-1200.webp", 1200, 86),
     }
     (OUT / "optimization-report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
-    limits = {"logo": 100_000, "hero_mobile": 140_000, "hero_desktop": 260_000}
+    limits = {"logo": 100_000, "hero_small_mobile": 65_000, "hero_mobile": 140_000, "hero_desktop": 260_000}
     for key, limit in limits.items():
         if report[key]["output_bytes"] > limit:
             raise RuntimeError(f"{key} output exceeds its byte budget: {report[key]['output_bytes']} > {limit}")
