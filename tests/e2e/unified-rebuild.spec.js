@@ -489,7 +489,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('h1')).toContainText('پروژه‌ها');
   });
 
-  test('language switcher uses translated Persian routes and preserves English fallback routes', async ({ page }) => {
+  test('language switcher uses translated Persian routes where available and preserves English fallbacks', async ({ page }) => {
     await page.goto('/rebuild/?page=%2Fabout.html');
     await page.locator('.language-select').selectOption('fa');
     await expect(page).toHaveURL(/page=%2Ffa%2Fabout.html/);
@@ -499,7 +499,7 @@ test.describe('NIAZ NET unified rebuild preview', () => {
     await expect(page.locator('h1')).toContainText('تأمین API');
     await page.goto('/rebuild/?page=%2Fproject-details.html');
     await page.locator('.language-select').selectOption('fa');
-    await expect(page).toHaveURL(/page=%2Fproject-details.html/);
+    await expect(page).toHaveURL(/page=%2Ffa%2Fproject-details.html/);
   });
 
   test('Persian homepage includes all three office cards', async ({ page }) => {
@@ -1181,7 +1181,7 @@ test('project detail query renders all localized project titles, descriptions an
 test('Persian project cards open all 12 localized project-detail variants', async ({ page }) => {
   const root = path.resolve(__dirname, '../..');
   const inventory = fs.readFileSync(path.join(root, 'data/live-page-inventory.jsonl'), 'utf8')
-    .split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line));
+    .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
   const projectsPage = inventory.find(item => item.path === '/fa/projects.html');
   const record = inventory.find(item => item.path === '/fa/project-details.html');
 
