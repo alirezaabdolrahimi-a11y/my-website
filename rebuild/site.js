@@ -1449,8 +1449,9 @@
   function updateMetadata(record) {
     const prerendered = document.documentElement.dataset.prerendered === 'true';
     let descriptionTag = document.head.querySelector('meta[name="description"]');
-    const title = prerendered ? document.title : (record.title || titleFor(record));
-    const description = prerendered && descriptionTag
+    const dynamicProjectDetail = record.dynamicProjectDetail === true;
+    const title = prerendered && !dynamicProjectDetail ? document.title : (record.title || titleFor(record));
+    const description = prerendered && !dynamicProjectDetail && descriptionTag
       ? descriptionTag.content
       : (record.description || descriptionFor(record));
     document.title = title;
@@ -1492,8 +1493,52 @@
     });
   }
 
+  function resolveProjectDetailRecord(record, path) {
+    if (!record || !path.endsWith('/project-details.html')) return record;
+
+    const projectDetails = record.projectDetails || {};
+    const requestedKey = params.get('project') || '';
+    const selectedKey = Object.prototype.hasOwnProperty.call(projectDetails, requestedKey)
+      ? requestedKey
+      : 'sports-nutrition-brands';
+    const project = projectDetails[selectedKey];
+    if (!project) return record;
+
+    const longDescription = project.description +
+      ' NIAZ NET coordinates relevant commercial discussions, partner introductions and project follow-up. Specific product, supplier, manufacturing, regulatory and market details are confirmed with the responsible parties for each opportunity.';
+    let headingUpdated = false;
+    let subheadingUpdated = false;
+    let paragraphIndex = 0;
+    const blocks = (record.blocks || []).map(block => {
+      if (block.type === 'h1' && !headingUpdated) {
+        headingUpdated = true;
+        return { ...block, text: project.title };
+      }
+      if (block.type === 'h2' && !subheadingUpdated) {
+        subheadingUpdated = true;
+        return { ...block, text: project.title };
+      }
+      if (block.type === 'p') {
+        paragraphIndex += 1;
+        if (paragraphIndex === 1) return { ...block, text: project.description };
+        if (paragraphIndex === 2) return { ...block, text: longDescription };
+      }
+      return block;
+    });
+
+    const canonicalBase = String(record.canonical || '').split('?')[0];
+    return {
+      ...record,
+      title: project.title + ' | Projects | NIAZ NET',
+      description: project.description,
+      canonical: canonicalBase ? canonicalBase + '?project=' + encodeURIComponent(selectedKey) : record.canonical,
+      blocks,
+      dynamicProjectDetail: true
+    };
+  }
+
   function renderPage(path) {
-    const record = pageMap.get(path);
+    let record = pageMap.get(path);
     if (!record) {
       app.replaceChildren(el('main', 'not-found', COPY.en.notFound));
       return;
@@ -1502,6 +1547,7 @@
       window.location.replace(linkTo(record.redirectTo, record.redirectHash || ''));
       return;
     }
+    record = resolveProjectDetailRecord(record, path);
     const lang = COPY[record.lang] ? record.lang : 'en';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
