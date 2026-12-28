@@ -73,7 +73,7 @@ for (const viewport of viewports) {
       expect(response.status(), route.path + ' returned an unsuccessful response at ' + viewport.name)
         .toBeLessThan(400);
 
-      const group = expectedGroup(new URL(response.url()).pathname);
+      const group = expectedGroup(new URL(page.url()).pathname);
       const showcase = page.locator('.hero-showcase');
       const expectedCount = expectedSlideCount(group, route.lang);
       await expect(showcase, route.path + ' has an unexpected slideshow family at ' + viewport.name)
