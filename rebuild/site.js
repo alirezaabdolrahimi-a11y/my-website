@@ -380,6 +380,7 @@
   function renderHero(record, path, lang, initialHeroImage) {
     const t = COPY[lang] || COPY.en;
     const hero = el('section', 'hero');
+    if (path === '/') hero.id = 'home';
     const grid = el('div', 'container hero-inner hero-grid');
     const copy = el('div', 'hero-copy');
     copy.appendChild(el('div', 'eyebrow', t.tagline));
