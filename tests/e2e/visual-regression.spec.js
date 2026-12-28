@@ -388,10 +388,10 @@ test('published page screenshots stay within the approved Production visual base
         // Compare the unchanged page from the top through the section before offices;
         // the office count and placeholder removal are asserted independently.
         if (route.name === 'home') {
-          for (const page of [productionPage, candidatePage]) {
-            await expect(page.locator('#offices .office-card')).toHaveCount(2);
-            await expect(page.locator('#offices')).not.toContainText(/India Office|Spain Office/i);
-          }
+          // Production still contains the historical three-office baseline; the
+          // candidate intentionally removes the two unverified India/Spain entries.
+          await expect(candidatePage.locator('#offices .office-card')).toHaveCount(2);
+          await expect(candidatePage.locator('#offices')).not.toContainText(/India Office|Spain Office/i);
         }
         const [productionPng, candidatePng] = route.name === 'contact'
           ? await Promise.all([
