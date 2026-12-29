@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 
 test('homepage hero decoration does not request a broken third-party background image', () => {
   const stylesheet = fs.readFileSync(path.join(__dirname, '../../rebuild/site.css'), 'utf8');
-  const heroDecoration = stylesheet.match(/\.hero:before\\{([^}]*)\\}/);
+  const heroDecoration = stylesheet.match(/\.hero:before\{([^}]*)\}/);
 
   expect(heroDecoration, 'homepage hero decorative layer is present').not.toBeNull();
   expect(heroDecoration[1]).toContain('linear-gradient(');
