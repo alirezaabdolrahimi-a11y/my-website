@@ -2,6 +2,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 
+test('homepage hero decoration does not request a broken third-party background image', () => {
+  const stylesheet = fs.readFileSync(path.join(__dirname, '../../rebuild/site.css'), 'utf8');
+  const heroDecoration = stylesheet.match(/\.hero:before\\{([^}]*)\\}/);
+
+  expect(heroDecoration, 'homepage hero decorative layer is present').not.toBeNull();
+  expect(heroDecoration[1]).toContain('linear-gradient(');
+  expect(heroDecoration[1]).not.toContain('url(');
+  expect(heroDecoration[1]).not.toContain('images.unsplash.com');
+});
+
 test('homepage slideshow preload follows the explicit manifest switch', async () => {
   const manifestPath = path.join(__dirname, '../../images/slideshow-manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
