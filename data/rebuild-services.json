@@ -6,7 +6,7 @@
     "tr": "İthalat ve İhracat",
     "es": "Importación y exportación",
     "fr": "Importation et exportation",
-    "icon": "import-export-globe.png"
+    "icon": "import-export-globe.webp"
   },
   {
     "slug": "brand-registration",
@@ -33,7 +33,7 @@
     "tr": "Sporcu Beslenmesi",
     "es": "Nutrición deportiva",
     "fr": "Nutrition sportive",
-    "icon": "sports-nutrition.png"
+    "icon": "sports-nutrition.webp"
   },
   {
     "slug": "infant-formula",
@@ -51,7 +51,7 @@
     "tr": "CBD Ürünleri",
     "es": "Productos CBD sin THC",
     "fr": "Produits CBD sans THC",
-    "icon": "cbd.png"
+    "icon": "cbd.webp"
   },
   {
     "slug": "business-development",
@@ -218,7 +218,7 @@
     "tr": "Uluslararası Pazarlar",
     "es": "Mercados internacionales",
     "fr": "Marchés internationaux",
-    "icon": "import-export-globe.png",
+    "icon": "import-export-globe.webp",
     "showOnHomepage": false
   },
   {
@@ -228,7 +228,7 @@
     "tr": "Kenya Pazarı",
     "es": "Mercado de Kenia",
     "fr": "Marché du Kenya",
-    "icon": "import-export-globe.png",
+    "icon": "import-export-globe.webp",
     "showOnHomepage": false
   },
   {
@@ -238,7 +238,7 @@
     "tr": "Güney Afrika Pazarı",
     "es": "Mercado de Sudáfrica",
     "fr": "Marché d’Afrique du Sud",
-    "icon": "import-export-globe.png",
+    "icon": "import-export-globe.webp",
     "showOnHomepage": false
   }
 ]
