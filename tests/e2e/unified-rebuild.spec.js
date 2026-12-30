@@ -1243,3 +1243,19 @@ test('Persian About and Projects CTAs use the localized shared enquiry form', as
     await expect(page.locator('a[href="/contact.html"]')).toHaveCount(0);
   }
 });
+
+test('Persian market pages link to a fully localized Côte d’Ivoire route', async ({ page }) => {
+  for (const route of ['/fa/kenya-market.html', '/fa/south-africa-market.html']) {
+    await page.goto(route);
+    const marketLink = page.locator('a').filter({ hasText: /ساحل عاج|Côte d’Ivoire/i }).first();
+    await expect(marketLink).toHaveAttribute('href', '/fa/cote-divoire-market.html');
+  }
+
+  await page.goto('/fa/cote-divoire-market.html');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+  await expect(page.locator('h1')).toHaveText('بازار دارو و سلامت ساحل عاج');
+  await expect(page.getByRole('link', { name: /درگاه رسمی/ })).toHaveAttribute(
+    'href',
+    'https://pwic.ci/procedures/importation-produits-pharmaceutiques'
+  );
+});
