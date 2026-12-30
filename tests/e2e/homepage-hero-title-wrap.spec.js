@@ -42,7 +42,7 @@ test('homepage hero retains single-column stacking on mobile', async ({ page }) 
   expect(response.status()).toBeLessThan(400);
 
   const columns = await page.locator('.hero-grid').evaluate(element => getComputedStyle(element).gridTemplateColumns);
-  expect(columns.trim().split(/\\s+/)).toHaveLength(1);
+  expect(columns.trim().split(/\s+/)).toHaveLength(1);
   await expect(page.locator('.hero-copy h1')).toBeVisible();
   await expect(page.locator('.hero-showcase')).toBeVisible();
 });
