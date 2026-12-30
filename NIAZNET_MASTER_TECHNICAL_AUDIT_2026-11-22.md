@@ -1,10 +1,10 @@
 # NIAZ NET — Master Technical Audit & Repair Checklist
-Last updated: 2026-12-27
+Last updated: 2026-12-30
 Repository: alirezaabdolrahimi-a11y/my-website
 Historical working-branch reference (not present in current branch list): `fix/sitewide-rebuild-2026-11-21`
 Historical backup baseline commit: `3ac6b2823158e8fd4ad605f28f867cd1e3796bd3`
 Historical repair commit (diverged from current main; not the current audit baseline): `b89f6d8ba0cfe8edcbc9e9615a5c56e64d128b95`
-Historical audit baseline recorded in item #186: `16b4dd2412d8f867477070ed9868d12af0b75d7b`. Current audit baseline for this update: `main` at merge commit `115247b6b6ec885d92647226a95280adfedb6944` (PR #141, squash-merged 2026-12-27). PR #140 adds slideshow interaction test coverage and audit evidence; it does not change application runtime code or assets.
+Historical audit baseline recorded in item #186: `16b4dd2412d8f867477070ed9868d12af0b75d7b`. Current audit baseline for this update: `main` at merge commit `2001d1456438d0f1300a68e0a03ed9f3849e9e28` (PR #150, merged 2026-12-29). PR #150 removes the broken external Unsplash background URL from `.hero:before` in `rebuild/site.css` while retaining the existing gradient decoration, and adds a Playwright regression test in `tests/e2e/homepage-lcp-preload.spec.js`. It changes no image assets, slideshow order, layout, or page content.
 Main/Production: after PR #140 merged as `f3d2e00e8eefd21d5ac27a888e12cc4b224000e2`, the matching Vercel Production deployment reported `READY`; `https://www.niaznet.net/` returned HTTP 200 and both `www.niaznet.net` and `niaznet.net` were attached to that deployment. No manual deployment, Vercel setting change or DNS change was made.
 
 ## Operating rule
