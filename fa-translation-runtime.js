@@ -776,7 +776,7 @@ extraPageTranslations["projects.html"] = {
 "Sports Nutrition Brands":"برندهای تغذیه ورزشی",
 "Commercial agreements with sports-nutrition supplement brands.":"توافق‌های تجاری با برندهای مکمل و تغذیه ورزشی.",
 "Infant Formula Manufacturers":"تولیدکنندگان شیرخشک نوزاد",
-"Agreements with infant-formula manufacturers.":"توافق‌ با تولیدکنندگان شیرخشک نوزاد.",
+"Agreements with infant-formula manufacturers.":"توافق با تولیدکنندگان شیرخشک نوزاد.",
 "Infant Formula Production Lines":"خطوط تولید شیرخشک نوزاد",
 "Projects involving manufacturers of infant-formula production lines.":"پروژه‌های مرتبط با تولیدکنندگان خطوط تولید شیرخشک نوزاد.",
 "Botulinum Toxin & Dermal Fillers":"سم بوتولینوم و فیلرهای پوستی",

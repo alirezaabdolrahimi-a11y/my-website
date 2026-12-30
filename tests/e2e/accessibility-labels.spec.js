@@ -231,3 +231,17 @@ test('all remaining localized service slideshows expose localized group and imag
     }
   }
 });
+
+test('Persian translation runtime uses zero-width non-joiners only between Arabic-script letters', () => {
+  const root = path.resolve(__dirname, '../..');
+  const source = fs.readFileSync(path.join(root, 'fa-translation-runtime.js'), 'utf8');
+  const matches = [...source.matchAll(/\u200c/g)];
+  expect(matches.length).toBeGreaterThan(0);
+
+  for (const match of matches) {
+    const previous = Array.from(source.slice(0, match.index)).pop();
+    const next = Array.from(source.slice(match.index + match[0].length))[0];
+    expect(previous && /\p{Script=Arabic}/u.test(previous), 'ZWNJ must follow an Arabic-script letter').toBe(true);
+    expect(next && /\p{Script=Arabic}/u.test(next), 'ZWNJ must precede an Arabic-script letter').toBe(true);
+  }
+});
