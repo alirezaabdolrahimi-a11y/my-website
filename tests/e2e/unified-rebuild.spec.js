@@ -1234,11 +1234,11 @@ test('unknown project detail keys use the documented default project', async ({ 
   );
 });
 
-test('Persian About and Projects enquiry links keep localized destinations', async ({ page }) => {
+test('Persian About and Projects CTAs use the localized shared enquiry form', async ({ page }) => {
   for (const route of ['/fa/about.html', '/fa/projects.html']) {
     await page.goto(route);
-    await expect(page.locator('a[href="/fa/become-our-partner.html"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/fa/contact.html"]').first()).toBeVisible();
+    const localizedCtas = page.locator('a.contact-cta[href="/fa/contact.html#enquiry-form"]');
+    expect(await localizedCtas.count()).toBeGreaterThan(1);
     await expect(page.locator('a[href="/become-our-partner.html"]')).toHaveCount(0);
     await expect(page.locator('a[href="/contact.html"]')).toHaveCount(0);
   }
