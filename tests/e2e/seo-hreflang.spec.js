@@ -182,14 +182,14 @@ test('generated HTML has no duplicate hreflang values on any indexable page', ()
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
 
-test('the fr+tr-only cote-divoire-market group has no x-default', () => {
+test('the fa+fr+tr cote-divoire-market group has no x-default', () => {
   const groups = groupedPages(generatedPages());
   const members = groups.get('cote-divoire-market.html') || [];
   const languages = members.map(page => page.record.lang).sort();
   const failures = members.filter(page => page.alternates.some(link => link.lang === 'x-default'))
     .map(page => ({ path: page.record.path, xDefault: page.alternates.filter(link => link.lang === 'x-default') }));
   expect(members.length, 'cote-divoire-market filename group must exist').toBeGreaterThan(0);
-  expect(languages).toEqual(['fr', 'tr']);
+  expect(languages).toEqual(['fa', 'fr', 'tr']);
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
 });
 
