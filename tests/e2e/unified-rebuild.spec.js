@@ -1233,3 +1233,13 @@ test('unknown project detail keys use the documented default project', async ({ 
     'https://www.niaznet.net/project-details.html?project=sports-nutrition-brands'
   );
 });
+
+test('Persian About and Projects enquiry links keep localized destinations', async ({ page }) => {
+  for (const route of ['/fa/about.html', '/fa/projects.html']) {
+    await page.goto(route);
+    await expect(page.locator('a[href="/fa/become-our-partner.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/fa/contact.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/become-our-partner.html"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/contact.html"]')).toHaveCount(0);
+  }
+});
